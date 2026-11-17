@@ -586,3 +586,39 @@ likely because there are few training questions (839, 6,787, 180) and few featur
 training-free agreement rule stays the best or equal-best cascade on all three datasets.
 Next: E7 part 2, an MLP on Contriever vectors of the question and top-3 passages (richer input),
 which needs an embedding job in `env310`.
+
+---
+
+## E6b: SciFact with Contriever-MS MARCO (job 182614), compared with E6 (unsupervised Contriever)
+
+Same pipeline as E6, retriever `facebook/contriever-msmarco` (downloaded to `models/contriever-msmarco`),
+the retriever behind the Self-RAG PopQA and TriviaQA passages. This is now the main SciFact setting;
+E6 stays as a retriever ablation. Files: `results/scifact_msmarco_*`.
+
+**Whole set, k = 10 (Hit@1).**
+
+| | Unsupervised Contriever (E6) | Contriever-MS MARCO (E6b) |
+|---|---|---|
+| Gold in top-10 / top-100 | 0.803 / 0.930 | 0.827 / 0.950 |
+| Retriever order | 0.517 | 0.557 |
+| MiniLM | 0.577 | 0.583 |
+| BGE | 0.603 | 0.607 |
+| BGE minus retriever | +0.087 | +0.047, CI [+0.000, +0.093] |
+| Agreement cascade | 0.610, BGE on 42% | 0.607, BGE on 34% |
+| Cascade ms (BGE ms) | 149 (229) | 133 (232) |
+
+**Depth with MS MARCO** (`results/e2e_depth_scifact_msmarco_rerank_per_query_k100.txt`): gold in pool
+0.827 / 0.873 / 0.917 / 0.950 at k = 10 / 20 / 50 / 100; BGE Hit@1 0.607 / 0.603 / 0.597 / 0.603;
+cascade 0.607 / 0.603 / 0.610 / 0.617; BGE 232 ms at k = 10 to 2,319 ms at k = 100.
+
+**Held-out at k = 10 (5 seeds, 60 test claims each, noisy).** always BGE 0.580 (232 ms);
+agree_rule 0.590 (131 ms, BGE on 33%); lr_cascade/max 0.590 (89 ms); lr_score router 0.580 (39 ms).
+
+**Meaning.**
+
+1. A better retriever lifts the starting point (+4 points at rank 1) but the rerankers end at the
+   same place (BGE 0.603 vs 0.607). So the gain from reranking shrinks as the retriever improves
+   (+8.7 to +4.7 points), and the reranker's value depends on how good the retriever already is.
+2. With the better retriever MiniLM agrees with it more often, so the cascade calls BGE less
+   (34% instead of 42%) and saves more time (43% instead of 35%) at the same quality.
+3. The depth finding holds with both retrievers: rank 1 does not improve beyond k = 10.

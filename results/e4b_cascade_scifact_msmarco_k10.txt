@@ -1,0 +1,39 @@
+E4b cascade | file: results/scifact_msmarco_rerank_per_query_k10.csv | questions: 300
+Cheap: ms-marco-MiniLM-L-6-v2 (always run) | expensive: bge-reranker-base (called on demand)
+Features: s1, gap12, gap15, score_std, agree, top1pos_cheap, margin_cheap, cheap_score_std, cheap_max_minus_r1, tau_retriever_cheap
+Cheap reranker keeps the retriever's top-1 on 65.7% of questions
+
+Main table: seed 0 (train 180, val 60, test 60). Test set, scored once.
+method               Hit@1   Hit@5     MRR  ms/query     %exp  setting
+keep                0.5667  0.7333  0.6360       0.0     0.0%  -
+always_cheap        0.5500  0.7333  0.6384      53.1     0.0%  -
+always_exp          0.5167  0.7833  0.6220     231.7   100.0%  -
+agree_rule          0.5500  0.7667  0.6353     145.5    40.0%  no tuning
+margin_rule/max     0.5167  0.7500  0.6247     126.4    31.7%  t=1.028
+margin_rule/match   0.5167  0.7500  0.6247     126.4    31.7%  t=1.028
+lr_cascade/max      0.5333  0.7333  0.6300      68.6     6.7%  lambda=0.001
+lr_cascade/match       n/a
+oracle_casc         0.5833  0.7333  0.6550      60.9     3.3%  upper bound
+
+Paired bootstrap vs always_exp, Hit@1, seed 0 test set:
+  keep               +0.0500  [-0.0500, +0.1667]
+  always_cheap       +0.0333  [-0.0500, +0.1000]
+  agree_rule         +0.0333  [+0.0000, +0.0833]
+  margin_rule/max    +0.0000  [-0.0500, +0.0500]
+  margin_rule/match  +0.0000  [-0.0500, +0.0500]
+  lr_cascade/max     +0.0167  [-0.0500, +0.0833]
+  oracle_casc        +0.0667  [+0.0167, +0.1333]
+
+Over seeds [0, 1, 2, 3, 4]: mean (sd) on each seed's test set
+method                        Hit@1              MRR         ms/query       %exp   n
+keep                 0.5600 (0.0226)   0.6400 (0.0237)      0.0 (  0.0)       0.0%   5
+always_cheap         0.5800 (0.0245)   0.6607 (0.0255)     53.3 (  0.2)       0.0%   5
+always_exp           0.5800 (0.0427)   0.6652 (0.0336)    231.9 (  0.4)     100.0%   5
+agree_rule           0.5900 (0.0271)   0.6610 (0.0230)    130.5 ( 10.6)      33.3%   5
+margin_rule/max      0.5867 (0.0552)   0.6663 (0.0420)    121.2 ( 30.7)      29.3%   5
+margin_rule/match    0.5900 (0.0533)   0.6682 (0.0406)    112.0 ( 40.2)      25.3%   5
+lr_cascade/max       0.5900 (0.0343)   0.6671 (0.0272)     88.9 ( 30.0)      15.3%   5
+lr_cascade/match     0.5917 (0.0250)   0.6667 (0.0258)     64.8 (  7.8)       5.0%   2
+oracle_casc          0.6300 (0.0464)   0.6898 (0.0394)     64.9 (  5.6)       5.0%   5
+
+Cascade ms/query = cheap time on every question + expensive time when called.
