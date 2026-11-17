@@ -223,9 +223,20 @@ def main():
     ap.add_argument("--tag", default="run")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--outdir", default="results")
+    ap.add_argument("--extra", default=None, help="CSV with id + extra feature columns for lr_score")
     args = ap.parse_args()
 
     D = load(args.csv)
+    if args.extra:
+        with open(args.csv, encoding="utf-8") as f:
+            ids = [r["id"] for r in csv.DictReader(f)]
+        with open(args.extra, encoding="utf-8") as f:
+            ex = list(csv.DictReader(f))
+        cols = [c for c in ex[0] if c != "id"]
+        by_id = dict((str(r["id"]), r) for r in ex)
+        E = np.array([[float(by_id[str(i)][c]) for c in cols] for i in ids])
+        D["X_score"] = np.hstack([D["X_score"], E])
+        print("Extra lr_score features: " + ", ".join(cols))
     lines = []
 
     def say(s=""):

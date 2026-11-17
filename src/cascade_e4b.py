@@ -97,6 +97,22 @@ def cascade_features(path, D):
     return np.hstack(cols), names, top1pos, margin
 
 
+def add_extra(csv_path, extra_path, X, names):
+    """Append columns from an id-keyed CSV, in the row order of csv_path."""
+    with open(csv_path, encoding="utf-8") as f:
+        ids = [r["id"] for r in csv.DictReader(f)]
+    with open(extra_path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    cols = [c for c in rows[0] if c != "id"]
+    by_id = dict((str(r["id"]), r) for r in rows)
+    missing = [i for i in ids if str(i) not in by_id]
+    if missing:
+        sys.exit("%d ids missing from %s (e.g. %s)" % (len(missing), extra_path, missing[:3]))
+    E = np.array([[float(by_id[str(i)][c]) for c in cols] for i in ids])
+    print("Extra features from %s: %s" % (extra_path, ", ".join(cols)))
+    return np.hstack([X, E]), names + cols
+
+
 def evaluate_casc(call_exp, idx, D):
     """call_exp: bool per question in idx. Cheap is always paid."""
     r = np.where(call_exp, D["ranks"][idx, 2], D["ranks"][idx, 1])
@@ -169,10 +185,13 @@ def main():
     ap.add_argument("--tag", default="run")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--outdir", default="results")
+    ap.add_argument("--extra", default=None, help="CSV with id + extra feature columns (e.g. title_features.py)")
     args = ap.parse_args()
 
     D = load(args.csv)
     X, feat_names, top1pos, margin = cascade_features(args.csv, D)
+    if args.extra:
+        X, feat_names = add_extra(args.csv, args.extra, X, feat_names)
     lines = []
 
     def say(s=""):
