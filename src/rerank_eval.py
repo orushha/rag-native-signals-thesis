@@ -4,7 +4,7 @@ Run on a GPU node, after inspect_popqa.py has confirmed the field names:
     srun --gpus=1 --mem=16G --time=01:00:00 python3 src/rerank_eval.py \
         --data data/popqa_longtail_w_gs.jsonl \
         --models models/ms-marco-MiniLM-L-6-v2 models/bge-reranker-base \
-        --k 10 --out results/rerank_per_query.csv [--match word]
+        --k 10 --out results/rerank_per_query.csv [--match word] [--with-title]
 
 What it produces:
   1. results/rerank_per_query.csv: one row per query with the rank of the first
@@ -28,6 +28,10 @@ Relevance label: an answer string appears in the passage text (case-insensitive)
   word: the answer must appear as a whole word, i.e. not preceded or followed
       by a letter, digit or underscore (regex (?<!\w)answer(?!\w), lowercase).
 The chosen mode is printed at the start of the run.
+Reranker input: by default the reranker sees only the passage text. With
+--with-title it sees "<title>. <text>" (just the text if the title is empty).
+Answer matching always uses the text only, so relevance labels are the same in
+both settings and only the reranker scores change.
 Python 3.6 compatible.
 """
 import argparse
@@ -82,6 +86,16 @@ def passage_text(c):
     if isinstance(c, dict):
         return str(c.get("text", ""))
     return str(c)
+
+
+def reranker_input(c, with_title=False):
+    """Passage string given to the reranker: text, or "<title>. <text>" with --with-title."""
+    text = passage_text(c)
+    if not with_title or not isinstance(c, dict):
+        return text
+    title = c.get("title")
+    title = "" if title is None else str(title).strip()
+    return "%s. %s" % (title, text) if title else text
 
 
 FEATS = ["s1", "gap12", "gap15", "score_std"]
@@ -175,9 +189,12 @@ def main():
     ap.add_argument("--out", default="results/rerank_per_query.csv")
     ap.add_argument("--match", choices=MATCH_MODES, default="substring",
                     help="How an answer must appear in a passage: anywhere (substring) or as a whole word (word).")
+    ap.add_argument("--with-title", action="store_true",
+                    help="Give the reranker '<title>. <text>' instead of the text only. Labels still use the text only.")
     args = ap.parse_args()
 
     print("Answer matching:", args.match)
+    print("Reranker input:", "title+text" if args.with_title else "text")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Device:", device)
     rows = load_rows(args.data)
@@ -194,9 +211,10 @@ def main():
         answers = get_answers(r)
         if any(len(a) <= 2 for a in answers):
             short_answer += 1
-        texts = [passage_text(c) for c in ctxs]
+        texts = [passage_text(c) for c in ctxs]  # used for answer matching only
         q = {"id": r.get("id", len(queries)), "question": str(r["question"]),
              "answers": answers, "texts": texts,
+             "inputs": [reranker_input(c, args.with_title) for c in ctxs],
              "init_rank": first_hit_rank(texts, answers, args.match)}
         q.update(score_features(ctxs))
         queries.append(q)
@@ -208,7 +226,7 @@ def main():
         tok, model = load_model(path, device)
         for q in queries:
             t0 = time.time()
-            scores = score_pairs(tok, model, device, q["question"], q["texts"])
+            scores = score_pairs(tok, model, device, q["question"], q["inputs"])
             if device.type == "cuda":
                 torch.cuda.synchronize()
             q["lat_" + name] = (time.time() - t0) * 1000.0
