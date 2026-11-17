@@ -1,0 +1,53 @@
+E2e depth | results/scifact_rerank_per_query_k100.csv | questions 300 | max passages 100
+cheap = ms-marco-MiniLM-L-6-v2, expensive = bge-reranker-base. ms/query at k is estimated as time at k=100 x k/100.
+
+  k strategy     Hit@1   Hit@5     MRR  ms (est)
+  1 keep        0.5167  0.5167  0.5167       0.0
+  1 cheap       0.5167  0.5167  0.5167       5.2
+  1 exp         0.5167  0.5167  0.5167      22.9
+  1 cascade     0.5167  0.5167  0.5167       5.2
+  1 oracle      0.5167  0.5167  0.5167       nan
+  1            answer anywhere in top-k: 0.5167 | cascade calls expensive on 0.0%
+
+  3 keep        0.5167  0.6933  0.5906       0.0
+  3 cheap       0.5800  0.6933  0.6311      15.7
+  3 exp         0.5900  0.6933  0.6372      68.8
+  3 cascade     0.5967  0.6933  0.6394      37.9
+  3 oracle      0.6333  0.6933  0.6622       nan
+  3            answer anywhere in top-k: 0.6933 | cascade calls expensive on 32.3%
+
+  5 keep        0.5167  0.7533  0.6042       0.0
+  5 cheap       0.5800  0.7533  0.6454      26.1
+  5 exp         0.5933  0.7533  0.6558     114.7
+  5 cascade     0.6000  0.7533  0.6559      69.3
+  5 oracle      0.6500  0.7533  0.6933       nan
+  5            answer anywhere in top-k: 0.7533 | cascade calls expensive on 37.7%
+
+ 10 keep        0.5167  0.7533  0.6112       0.0
+ 10 cheap       0.5767  0.7533  0.6560      52.2
+ 10 exp         0.6033  0.7700  0.6746     229.4
+ 10 cascade     0.6100  0.7700  0.6752     148.5
+ 10 oracle      0.6833  0.8033  0.7313       nan
+ 10            answer anywhere in top-k: 0.8033 | cascade calls expensive on 42.0%
+
+ 20 keep        0.5167  0.7533  0.6139       0.0
+ 20 cheap       0.5767  0.7600  0.6607     104.4
+ 20 exp         0.6000  0.7900  0.6795     458.7
+ 20 cascade     0.6033  0.7833  0.6779     304.7
+ 20 oracle      0.6900  0.8300  0.7462       nan
+ 20            answer anywhere in top-k: 0.8400 | cascade calls expensive on 43.7%
+
+ 50 keep        0.5167  0.7533  0.6162       0.0
+ 50 cheap       0.5767  0.7800  0.6681     261.0
+ 50 exp         0.6067  0.8033  0.6943    1146.8
+ 50 cascade     0.6133  0.8000  0.6925     769.4
+ 50 oracle      0.6967  0.8633  0.7677       nan
+ 50            answer anywhere in top-k: 0.9067 | cascade calls expensive on 44.3%
+
+100 keep        0.5167  0.7533  0.6166       0.0
+100 cheap       0.5767  0.7767  0.6668     522.0
+100 exp         0.6067  0.8033  0.6924    2293.6
+100 cascade     0.6167  0.8033  0.6930    1561.8
+100 oracle      0.7000  0.8633  0.7713       nan
+100            answer anywhere in top-k: 0.9300 | cascade calls expensive on 45.3%
+
