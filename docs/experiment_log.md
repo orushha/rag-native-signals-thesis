@@ -516,8 +516,10 @@ more often on TriviaQA (48 to 65%), so it saves less time there.
 
 **Data.** BEIR SciFact test: 300 claims, corpus 5,183 abstracts, 339 human relevance judgments
 (md5 corpus `26537f8ae036fdb77d847ec4f7ac1858`, qrels `cd0b61fe12d16a9605897affe40e3f02`).
-Retrieval by my own Contriever run over the whole corpus (`models/contriever`; which checkpoint,
-plain or MS MARCO fine-tuned, is still to be confirmed from its config). Relevance = qrels, so no
+Retrieval by my own Contriever run over the whole corpus with `models/contriever`, which its
+README identifies as `facebook/contriever` (unsupervised). The Self-RAG PopQA and TriviaQA passages
+come from Contriever-MS MARCO (per the Self-RAG paper), so E6 uses a weaker retriever than E1 to E5;
+E6b re-runs SciFact with `facebook/contriever-msmarco`. Relevance = qrels, so no
 answer-string artefacts. Rerankers see "title. text"; batches of 32 pairs.
 
 **Depth (`results/e2e_depth_scifact_rerank_per_query_k100.txt`; ms measured at k = 100, scaled below).**
