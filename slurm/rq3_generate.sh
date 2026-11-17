@@ -26,13 +26,14 @@ nvidia-smi --query-gpu=name,memory.total --format=csv || true
 
 GEN=${GEN:-models/Qwen2.5-7B-Instruct}
 TAG=${TAG:-qwen7b}
+DTYPE=${DTYPE:-bfloat16}   # use DTYPE=float16 on V100 or RTX 8000
 
 python src/generate_rq3.py --data data/selfrag/popqa_longtail.jsonl \
   --scores results/rerank_per_query_title_scores.jsonl \
-  --model $GEN --n 5 --k 10 --out results/rq3_popqa_${TAG}.jsonl
+  --model $GEN --dtype $DTYPE --n 5 --k 10 --out results/rq3_popqa_${TAG}.jsonl
 
 python src/generate_rq3.py --data data/selfrag/triviaqa_test.jsonl \
   --scores results/trivia_rerank_per_query_title_scores.jsonl \
-  --model $GEN --n 5 --k 10 --out results/rq3_trivia_${TAG}.jsonl
+  --model $GEN --dtype $DTYPE --n 5 --k 10 --out results/rq3_trivia_${TAG}.jsonl
 
 echo "Finished at $(date)"

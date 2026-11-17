@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--exp", default="bge-reranker-base")
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--limit", type=int, default=0, help="first N questions only (testing)")
+    ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float16"],
+                    help="float16 for GPUs without bfloat16 support (V100, RTX 8000)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -105,7 +107,7 @@ def main():
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=torch.bfloat16).to(device).eval()
+    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=getattr(torch, args.dtype)).to(device).eval()
     print("Generator:", args.model, "| device:", device, flush=True)
 
     # unique (question, passage-list) jobs
