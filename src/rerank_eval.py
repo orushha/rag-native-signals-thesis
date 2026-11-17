@@ -113,7 +113,8 @@ def score_features(ctxs):
             "gap15": sc[0] - sc[min(4, len(sc) - 1)], "score_std": float(np.std(sc))}
 
 
-MATCH_MODES = ("substring", "word")
+MATCH_MODES = ("substring", "word", "qrels")
+QREL_MARK = "@@relevant@@"  # qrels mode: passages listed in the row's gold_ids carry this marker
 
 
 def answer_matcher(answers, mode="substring"):
@@ -123,7 +124,7 @@ def answer_matcher(answers, mode="substring"):
     word: lowercase whole-word test, (?<!\\w)answer(?!\\w).
     """
     answers_lower = [a.lower() for a in answers]
-    if mode == "substring":
+    if mode in ("substring", "qrels"):
         return lambda tl: any(a in tl for a in answers_lower)
     if mode == "word":
         patterns = [re.compile(r"(?<!\w)" + re.escape(a) + r"(?!\w)") for a in answers_lower]
@@ -169,15 +170,22 @@ def load_model(path, device):
     return tok, model
 
 
+BATCH = 32  # pairs per forward pass; keeps k = 100 within an 8 GB GPU
+
+
 def score_pairs(tok, model, device, query, texts):
     import torch
-    inputs = tok([query] * len(texts), texts, padding=True, truncation=True,
-                 max_length=512, return_tensors="pt").to(device)
-    with torch.no_grad():
-        logits = model(**inputs).logits
-    if logits.shape[-1] > 1:  # some rerankers output two classes; use the 'relevant' one
-        logits = logits[:, -1]
-    return logits.view(-1).float().cpu().numpy()
+    out = []
+    for i in range(0, len(texts), BATCH):
+        chunk = texts[i:i + BATCH]
+        inputs = tok([query] * len(chunk), chunk, padding=True, truncation=True,
+                     max_length=512, return_tensors="pt").to(device)
+        with torch.no_grad():
+            logits = model(**inputs).logits
+        if logits.shape[-1] > 1:  # some rerankers output two classes; use the 'relevant' one
+            logits = logits[:, -1]
+        out.append(logits.view(-1).float().cpu().numpy())
+    return np.concatenate(out)
 
 
 def main():
@@ -188,7 +196,7 @@ def main():
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--out", default="results/rerank_per_query.csv")
     ap.add_argument("--match", choices=MATCH_MODES, default="substring",
-                    help="How an answer must appear in a passage: anywhere (substring) or as a whole word (word).")
+                    help="substring or word: answer string in the passage; qrels: passage id in the row's gold_ids (BEIR).")
     ap.add_argument("--with-title", action="store_true",
                     help="Give the reranker '<title>. <text>' instead of the text only. Labels still use the text only.")
     args = ap.parse_args()
@@ -208,10 +216,17 @@ def main():
         if not ctxs or not str(r.get("question", "")).strip():
             skipped += 1
             continue
-        answers = get_answers(r)
-        if any(len(a) <= 2 for a in answers):
-            short_answer += 1
-        texts = [passage_text(c) for c in ctxs]  # used for answer matching only
+        if args.match == "qrels":
+            # Relevance from human judgments: a passage is relevant if its id is in gold_ids.
+            gold = set(str(x) for x in as_list(r.get("gold_ids")))
+            answers = [QREL_MARK]
+            texts = [QREL_MARK if isinstance(c, dict) and str(c.get("id")) in gold else ""
+                     for c in ctxs]
+        else:
+            answers = get_answers(r)
+            if any(len(a) <= 2 for a in answers):
+                short_answer += 1
+            texts = [passage_text(c) for c in ctxs]  # used for answer matching only
         q = {"id": r.get("id", len(queries)), "question": str(r["question"]),
              "answers": answers, "texts": texts,
              "rscores": [c.get("score") if isinstance(c, dict) else None for c in ctxs],

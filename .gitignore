@@ -8,3 +8,4 @@ data/*.csv
 data/selfrag/
 data/*.tsv
 env310/
+data/beir/
