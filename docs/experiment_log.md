@@ -1,0 +1,158 @@
+# Experiment log
+
+One entry per experiment: goal, setup, command, result, what it means, next step.
+All numbers are from single runs on PopQA long tail and count as pilot-level until
+the held-out router experiments (E4 onward) are done.
+
+Shared setup unless stated otherwise:
+
+- Data: `data/selfrag/popqa_longtail.jsonl` (Self-RAG eval file, 1,399 questions, s_pop < 100).
+- Candidates: the first k = 10 Contriever passages per question, in retriever order.
+- Rerankers: `ms-marco-MiniLM-L-6-v2` (cheap) and `bge-reranker-base` (expensive), cross-encoder logits, max_length 512.
+- Label: a passage is relevant if it contains an answer alias (case-insensitive). "Loose" = substring (PopQA convention), "strict" = whole word (`--match word`).
+- Hardware: ITU HPC, one NVIDIA RTX 2070 (8 GB), `scavenge` partition.
+- Fixes / breaks: question moves from "correct passage not at rank 1" to "at rank 1" (fix) or the reverse (break), relative to retriever order.
+
+---
+
+## E0: data check (17 Nov 2026)
+
+**Goal.** Find a PopQA file with retrieved passages and confirm its format.
+
+**Finding 1.** The old `data/popqa_longtail_w_gs.jsonl` on the HPC was the raw PopQA
+questions TSV (14,267 rows, no passages). Renamed to `data/popQA_raw_questions.tsv`.
+The pilot numbers (91.27% Hit@1, 72.83%) cannot have come from this file and are not used.
+
+**Finding 2.** The official Self-RAG Google Drive link for `eval_data` is dead.
+Downloaded from two Hugging Face mirrors instead:
+
+- `jesse-tong/selfrag-eval-data` (full `eval_data` folder, includes TriviaQA)
+- `awinml/popqa_longtail`
+
+`popqa_longtail.jsonl` from both mirrors is byte-identical
+(md5 `3261df460235651631ec3c9e1160cc99`), 1,399 rows, 20 passages per question,
+every passage has `title`, `text`, `score`, scores descending. Wikipedia titles,
+so these are Contriever hits.
+
+**Finding 3.** `popqa_longtail_w_gs.jsonl` has 25 passages per question: the same
+Contriever list with 5 unscored items (web search results, some empty "Category:" pages)
+inserted at ranks 6 to 10.
+
+**Decision.** Use `popqa_longtail.jsonl` (no web results) for the reranking diagnostic,
+because RQ1 is about how rerankers move Contriever passages.
+
+---
+
+## E1/E2: rerank top-10, text only, loose label (job 182538, commit d4385c4)
+
+**Command.** `sbatch slurm/rerank_e1_e2.sh` (about 3 minutes).
+
+**Result.**
+
+| System | Hit@1 | Hit@5 | Hit@10 | MRR |
+|---|---|---|---|---|
+| Retriever order | 0.5418 | 0.6862 | 0.7305 | 0.6042 |
+| MiniLM | 0.5776 | 0.7034 | 0.7305 | 0.6322 |
+| BGE | 0.5254 | 0.7041 | 0.7305 | 0.6031 |
+
+- MiniLM: change in Hit@1 +0.0357, 95% bootstrap CI [+0.0172, +0.0543]; 118 fixes, 68 breaks.
+- BGE: change in Hit@1 -0.0164, CI [-0.0379, +0.0057]; 112 fixes, 135 breaks.
+- 377 questions (26.9%) have no answer in the top 10.
+- 305 questions have an answer of 2 characters or fewer (risk for the loose label).
+
+**Meaning.** In this setting MiniLM helps at rank 1, BGE does not. Superseded as the
+main setting by E2c (title + text); kept as an ablation.
+
+---
+
+## E2b: same as E1/E2 with strict whole-word label (job 182542)
+
+**Command.** `sbatch slurm/rerank_e2b_word.sh` (`--match word`).
+
+**Result.**
+
+| System | Hit@1 | Hit@5 | Hit@10 | MRR |
+|---|---|---|---|---|
+| Retriever order | 0.4789 | 0.6447 | 0.7034 | 0.5504 |
+| MiniLM | 0.5211 | 0.6655 | 0.7034 | 0.5835 |
+| BGE | 0.4696 | 0.6690 | 0.7034 | 0.5556 |
+
+- MiniLM: +0.0422, CI [+0.0236, +0.0608]; 125 fixes, 66 breaks.
+- BGE: -0.0093, CI [-0.0315, +0.0129]; 121 fixes, 134 breaks.
+
+**Meaning.** The loose label inflates absolute numbers by about 6 points at rank 1,
+but the comparison between systems does not change.
+
+**Open decision.** Loose label as primary (comparable with PopQA, Self-RAG, CRAG),
+strict label for router training and as a robustness check. To confirm with Omar.
+
+---
+
+## E3: routing headroom, text only (`src/analyze_routing_room.py`)
+
+**Goal.** How much can a per-question choice between keep, MiniLM and BGE gain over
+the best fixed choice? Oracle = cheapest strategy that puts a relevant passage at rank 1.
+
+| | Loose | Strict |
+|---|---|---|
+| Best fixed (MiniLM) Hit@1 | 0.5776 | 0.5211 |
+| Oracle Hit@1 | 0.6512 | 0.5997 |
+| Oracle minus best fixed | +0.0736 [+0.0608, +0.0879] | +0.0786 [+0.0650, +0.0936] |
+| Oracle reranker calls | 153 (10.9%) | 169 (12.1%) |
+
+**Meaning.** Clear headroom, but see E2c: part of it came from BGE being handicapped.
+
+---
+
+## E2c + E3: rerank with title + text, loose label
+
+**Command.** `sbatch slurm/rerank_e2c_title.sh` (`--with-title`: reranker input is
+`"<title>. <text>"`; the label still uses the text only, so labels are unchanged).
+Analysis output in `results/e3_title.txt` on the HPC.
+
+**Result.**
+
+| System | Hit@1 | Hit@5 | MRR | ms/query (mean) | Fixes | Breaks |
+|---|---|---|---|---|---|---|
+| Retriever order | 0.5418 | 0.6862 | 0.6042 | 0 | | |
+| MiniLM | 0.5804 | 0.7127 | 0.6374 | 18.2 | 121 | 67 |
+| BGE | 0.5976 | 0.7134 | 0.6461 | 89.6 | 129 | 51 |
+
+- Overlap of fixes: both 93, only MiniLM 28, only BGE 36. Breaks: both 28, only MiniLM 39, only BGE 23.
+- Oracle Hit@1 0.6540; oracle minus best fixed (BGE) +0.0565, 95% CI [+0.0450, +0.0693].
+- Oracle labels: keep 758, MiniLM 121, BGE 36, none 484. Oracle reranker calls 157 (11.2%).
+- BGE vs retriever CI: to copy from `logs/e2c_title_*.out`.
+
+By retriever score gap between passage 1 and 2 (gap12), Hit@1:
+
+| Quintile | gap12 range | keep | MiniLM | BGE | oracle |
+|---|---|---|---|---|---|
+| Q1 | 0.000 to 0.016 | 0.286 | 0.332 | 0.350 | 0.429 |
+| Q2 | 0.016 to 0.041 | 0.379 | 0.414 | 0.461 | 0.543 |
+| Q3 | 0.041 to 0.074 | 0.455 | 0.538 | 0.541 | 0.602 |
+| Q4 | 0.074 to 0.163 | 0.696 | 0.718 | 0.732 | 0.786 |
+| Q5 | 0.163 to 0.792 | 0.893 | 0.900 | 0.904 | 0.911 |
+
+Exploratory, in-sample (not a result): reranking with BGE only for the 70% of questions
+with the smallest gap12 gives Hit@1 0.5940 vs 0.5976 for always BGE, at about 30% fewer calls.
+
+**Meaning.**
+
+1. Without the title, BGE often cannot tell which entity a passage is about
+   (for example "Feilden was born in Lincoln ..."). Adding the title cuts BGE's breaks
+   from 135 to 51 and makes it the best fixed strategy. Missing context is one concrete,
+   testable cause of demotions (RQ1).
+2. Correction to E3 text-only: the pattern "rerankers hurt when the retriever is confident"
+   was mostly an artefact of the missing title. With titles, reranking no longer hurts in
+   the largest-gap quintile; it just adds little there (0.893 to 0.904).
+3. The score gap still says where reranking has room: most oracle reranker labels are in
+   Q1 to Q3, almost none in Q5 (1.8%).
+4. A per-question router has about 5.6 points of headroom over always BGE (upper bound)
+   and the oracle needs a reranker for about 11% of questions.
+
+**Proposed decision (to confirm with Omar).** Title + text is the main setting from now on
+(standard Contriever / Self-RAG format); text-only becomes an RQ1 ablation.
+
+**Next.** E4: first held-out router experiment on the title + text results
+(fixed train / validation / test split, score-gap rule, logistic regression,
+query-only baseline, all compared against fixed strategies and the oracle).

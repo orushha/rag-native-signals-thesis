@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 data/*.jsonl
 data/*.csv
+data/selfrag/
+data/*.tsv
