@@ -1,0 +1,14 @@
+Retriever: models/contriever-msmarco | output tag: scifact_msmarco
+Job 182614 on desktop6.hpc.itu.dk at Tue Nov 17 15:42:54 CET 2026
+Git commit: e90dcca
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2070, 8192 MiB
+Device: cuda
+Corpus: 5183 docs | test queries with qrels: 300
+Retriever: models/contriever-msmarco | models/contriever-msmarco
+  encoded 64 / 5183
+  encoded 3264 / 5183
+Corpus encoded in 113.7 s
+  encoded 64 / 300
+Wrote 300 queries x 100 passages to data/beir/scifact_msmarco_top100.jsonl
+Mean recall of gold docs in top-100: 0.9470
