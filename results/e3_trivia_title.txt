@@ -1,0 +1,96 @@
+File: results/trivia_rerank_per_query_title.csv | questions: 11313 | strategies (cheapest first): keep, ms-marco-MiniLM-L-6-v2, bge-reranker-base
+
+==============================================================================
+1. Fixed strategies
+==============================================================================
+Strategy                       Hit@1   Hit@5     MRR   ms/query
+keep                          0.5160  0.7315  0.6080       0.00
+ms-marco-MiniLM-L-6-v2        0.5992  0.7537  0.6660      16.35
+bge-reranker-base             0.6075  0.7567  0.6712      83.59
+
+==============================================================================
+2. Oracle headroom
+==============================================================================
+Oracle Hit@1:            0.6971
+Oracle MRR:              0.7304
+Best fixed (by Hit@1):   bge-reranker-base, Hit@1 0.6075
+Oracle gain over best:   +0.0895 Hit@1 (+9.0 points)
+Ceiling Hit@10 (answer anywhere in top-10, init_rank > 0): 0.7831
+
+==============================================================================
+3. Oracle labels (cheapest strategy with rank 1, else none)
+==============================================================================
+keep                           5838   51.6%
+ms-marco-MiniLM-L-6-v2         1527   13.5%
+bge-reranker-base               521    4.6%
+none                           3427   30.3%
+Reranker calls the oracle needs: 2048 of 11313 questions (18.1%)
+Oracle mean ms/query (label 'none' counted as keep, 0 ms): 6.03
+
+==============================================================================
+4. Each reranker versus keep, at rank 1
+==============================================================================
+ms-marco-MiniLM-L-6-v2       fixes  1527 | breaks   586 | net  +941
+bge-reranker-base            fixes  1707 | breaks   672 | net +1035
+
+Overlap (A = ms-marco-MiniLM-L-6-v2, B = bge-reranker-base):
+  fixed:  both  1186 | only A   341 | only B   521
+  broken: both   257 | only A   329 | only B   415
+
+==============================================================================
+5. By gap12 quintile (Q1 = smallest gap between top-2 retriever scores)
+==============================================================================
+Q      gap12 range                n     keep ms-marco bge-rera   oracle  %rerank
+Q1     [0.000, 0.009]          2263   0.4507   0.5541   0.5625   0.6544    20.4%
+Q2     [0.009, 0.022]          2262   0.4646   0.5628   0.5712   0.6698    20.5%
+Q3     [0.022, 0.040]          2263   0.5015   0.5913   0.6063   0.7030    20.2%
+Q4     [0.040, 0.072]          2262   0.5363   0.6101   0.6154   0.7131    17.7%
+Q5     [0.072, 0.611]          2263   0.6270   0.6779   0.6823   0.7450    11.8%
+%rerank = share of the quintile's questions whose oracle label is a reranker.
+
+==============================================================================
+6. EXPLORATORY, in-sample: rerank only when gap12 < t
+==============================================================================
+Thresholds t are gap12 percentiles of these same questions; not a held-out result.
+Questions with gap12: 11313
+
+Reranker: ms-marco-MiniLM-L-6-v2
+  pct          t  %reranked   Hit@1   ms/query
+    0     0.0000       0.0%  0.5160       0.00
+   10     0.0042      10.0%  0.5271       1.62
+   20     0.0094      20.0%  0.5367       3.25
+   30     0.0154      30.0%  0.5479       4.88
+   40     0.0220      40.0%  0.5564       6.50
+   50     0.0304      50.0%  0.5663       8.14
+   60     0.0402      60.0%  0.5743       9.78
+   70     0.0529      70.0%  0.5819      11.42
+   80     0.0721      80.0%  0.5891      13.05
+   90     0.1069      90.0%  0.5959      14.69
+  100     0.6109     100.0%  0.5992      16.35
+
+Reranker: bge-reranker-base
+  pct          t  %reranked   Hit@1   ms/query
+    0     0.0000       0.0%  0.5160       0.00
+   10     0.0042      10.0%  0.5280       8.29
+   20     0.0094      20.0%  0.5384      16.62
+   30     0.0154      30.0%  0.5492      24.95
+   40     0.0220      40.0%  0.5597      33.27
+   50     0.0304      50.0%  0.5714      41.63
+   60     0.0402      60.0%  0.5807      50.03
+   70     0.0529      70.0%  0.5883      58.39
+   80     0.0721      80.0%  0.5965      66.74
+   90     0.1069      90.0%  0.6032      75.13
+  100     0.6109     100.0%  0.6075      83.58
+
+==============================================================================
+7. Reranker latency per query (ms)
+==============================================================================
+Reranker                           mean     median        p95
+ms-marco-MiniLM-L-6-v2            16.35      15.84      19.82
+bge-reranker-base                 83.59      84.08      96.79
+
+==============================================================================
+8. Paired bootstrap: oracle Hit@1 minus best fixed (bge-reranker-base) Hit@1
+==============================================================================
+Delta +0.0895, 95% CI [+0.0845, +0.0949] (2000 resamples, seed 0)
+Note: the oracle is chosen per question with the answers known, so this is an upper bound.
