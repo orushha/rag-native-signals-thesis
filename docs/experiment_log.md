@@ -462,3 +462,34 @@ answer of 2 characters or fewer. No gold-page field, so the RQ1 gold-page analys
 
 **Phase 1 status.** Diagnostic, first router round and one transfer pair done. Depth runs
 (k = 20, jobs 182585 and 182587) pending.
+
+---
+
+## E2e (part 2): candidate depth up to k = 20 (job 182585, PopQA, title + text, loose)
+
+**Command.** `sbatch slurm/rerank_e2e_k20.sh`, then
+`python3 src/depth_analysis.py results/rerank_per_query_title_k20.csv 1 3 5 10 15 20`
+(`results/e2e_depth_rerank_per_query_title_k20.txt`). The k = 10 row reproduces E2c exactly.
+ms at k = 20 are measured (MiniLM 40.5, BGE 196.8); smaller k are scaled by k/20, an estimate.
+
+| k | answer in top-k | keep | MiniLM | BGE | cascade (agree) | oracle | BGE Hit@5 | ms MiniLM / BGE / cascade |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 0.647 | 0.542 | 0.580 | 0.594 | 0.589 | 0.625 | 0.647 | 6 / 30 / 16 |
+| 5 | 0.686 | 0.542 | 0.587 | 0.597 | 0.595 | 0.650 | 0.686 | 10 / 49 / 30 |
+| 10 | 0.731 | 0.542 | 0.580 | 0.598 | 0.600 | 0.654 | 0.713 | 20 / 98 / 64 |
+| 15 | 0.757 | 0.542 | 0.582 | 0.598 | 0.601 | 0.660 | 0.718 | 30 / 148 / 99 |
+| 20 | 0.771 | 0.542 | 0.582 | 0.597 | 0.603 | 0.665 | 0.720 | 41 / 197 / 132 |
+
+(Hit@1 unless stated.) Whole-set run at k = 20: BGE vs retriever +0.0550 [+0.0357, +0.0751],
+MiniLM +0.0400 [+0.0207, +0.0593].
+
+**Meaning.**
+
+1. Rank 1 saturates early: BGE reaches 0.594 at k = 3 and stays at 0.597 to 0.598 up to k = 20,
+   while its cost grows about linearly (about 30 ms to 197 ms).
+2. Deeper pools do hold more answers (0.647 at k = 3 to 0.771 at k = 20) and lift Hit@5 a little
+   (BGE 0.686 to 0.720). This matters for RQ3, where the generator reads the top 5.
+3. The cascade's advantage holds at every depth from 10 up (0.600 to 0.603, above always BGE),
+   and the oracle headroom grows with depth (0.654 to 0.665).
+4. Depth is a cost lever separate from the choice of reranker: for rank 1 alone, k = 5 gives
+   nearly everything; for a top-5 context, k = 10 to 20 adds a few points of Hit@5.
