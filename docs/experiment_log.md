@@ -622,3 +622,41 @@ agree_rule 0.590 (131 ms, BGE on 33%); lr_cascade/max 0.590 (89 ms); lr_score ro
 2. With the better retriever MiniLM agrees with it more often, so the cascade calls BGE less
    (34% instead of 42%) and saves more time (43% instead of 35%) at the same quality.
 3. The depth finding holds with both retrievers: rank 1 does not improve beyond k = 10.
+
+---
+
+## E7 (part 2): routers and cascades that see Contriever vectors (job 182618, env310)
+
+**Setup.** `src/embed_router_inputs.py` encodes each question and its top-3 retrieved passages
+with Contriever-MS MARCO (mean pooling). `src/mlp_vectors_e7b.py` adds 6 cosines (question vs
+passage 1 to 3, passages vs each other) and a 32-dimensional PCA of [q, p1, p2, p3, q * p1]
+(fitted on the training split only) to the scalar features, then trains logistic regression
+and an MLP (64, 32). Pre-rerank router: keep / MiniLM / BGE. Cascade: MiniLM always, BGE on
+demand. Same splits and "max" operating point as E4/E4b. scikit-learn 1.7 (env310).
+
+**Result (mean Hit@1 over 5 seeds, ms per question in brackets).**
+
+| Method | PopQA | TriviaQA | SciFact (MS MARCO, k = 10) |
+|---|---|---|---|
+| always MiniLM | 0.584 (18) | 0.604 (16) | 0.580 (53) |
+| always BGE | 0.599 (90) | 0.611 (84) | 0.580 (232) |
+| agree_rule (no training) | 0.604 (58) | 0.611 (68) | 0.590 (131) |
+| router with vectors, LR | 0.587 (35) | 0.605 (42) | 0.577 (16) |
+| router with vectors, MLP | 0.583 (28) | 0.605 (44) | 0.587 (54) |
+| cascade with vectors, LR | 0.593 (50) | 0.608 (58) | 0.597 (130) |
+| cascade with vectors, MLP | 0.591 (42) | 0.610 (46) | 0.577 (118) |
+
+Distance to the mixing line between always MiniLM and always BGE at the same time:
+PopQA agree_rule +1.1 points, vector cascades +0.2 to +0.3; TriviaQA vector-MLP cascade +0.3,
+agree_rule +0.2.
+
+**Meaning.**
+
+1. Giving the decision models the actual question and passage vectors does not beat the
+   agreement rule on PopQA or SciFact.
+2. TriviaQA, the dataset with the most training questions (6,787), is the one place where the
+   vector MLP cascade gives a slightly better trade-off: 0.610 at 46 ms, against 0.611 at 68 ms
+   for the agreement rule and 84 ms for always BGE. The difference is within the seed spread.
+3. So, based on these three datasets: learned decisions, including small neural networks on rich
+   inputs, add little over a training-free agreement rule; they may help when thousands of
+   labelled questions are available.
