@@ -1,0 +1,20 @@
+Job 182542 on desktop6.hpc.itu.dk at Tue Nov 17 13:14:20 CET 2026
+Git commit: 85edd5d
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2070, 8192 MiB
+Answer matching: word
+Device: cuda
+Rows in file: 1399 | scored: 1399 | skipped: 0
+Queries with an answer of 2 characters or fewer (lenient matching risk): 305
+Per-query results written to results/rerank_per_query_word.csv
+
+System                         Hit@1   Hit@5  Hit@10     MRR
+retriever order               0.4789  0.6447  0.7034  0.5504
+bge-reranker-base             0.4696  0.6690  0.7034  0.5556
+ms-marco-MiniLM-L-6-v2        0.5211  0.6655  0.7034  0.5835
+
+bge-reranker-base: stable@1=536 demoted=134 promoted=121 neither=608 (of which no hit in top-10: 415)
+   change in Hit@1 = -0.0093, 95% bootstrap CI [-0.0315, +0.0129]
+ms-marco-MiniLM-L-6-v2: stable@1=604 demoted=66 promoted=125 neither=604 (of which no hit in top-10: 415)
+   change in Hit@1 = +0.0422, 95% bootstrap CI [+0.0236, +0.0608]
+Finished at Tue Nov 17 13:16:59 CET 2026
