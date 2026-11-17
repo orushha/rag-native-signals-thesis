@@ -1,0 +1,1400 @@
+id,prop,pop,s_wiki_title,gold_in_top10,keep_top1_gold,bge-reranker-base_top1_gold,ms-marco-MiniLM-L-6-v2_top1_gold
+4382392,occupation,58,Henry Feilden (Conservative politician),1,1,0,0
+1223902,occupation,88,Herlyn Espinal,1,1,1,1
+3994636,occupation,74,Edward Corser,1,1,1,1
+4711830,occupation,48,John Finlay (Canadian politician),1,0,0,0
+3583128,occupation,91,Bruce McDaniel,1,1,1,1
+2303897,occupation,68,Edwin Wallock,1,1,1,1
+5120341,occupation,63,Matthew McKay (politician),1,1,1,1
+3931528,occupation,97,Dominick Bellizzi,1,1,1,1
+6539068,occupation,61,Ole Krarup,1,1,1,1
+1772720,occupation,75,Antonio Álvarez Alonso,1,0,1,1
+3553522,occupation,57,Boutheina Jabnoun Marai,1,1,1,1
+3901091,occupation,43,Derek Wheatley,1,1,1,1
+837389,occupation,86,Herman A. Barnett,0,0,0,0
+2523400,occupation,51,Modou Dia,1,1,1,1
+3154588,occupation,75,Jon Eikemo,1,1,1,1
+900521,occupation,74,Marco Ameglio,1,1,1,1
+4062418,occupation,73,Valgerður Bjarnadóttir,1,1,1,1
+5651252,occupation,84,Russell Stokes,1,1,1,1
+4674890,occupation,98,Jim Brown (radio host),0,0,0,0
+843797,occupation,66,Edwin E. Ellis,1,1,1,1
+5178335,occupation,94,Muhammad Ali Luqman,1,1,1,1
+1901465,occupation,84,Ivo Perilli,1,1,1,1
+5586772,occupation,62,Rinaldo del Mel,1,1,1,1
+2171332,occupation,33,Annie Beustes,1,1,1,1
+2062111,occupation,72,Kazuyoshi Sekine,1,1,0,1
+3930846,occupation,47,Domingo Eyzaguirre,1,1,1,1
+3689415,occupation,51,Charles Harrison (Bewdley MP),0,0,0,0
+5574760,occupation,80,Richard Harris (composer),1,0,0,0
+5431559,occupation,24,Peter Murnoy,1,1,1,1
+4626587,occupation,66,James M. Geraghty,1,1,1,1
+896602,occupation,60,Michael Hutchings (chef),1,0,1,1
+3954287,occupation,87,James Msekela,0,0,0,0
+5111257,occupation,78,Masayoshi Nataniya,1,1,1,1
+4057234,occupation,61,Ernst Timme,1,1,1,1
+5032330,occupation,58,Ludwig Lichtschein,0,0,0,0
+2712125,occupation,21,Władysław Sławny,1,1,1,1
+141296,occupation,81,Walter Köbel,0,0,0,0
+4700304,occupation,69,John Barnes (monk),0,0,0,0
+3228628,occupation,86,Adil Shamoo,0,0,0,0
+5394014,occupation,42,Patrick Mulvany,1,1,1,1
+2738003,occupation,85,Arcangelo Ghisleri,0,0,0,0
+4245478,occupation,98,Giora Godik,0,0,0,0
+873819,occupation,45,Thomas Challis,0,0,0,0
+262900,occupation,56,Christopher Butson (priest),0,0,0,0
+1451981,occupation,75,Rich Brightman,1,1,1,1
+6408631,occupation,73,Franz Seitz Sr.,1,1,1,1
+4161947,occupation,66,Frederick Dundas,1,1,1,0
+5331265,occupation,44,Olav T. Laake,1,1,1,1
+4018853,occupation,49,Eliza Lawrence,1,1,1,1
+3685425,occupation,71,Charles Combe,1,0,0,0
+4707538,occupation,36,John D. Maurice,1,1,1,1
+5545849,occupation,97,Raymond S. Burton,1,1,1,1
+6498315,occupation,77,Ernst Theodor Echtermeyer,1,1,1,1
+3885333,occupation,63,Debra Weeks,1,1,1,1
+3465542,occupation,57,Bedřich Feigl,1,1,1,1
+3996035,occupation,99,Edward Gunasekara,1,1,1,0
+3869212,occupation,49,David M. Westcott,1,1,1,1
+925304,occupation,92,J. Da Silva,0,0,0,0
+832142,occupation,93,Carsten Carlsen,1,1,1,1
+610662,occupation,50,Fritz Goos,1,1,1,1
+1693978,occupation,41,Alexander Gadolin,0,0,0,0
+1369273,occupation,34,Levi P. Powers,1,1,1,1
+4736716,occupation,72,John Strange (diplomat),1,0,0,0
+1074965,occupation,91,Walter de la Pole,1,1,1,1
+4895544,occupation,97,Kyaw Swe (actor),1,0,0,0
+2562576,occupation,35,Paul Caillaud,0,0,0,0
+6406481,occupation,65,Bridie O'Flaherty,0,0,0,0
+1557995,occupation,57,Ivan Kulichenko,1,1,1,1
+719085,occupation,77,Giuseppe Demachi,1,1,1,1
+3970041,occupation,57,E. David Redwine,1,1,1,1
+819155,occupation,57,Kyriakos Mavronikolas,1,1,1,1
+1136027,occupation,95,John Blake Jr. (politician),1,0,1,1
+2492953,occupation,67,Mami Matsui,1,1,1,1
+2499057,occupation,83,Marie-France Mignal,1,1,1,1
+3073609,occupation,66,Andreas Rüdiger,1,1,1,1
+5604342,occupation,64,Robert Lewis (MP),0,0,0,0
+2827342,occupation,63,Guillem Ramon de Gironella,1,1,1,1
+1542205,occupation,55,Alan Mauritz Swanson,0,0,0,0
+4346605,occupation,52,Harvey William Burk,1,1,1,1
+283289,occupation,56,Jörg A. Eggers,0,0,0,0
+5436371,occupation,45,Petru Vlah,1,1,1,1
+2573242,occupation,76,Pierre Abraham,0,0,0,0
+4027096,occupation,85,Elvin Penner,1,1,1,1
+3146386,occupation,74,Rodrigo Arocena,1,1,1,1
+1412527,occupation,56,Fidel Antuña Batista,1,1,0,1
+5978662,occupation,55,Thomas Gifford (politician),1,1,1,1
+2901881,occupation,34,Pietro Marcenaro,1,1,1,1
+6175762,occupation,50,William Australia Graham,1,1,1,1
+5577511,occupation,85,Richard Myers (songwriter),0,0,0,0
+609565,occupation,59,Frits Castricum,0,0,0,0
+5417853,occupation,33,Per Risvik,1,1,1,1
+3255842,occupation,82,Alan Bjerga,1,1,1,1
+1053271,occupation,88,Rose Beaudet,1,0,1,1
+836769,occupation,72,Jean Gabriel Marie (1907–1970),1,0,0,0
+4208555,occupation,75,George Esslemont,1,1,1,1
+3588016,occupation,89,Shorty Hamilton,1,1,1,1
+2011238,occupation,74,Nándor Balázs,0,0,0,0
+4805477,occupation,83,Maurice Le Boucher,1,1,1,1
+1046764,occupation,35,T. P. Poonatchi,1,1,1,1
+1688359,occupation,71,René Bégin,1,1,1,1
+980948,occupation,62,Robert Jonckhèere,1,1,1,0
+2175983,occupation,83,Arafan Camara,1,1,1,1
+4218380,occupation,68,George Lewis (politician),0,0,0,0
+5022237,occupation,52,Louis O'Dea,1,1,1,1
+3900281,occupation,54,Derek Ingram Hill,1,1,1,1
+5713334,occupation,26,Sebaki Devi Das Tatma,1,1,1,1
+4503284,occupation,73,Howard Fowles,1,1,1,1
+4776718,occupation,73,Julia de Asensi,1,1,1,1
+394628,occupation,96,Đurđa Ivezić,1,1,1,1
+5985932,occupation,45,Thomas Widdrington (died 1660),0,0,0,0
+1484274,occupation,74,Jean-Marie-Victor Viel,1,1,1,1
+6112233,occupation,90,Virginia Haviland,1,1,1,1
+658003,occupation,54,Frances Josephy,0,0,0,0
+4741585,occupation,89,John Williams Tobey,1,1,1,1
+1158868,occupation,43,Jorge Traverso,1,1,1,1
+5378331,occupation,74,Paolo Pellizzari,1,1,1,1
+298388,occupation,78,Petr Mlsna,1,1,1,1
+1419959,occupation,35,Lorena Corona Valdés,1,1,1,1
+1204905,occupation,39,"Sir Thomas Clarges, 3rd Baronet",1,0,1,1
+3939174,occupation,29,Donald Robert Macgregor,1,1,1,1
+3752840,occupation,43,Clement Baker,1,1,1,1
+2197943,place of birth,50,Mário Belarmino,1,1,1,1
+3689273,place of birth,45,Charles Hammock,1,0,1,0
+3119947,place of birth,74,Izhar Elias,1,1,1,1
+5621482,place of birth,78,Roger McCardell,1,1,1,1
+2737157,place of birth,64,Antonio Calcagni,1,1,1,0
+324999,place of birth,59,Philipp Crone,1,1,1,1
+4528405,place of birth,44,I. P. Paul,1,1,1,0
+6315935,place of birth,72,Endre Bálint,1,1,1,1
+3036567,place of birth,80,Aleksandr Nekrasov,0,0,0,0
+3332240,place of birth,69,Andrian Mardiansyah,1,1,1,1
+3485927,place of birth,45,Bert Myers,1,1,1,1
+298892,place of birth,32,Scott Fraser (orienteer),0,0,0,0
+880910,place of birth,40,Giuseppe Castelli (footballer),1,1,1,1
+4335578,place of birth,64,Harold Reetz,0,0,0,0
+232809,place of birth,60,Fernand Cornez,1,1,1,1
+3009952,place of birth,32,Volodymyr Kravets (diplomat),1,1,0,0
+1360393,place of birth,36,Yinka Ayenuwa,1,1,1,1
+5440620,place of birth,23,"Phil Williams (footballer, born 1958)",1,0,0,0
+4626488,place of birth,98,James M. Bingham,1,1,1,1
+4300406,place of birth,56,Gustavo Grondona,1,1,1,1
+4320975,place of birth,36,Ricardo Maliandi,1,1,1,1
+3075565,place of birth,90,Annika Billstam,1,1,1,0
+467655,place of birth,44,Eric Defoort,1,1,1,1
+1141201,place of birth,87,Reinaldo Dalcin,1,1,1,0
+3531642,place of birth,51,Bob Cremins,1,1,1,1
+903653,place of birth,96,Greg Windsperger,1,1,1,1
+5117704,place of birth,55,Matt Moralee,1,0,0,0
+5006548,place of birth,47,Lloyd Ultan (composer),0,0,0,0
+967077,place of birth,79,Ivan Khomukha,0,0,0,0
+2748982,place of birth,80,Bob Warlick,1,1,1,1
+3746560,place of birth,65,Clarence Beck,0,0,0,0
+2312795,place of birth,86,Aloïs Boudry,1,1,1,1
+6020401,place of birth,73,Tony Shields,1,1,1,1
+1632004,place of birth,55,Amoene van Haersolte,1,1,1,1
+4246734,place of birth,87,Jim Baker (footballer),1,0,0,0
+5424513,place of birth,72,Pete Stewart (racing driver),1,0,1,1
+5456079,place of birth,39,Piotr Balcerzak,1,1,1,1
+940200,place of birth,56,Mariano Chao,1,1,1,1
+1427860,place of birth,78,John Edgerton,1,1,1,1
+4674280,place of birth,97,Jim (Medal of Honor recipient),0,0,0,0
+2842700,place of birth,73,"James Brown (footballer, born 1907)",0,0,0,0
+3324967,place of birth,86,Andrea di Alessandro,1,1,1,1
+4286548,place of birth,55,Gregorio Selser,1,1,1,1
+3827230,place of birth,44,Anne Brusletto,0,0,0,0
+3387429,place of birth,35,"Arthur Thomson (footballer, born 1948)",1,1,0,1
+2412381,place of birth,54,Miloš Žeravica,0,0,0,0
+714110,place of birth,68,Giovanni Speranza,1,0,0,0
+3356649,place of birth,33,Anton Lui,1,1,1,1
+5405575,place of birth,74,"Paul Walker (footballer, born 1977)",1,0,0,0
+4886186,place of birth,37,Kristian Outinen,1,1,1,1
+1715386,place of birth,59,Matthijs Dulken,1,1,1,1
+1609681,place of birth,67,Sebastian Hofmann,0,0,0,0
+15917,place of birth,57,Emil Marschalk von Ostheim,0,0,0,0
+500004,place of birth,60,Esau Tjiuoro,1,1,1,1
+2167964,place of birth,97,Gerard Thomas,1,0,0,0
+6450718,place of birth,81,Ricardo Sánchez (footballer),0,0,0,0
+617409,place of birth,59,Bruno Nöckler,1,1,1,1
+1514591,place of birth,61,Gloria Porras Valles,1,1,1,1
+4870620,place of birth,25,Klaus-Degenhard Schmidt,0,0,0,0
+645909,place of birth,89,Robert B. Scarborough,0,0,0,0
+3917655,place of birth,60,Dilson Torres,0,0,0,0
+823276,place of birth,50,Ray Strauss,1,0,1,0
+5245724,place of birth,44,Robert Zawada,1,0,1,1
+604250,place of birth,84,John A. Shaud,1,1,1,1
+491829,place of birth,63,Gianni Lonzi,1,1,1,1
+5060276,place of birth,56,"Maksim Fyodorov (footballer, born 1989)",1,1,1,0
+5707753,place of birth,52,Scott McCuaig,1,1,1,1
+2470274,place of birth,86,Louis-Arsène Lavallée,1,1,1,1
+3048422,place of birth,47,Clemente Isnard,0,0,0,0
+3825824,place of birth,81,Dale Polley,0,0,0,0
+564506,place of birth,95,Robert Crannell Minor,1,1,1,1
+4591465,place of birth,30,Izumi Iimura,0,0,0,0
+3270447,place of birth,58,Aleksandar Madžar (soccer),0,0,0,0
+4338636,place of birth,67,Roland Wieser,0,0,0,0
+3927677,place of birth,59,Doc Parker,1,0,1,0
+2820569,place of birth,62,Giovanni Stefano Marucelli,1,1,1,1
+5117100,place of birth,94,Matt Hamilton (racing driver),0,0,0,0
+2014591,place of birth,85,William Perry Hay,1,1,1,1
+4733160,place of birth,45,John Robinson (judge),0,0,0,0
+2603928,place of birth,50,Anders K. Orvin,1,1,1,1
+4118504,place of birth,27,Florence Harsant,1,1,1,1
+3909798,place of birth,96,Diana Estrada,1,1,1,0
+5900142,place of birth,57,Terry Hunte,0,0,0,0
+5829140,place of birth,33,Steve McDonald (cricketer),0,0,0,0
+1056000,place of birth,43,Izaskun Zubizarreta Gerendiain,1,1,1,1
+2320443,place of birth,98,Grant Bramwell,1,1,1,1
+2961690,place of birth,62,Valentin Avrorin,1,1,1,1
+3270459,place of birth,83,Aleksandar Markovski,1,0,1,0
+6041173,place of birth,95,Tsugumi Higasayama,1,1,1,1
+6323407,place of birth,93,Hansi Niese,0,0,0,0
+2974966,place of birth,91,Raimonds Vilde,1,1,1,1
+5263443,place of birth,59,Nay Myo Thant,1,0,1,0
+2276352,place of birth,40,Aarno Maliniemi,1,1,1,1
+3694201,place of birth,31,Charles Plumer,1,1,1,1
+1669298,place of birth,42,Moon Joo-won,1,0,0,0
+1496612,place of birth,50,Leobardo Soto,1,1,1,1
+748060,place of birth,40,Masaru Inada,1,0,0,0
+1185324,place of birth,98,Pierre Petit (scholar),1,0,0,0
+3510203,place of birth,81,Billy Carlson,1,0,1,0
+3213622,place of birth,91,Abraham Raimbach,1,1,1,1
+995399,place of birth,75,H. Hugh Bancroft,1,1,1,1
+1567459,place of birth,93,Nina Dittrich,1,1,1,1
+4192425,place of birth,38,Gary Freear,1,1,1,1
+2715735,place of birth,99,Paweł Blehm,1,1,1,1
+936266,place of birth,47,Keri Lees,1,1,1,1
+3734310,place of birth,72,Christos Mitsis,1,1,1,1
+5613652,place of birth,82,Robin Williams (mathematician),0,0,0,0
+251876,place of birth,87,John Keating (Australian politician),1,0,0,0
+181481,place of birth,69,Jurgis Karnavičius,1,0,1,0
+6445857,place of birth,65,Xue Fei (footballer),0,0,0,0
+3918710,place of birth,69,Din Joe Crowley,1,1,1,0
+6525564,place of birth,89,Joachim Zachris Duncker,1,1,1,1
+926322,place of birth,85,Paul Braniff (hurler),0,0,0,0
+5708121,place of birth,42,Scott Patterson (Paralympian),1,0,0,1
+2307298,place of birth,96,Emmanuel Biron,0,0,0,0
+949248,place of birth,43,Yugo Yoshida,1,0,1,0
+5208267,place of birth,60,Montxu Miranda,1,1,1,1
+4775307,place of birth,88,Juha Jokela,0,0,0,0
+5578918,place of birth,27,Richard S. Bull,0,0,0,0
+406050,place of birth,96,Maurice Reymond de Broutelles,0,0,0,0
+1180309,place of birth,60,Juan Manuel Montero Vázquez,1,1,1,0
+4074008,place of birth,78,Evan Abraham,1,1,1,1
+2232591,place of birth,65,Carlos Nieto (rugby union),1,0,1,0
+3335561,place of birth,88,Andy Keeley,1,1,1,1
+551266,place of birth,87,Fernando García (composer),1,0,1,0
+1432988,place of birth,89,William Franklin Switzler,1,1,1,1
+178789,place of birth,72,György Kárpáti (film director),1,0,1,1
+6449002,place of birth,89,Szymon Kataszek,0,0,0,0
+2612733,place of birth,78,David Granger (bobsleigh),0,0,0,0
+4724551,place of birth,50,John Mant,1,0,1,1
+3324646,place of birth,88,Andrea Magi,1,1,1,1
+65541,place of birth,82,Shagari Mohammed,1,0,1,1
+2332141,place of birth,78,Frederick Mackenzie (Quebec politician),1,0,0,1
+4305353,place of birth,46,Gyula Czimra,1,1,1,0
+3658789,place of birth,68,Catherine Tishem,1,1,1,1
+296572,place of birth,26,Jiří Vyčichlo,1,1,1,1
+953696,place of birth,77,Jesús Antonio Hernández,0,0,0,0
+268085,place of birth,47,Gerhard Ludwig,1,0,1,0
+2040976,place of birth,94,Gaston-François de Witte,0,0,0,0
+4093346,place of birth,61,Farman Behboud,1,1,1,1
+3106173,place of birth,99,Francisco María Oreamuno Bonilla,1,1,1,1
+5102920,place of birth,99,Martin Simonson,1,0,1,1
+1925221,place of birth,99,Mimoun Ouled Radi,1,1,1,1
+816703,place of birth,69,Anthony Gale (sledge hockey),1,0,1,0
+5746036,place of birth,58,Shinji Hamazaki,1,0,1,0
+4384819,place of birth,68,Henry Soames,1,0,1,1
+1207757,place of birth,49,Karl Bartholomaeus Heller,1,1,1,1
+3048920,place of birth,96,Javier Suárez (economist),1,0,1,0
+3101008,place of birth,77,Anatoly Georgievich Ufimtsev,0,0,0,0
+924447,place of birth,27,Domenico Bologna,1,1,1,1
+3281909,place of birth,98,Alexandros Matsas,1,1,1,1
+787981,place of birth,78,Kazuhiro Suzuki,1,1,1,1
+4306603,place of birth,20,Gösta Eriksson (rowing),0,0,0,0
+5593057,place of birth,78,Rob Lukachyk,1,1,1,1
+2415819,place of birth,57,Pierre-Yves Barré,0,0,0,0
+6003558,place of birth,79,Todd Sieben,0,0,0,0
+2471916,place of birth,77,Louis Joseph Troost,0,0,0,0
+663859,place of birth,94,Heiko Balz,0,0,0,0
+258459,place of birth,81,Margot Shumway,1,1,1,1
+6113871,place of birth,60,Vitaliy Sobko,1,1,1,0
+5169150,place of birth,50,Mikael Eriksson (ice hockey),1,1,1,0
+5618468,place of birth,89,Rodger Stevens,0,0,0,0
+1208142,place of birth,43,Liam Carroll (hurler),0,0,0,0
+1219902,place of birth,51,Wellington Santos da Silva,0,0,0,0
+4210200,place of birth,25,"George Chambers (cricketer, born 1884)",0,0,0,0
+3075794,place of birth,74,Marie-Hélène Aubert,1,1,1,1
+6336815,place of birth,71,Johann Gregor Memhardt,1,1,1,1
+3046562,place of birth,57,Frangiskos Papamanolis,1,0,1,1
+5834060,place of birth,49,Stig Kleven,1,1,1,1
+4960050,place of birth,80,Li Huai Min,1,0,1,1
+946759,place of birth,54,Florian Reichstädter,1,1,1,1
+1076870,place of birth,68,Jean Georges Lefranc de Pompignan,1,0,1,1
+3557063,place of birth,88,Brad Goddard,1,1,1,0
+3955580,genre,90,Drive On (song),1,0,1,1
+5215694,genre,79,Mother (Luna Sea song),0,0,0,0
+5132268,genre,66,Me and My Friend,1,0,1,1
+1184585,genre,42,Unknown (1988 anthology),1,1,0,1
+5547174,genre,85,Reach (Meredith Edwards album),1,0,0,0
+1080841,genre,96,Elias Childe,1,1,1,1
+3333338,genre,95,André Duchesne (musician),0,0,0,0
+5346139,genre,52,Operation Sabotage,0,0,0,0
+5927764,genre,80,The Gap (film),0,0,0,0
+3846541,genre,50,Dark Matter (Reeves-Stevens novel),1,0,0,0
+3680895,genre,55,Chaotic (novella),1,1,0,0
+4115134,genre,76,Flare (album),0,0,0,0
+3559271,genre,90,Brain Slaves,0,0,0,0
+3966961,genre,89,The New World (2011 film),1,0,0,0
+5131278,genre,57,McKendree Long,1,1,1,1
+3955183,genre,47,Drill (UK band),0,0,0,0
+5724174,genre,69,Settle (band),1,1,1,1
+178500,genre,53,Magic Music (Kaela Kimura song),0,0,0,0
+2960647,genre,94,Voyage (The Sound of Arrows album),1,0,0,0
+1465497,genre,67,Marty Marsala,1,1,1,1
+5511195,genre,90,Qian Du,1,1,1,1
+2319205,genre,83,To Mother (song),0,0,0,0
+345859,genre,99,Magic (TV series),0,0,0,0
+5931235,genre,87,The Harrowing (novel),1,1,1,1
+4630284,genre,56,Yellow (Kaela Kimura song),0,0,0,0
+4329994,genre,87,Hara (sculpture),0,0,0,0
+5291073,genre,63,Nightdreamers,0,0,0,0
+4901964,genre,75,The Song of the Suburbs,1,0,1,1
+5917281,genre,64,The Club (2010 TV series),0,0,0,0
+3983793,genre,66,Eddie & the Gang with No Name,0,0,0,0
+198406,genre,78,Koko ni Iruzee!,0,0,0,0
+1227346,genre,57,Cut (EP),1,0,1,0
+4621279,genre,61,Stories (Mayumi Iizuka album),0,0,0,0
+5215349,genre,44,Most of Me,1,1,1,1
+1178924,genre,98,I Lost My Heart in Heidelberg (1952 film),1,1,1,1
+2084971,genre,61,VS (song),1,0,0,0
+5724676,genre,65,Seven Veils (Robert Rich album),0,0,0,0
+6275770,genre,66,Bridge (Speed album),1,1,0,0
+266419,genre,96,Deivos (band),1,1,1,1
+6384885,genre,62,Martinez (band),0,0,0,0
+3682187,genre,91,Chariot Race,1,1,1,1
+5492591,genre,80,Progression (album),1,1,1,0
+5958809,genre,69,The Take (Welsh band),1,0,0,0
+975023,genre,99,Conversations (Sara Groves album),1,0,0,0
+3024339,genre,78,Mars (1968 film),0,0,0,0
+783144,genre,97,Dimensions (Maynard Ferguson album),0,0,0,0
+3398480,genre,46,Astro (English musician),0,0,0,0
+5908270,genre,75,The Angel (2007 film),1,0,1,1
+5895029,genre,73,Tempting Danger,1,1,1,1
+1136901,genre,88,I Will Be There (Dan Seals song),1,0,0,1
+3904776,genre,74,Detour for Emmy,1,1,1,1
+1214913,genre,81,Drama (Aaron Yan EP),0,0,0,0
+4973505,genre,78,Lisa Shaffer,1,1,1,1
+1941957,genre,9,Gone (Entwine album),0,0,0,0
+3774995,genre,79,Compass (Simpson),0,0,0,0
+3362656,genre,13,Apollo (quintet),0,0,0,0
+5652259,genre,50,Ruth Berman Harris (harpist),1,1,1,1
+5913758,genre,62,The Box (King Missile song),0,0,0,0
+4552087,genre,71,In Deep (book),0,0,0,0
+4091852,genre,58,Fantasy (Alice Nine song),0,0,0,0
+4783605,genre,93,Just a Matter of Time (novel),0,0,0,0
+5558408,genre,64,Reminiscences (2010 film),0,0,0,0
+5236034,genre,53,My Way (Shirley Kwan album),0,0,0,0
+2161859,genre,31,Our Time (Dream song),0,0,0,0
+2198017,genre,77,El honorable Señor Valdez,1,1,1,1
+5450342,genre,68,Piel (TV series),0,0,0,0
+1119552,genre,76,Collaboration West,1,1,1,1
+672700,genre,52,Thin Ice (2013 film),0,0,0,0
+1150155,genre,78,The Promoter (2013 film),1,1,1,0
+5745769,genre,56,Shine (Luna Sea song),0,0,0,0
+6245759,genre,75,Zones (novel),0,0,0,0
+5928360,genre,50,The Gift (The McCarters song),0,0,0,0
+4200166,genre,98,Gene (novel),0,0,0,0
+4078079,genre,52,Evil (Grinderman song),0,0,0,0
+1863034,genre,54,Pieter Jacobsz. Duyfhuysen,1,1,1,1
+5723292,genre,64,Serving You,0,0,0,0
+5266791,genre,57,Neighbours (Camouflage song),0,0,0,0
+4552784,genre,92,In Silence (song),0,0,0,0
+1175451,genre,63,A Winter of Cyclists,1,1,1,1
+3425747,genre,58,Back to Back (Jeanne Pruett song),0,0,0,0
+5839630,genre,73,Strength (Japanese band),0,0,0,0
+3296008,genre,66,All the Years,1,1,1,1
+1185931,genre,77,Let It Go (Fe song),1,0,1,1
+2297022,genre,68,Drôles de zèbres,1,1,1,1
+5940891,genre,80,The Mark Waters Story,0,0,0,0
+3489407,genre,72,Betrayal (1932 film),0,0,0,0
+5895036,genre,70,"Tempting The Gods: The Selected Stories of Tanith Lee, Volume 1",1,1,1,1
+4955085,genre,79,Let It Be You,1,1,1,1
+5705598,genre,95,Scorpio (Trax song),1,0,1,0
+1195400,genre,99,Right There (film),1,1,1,1
+2160161,genre,71,El usurpador,1,1,1,1
+4109853,genre,62,Fire (Rodgers novel),1,0,1,1
+804961,genre,97,The Moment (Aaron Yan album),1,0,0,0
+5838429,genre,32,Strangers (Dozois novel),1,1,1,0
+4560056,genre,98,Info (band),0,0,0,0
+5966775,genre,92,Theatre (band),0,0,0,0
+3426056,genre,93,Background (1973 film),0,0,0,0
+321798,genre,95,Node (band),0,0,0,0
+4552086,genre,71,In Deep (book),0,0,0,0
+4543053,genre,63,If I Ever (song),0,0,0,0
+5210885,genre,75,More Love (Feargal Sharkey song),0,0,0,0
+5951187,genre,56,"The Remarkable Exploits of Lancelot Biggs, Spaceman",0,0,0,0
+1474580,genre,76,"My Husband, the Economic Miracle",0,0,0,0
+6157089,genre,49,West (song),1,0,1,0
+2955103,genre,82,It Sounds Like,0,0,0,0
+2317033,genre,90,The Other Man (1916 film),1,0,0,0
+129320,genre,91,Wake Up (ClariS song),0,0,0,0
+282946,genre,94,The Copper (1958 film),0,0,0,0
+3199632,genre,60,A Question and Answer Guide to Astronomy,1,1,1,1
+287114,genre,58,Buono! 2,0,0,0,0
+1305167,genre,72,The Blue Aura,0,0,0,0
+4357528,genre,96,Heaven (Cosmic Baby album),0,0,0,0
+983453,genre,10,Heist (2000 video game),0,0,0,0
+1319275,father,71,Carl Valentin Falsen,1,1,1,1
+3528437,father,96,Blue Peter (American horse),0,0,0,0
+288315,father,51,Hans Holtedahl,0,0,0,0
+145630,father,81,Richard III of Capua,1,1,1,1
+208738,father,30,Ma Xiu,0,0,0,0
+3974677,father,87,Theodelap of Spoleto,1,1,1,1
+1182572,father,44,Donor (horse),1,0,0,0
+5775091,father,58,Skyline (horse),0,0,0,0
+5554259,father,84,Regal Embrace,1,1,1,1
+2202676,father,48,Bert Bertrand,0,0,0,0
+3763323,father,41,Colcu mac Domnaill,0,0,0,0
+4577731,father,98,Isaac B. Desha,1,1,1,1
+2344983,father,68,George (son of David VII of Georgia),0,0,0,0
+2988347,father,72,Levan Gruzinsky,1,1,1,1
+3608231,father,96,But Why Not,0,0,0,0
+193165,father,58,Match II,0,0,0,0
+1468621,father,90,Matthew Henry Richey,1,1,1,1
+6143159,father,68,Wang Yuankui,1,1,1,1
+2344890,father,58,George (son of Constantine I of Georgia),0,0,0,0
+5315051,father,59,Now What (horse),0,0,0,0
+2347565,father,99,Giacomo Guardi,0,0,0,0
+5765806,father,74,"Sir Capel Molyneux, 3rd Baronet",1,1,1,1
+4288997,father,57,Leif Claesson (photographer),1,1,1,0
+4892533,father,94,Georg Adolf Erman,0,0,0,0
+468395,father,72,Louis (abbot of Saint-Denis),0,0,0,0
+4708901,father,40,John Donkin,1,0,1,1
+5712833,father,95,Searching (horse),0,0,0,0
+6073694,country,40,"Union State Bank, Wisconsin",1,1,1,1
+5998755,country,50,"Tina, West Virginia",0,0,0,0
+4648920,country,37,Dasht Jeyhun,1,1,1,1
+4860923,country,36,Sar Giz,1,1,1,1
+4479734,country,49,"Pir Hayati, Kermanshah",1,0,0,0
+3890850,country,38,"Dell, Missouri",0,0,0,0
+1322853,country,56,Bandrakottai,1,1,1,1
+4088395,country,78,Fairview Outdoor School,1,1,1,1
+3412727,country,22,"Kılıçlı Kavlaklı, Emirdağ",1,1,1,1
+3240290,country,61,"Ago, Mie",1,0,0,0
+1878539,country,59,Égligny,1,1,1,1
+2759830,country,33,Bitchū-Kawamo Station,1,1,1,1
+3550345,country,53,Borysławice,1,1,1,1
+1292513,country,78,Mato Castelhano,0,0,0,0
+2669696,country,14,Tartaczek,1,1,1,1
+4464109,country,24,Jelow Girangeh,1,1,1,1
+4469423,country,60,Ahmadabad-e Razavi,1,1,1,1
+4166304,country,96,"Freedom, Utah",0,0,0,0
+3740506,country,50,Ciepień,0,0,0,0
+3525079,country,88,"Blenheim, New Jersey",0,0,0,0
+4760063,country,37,"Mary, Saône-et-Loire",0,0,0,0
+1898601,country,86,Gmina Lubsza,0,0,0,0
+232266,country,64,Tsutsui Station (Aomori),1,1,1,1
+3990933,country,69,Edmundston (electoral district),0,0,0,0
+5525700,country,72,Rahzan,0,0,0,0
+2308777,country,37,Kozići,1,1,1,1
+1273302,country,39,Valdearcos de la Vega,1,1,1,1
+3744201,country,7,Ciucurul Orbului River,0,0,0,0
+4196474,country,43,Gaustadalléen tram stop,1,1,1,1
+5915407,country,57,Poręba-Kocęby,1,1,1,1
+3958189,country,31,Dubicze Osoczne,1,1,1,1
+4769798,country,68,SS Joys,0,0,0,0
+4930657,country,41,"Laxmipur, Kanchanpur",1,1,1,1
+1972640,country,37,Wiesau (river),0,0,0,0
+2458135,country,49,Lewałd Wielki,1,1,1,1
+4013695,country,53,Kamioka Station,0,0,0,0
+2619064,country,90,Quebec Route 213,1,1,1,1
+3250671,country,44,Al Fajr Arabsalim SC,1,1,1,1
+3968607,country,14,"Dąbkowice, Łódź Voivodeship",1,1,1,1
+3550407,country,56,"Borzymy, Kolno County",1,1,1,1
+1525,country,41,"Fontenay, Manche",0,0,0,0
+6089822,country,2,Valea Seacă River (Mara),0,0,0,0
+3672517,country,60,Punghina,1,1,1,1
+1098931,country,49,"Ormak, Isfahan",1,1,1,1
+6099166,country,66,"Vera, Virginia",0,0,0,0
+4889221,country,34,Kuczynka,0,0,0,0
+264374,country,81,"West Wyomissing, Pennsylvania",1,1,1,1
+5992288,country,78,Tigra (gaon),0,0,0,0
+579319,country,48,Jauldes,1,1,1,1
+6372260,country,32,Nowa Wieś Reszelska,1,1,1,1
+3769612,country,75,Colonia Nueva Coneta,1,1,1,1
+4431678,country,24,"Aminabad, Kermanshah",0,0,0,0
+5973973,country,23,Tholuvankadu,1,1,1,1
+3319113,country,47,Anaikudam,1,1,1,1
+5782367,country,91,Society of Early Americanists,1,1,1,1
+3895236,country,77,Denmark Hill Insect Bed,1,1,1,1
+710729,country,99,Mavjinjava,1,1,1,1
+3381798,country,72,"Arthur, Nevada",0,0,0,0
+5507893,country,7,Pârâul Bogat,0,0,0,0
+6051351,country,15,Têbo,0,0,0,0
+5749111,country,18,Sholoktu,1,1,1,1
+4452977,country,50,"Goldasht, Sistan and Baluchestan",1,1,1,1
+4465229,country,22,Eslamabad-e Mashayekh,0,0,0,0
+4304705,country,35,"Kalu, Varzaqan",0,0,0,0
+1445881,country,80,"Pierce, Wisconsin",0,0,0,0
+1081675,country,22,Chalhuacocha (Junín),1,0,1,0
+4124235,country,54,"Footes, New York",1,1,1,1
+5353264,country,35,"Oscar, West Virginia",0,0,0,0
+3785558,country,79,"Cora, West Virginia",0,0,0,0
+2598158,country,57,Madan Kundari,0,0,0,0
+3376044,country,73,Oborín,0,0,0,0
+1791858,country,47,Ježov (Hodonín District),0,0,0,0
+3274434,country,6,Drăgăneasa River (Provița),0,0,0,0
+144816,country,60,Batsère,1,1,1,1
+6131643,country,99,WZRU,1,1,1,1
+4542442,country,82,Idlorpait,1,1,1,1
+2190379,country,44,"Barice, Donji Vakuf",1,1,1,1
+4315768,country,72,"Habit, Kentucky",0,0,0,0
+1004840,country,75,Sabiote,1,1,1,1
+4803334,country,81,Kalateh-ye Safdarabad,1,1,1,1
+3677224,country,36,Cham Karim,1,1,1,1
+4452323,country,53,"Tad, Isfahan",1,0,0,0
+4176872,country,5,Fântâneaua Rece River,0,0,0,0
+1582998,country,77,Panaitoliko,0,0,0,0
+1246668,country,93,Villalcampo,1,1,1,1
+1742169,country,76,Scheidt (Saarbrücken),0,0,0,0
+4408940,country,86,Toronto Northwest,1,1,1,1
+2293260,country,24,Gornji Davidovići,1,1,1,1
+4484472,country,79,Hobbledehoy Record Co.,1,1,1,1
+1121401,country,79,Sweat (Canadian TV series),0,0,0,0
+3124285,country,34,Dəhnəxəlil,1,1,1,1
+4458676,country,30,Khvajeh Soheyl,1,1,1,1
+1036039,country,37,Zec Petawaga,1,1,1,1
+2521556,country,64,Tapay District,1,1,1,1
+3818525,country,40,Cổ Linh,1,0,1,1
+2484961,country,45,Mahaboboka,1,1,1,1
+3817483,country,44,Cześniki-Kolonia Górna,1,1,1,1
+3416187,country,91,"Awe, Kentucky",1,0,0,0
+1818407,country,45,Mrákotín (Chrudim District),1,1,1,1
+5449442,country,66,Pichlice,1,1,1,1
+1676361,country,45,Vranov (Benešov District),0,0,0,0
+2785560,country,82,Khafr County,1,1,1,1
+2986181,country,38,İnstitut,0,0,0,0
+4814263,country,77,Karimu,0,0,0,0
+5172941,country,66,Graitschen bei Bürgel,1,1,1,1
+3131138,country,61,Durrenentzen,1,1,1,1
+4466133,country,34,Chal Siah Manchatun Jowkar,0,0,0,0
+6076322,country,60,United States Post Office and Courthouse–Billings,1,1,1,1
+707881,country,46,Eshkevar-e Sofla Rural District,0,0,0,0
+4430730,country,25,Rizuiyeh,0,0,0,0
+2137084,country,41,Veliko Korenovo,1,0,1,1
+3856137,country,90,Gimenells i el Pla de la Font,1,1,1,1
+250641,country,70,La Roche-Clermault,1,1,1,1
+3495575,country,46,"Biały Kościół, Lower Silesian Voivodeship",1,1,1,1
+3782263,country,80,"Content (Centreville, Maryland)",0,0,0,0
+2996296,country,62,Zhukiv,1,1,1,1
+2113325,country,53,Saint-Vincent-de-Salers,1,1,1,1
+6152824,country,38,"Weed, Arkansas",0,0,0,0
+3268293,country,72,"Alder, Colorado",0,0,0,0
+122289,country,80,Brizambourg,1,1,1,1
+3229412,country,29,Călmuș,1,1,1,1
+6258787,country,83,Eschbronn,0,0,0,0
+1096857,country,76,"Kondh, Surendranagar",1,1,1,1
+1385147,country,48,"Rogers, Kansas",0,0,0,0
+125315,country,61,"Cos, Ariège",0,0,0,0
+5716672,country,49,Seishi Ursula Gakuen Junior College,1,1,1,1
+5717624,country,91,Selkirk Generating Station,1,1,1,1
+3905287,country,24,"Devalan, Vezirköprü",1,0,1,1
+3968129,country,8,Dârmocsa River,0,0,0,0
+4267804,country,27,Gori Balmak,1,1,1,1
+3350164,country,67,Wiang Kao District,1,1,1,1
+4136000,country,74,Francis (electoral district),0,0,0,0
+6251634,country,30,"Łazy, Sierpc County",1,1,1,1
+1999613,country,64,Khishig-Öndör,1,1,1,1
+4182134,country,32,"Gaffarlı, Göynücek",1,0,1,1
+1125840,country,49,"Crow Harbour, New Brunswick",1,1,1,1
+6251694,country,23,"Łodygowo, Pisz County",1,1,1,1
+428077,country,53,Erich Cabinet,0,0,0,0
+1026220,country,24,Canton of Baugy,0,0,0,0
+2170272,country,78,Anjoma,1,1,1,1
+4586694,country,44,Ittamalliyagoda,0,0,0,0
+3212853,country,34,"Abra, Ivory Coast",1,1,1,1
+5330454,country,56,Oku-nakayama kōgen Station,0,0,0,0
+3875467,country,81,"DeWitt Township, DeWitt County, Illinois",1,0,0,1
+3668918,country,44,"Centre, Wallonia",0,0,0,0
+3391136,country,47,Asahi Station (Kōchi),1,0,0,0
+5816345,country,30,Stare Brzóski,1,1,1,1
+3590116,country,78,"Bud, Wisconsin",0,0,0,0
+5881979,country,40,Tangal-e Behdan,1,1,1,1
+4978655,country,46,Seed 97.5 FM,1,1,1,1
+2567382,country,97,Perth (electoral district),0,0,0,0
+4498593,country,84,"Ara, Jharkhand",0,0,0,0
+6206597,country,25,"Wir, Masovian Voivodeship",1,1,1,1
+3413762,country,37,Avarzaman,1,1,1,1
+3319861,country,40,Anaran Rural District,1,1,1,1
+3448351,country,29,Barre Denis,0,0,0,0
+1243604,country,50,Otto-Selz-Institute of Applied Psychology,1,1,1,1
+4687974,country,48,Jodłówka gas field,1,1,1,1
+6044354,country,92,Tupper-Barnett House,1,1,1,1
+4591743,country,9,Izvorul Morarului River,0,0,0,0
+5136498,country,42,Mehran Kushk,1,1,1,1
+3398558,country,60,Astrodomi Observatory,1,1,1,1
+225259,country,40,"Muratdere, Bozüyük",0,0,0,0
+5194601,country,45,Miętkie-Kolonia,1,1,1,1
+1390909,country,36,Szczecin Scientific Society,0,0,0,0
+4925200,country,97,Märstetten,1,1,1,1
+4185439,country,61,"Riethnordhausen, Thuringia",1,1,0,0
+5901293,country,28,Tervola Radio and TV-Mast,1,1,1,1
+693758,country,58,Abdul Mannan Bhuiyan Stadium,1,1,1,1
+1596354,country,44,"Alu, Pärnu County",1,0,0,0
+5962937,country,44,Chotýčany,1,1,1,1
+1060877,country,37,Asseek River,1,1,1,1
+4307251,country,89,"Gąsiorowo, Legionowo County",1,1,1,1
+4664979,country,27,Jeqjeq-e Pain,0,0,0,0
+3952467,country,48,Dragomirna (Suceava),1,1,1,1
+5199344,country,19,Mohammadabad-e Razzaqzadeh,1,1,1,1
+1741307,country,56,"Grant, Tolmin",0,0,0,0
+5643924,country,40,Rubim do Norte River,1,1,1,1
+1450145,country,87,Institute of Chemistry of Ireland,0,0,0,0
+4966829,country,29,"Lima (community), Wisconsin",0,0,0,0
+4793794,country,27,KMEI-LP,0,0,0,0
+2979928,country,53,Záblatí (Prachatice District),1,1,1,0
+3422866,country,54,Ba Thín River,1,1,1,1
+425031,country,64,El Carmen Rivero Tórrez,0,0,0,0
+215156,country,36,Kawahigashi Station (Fukushima),1,0,0,0
+1124451,country,87,Los Santos mine,0,0,0,0
+1475320,country,61,"Whited Township, Kanabec County, Minnesota",1,1,1,1
+707439,country,54,Asalem Rural District,0,0,0,0
+5189030,country,44,"Contest, Mayenne",0,0,0,0
+4202811,country,64,"Genoa, Minnesota",0,0,0,0
+1469534,country,57,"Normania Township, Yellow Medicine County, Minnesota",1,0,1,0
+3711589,country,37,Chicche District,0,0,0,0
+1202978,country,57,Canton of Marseille-La Pomme,0,0,0,0
+3905343,country,89,Devanur,1,1,1,1
+1949764,country,93,"Tegher, Armenia",0,0,0,0
+4874451,country,67,Kodki,1,1,1,1
+4650612,country,40,Javar Tan,1,1,1,1
+4012395,country,85,Electoral district of New England,0,0,0,0
+4883237,country,20,"Kowale, Lower Silesian Voivodeship",1,1,1,1
+1098833,country,53,Obeakpu,1,1,1,1
+6265961,country,87,La Couarde-sur-Mer,1,1,1,1
+6376093,country,39,Riechheimer Berg,1,1,1,1
+3282404,country,8,Alexeni River,0,0,0,0
+4977081,country,57,Villers-sous-Foucarmont,0,0,0,0
+5308029,country,57,North Lake (Nova Scotia),0,0,0,0
+902091,country,35,112th United States Colored Infantry Regiment,1,1,1,1
+5837309,country,41,Storsteinnes Chapel,1,1,1,1
+1405876,country,53,Ch'uch'u Apachita,1,1,1,1
+4591269,country,78,Bārta,0,0,0,0
+1639019,country,77,"Urge, Rapla County",0,0,0,0
+5835502,country,88,Domašov,0,0,0,0
+2300498,country,98,Vaiea,1,1,1,0
+5204915,country,71,Monitor House,1,1,1,1
+5667395,country,64,Sagoni,1,1,1,1
+4003566,country,66,Eeuwfeestkliniek,1,1,1,1
+2057039,country,57,"Łupiny, Masovian Voivodeship",1,1,1,1
+6218249,country,15,Xaga,0,0,0,0
+1332334,country,45,"Babino, Grand'Anse",1,1,1,1
+4350340,country,30,Hatnagoda,0,0,0,0
+6513064,country,58,Deodara,1,1,1,1
+266049,country,26,Puzdrowizna,1,1,1,1
+2136260,country,59,Harisan,1,1,1,1
+1430021,country,46,Ločenice,1,1,1,1
+3248819,country,60,"Aki, Ōita",0,0,0,0
+5875403,country,34,Taia (river),1,1,1,1
+1758360,country,65,Sjösa,1,1,1,1
+1475631,country,56,Morales de Campos,1,1,1,1
+3927118,country,11,Dobra River (Lotru),0,0,0,0
+4811648,country,27,"Karahasanlı, Karaisalı",0,0,0,0
+3218697,country,62,Ackerman-Dewsnap House,1,1,1,1
+4402885,country,50,"Wilcza Jama, Sokółka County",1,1,1,1
+21770,country,91,Givron,1,1,1,1
+4514687,country,87,Humane Heritage Museum,1,1,1,1
+3375127,country,87,"Arlington, Harrison County, West Virginia",0,0,0,0
+1506440,country,99,"Adams, New Jersey",0,0,0,0
+344660,country,82,"Pira, Tarragona",0,0,0,0
+2464337,country,80,Tōhoku History Museum,1,1,1,1
+5264183,country,40,"Neal, Illinois",0,0,0,0
+4880111,country,32,Korean Magazine Museum,1,1,1,1
+701197,country,52,Francheville Aerodrome,1,1,1,1
+2347689,country,47,Kijevac (Surdulica),1,1,1,0
+243602,country,47,"Iron River (CDP), Wisconsin",1,1,1,1
+1739387,country,88,Lätäseno,1,1,1,1
+2759467,country,35,Mount Shinten,1,1,1,1
+3957671,country,88,Dual Plover,1,1,1,1
+5696,country,57,"Saint-Antonin, Gers",1,0,0,0
+5435300,country,47,"Peterson, Indiana",0,0,0,0
+612520,country,63,"Joy, Arkansas",0,0,0,0
+6089701,country,3,Valea Pleșii River (Bârsa),0,0,0,0
+1448611,country,55,Sutlepa,1,1,1,1
+1419351,country,50,Movraž,1,1,1,1
+5696015,country,38,"Sarnowo, Chełmno County",0,0,0,0
+4512972,country,86,Saint-Pierrevillers,0,0,0,0
+420208,country,54,Archipelago Museum,1,1,1,1
+1292989,country,95,Revigliasco d'Asti,1,1,1,1
+1093104,country,62,Willow River (Mississippi River tributary),0,0,0,0
+2520473,country,31,Uñón District,1,1,1,1
+3438406,country,42,Ban On,0,0,0,0
+2634990,country,59,Kanaküla,1,1,1,1
+3373198,country,67,Breitenfelde (Amt),0,0,0,0
+2096935,country,90,Konjsko Brdo,1,1,1,1
+1918483,country,78,New York State Route 157,0,0,0,0
+14017,country,56,Le Moustoir,1,1,1,1
+5049215,country,41,Mackay Courthouse,1,1,1,1
+4558262,country,99,Landresse,0,0,0,0
+5614172,country,79,"Robinson, Minnesota",0,0,0,0
+2262065,country,75,Lambertz Open by STAWAG,1,1,1,1
+2038373,country,23,"Goreme, Bulgaria",1,0,0,1
+1604691,country,34,Gawarzec Dolny,1,1,1,1
+2637398,country,76,"Studzianka, Podlaskie Voivodeship",1,1,1,1
+2106548,country,49,Rosporden station,0,0,0,0
+3972968,country,83,"Earl, Wisconsin",0,0,0,0
+2100090,country,78,Donji Matejevac,0,0,0,0
+2025404,country,53,Rozsochatec,0,0,0,0
+3476414,producer,96,"Benjamin Franklin, Jr.",1,1,1,1
+5321559,producer,57,O skliros andras,1,1,1,1
+5933116,producer,87,The Hunt (1963 film),0,0,0,0
+5907056,producer,56,The Accused (1960 film),1,0,0,0
+4783337,producer,98,Just Like Us (film),1,0,0,0
+6002810,producer,75,Today (EP),0,0,0,0
+5947997,producer,83,The Pioneers (1916 film),1,0,0,0
+5920930,producer,59,The Deal (1983 film),0,0,0,0
+2548111,producer,82,On Tour (Yann Tiersen album),0,0,0,0
+5909529,producer,77,The Baby on the Barge,1,1,1,1
+2935301,producer,94,The Trap (1913 film),1,0,1,1
+5931380,producer,99,The Hayseeds' Back-blocks Show,1,1,1,1
+1398873,producer,85,Ghost (1998 film),0,0,0,0
+4171110,producer,72,From Now On (film),1,1,1,1
+2049387,producer,72,John Heriot's Wife,1,1,1,1
+34955,producer,19,Italian Style (2000 film),0,0,0,0
+5838023,producer,98,Strand (film),0,0,0,0
+5959504,producer,58,The Thing We Love,1,1,1,1
+2941209,producer,81,One of Those,1,1,1,1
+5937854,producer,95,The Lie (1912 film),0,0,0,0
+3974408,producer,9,Early Man (album),0,0,0,0
+2933563,producer,91,The Garden of Weeds,1,1,1,1
+3859284,producer,88,Maling Kutang,1,1,1,1
+5386402,producer,64,Party (1994 film),1,0,0,1
+5698467,producer,97,Saturday Morning (1922 film),0,0,0,0
+1153600,producer,63,Mother and Child (1924 film),0,0,0,0
+5563707,producer,86,Revelations (Hell on Wheels),0,0,0,0
+1074278,producer,67,Home (Carrie Akre album),0,0,0,0
+5959348,producer,88,The Test (1935 film),0,0,0,0
+5132170,producer,78,Me First (film),1,0,1,0
+5745791,producer,53,Shine (Trey Anastasio song),0,0,0,0
+6028537,producer,61,Trains of Winnipeg,1,1,1,1
+807577,producer,67,In the Family (1971 film),0,0,0,0
+801960,producer,78,The Easiest Way (1917 film),0,0,0,0
+308450,producer,30,Hired!,0,0,0,0
+5745770,producer,56,Shine (Luna Sea song),0,0,0,0
+5840369,producer,67,De Laatste Dagen van een Eiland,1,1,1,1
+3743818,director,87,City of Beautiful Nonsense (1935 film),1,1,1,1
+5955665,director,93,The Sisters (1914 film),0,0,0,0
+5987762,director,72,Those Who Love (1929 film),1,1,1,1
+810035,director,98,Chi (2013 film),0,0,0,0
+5931107,director,59,The Happy Family (1936 film),1,0,1,1
+1387057,director,96,The Only Woman,1,1,1,1
+5927641,director,61,The Gamble (1916 film),0,0,0,0
+5719217,director,71,Senior Year (film),0,0,0,0
+3060498,director,64,Victory (1938 film),0,0,0,0
+5132172,director,78,Me First (film),1,1,1,1
+5453554,director,16,Pilot (Sabrina the Teenage Witch),0,0,0,0
+1390145,director,96,La renzoni,1,0,1,1
+1495476,director,98,Messiah (1999 film),0,0,0,0
+4490656,director,68,Homecoming (Miss Guided),1,0,0,0
+1413462,director,85,"Thank You, Madame",1,1,1,1
+3295991,director,90,All the Way Up,0,0,0,0
+4511471,director,58,Zonnetje,1,1,1,1
+2769262,director,90,College (1984 film),0,0,0,0
+5483068,director,92,Practical Jokers,1,1,1,1
+5960645,director,82,The Tree (1993 film),1,0,0,0
+1530395,director,76,Driven (1916 film),1,0,0,0
+2925773,director,73,Son contento,1,1,1,1
+661853,director,80,Taxi at Midnight,1,0,1,1
+1051711,director,63,Freedom (The Following),0,0,0,0
+2987359,director,75,Balance (1983 film),1,1,1,0
+4088684,director,79,Faith (1916 film),0,0,0,0
+309956,director,75,On the Run (1958 film),1,0,1,1
+6094861,director,83,Variety (1935 film),1,0,0,0
+5944707,director,89,The Night Riders (1920 film),1,0,0,1
+1352311,director,96,You and I (1938 film),0,0,0,0
+4904058,director,76,La cruz (film),1,1,0,1
+5939352,director,92,The Love Nest (1933 film),1,0,0,1
+5951347,director,75,The Resolve,1,0,1,1
+5360069,director,68,Out (1957 film),0,0,0,0
+6163772,director,80,While There is Still Time,0,0,0,0
+3893092,director,72,Den store gavtyv,1,1,1,1
+2934585,director,73,The Physician (1928 film),0,0,0,0
+4009276,director,95,El Último perro,1,1,1,1
+801964,director,78,The Easiest Way (1917 film),0,0,0,0
+2043035,director,89,The Betrayed (1993 film),1,0,0,0
+1425159,director,82,Sacrifice (1917 film),1,0,0,0
+4156313,director,94,Women Who Work (1938 film),0,0,0,0
+4337456,director,97,Huella,0,0,0,0
+3904602,director,50,Det var paa Rundetaarn,1,1,1,1
+2858626,director,98,The Barrier (1937 film),0,0,0,0
+4202549,director,54,Genius (2003 film),1,0,0,0
+5141436,director,87,Men and Women (1925 film),0,0,0,0
+2925643,director,97,Sold (1915 film),1,0,0,0
+5953033,director,70,The Saint (1941 film),0,0,0,0
+5948000,director,83,The Pioneers (1916 film),1,0,1,0
+1381547,director,90,Broadway Jones (film),0,0,0,0
+5937083,director,86,The Last Word (1973 film),1,0,0,0
+1385900,director,92,Escape (1950 TV series),0,0,0,0
+2912083,director,94,These Children,0,0,0,0
+1269483,director,88,Emergency Landing (1952 film),1,1,0,1
+5453479,director,86,Pilot (Dirty Sexy Money),0,0,0,0
+4903474,director,45,La Rival,1,1,1,0
+1404706,director,97,Echo (2001 film),0,0,0,0
+1035763,director,97,The Trap (1919 film),0,0,0,0
+3761375,director,97,Cocktail (2006 film),1,0,0,0
+1153613,director,59,Mother and Child (1934 film),0,0,0,0
+5947872,director,94,The Pigskin Palooka,1,1,1,1
+2910921,director,97,Public Opinion (1916 film),1,0,0,0
+2769263,director,90,College (1984 film),0,0,0,0
+2819248,director,73,"Day by Day, Desperately",1,0,0,0
+5920612,director,48,The Day (1914 film),0,0,0,0
+2449220,director,83,Le Guérisseur,1,1,1,1
+1354085,director,71,The Photo,0,0,0,0
+2208013,director,94,Bingo (1974 film),0,0,0,0
+3498114,director,87,Big Dreams Little Tokyo,1,1,1,1
+3199880,director,73,A Rowboat Romance,1,1,1,1
+6232250,director,91,Young People (1961 film),1,0,0,0
+1424994,director,96,The Kiss (1916 film),0,0,0,0
+4558283,director,71,Circumstantial Evidence (1929 film),0,0,0,0
+3216989,director,98,Accident (1976 film),0,0,0,0
+4108797,director,59,Fingers (1941 film),0,0,0,0
+5928583,director,58,The Girl in Mourning,1,1,1,1
+5720063,director,64,September (1984 film),1,0,0,1
+5951427,director,98,The Return (1979 film),1,0,0,1
+311014,director,54,Vanity (1935 film),1,1,0,0
+1398875,director,85,Ghost (1998 film),1,0,0,0
+2941210,director,81,One of Those,0,0,0,0
+2665518,director,94,The Key (1965 film),0,0,0,0
+5965220,director,95,The Wolf (1916 film),0,0,0,0
+2082032,director,74,Mates (film),1,0,1,1
+1345373,director,89,The Valley (2014 film),1,0,0,0
+2899611,director,84,To Love Ophelia,1,1,1,1
+5939255,director,93,The Loudwater Mystery (film),1,1,1,1
+5453504,director,46,Pilot (Life on a Stick),0,0,0,0
+1194530,director,5,Hakeem Owes Moesha Big,0,0,0,0
+4783338,director,98,Just Like Us (film),1,1,1,0
+2726873,director,69,A Helpful Sisterhood,1,1,1,1
+701533,director,84,Panic (1928 film),0,0,0,0
+3060497,director,64,Victory (1938 film),0,0,0,0
+1374895,director,83,Not So Long Ago,1,1,1,1
+2187704,capital of,65,Kluczewsko,1,1,0,0
+351646,capital of,66,"Jesús, Peru",0,0,0,0
+2835247,capital of,73,Bolsheustyikinskoye,1,1,1,1
+5482101,capital of,98,Dmitriyev (town),1,1,1,1
+2998627,capital of,73,Idi Rayeuk,0,0,0,0
+3884063,screenwriter,61,Death of a Batman,0,0,0,0
+5471141,screenwriter,37,Fear No More (Desperate Housewives),0,0,0,0
+5924855,screenwriter,81,The Fake (1927 film),1,0,0,0
+2702466,screenwriter,92,Heartbreak Tango (film),0,0,0,0
+5453555,screenwriter,16,Pilot (Sabrina the Teenage Witch),0,0,0,0
+1808819,screenwriter,82,Goodbye (1995 film),0,0,0,0
+5386404,screenwriter,64,Party (1994 film),1,1,0,1
+4271609,screenwriter,85,Grace (Falling Skies),0,0,0,0
+1398876,screenwriter,85,Ghost (1998 film),0,0,0,0
+3609667,screenwriter,77,By og land hand i hand,1,1,1,1
+5907057,screenwriter,56,The Accused (1960 film),1,1,0,1
+1450554,screenwriter,74,Exit the Vamp,0,0,0,0
+1450805,screenwriter,87,Mary's Ankle,0,0,0,0
+1413015,screenwriter,82,Democracy (film),0,0,0,0
+5563710,screenwriter,86,Revelations (Hell on Wheels),0,0,0,0
+1134562,screenwriter,69,Ending It,0,0,0,0
+4495198,screenwriter,91,Hoppa högst,0,0,0,0
+4294776,screenwriter,69,Guilty (Awake),1,0,0,0
+5674281,screenwriter,99,Salvation (2008 film),1,0,0,0
+5937084,screenwriter,86,The Last Word (1973 film),0,0,0,0
+2110964,screenwriter,73,Rang-ha,0,0,0,0
+6164657,screenwriter,71,White Gold (2003 film),0,0,0,0
+2837484,screenwriter,62,The Bride's Journey,0,0,0,0
+5453489,screenwriter,5,Pilot (Franklin & Bash),0,0,0,0
+2912084,screenwriter,94,These Children,0,0,0,0
+5495438,screenwriter,4,Prototype (Spin City),0,0,0,0
+669330,screenwriter,70,Ma Hogan's New Boarder,0,0,0,0
+2452039,screenwriter,85,The Son of Amir Is Dead,0,0,0,0
+2912893,screenwriter,99,Tine (film),1,1,1,1
+5965946,screenwriter,89,The Worst Years of Our Lives,1,1,1,0
+1332312,screenwriter,71,The City (1916 film),0,0,0,0
+4605563,screenwriter,93,Jackson: My Life... Your Fault,1,1,1,1
+5988419,screenwriter,60,Three Loves in Rio,1,1,1,1
+4294775,screenwriter,69,Guilty (Awake),1,0,0,0
+5951428,screenwriter,98,The Return (1979 film),0,0,0,0
+5348487,screenwriter,72,Oregon (Awake),1,1,1,0
+2208014,screenwriter,94,Bingo (1974 film),0,0,0,0
+5470706,screenwriter,28,Impossible (Desperate Housewives),0,0,0,0
+5907058,screenwriter,56,The Accused (1960 film),1,1,0,1
+2779584,screenwriter,75,Daybreak (1918 film),1,0,0,0
+4177164,screenwriter,48,"Féminin, masculin",0,0,0,0
+6008430,screenwriter,94,Tom Jones (1917 film),0,0,0,0
+5342026,composer,58,One (opera),1,0,1,1
+4365923,composer,67,Hello (Masaharu Fukuyama song),0,0,0,0
+1398877,composer,85,Ghost (1998 film),0,0,0,0
+5785289,composer,96,Solo (Stockhausen),0,0,0,0
+2944504,composer,98,To Live (1937 film),1,0,1,1
+1065097,composer,76,Tailor Wibbel,1,1,1,1
+6001724,composer,39,To the West,1,0,1,1
+5965071,composer,72,The Witch (ballet),1,0,1,0
+4549284,composer,74,Images (ballet),0,0,0,0
+4804637,composer,44,Kallai Mattum,0,0,0,0
+75913,composer,78,I'm in Love (Sanna Nielsen song),0,0,0,0
+5485599,composer,41,"Prelude in F major, Op. 49, No. 2 (Scriabin)",1,1,1,1
+4060489,composer,54,Piano Concerto (Tan Dun),0,0,0,0
+2274098,composer,67,"Reißt euch los, bedrängte Sinnen, BWV 224",1,1,1,1
+1137769,composer,93,Homecoming (EP),0,0,0,0
+1614550,composer,80,"The Greater Good, or the Passion of Boule de Suif",1,1,1,1
+2145185,composer,85,Gisela!,1,1,1,1
+5928340,composer,50,The Giants (TV series),0,0,0,0
+778998,composer,94,To the Sky (Tijana song),1,0,1,1
+5700988,composer,69,Say When (musical),1,1,1,1
+2162041,composer,87,Alone (Evan Brewer album),0,0,0,0
+4090925,composer,79,Famous (Tinchy Stryder song),0,0,0,0
+1180394,composer,73,Signal (Kanon Wakeshima song),0,0,0,0
+1108231,composer,73,Miss You (1929 song),1,1,0,0
+662253,composer,69,Living with You,1,1,1,1
+13849,composer,32,Pocket (Ai Otsuka song),0,0,0,0
+4549280,composer,41,Images (Skempton),1,1,1,1
+5932478,composer,75,The Hope (Magle),0,0,0,0
+1465830,composer,81,Time Machine (composition),0,0,0,0
+1985979,composer,76,Porch (Pearl Jam song),0,0,0,0
+5745774,composer,56,Shine (Luna Sea song),0,0,0,0
+6512081,composer,96,Nozze istriane,1,1,1,1
+1121371,composer,98,Overture in G major (Cherubini),0,0,0,0
+2281491,composer,96,Tea for One,0,0,0,0
+1409758,composer,68,Chasing (song),1,0,1,1
+1825771,composer,76,String Quartet No. 3 (Nielsen),0,0,0,0
+5905835,composer,98,That's Right (Carl Perkins song),0,0,0,0
+2664743,composer,59,Symphony No. 33 (Michael Haydn),0,0,0,0
+5866070,composer,92,Symphony No. 8 (Rautavaara),1,0,0,0
+3922189,composer,53,Discipline (instrumental),0,0,0,0
+3807464,composer,70,Cue Ball Cat,0,0,0,0
+780748,composer,75,One More Time (James LaBrie song),0,0,0,0
+1121628,composer,73,Drifting on a Reed,0,0,0,0
+1380246,composer,75,Sometime (musical),0,0,0,0
+1807138,composer,86,Prelude for Clarinet (Penderecki),0,0,0,0
+2685175,composer,59,The Moment's Energy,1,1,1,1
+5467575,composer,94,Pole (Stockhausen),1,1,0,1
+1108230,composer,73,Miss You (1929 song),1,1,0,0
+4615302,religion,62,James Albert Duffy,1,1,1,1
+4176391,religion,69,Pierre-Antoine Paulo,0,0,0,0
+2421525,religion,74,Joseph-Médard Émard,1,1,1,1
+3048421,religion,47,Clemente Isnard,0,0,0,0
+3093191,religion,78,Franciszek Rogaczewski,0,0,0,0
+5407426,religion,73,Arturo Tabera Araoz,1,1,1,1
+3286642,religion,54,Alfred Reid (bishop),1,0,1,1
+4245583,religion,82,Simon Ntamwana,1,1,1,1
+4840191,religion,35,Kenneth Kennedy (bishop),1,0,0,0
+4292396,religion,87,Guadalupe Missionaries,1,1,1,1
+4732699,religion,84,John Richardson (bishop of Bedford),0,0,0,0
+4180934,religion,49,Gabriel Sharma,1,1,1,1
+3198188,religion,85,Carlo Curis,0,0,0,0
+4715094,religion,17,John Gwynn (priest),0,0,0,0
+6270618,religion,77,Joseph Schubert (bishop),1,1,1,1
+6262080,religion,37,Bellino Giusto Ghirard,1,1,1,1
+6370984,religion,20,Heinrich Fasching,1,1,1,1
+4018345,religion,44,Angelo Maria Rivato,1,1,1,1
+6139600,religion,70,Walter James Fitzgerald,1,1,1,1
+767720,religion,77,John Jukes,0,0,0,0
+6521985,religion,71,François Gayot,1,1,1,1
+461016,religion,75,Ricardo Watty Urquidi,1,1,1,1
+6194855,religion,72,William Preston (bishop),0,0,0,0
+196395,religion,45,Cosmo Francesco Ruppi,1,1,1,1
+1177081,religion,46,José Palmeira Lessa,1,1,1,1
+1563085,religion,90,Niccolò Marini,1,1,1,1
+4626857,religion,68,James MacManaway (bishop),1,0,0,0
+6272276,religion,76,Bernard Yago,1,1,1,1
+6272166,religion,93,Bernard William Schmitt,0,0,0,0
+4633156,religion,34,James Uno,1,1,1,1
+1631002,religion,28,Pedro Lisímaco de Jesús Vílchez Vílchez,1,1,1,1
+5605841,religion,75,Robert Milman,0,0,0,0
+476899,religion,45,Kenneth Bevan,1,1,1,1
+2488535,religion,38,Benjamin Marc Ramaroson,1,1,1,0
+3979417,religion,3,Ecclesiastical statistics,0,0,0,0
+4570888,religion,86,Ioan Duma,1,1,1,1
+5207900,religion,62,Arnaldo Ribeiro,1,1,1,1
+3051449,religion,67,Ignacy Tokarczuk,0,0,0,0
+4729181,religion,48,John Orr (bishop),1,0,1,1
+6263561,religion,52,Benedict D. Coscia,1,1,1,1
+3175769,sport,46,2012 Georgetown Hoyas men's soccer team,0,0,0,0
+3375629,sport,70,Armand Raymond,1,1,1,1
+1050849,sport,70,Luan Viana,1,1,1,1
+3255098,sport,49,Alain Rakotondramanana,1,1,1,1
+6423635,sport,84,Radik Zhaparov,1,1,1,1
+1189879,sport,61,2006 Korea Open,1,1,1,1
+632979,sport,75,Sol Kyong,1,1,0,1
+6397999,sport,69,2006–07 Primera B Nacional,1,1,1,1
+6350574,sport,85,Günter Kutowski,1,1,1,1
+580445,sport,69,1994 Swedish Open,1,1,1,1
+5245572,sport,82,Najeh Humoud,1,1,1,1
+2863715,sport,89,2004 Legg Mason Tennis Classic,1,1,1,1
+2858802,sport,78,Luciano Vella,1,1,1,1
+3152683,sport,80,1988–89 FA Cup qualifying rounds,1,1,1,1
+957958,sport,66,Javi Salero,0,0,0,0
+2154635,sport,95,Alain Laurier,1,1,1,1
+6289083,sport,60,"David González (footballer, born 1981)",1,1,1,1
+1246258,sport,28,1989–90 1. Slovenská národná hokejová liga season,1,1,1,1
+3135573,sport,59,1923 in Brazilian football,1,1,1,1
+6225078,sport,65,Ye Zhibin,1,1,1,1
+2876696,sport,61,Matteo Pivotto,1,1,1,1
+580143,sport,48,Imbi Hoop,0,0,0,0
+4232627,sport,27,Gerd Schwidrowski,1,1,1,1
+1214123,sport,54,2014 Powiat Poznański Open,1,1,1,1
+3158009,sport,61,1997 Conference USA Baseball Tournament,1,1,1,1
+6095709,sport,18,Vasili Penyasov,1,1,1,1
+3325778,sport,43,Andrei Bogomolov,0,0,0,0
+5917724,sport,68,Roberto Nani,0,0,0,0
+2023102,sport,68,Dumitru Hubert,1,1,1,1
+2396260,sport,30,James MacKenzie (rugby union),1,1,0,1
+3731527,sport,66,Christophe Ott,1,1,1,1
+5822683,sport,74,Stephen Connor,0,0,0,0
+4906189,sport,30,Ladislav Žák (footballer),1,1,1,1
+3011411,sport,74,2002 Euro Beach Soccer Cup,1,1,1,1
+2444770,sport,50,Sebastián Morquio,0,0,0,0
+3718561,sport,64,Cho Keung-yeon,1,1,1,1
+4142330,sport,64,Frank Allcock,1,1,1,1
+2912427,sport,31,Radek Opršal,1,1,1,0
+1611841,sport,31,David Homoláč,0,0,0,0
+3274419,sport,49,Alex Crombie,1,1,1,1
+2938273,sport,67,2013 Torneo di Viareggio,1,1,1,1
+2161656,sport,56,Julián Lalinde,1,1,1,1
+3475000,sport,62,Diego Díaz (Spanish footballer),0,0,0,0
+1030910,sport,28,Vladislav Matviyenko,1,1,1,1
+63853,sport,45,Vyacheslav Chadov,1,1,1,1
+783085,sport,46,Koumiba Djossouvi,1,1,1,1
+981546,sport,86,2010–11 South West Peninsula League,1,1,1,1
+977673,sport,89,Robert Braet,1,1,1,1
+331490,sport,77,Walter Pfeiffer (footballer),0,0,0,0
+828956,sport,66,Archie Needham,1,1,1,1
+1319519,sport,87,1990–91 British Basketball League season,0,0,0,0
+4398425,sport,58,Ozren Perić,1,1,1,1
+6239537,sport,34,Zanzibar national under-20 football team,0,0,0,0
+2349845,sport,78,Giovanni Fanello,1,1,1,1
+1196350,sport,65,2001–02 Division 1 season (Swedish ice hockey),0,0,0,0
+2748925,sport,78,Bob Priddy (basketball),1,1,1,0
+2845284,sport,87,Jin Zhiyang,1,1,1,1
+2840865,sport,86,Israel Andrade,1,1,1,1
+655232,sport,49,Patrick Edema,1,1,1,1
+2024395,sport,78,Agustín Elduayen,0,0,0,0
+1839782,sport,50,Sébastien Chevallier,1,1,1,1
+4659843,sport,71,João Schlittler,1,1,1,1
+3331448,sport,88,Andrew Tucker (soccer),1,1,1,1
+4558401,sport,49,Indonesia Education League,1,1,1,1
+5534053,sport,58,Ramón Rodríguez (footballer),1,1,1,1
+4949006,sport,57,Leonardo Torres,1,1,1,0
+5334136,sport,50,Oleg Imrekov,1,1,1,0
+2160023,sport,54,Ali Sami Yachir,1,1,1,1
+175358,sport,56,Gergő Kovács,0,0,0,0
+2122084,sport,60,Daigo Watanabe,1,1,1,1
+2252492,sport,64,Eastern Grass Court Championships,0,0,0,0
+4637050,sport,39,Shuto Suzuki,1,1,1,1
+1402351,sport,86,Hans Cornelis,1,1,1,1
+814608,sport,96,Masahito Noto,1,1,1,1
+4016639,sport,46,Elias MacDonald,1,1,1,1
+5175436,sport,58,Mikhail Petrusyov,1,1,1,1
+4894911,sport,81,Kwak Hee-ju,1,1,1,1
+3831198,sport,41,Dan Parkinson (footballer),1,1,1,1
+3508703,sport,92,Bill Wilkinson (ice hockey),1,0,0,1
+5354096,sport,77,Oscar Roig Iglesias,1,1,1,1
+958333,sport,36,Radoslav Rashkov,1,1,1,1
+2312763,sport,52,1994–95 FIBA Women's European Champions Cup,0,0,0,0
+226762,sport,44,Willi Kirsei,0,0,0,0
+3539436,sport,74,Bobby Windsor (footballer),1,0,0,1
+5153011,sport,99,Michael Gibson (soccer),0,0,0,0
+3862326,sport,32,"David Davidson (footballer, born 1934)",1,0,1,1
+5203012,sport,59,Momo Wall Blamo,1,1,1,1
+1009429,sport,41,Alexandru Chiculiță,1,1,1,1
+2840241,sport,42,Irina Crasnoscioc,1,1,1,1
+1993158,sport,46,Louis Perrée,0,0,0,0
+3174709,sport,41,2011–12 Elon Phoenix men's basketball team,0,0,0,0
+972414,sport,56,Gustavo García (1980s footballer),1,1,0,0
+5168782,sport,92,FIBT World Championships 1939,0,0,0,0
+4143981,sport,44,Frank Cornan,1,1,1,1
+3326413,sport,90,Andrei Vițelaru,1,1,1,1
+2943987,sport,31,1973 Virginia Slims of Fort Lauderdale,0,0,0,0
+5728594,sport,78,Shahrul Azhar Ture,1,1,1,1
+2938656,sport,84,1949 France rugby union tour of Argentina,1,1,1,1
+5126550,sport,56,Maximiliano Cuberas,1,1,1,1
+3293853,sport,33,All-Ireland Senior Club Camogie Championship 1970,0,0,0,0
+439537,sport,50,Alexei Ugarov,1,1,1,1
+1318756,sport,86,Duncan Lambie,1,0,1,1
+1056361,sport,45,Saša Janić,1,1,1,1
+6020866,sport,99,Tony Wagstaff,1,1,1,1
+4209409,sport,69,George Burley (English footballer),1,1,1,1
+376145,sport,69,Guilherme Andrade,1,1,1,1
+1996755,sport,63,Elisabeta Guzganu-Tufan,1,1,1,1
+1238197,sport,45,"Pablo Aguilar (footballer, born 1984)",1,0,1,0
+5699583,sport,92,Sava Paunović,1,1,1,1
+3168768,sport,51,2008–09 National Indoor Soccer League season,0,0,0,0
+6354799,sport,73,1994–95 Frauen-Bundesliga,1,0,0,1
+6385442,sport,29,Juan Hita,1,0,1,1
+792503,sport,96,Livia Altmann,0,0,0,0
+4275500,sport,73,Granada Lions,1,1,1,1
+2025544,sport,60,"Francis (footballer, born 1981)",0,0,0,0
+4766062,sport,35,José Luis Contaja,1,1,1,1
+5033447,sport,29,"Luis Maldonado (footballer, born 1985)",1,1,1,1
+2897641,sport,75,Afyonkarahisarspor,1,1,0,1
+1381880,sport,26,Canoeing at the 2014 Asian Games – Women's K-4 500 metres,1,1,1,1
+3333872,sport,84,Andrés Bottiglieri,1,1,1,0
+2343819,sport,75,Hermann Gadner,1,1,1,1
+5522876,sport,33,Radoslav Školník,0,0,0,0
+4305618,sport,50,Gábor Jánvári,1,1,1,1
+1070535,sport,27,1995 Cook Islands Round Cup,1,1,1,1
+5183899,sport,57,Hans Pieren,1,1,1,1
+1455127,sport,33,Adel Bousmal,0,0,0,0
+5707942,sport,74,Scott Muirhead,0,0,0,0
+101298,sport,37,Sofia Anker-Kofoed,1,1,1,1
+2885834,sport,70,Kiribati men's national basketball team,0,0,0,0
+5678539,sport,57,Samir Sarsare,1,1,1,1
+6045815,sport,82,Turkish Seniors Open,0,0,0,0
+1568692,sport,49,Njurunda SK,1,1,1,1
+3169996,sport,93,2009 Ukrainian Cup Final,1,1,1,1
+66701,sport,70,Krasen Trifonov,1,1,1,1
+5035834,sport,37,Lukáš Bodeček,1,1,1,0
+3979080,sport,83,Ebrahim Asadi,1,1,1,1
+2730662,sport,55,Jeannot Gilbert,0,0,0,0
+5623957,sport,20,Roland Repiský,1,1,1,1
+5290313,sport,71,Nigel Marples,1,1,1,1
+1027847,sport,50,Marc Santo-Roman,1,1,1,1
+5686412,sport,38,Sandar IL,1,1,1,1
+442737,sport,73,Francesco Reda,0,0,0,0
+5411527,sport,93,Pedro Ferreira-Mendes,1,1,1,1
+3972148,sport,82,E Sour El Ghozlane,0,0,0,0
+4942296,sport,72,Lek Kćira,1,1,1,1
+6340057,sport,92,Daniel Manzato,1,1,1,1
+1368451,sport,62,1998–99 Slovenian Basketball League,1,1,1,1
+4729881,sport,69,John Parsons (footballer),0,0,0,0
+4975222,sport,49,List of Azerbaijan football transfers winter 2012,1,1,1,1
+3209325,sport,46,Abdulhadi Khalaf (footballer),1,1,1,1
+6087186,sport,49,VOKO-Irodion,1,1,1,1
+901152,sport,53,"Paul Chapman (footballer, born 1951)",0,0,0,0
+1111661,sport,85,Guyana women's national field hockey team,1,1,1,1
+323685,sport,94,"Atanas Atanasov (footballer, born 1969)",0,0,0,0
+3208195,sport,58,Abdoul Thiam,1,1,1,1
+4534022,sport,74,Lobos BUAP Premier,1,0,1,1
+4339770,sport,54,Harry Clay,0,0,0,0
+5126882,sport,89,Maxwell Griffin,1,1,1,1
+2714297,sport,44,Yuri Koroviansky,1,1,1,1
+3262149,sport,71,Albert Cox,0,0,0,0
+5034677,sport,98,Luka Glavas,1,1,1,1
+6449648,sport,46,Guo Ruilong,1,1,1,1
+781888,sport,39,Mehmet Gürkan Öztürk,1,1,1,1
+466871,sport,93,Nicolaas Cortlever,0,0,0,0
+5085889,sport,83,Mario Aguilar (footballer),1,1,1,1
+5096058,sport,86,Marko Vidović,1,1,1,1
+4520346,sport,30,Hwang Byung-ju,1,1,1,1
+5094181,sport,81,Mark Smalley,1,1,1,1
+1054383,sport,36,Michal Vacek,1,1,1,0
+3769332,sport,84,Colombian Cycling Federation,1,1,1,1
+3135258,sport,72,1920–21 Northern Football League,1,1,1,1
+5269520,sport,23,Nelson Semperena,0,0,0,0
+5131889,sport,44,McPherson Meade,1,1,1,1
+1316699,sport,47,Université Nationale du Bénin FC,1,1,1,1
+3176477,sport,72,2012 Uzbekistan First League,1,1,1,1
+6490317,sport,45,Nevio de Zordo,1,1,1,1
+2947312,sport,24,Wojciech Jarmuż,1,1,1,1
+2915204,sport,42,"Ricardo González (footballer, born 1965)",1,1,1,1
+5188636,sport,28,Miroslav Milutinović,1,1,0,1
+3487891,sport,80,"Best (footballer, born 1968)",0,0,0,0
+35725,sport,98,Cassiá,1,0,1,0
+2151362,sport,71,Adrian Olah,1,1,1,1
+1412286,sport,41,"Didi (footballer, born 1994)",0,0,0,0
+3734278,sport,93,Christos Koutsospyros,1,1,1,1
+3227629,sport,67,Ademar Xavier,1,1,1,1
+4211857,sport,54,George Douglas (footballer),1,1,1,1
+876189,sport,51,Ernest Street,0,0,0,0
+6120764,sport,41,Juan Carlos Stauskas,0,0,0,0
+3173188,sport,68,2011 Chatham Cup,1,1,1,1
+2266361,sport,76,Maltese Women's Cup,1,1,0,1
+3169042,sport,88,2009 Atlantic Coast Conference Baseball Tournament,1,1,1,1
+5997654,sport,38,Timon Dobias,1,1,1,1
+72202,sport,84,Mutanda Kwesele,1,1,1,1
+2871635,sport,83,Marc Hérold Gracien,1,1,1,1
+80903,sport,82,Barrie Aitchison,1,1,1,1
+5363800,sport,39,Oyanaisis Gelis,0,0,0,0
+3237496,author,52,Afternoon (play),0,0,0,0
+3465016,author,88,Bed (short story collection),0,0,0,0
+6147968,author,84,Watchers at the Strait Gate,0,0,0,0
+3545210,author,50,Bones (Kellerman novel),0,0,0,0
+5343876,author,75,Only Human (short story),1,0,1,0
+5360441,author,68,Out of the Dark (Wilton Katz novel),1,0,0,1
+5943787,author,84,The National Dream (book),0,0,0,0
+5669868,author,48,Saints of Big Harbour,1,1,1,1
+4037342,author,49,Endpeace,0,0,0,0
+6046335,author,69,Turning On,1,1,1,1
+5787033,author,58,Something More (novel),1,1,1,1
+5952436,author,72,The Romantic (2003 novel),1,1,1,1
+3604837,author,61,Buried Thunder,1,1,1,1
+1156615,author,59,Time Enough,0,0,0,0
+5346275,author,70,Operator (play),1,0,0,1
+1120770,author,46,Sail (novel),0,0,0,0
+4109854,author,62,Fire (Rodgers novel),1,1,0,1
+668466,author,69,Untamed City: Carnival of Secrets,1,1,0,1
+5069647,author,51,Mannfolk,0,0,0,0
+2877692,author,12,Rage (Kellerman novel),0,0,0,0
+981484,author,84,Kid (poetry collection),1,0,1,1
+1060414,author,81,It's Not an All Night Fair,1,1,1,1
+4357548,author,51,Heaven (Stewart and Cohen novel),0,0,0,0
+3776549,author,98,Conan the Valiant,1,1,1,1
+1112731,author,54,Darkvision (novel),1,1,1,1
+1110634,author,66,Regeneration (Haggard book),1,1,1,1
+5937197,author,75,The Latimers,1,0,1,1
+1114616,author,29,Saint (book),1,1,0,0
+5276013,author,61,Nevis Mountain Dew,0,0,0,0
+6213518,author,51,World of Wonder (anthology),1,1,0,1
+3833301,author,60,Dancing on Coral,1,1,1,1
+5278055,author,79,New Keywords,1,1,1,1
+1368071,author,71,Getting Free,0,0,0,0
+5749365,author,86,Shooting Sean,1,1,1,1
+5013533,author,29,Looking Forward (anthology),1,0,1,0
+5965725,author,85,The World Before,0,0,0,0
+5099990,author,65,Martin (play),0,0,0,0
+5923875,author,46,The End of the Soul,0,0,0,0
+2140148,author,67,Western (comics),0,0,0,0
+5963476,author,69,The Warriors of Spider,1,1,1,1
+1487811,author,33,Homecoming (Robin Hobb short story),0,0,0,0
+2982750,author,85,The Amazon (novella),1,0,1,1
+5321532,author,45,O dia das calças roladas,1,1,1,1
+6113335,author,30,Visionseeker,0,0,0,0
+5360349,author,48,Out of This World (Watt-Evans novel),1,1,1,1
+5812793,author,58,Stand by Your Screen,1,1,1,1
+5687860,author,93,Sandy (novel),1,1,1,1
+5933992,author,58,The Interior (novel),0,0,0,0
+475186,author,66,Memory (Poul Anderson),0,0,0,0
+5818151,author,85,Stations (poetry collection),0,0,0,0
+5703910,author,52,School for Coquettes (play),0,0,0,0
+6039129,author,67,Trust Me (short story collection),1,0,0,1
+5549934,author,97,Recursion (novel),0,0,0,0
+2447689,author,99,The Bishop's Heir,1,1,1,1
+5878640,author,97,Talent (comics),1,0,1,1
+5972970,author,56,This Is It (novel),1,0,1,1
+3200726,author,76,A Survey,1,0,1,1
+5775180,author,82,Skyscraper (play),1,0,0,0
+5727009,author,14,Shadow (Star Trek),0,0,0,0
+1155998,author,72,This (journal),0,0,0,0
+1063348,author,72,"Johnny, My Friend",1,1,1,1
+1000541,author,32,The Great World and the Small: More Tales of the Ominous and Magical,1,1,1,1
+5614635,author,70,Robots (anthology),1,1,1,1
+5946279,author,85,The Outdoor Survival Handbook,1,1,1,1
+5179731,author,89,Millennial Rites,0,0,0,0
+2456925,author,60,Shame (Alvtegen novel),1,1,1,1
+5914869,author,70,The Burning (novel),0,0,0,0
+5714208,author,53,Second Generation (novel),1,1,1,1
+5930682,author,43,The Guard (novel),0,0,0,0
+6157088,author,73,West (short story),0,0,0,0
+5317180,author,64,Nuclear Alert (Buck Danny),1,1,1,1
+4543357,author,41,Malvaloca (play),1,1,1,1
+1136148,author,66,Handles (novel),0,0,0,0
+5727010,author,14,Shadow (Star Trek),0,0,0,0
+310944,author,79,The Museum of Abandoned Secrets,0,0,0,0
+5562162,author,68,Responsibility (novel),1,1,1,1
+6108341,author,70,Villa Amalia (novel),0,0,0,0
+6245761,author,75,Zones (novel),0,0,0,0
+6146167,author,5,Warrior (Fallon novel),0,0,0,0
+1535277,author,93,Beyond (book),1,0,0,0
+5946123,author,82,The Other Place (novel),1,1,1,1
+3199498,author,68,A Positive,1,0,1,1
+3950033,author,91,Down (comics),1,1,1,1
+85538,author,81,Max (book series),1,0,0,0
+1164002,author,47,What You Make It,1,1,1,1
+4280691,author,89,Great Short Novels of Adult Fantasy I,0,0,0,0
+5962867,author,77,The Voice (poem),0,0,0,0
+4122766,author,49,Follow the Music,1,1,1,1
+5996529,author,84,Time After Time (Appel novel),0,0,0,0
+1438470,author,98,Eisenvogel,0,0,0,0
+5777556,author,63,Small Changes,1,1,1,1
+3290608,author,44,Alice (short story collection),0,0,0,0
+5773456,author,69,Skin (Hayder novel),1,0,1,0
+5959087,author,82,The Techniques of Democracy,0,0,0,0
+2799524,author,81,Death in Five Boxes,1,1,1,1
+5965159,author,43,The Wizard in Wonderland,1,1,1,1
+6029039,author,42,Transcension (novel),1,1,1,1
+6207449,author,81,With Women,0,0,0,0
+3772033,author,65,Come On Over (play),0,0,0,0
+4124871,author,37,For a Living,1,1,1,0
+5370713,author,93,Page (novel),0,0,0,0
+3921722,author,97,Dirt (novel),1,0,1,1
+1123565,author,40,With (novel),0,0,0,0
+5020702,author,49,Louis (comics),0,0,0,0
+5914872,author,93,The Burning (play),0,0,0,0
+2959328,author,79,The Sword of Shibito,1,1,1,1
+4854072,author,14,Khubsurat Bala,0,0,0,0
+5909447,author,74,The Aware,0,0,0,0
+5414229,author,49,Pen (play),0,0,0,0
+5704607,author,58,Science-Fantasy Quintette,1,1,1,1
+670516,author,92,Sin (Prilepin novel),1,1,1,1
+1156997,author,75,Weekend (novel),1,1,1,1
+4034856,author,82,Empire (H. Beam Piper book),1,1,0,0
+5923656,author,81,The Empire (play),0,0,0,0
+5343324,author,70,One of the Family,1,1,1,1
+1068785,author,89,The Culture of Collaboration,1,1,1,0
+5332462,author,86,Old Money (play),1,1,0,0
+2727560,author,64,Abele (opera),0,0,0,0
+5726374,author,68,Señor Saint,0,0,0,0
+144894,author,50,Het uur tussen hond en wolf,1,1,1,1
+3980147,author,69,Eclipse (Judge Dredd novel),1,1,0,0
+5962059,author,65,The Valley (novel),1,1,1,1
+4086555,author,9,Facing the Future,0,0,0,0
+5957133,author,73,The Squirrel Wife,1,1,1,1
+5222712,author,38,Moving Day (poetry collection),0,0,0,0
+3757670,author,66,Close to Home (novel),1,1,1,1
+5966602,author,56,The Chaos Code,1,1,1,1
+3406610,author,59,August (Woodward novel),0,0,0,0
+4868873,author,89,Kite (novel),0,0,0,0
+3078513,author,25,America's Secret War,0,0,0,0
+3519439,author,75,Black (play),0,0,0,0
+5959353,author,53,The Test (Wright novel),1,0,1,1
+3846992,author,56,Darkness (short story collection),0,0,0,0
+3705753,author,66,Chelsea on the Edge,1,1,1,1
+5141442,author,91,Men and Women (play),1,1,0,0
+5342660,author,98,One More Time (book),0,0,0,0
+1184586,author,42,Unknown (1988 anthology),1,0,0,0
+3424332,author,83,Baby (Thorup novel),0,0,0,0
+5997067,author,73,Time to Come,1,1,1,1
+1116821,author,42,Template (novel),1,1,1,1
+3311405,author,99,"American Dream, Global Nightmare",1,1,1,1
+5390803,author,65,Patience (play),1,0,1,0
+1001346,author,53,Neglected Aspects of Sufi Study,1,1,1,1
+1115292,author,37,Smoke (Miscione novel),0,0,0,0
+5930072,author,83,The Great Perhaps,1,1,1,1
+5961751,author,95,The Universe Around Us,0,0,0,0
+3237866,author,69,Against the Odds (novel),1,0,1,0
+3559809,author,89,Branches (novel),0,0,0,0
+5279632,author,64,New York (Burgess book),1,0,1,0
+1081666,author,77,Challenge (novel),1,0,1,1
+3954118,author,61,Dreams (Ivan Bunin),0,0,0,0
+2213822,author,51,Bonaparte à Malte,1,1,1,1
+1130291,author,92,Nice People (play),1,0,1,1
+4089904,author,83,Falling (Provoost novel),1,1,0,1
+5024476,author,54,Love All,1,1,1,1
+5931767,author,22,The Hero (poem),0,0,0,0
+5958320,author,85,The Sun Chemist,0,0,0,0
+5019243,author,49,Lotte's Gift,1,1,1,1
+3768945,author,59,Collision (novel),1,1,1,1
+5154467,author,83,Always (short story),1,0,1,1
+5923312,author,62,The Economics and Ethics of Private Property,0,0,0,0
+5924338,author,53,The Every Boy,0,0,0,0
+5941833,author,90,The Middle Years (autobiography),1,1,1,1
+3680896,author,55,Chaotic (novella),1,1,1,0
+4029747,author,97,Embrace (novel),0,0,0,0
+5561986,author,59,Resistance (comics),0,0,0,0
+4569618,author,95,Into the Woods (novel),0,0,0,0
+5409905,author,70,Pearl (radio play),0,0,0,0
+4783606,author,93,Just a Matter of Time (novel),0,0,0,0
+4172061,author,47,Fruits (book),1,1,1,1
+5744353,author,65,Shift (novel),1,1,1,1
+4098367,author,41,Federation (short story collection),0,0,0,0
+5969822,author,51,Therapy (Kellerman novel),0,0,0,0
+4270722,author,74,Gowie Corby Plays Chicken,1,1,1,1
+5347073,author,92,Opus (play),1,1,0,0
+4786363,author,50,Jääpeili,1,1,1,1
+5488469,author,73,Prime Time (novel),1,0,1,0
+6039152,author,29,Trust Territory (novel),1,1,1,1
+3434761,author,83,Balance of Power (Star Trek),0,0,0,0
+1338998,author,75,Panic (play),0,0,0,0
+1127226,author,5,The Lie (novel),0,0,0,0
+5773566,author,38,Skinner's Rules,0,0,0,0
+6113434,author,41,Visst katten har djuren själ!,0,0,0,0
+1000986,author,85,Let's Not,1,1,1,1
+5504958,author,38,Pursuit (novel),1,1,1,1
+4554689,author,14,Incoming (play),0,0,0,0
+3776335,author,97,"Conan, Lord of the Black River",1,1,1,1
+6259298,author,82,Beast (Kennen novel),1,0,1,0
+3788989,author,71,Corridor (short story collection),0,0,0,0
+1119436,author,50,Non (book),0,0,0,0
+4077484,author,90,Everything (Henry Rollins album),1,0,1,0
+2805229,author,20,Find Me (book),0,0,0,0
+2897906,author,36,Partner (manga),0,0,0,0
+5909751,author,97,The Ball (play),0,0,0,0
+5847596,author,45,Suicide (Suvorov book),0,0,0,0
+6207928,author,78,Witt (poetry collection),1,0,1,1
+1130523,author,51,On the Road (Johnson book),0,0,0,0
+5946292,author,60,The Outing (short story),0,0,0,0
+468396,mother,72,Louis (abbot of Saint-Denis),0,0,0,0
+6072767,capital,75,Ungheni County,1,1,1,1
+4202841,capital,63,Gmina Secemin,0,0,0,0
+1651969,capital,93,Yunguyo Province,0,0,0,0
+5847633,capital,32,Canton of Saint-Doulchard,0,0,0,0
+5277586,capital,73,Arrondissement of Castellane,1,1,1,1
+1504862,capital,99,Sánchez Carrión Province,1,1,1,1
+1956321,capital,96,Chiprovtsi Municipality,1,1,1,1
+1201284,capital,53,Canton of Antibes-Biot,0,0,0,0
+1202448,capital,49,Canton of Harnes,1,1,1,1
+2091805,capital,30,"Sal, Cape Verde (municipality)",0,0,0,0
+1517122,capital,75,Karelichy District,1,1,0,1
+4851457,capital,62,Kambarsky District,1,1,1,1
+1688613,capital,74,Gmina Brzeszcze,0,0,0,0
+1023414,capital,76,Tarussky District,1,1,1,1
+1900573,capital,85,Gmina Czorsztyn,0,0,0,0
+3635589,capital,44,Bad Ems (Verbandsgemeinde),0,0,0,0
+5702088,capital,61,Canton of Gordes,1,1,0,1
+1596119,capital,52,Gmina Andrespol,0,0,0,0
+1733532,capital,87,Vozhegodsky District,1,1,1,1
+5282125,capital,60,Arrondissement of Nogent-le-Rotrou,1,1,1,1
+4466717,capital,76,Arrondissement of Lannion,1,1,0,1
+333336,capital,30,Canton of Mirambeau,1,1,1,1
+5006891,capital,48,Saanen District,1,0,1,0
+216682,capital,64,Plaza Municipality,1,0,0,0
+3747076,capital,85,Arrondissement of Florac,1,1,1,1
+1026190,capital,72,Yalutorovsky District,1,1,1,1
+5714816,capital,70,Gmina Osiecznica,1,1,1,1
+1854999,capital,39,Gmina Radomsko,0,0,0,0
+2057677,capital,88,Gmina Babice,0,0,0,0
