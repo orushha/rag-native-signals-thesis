@@ -1,0 +1,45 @@
+E4 router | file: results/trivia_rerank_per_query_title.csv | questions: 11313
+Strategies: keep < ms-marco-MiniLM-L-6-v2 (cheap) < bge-reranker-base (expensive)
+Split 60/20/20 stratified by oracle label; seeds: [0, 1, 2, 3, 4]
+
+Main table: seed 0 (train 6787, val 2263, test 2263). Test set, scored once.
+Best fixed Hit@1 on validation (the 'match' target): 0.6098
+method             Hit@1   Hit@5     MRR  ms/query   %cheap     %exp  setting
+keep              0.5179  0.7349  0.6086       0.0     0.0%     0.0%  -
+always_cheap      0.6036  0.7486  0.6673      16.3   100.0%     0.0%  -
+always_exp        0.6023  0.7539  0.6668      83.3     0.0%   100.0%  -
+gap_rule/max      0.6041  0.7512  0.6675      68.5    22.0%    78.0%  t_lo=0.0710 t_hi=inf
+gap_rule/match    0.6049  0.7508  0.6689      45.3    56.5%    43.5%  t_lo=0.0259 t_hi=inf
+lr_score/max      0.6041  0.7548  0.6679      74.0    13.3%    86.3%  lambda=1.5e-05
+lr_score/match    0.6045  0.7543  0.6683      72.8    15.0%    84.5%  lambda=2.2e-05
+lr_query/max      0.6032  0.7530  0.6673      49.1    39.1%    51.1%  lambda=0
+lr_query/match       n/a
+oracle            0.6977  0.7733  0.7299       8.3    16.3%     6.8%  -
+
+Paired bootstrap, Hit@1 on the seed-0 test set (2000 resamples):
+  keep             minus always_exp: -0.0844  [-0.1025, -0.0650]
+  always_cheap     minus always_exp: +0.0013  [-0.0141, +0.0172]
+  gap_rule/max     minus always_exp: +0.0018  [-0.0049, +0.0088]
+  gap_rule/match   minus always_exp: +0.0027  [-0.0093, +0.0146]
+  lr_score/max     minus always_exp: +0.0018  [-0.0040, +0.0071]
+  lr_score/match   minus always_exp: +0.0022  [-0.0040, +0.0080]
+  lr_query/max     minus always_exp: +0.0009  [-0.0106, +0.0124]
+  oracle           minus always_exp: +0.0954  [+0.0826, +0.1083]
+
+Over seeds [0, 1, 2, 3, 4]: mean (sd) on each seed's test set
+method                      Hit@1              MRR         ms/query    n
+keep               0.5156 (0.0013)   0.6078 (0.0011)      0.0 (  0.0)    5
+always_cheap       0.6035 (0.0019)   0.6681 (0.0012)     16.3 (  0.0)    5
+always_exp         0.6112 (0.0058)   0.6733 (0.0037)     83.6 (  0.2)    5
+gap_rule/max       0.6094 (0.0043)   0.6722 (0.0032)     61.8 ( 24.8)    5
+gap_rule/match     0.6092 (0.0041)   0.6722 (0.0028)     55.7 ( 25.5)    5
+lr_score/max       0.6103 (0.0043)   0.6719 (0.0031)     58.0 ( 12.6)    5
+lr_score/match     0.6055 (0.0032)   0.6695 (0.0018)     43.8 ( 23.5)    3
+lr_query/max       0.6052 (0.0032)   0.6691 (0.0018)     46.8 (  2.6)    5
+lr_query/match                n/a
+oracle             0.6994 (0.0040)   0.7314 (0.0022)      8.3 (  0.0)    5
+
+Notes: 'max' = best validation Hit@1; 'match' = cheapest setting reaching the best
+fixed strategy's validation Hit@1. Oracle is an upper bound (answers known).
+Router overhead (features, LR) is not included in ms/query; it is negligible next to
+a cross-encoder call but should be measured before final reporting.

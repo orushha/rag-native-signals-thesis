@@ -402,3 +402,63 @@ part 2 (job `slurm/rerank_e2e_k20.sh`) scores all 20 Self-RAG passages.
 answer in the pool (0.686 to 0.731) but barely changes Hit@1 after reranking (BGE 0.597 to 0.598),
 at twice the cost. The extra relevant passages at ranks 6 to 10 are rarely moved to rank 1.
 Depth is a cost lever of its own; k = 20 will show whether this continues.
+
+---
+
+## E5: TriviaQA (job 182572) and transfer (`src/transfer_e5.py`)
+
+**Data.** `data/selfrag/triviaqa_test.jsonl`: 11,313 questions, 20 Contriever passages each
+(same Self-RAG format), top 10 reranked, title + text, loose label. 843 questions have an
+answer of 2 characters or fewer. No gold-page field, so the RQ1 gold-page analysis is PopQA only.
+
+**Fixed strategies (whole set).**
+
+| System | Hit@1 | Hit@5 | Hit@10 | MRR | ms/query |
+|---|---|---|---|---|---|
+| Retriever order | 0.5160 | 0.7315 | 0.7831 | 0.6080 | 0 |
+| MiniLM | 0.5992 | 0.7537 | 0.7831 | 0.6660 | 16.4 |
+| BGE | 0.6075 | 0.7567 | 0.7831 | 0.6712 | 83.6 |
+
+- BGE vs retriever +0.0915 [+0.0834, +0.0997]; 1,707 fixes, 672 breaks.
+- MiniLM vs retriever +0.0832 [+0.0752, +0.0912]; 1,527 fixes, 586 breaks.
+- Oracle Hit@1 0.6971 (+0.090 over BGE); oracle needs a reranker on 18.1% of questions.
+- MiniLM keeps the retriever's top-1 on only 38.1% of questions (PopQA: 55.2%).
+
+**In-domain routers and cascades (train and test on TriviaQA, mean over 5 seeds, test sets of 2,263).**
+
+| Method | Hit@1 | ms/query | BGE called |
+|---|---|---|---|
+| always MiniLM | 0.6035 | 16.3 | 0% |
+| always BGE | 0.6112 | 83.6 | 100% |
+| agree_rule | 0.6109 | 67.9 | 61.6% |
+| margin_rule (match) | 0.6055 | 37.6 | 25.6% |
+| lr_cascade (max) | 0.6093 | 62.6 | 55.7% |
+| lr_score router (max) | 0.6103 | 58.0 | |
+| oracle | 0.6994 | 8.3 | |
+
+**Transfer (train on one dataset, test on the other's same test splits; mean over 5 seeds).**
+
+| Method | PopQA to TriviaQA | in-domain TriviaQA | TriviaQA to PopQA | in-domain PopQA |
+|---|---|---|---|---|
+| agree_rule (no training) | 0.611 / 67.9 ms | 0.611 / 67.9 ms | 0.604 / 57.8 ms | 0.604 / 57.8 ms |
+| lr_cascade (max) | 0.608 / 50.4 ms | 0.609 / 62.6 ms | 0.602 / 60.6 ms | 0.599 / 49.2 ms |
+| margin_rule (max) | 0.611 / 67.3 ms | 0.612 / 63.5 ms | 0.596 / 55.1 ms | 0.594 / 60.3 ms |
+| lr_score router (max) | 0.591 / 40.7 ms | 0.610 / 58.0 ms | 0.590 / 57.7 ms | 0.589 / 43.2 ms |
+
+(always BGE: TriviaQA 0.611 / 83.6 ms, PopQA 0.599 / 89.7 ms.)
+
+**Meaning.**
+
+1. Reranking helps much more on TriviaQA (+9 points) than on PopQA (+4 to +6), and MiniLM is
+   almost as good as BGE there (0.604 vs 0.611 at a fifth of the time).
+2. The cascades transfer: trained on one dataset, they keep the target's in-domain quality
+   (within 0.3 points) and stay close to always BGE. The agreement rule needs no training
+   and gives the same result in both directions.
+3. The pre-rerank router (lr_score) transfers worse: PopQA to TriviaQA drops to 0.591, below
+   always MiniLM, with high variance (sd 0.022).
+4. On TriviaQA the savings are smaller than on PopQA (agree_rule 19% less time) because MiniLM
+   disagrees with the retriever on 62% of questions, and MiniLM and BGE are close, so there is
+   little quality to gain from escalation. The cheapest good option there is always MiniLM.
+
+**Phase 1 status.** Diagnostic, first router round and one transfer pair done. Depth runs
+(k = 20, jobs 182585 and 182587) pending.
