@@ -345,3 +345,37 @@ Top-1 passage is from the gold page: retriever 0.490, MiniLM 0.504, BGE 0.528.
 **Caveat.** The A/B/C split uses exact title match with `s_wiki_title`; redirects or
 renamed pages can make a gold page look like "other page". The hand reading is a first
 pass by one reader; categories should be double-checked on a second dataset.
+
+---
+
+## E4c: same-name title features (`src/title_features.py`, `--extra`)
+
+**Goal.** Test whether the RQ1 finding (same-name entity confusion) gives a useful router feature.
+Features from the top-10 titles only: n_pages, n_bases, top1_paren, same_base_top1,
+max_same_base, top1_page_share (`results/title_feats_popqa.csv`).
+
+**Descriptive (title + text, loose).** Questions where other top-10 pages share the top-1
+page's base name are harder and gain less from BGE:
+
+| same_base_top1 | n | keep Hit@1 | BGE Hit@1 | BGE fixes | BGE breaks |
+|---|---|---|---|---|---|
+| 0 | 1152 | 0.582 | 0.641 | 107 | 38 |
+| 1 | 118 | 0.390 | 0.458 | 14 | 6 |
+| 2 or more | 129 | 0.326 | 0.333 | 8 | 7 |
+
+**Router results with the features added (mean over 5 seeds).**
+
+| Method | Loose Hit@1 / ms | Strict Hit@1 / ms |
+|---|---|---|
+| always BGE | 0.599 / 89.7 | 0.537 / 89.5 |
+| agree_rule (unchanged, no features) | 0.604 / 57.8 | 0.544 / 56.7 |
+| lr_cascade/max without title features | 0.599 / 49.2 | 0.540 / 35.2 |
+| lr_cascade/max with title features | 0.597 / 37.6 | 0.542 / 49.1 |
+| lr_score/max without | 0.589 / 43.2 | (not run) |
+| lr_score/max with | 0.586 / 38.9 | 0.536 / 20.8 |
+
+**Meaning.** The features describe where reranking has little to gain (strongly ambiguous
+lists: BGE fixes 8, breaks 7), but adding them to the logistic regression does not change
+quality beyond the seed-to-seed spread (sd about 0.01 to 0.02). With 839 training questions
+the linear models cannot use them; worth retrying with more training data (TriviaQA) or a
+non-linear model. Reported as a negative result for now.

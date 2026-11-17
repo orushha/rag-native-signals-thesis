@@ -7,3 +7,4 @@ data/*.jsonl
 data/*.csv
 data/selfrag/
 data/*.tsv
+env310/
