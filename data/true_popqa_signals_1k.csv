@@ -1,0 +1,1001 @@
+query,top_1_score,gap_1_2,gap_1_5,score_std,composite_signal,hit_top1
+What is George Rankin's occupation?,1.8854,0.6072,0.7698,0.1212,1.1448,True
+What is John Mayne's occupation?,2.0433,0.9072,0.9491,0.14,1.8537,True
+What is Henry Feilden's occupation?,1.9279,0.7049,0.8145,0.1323,1.359,True
+What is Kathy Saltzman's occupation?,2.0813,0.9593,1.0618,0.1278,1.9965,True
+What is Eleanor Davis's occupation?,1.6367,0.3332,0.601,0.1198,0.5454,True
+What is Alexander Rinnooy Kan's occupation?,2.3325,1.0184,1.093,0.1373,2.3755,True
+What is Scooter Braun's occupation?,1.8787,0.4785,0.8906,0.1094,0.899,True
+What is Leona Detiège's occupation?,2.0666,0.935,0.9933,0.1334,1.9324,True
+"What is William Murray, 1st Earl of Mansfield's occupation?",1.9858,0.6754,0.8874,0.1216,1.3413,True
+What is Þorsteinn Bachmann's occupation?,2.1554,0.8165,1.0324,0.132,1.7599,True
+What is Herlyn Espinal's occupation?,2.093,0.9601,1.0707,0.126,2.0094,True
+What is Jacob Kraemer's occupation?,1.9365,0.7505,0.8532,0.1248,1.4533,True
+What is Fred C. Newmeyer's occupation?,1.9674,0.7652,0.8719,0.1338,1.5055,True
+What is Edward Corser's occupation?,2.0249,0.7933,0.864,0.1379,1.6063,True
+What is Bae Geu-rin's occupation?,1.997,0.7977,0.8914,0.1177,1.5931,True
+What is Javier Alva Orlandini's occupation?,2.1527,0.9129,1.0028,0.1257,1.9652,True
+What is Edgar Allan Poe's occupation?,1.5467,0.4384,0.5138,0.1054,0.6781,True
+What is John Finlay's occupation?,1.8715,0.7424,0.7943,0.1187,1.3894,True
+What is John Floyd's occupation?,1.834,0.656,0.717,0.1372,1.2031,True
+What is Sachiko Kokubu's occupation?,1.7202,0.6256,0.6715,0.1061,1.0761,True
+What is Rudolf Hilferding's occupation?,1.9908,0.8697,0.9177,0.136,1.7314,True
+"What is Charles Strachey, 4th Baron O'Hagan's occupation?",2.3894,1.1492,1.2499,0.1387,2.746,True
+What is Akari Hayami's occupation?,1.9857,0.7773,0.8344,0.1264,1.5435,True
+What is Richard Martin's occupation?,1.8659,0.4173,0.4684,0.1603,0.7786,True
+"What is Harvey Peltier, Sr.'s occupation?",2.035,0.7104,0.9468,0.1242,1.4456,True
+What is Paris's occupation?,1.4394,0.0712,0.184,0.1119,0.1025,False
+What is Fairfax M. Cone's occupation?,2.087,0.99,1.0484,0.1314,2.066,True
+What is Colleen Zenk Pinter's occupation?,1.9976,0.8855,1.0317,0.117,1.7689,True
+What is Thomas McMurtry's occupation?,1.8499,0.6348,0.7193,0.1296,1.1743,True
+What is Albert Bates's occupation?,1.8593,0.7337,0.7829,0.1368,1.3643,True
+What is Heath's occupation?,1.6016,0.4681,0.5817,0.1193,0.7498,True
+What is Wise's occupation?,1.7296,0.7122,0.739,0.1087,1.2318,True
+What is Stevie Cameron's occupation?,1.8485,0.78,0.8241,0.1141,1.4418,True
+What is Yoshiki Tonogai's occupation?,1.9612,0.7752,0.7921,0.1242,1.5203,True
+What is Geeling Ng's occupation?,2.118,0.958,1.027,0.1308,2.029,True
+What is Bruce McDaniel's occupation?,1.8394,0.5711,0.7395,0.1413,1.0505,True
+What is Thomas R. Whitney's occupation?,1.8664,0.6343,0.6879,0.1463,1.1838,True
+What is William Lescaze's occupation?,2.0644,0.8831,0.9665,0.1289,1.8232,True
+What is Edwin Wallock's occupation?,2.1374,0.8944,1.0191,0.1325,1.9117,True
+What is Tsutomu Seki's occupation?,1.7374,0.5637,0.6243,0.111,0.9794,True
+What is Matthew McKay's occupation?,1.9255,0.6808,0.8574,0.1259,1.3108,True
+What is Dominick Bellizzi's occupation?,1.9104,0.8748,0.9208,0.1252,1.6713,True
+What is William Watson's occupation?,1.7813,0.4596,0.5545,0.1318,0.8187,True
+What is Sarah Dawn Finer's occupation?,2.1721,1.0573,1.0889,0.1409,2.2965,True
+What is Brendan Canty's occupation?,2.161,1.0653,1.1222,0.118,2.3023,True
+What is María Elena Marqués's occupation?,1.8599,0.5388,0.7109,0.1352,1.002,True
+What is Michael Arad's occupation?,1.9934,0.7283,0.8439,0.1386,1.4518,True
+What is Patrick O'Brien Demsey's occupation?,2.1072,0.9685,1.0312,0.125,2.0407,True
+What is Ole Krarup's occupation?,2.285,1.0926,1.1367,0.1257,2.4965,True
+What is Antonio Álvarez Alonso's occupation?,1.7951,0.4685,0.6135,0.1418,0.841,True
+What is Boutheina Jabnoun's occupation?,2.2056,1.0864,1.1915,0.1214,2.3962,True
+What is Robert Viharo's occupation?,2.1474,0.8004,0.9484,0.1401,1.7187,True
+What is Ankita Sharma's occupation?,1.905,0.6341,0.8512,0.1375,1.2079,True
+What is Robby Krieger's occupation?,1.7304,0.5501,0.7312,0.1131,0.9518,True
+What is Paul's occupation?,1.54,0.312,0.3769,0.1116,0.4805,True
+What is Shozaburo Nakamura's occupation?,1.9315,0.5062,0.8203,0.1307,0.9777,True
+What is Esquerita's occupation?,1.8332,0.732,0.8587,0.108,1.342,True
+What is Derek Wheatley's occupation?,1.9231,0.6956,0.8238,0.1374,1.3376,True
+What is Herman A. Barnett's occupation?,2.036,0.8708,0.9627,0.1375,1.773,True
+What is Modou Dia's occupation?,1.9706,0.9145,0.9631,0.1155,1.8021,True
+What is Alex Krieps's occupation?,1.9804,0.7043,0.8978,0.126,1.3948,True
+What is Veronica Franco's occupation?,1.6886,0.51,0.5432,0.1357,0.8613,True
+What is Maev-Ann Wren's occupation?,2.4132,1.2177,1.3958,0.1284,2.9386,True
+"What is Norman Crowther Hunt, Baron Crowther-Hunt's occupation?",1.9504,0.7801,0.8599,0.131,1.5215,True
+What is Vincenzo Di Nicola's occupation?,1.9009,0.5687,0.6707,0.1279,1.0811,True
+What is Tor Aulin's occupation?,1.8568,0.7238,0.7592,0.1308,1.3441,True
+What is Henry Tizard's occupation?,1.8866,0.562,0.753,0.1348,1.0603,True
+What is Glenn Albrecht's occupation?,1.7008,0.5505,0.6551,0.135,0.9363,True
+What is Thomas Hinds's occupation?,1.9153,0.5703,0.7198,0.1498,1.0923,True
+What is Tobias Lindholm's occupation?,1.8946,0.6755,0.7819,0.1194,1.2797,True
+What is Lisa McRee's occupation?,1.8967,0.7539,0.8633,0.1353,1.4299,True
+What is Rick Gilmore's occupation?,1.7216,0.3971,0.7011,0.1293,0.6836,True
+What is Jon Eikemo's occupation?,2.1764,0.9833,1.1111,0.1226,2.14,True
+What is Jilly Cooper's occupation?,1.8526,0.7705,0.9064,0.1263,1.4275,True
+What is Ingrid Martinez's occupation?,1.885,0.7369,0.7536,0.1284,1.389,True
+What is Teddy Riley's occupation?,1.7102,0.6932,0.7331,0.1,1.1855,True
+What is Gillian Raine's occupation?,1.9763,0.8712,0.9059,0.1464,1.7218,True
+What is Tolis Voskopoulos's occupation?,1.9385,0.5688,0.7753,0.1337,1.1027,True
+What is Marco Ameglio's occupation?,2.0122,0.7251,0.8221,0.1318,1.459,True
+What is Mohd Sharkar Shamsudin's occupation?,2.2279,1.1027,1.1926,0.1171,2.4568,True
+What is Anthony Sharp's occupation?,1.8217,0.4499,0.8342,0.1204,0.8196,True
+What is Valgerður Bjarnadóttir's occupation?,2.0604,0.8281,0.9935,0.1036,1.7063,True
+What is Wallace Dollase's occupation?,1.8805,0.7207,0.7739,0.1317,1.3553,True
+What is Claire Berlinski's occupation?,1.8316,0.6419,0.7809,0.12,1.1757,True
+What is James Cook's occupation?,1.7167,0.5427,0.6338,0.1297,0.9318,True
+What is Russell Stokes's occupation?,1.8717,0.8154,0.8381,0.1305,1.5262,True
+What is Henk Bleker's occupation?,1.9645,0.7863,0.8385,0.1401,1.5448,True
+What is Jim Brown's occupation?,1.8918,0.4415,0.6616,0.1364,0.8352,True
+What is Christoph Schlingensief's occupation?,1.8724,0.582,0.7005,0.1406,1.0897,True
+What is C. E. Webber's occupation?,1.8531,0.7845,0.8168,0.1213,1.4537,True
+What is Gladwyn Jebb's occupation?,2.2657,1.1427,1.2503,0.129,2.5891,True
+What is Dean Alfange's occupation?,1.986,0.951,1.0191,0.111,1.8887,True
+"What is Tyler, the Creator's occupation?",2.0088,0.9826,0.9975,0.1086,1.9739,True
+What is Edwin E. Ellis's occupation?,1.8258,0.5222,0.6249,0.1408,0.9535,True
+What is Muhammad Ali Luqman's occupation?,1.8894,0.5682,0.817,0.115,1.0736,True
+What is Ivo Perilli's occupation?,2.0468,0.7038,0.8631,0.1411,1.4405,True
+What is Nathan Purdee's occupation?,2.0938,0.9836,1.014,0.1246,2.0594,True
+What is Joseph Weydemeyer's occupation?,2.1787,0.8988,0.9813,0.1517,1.9581,True
+What is Ai's occupation?,1.4586,0.4254,0.5919,0.0967,0.6205,True
+What is Rinaldo del Mel's occupation?,2.0724,0.7234,0.8864,0.1428,1.4992,True
+"What is Francis Howard, 5th Baron Howard of Effingham's occupation?",2.159,1.0011,1.1179,0.1152,2.1613,True
+What is Luís Marques Guedes's occupation?,2.0196,0.6474,0.9154,0.1425,1.3075,True
+What is Nigel Sheinwald's occupation?,1.9863,0.8737,0.967,0.1241,1.7355,True
+What is Ge You's occupation?,1.5639,0.0185,0.6513,0.0847,0.0289,True
+What is Annie Beustes's occupation?,2.0209,0.8771,0.9641,0.1237,1.7725,True
+What is Kazuyoshi Sekine's occupation?,1.7787,0.5796,0.6643,0.1055,1.0309,True
+What is Elisa Bridges's occupation?,2.0529,0.9469,0.993,0.1316,1.9438,True
+What is Domingo Eyzaguirre's occupation?,1.9973,0.8461,0.8907,0.1268,1.69,True
+What is Karol Życzkowski's occupation?,1.7026,0.5474,0.6515,0.1187,0.932,True
+What is Joyce Tang's occupation?,1.9609,0.7218,0.8714,0.1284,1.4153,True
+What is Suzanne Lilar's occupation?,1.8372,0.6318,0.7069,0.135,1.1608,True
+What is Karen Redman's occupation?,2.0348,0.8618,0.9688,0.1272,1.7536,True
+What is Jean-Yves Daniel-Lesur's occupation?,1.9098,0.6603,0.7262,0.125,1.261,True
+What is Eduard Looijenga's occupation?,2.0703,0.6593,0.9411,0.1317,1.3649,True
+What is Petrus Camper's occupation?,2.1362,0.983,1.1068,0.1161,2.0999,True
+What is Charles Harrison's occupation?,1.8225,0.3914,0.6108,0.1383,0.7134,True
+What is Pathit Pisitkul's occupation?,2.1603,1.0345,1.154,0.1172,2.2348,True
+What is Jacopo Melani's occupation?,1.9539,0.6022,0.7794,0.1346,1.1766,True
+What is Jeremiah Smith's occupation?,1.7955,0.6392,0.791,0.1036,1.1476,True
+What is Richard Harris's occupation?,1.8358,0.4194,0.4366,0.1539,0.7699,True
+What is Peter W. Barca's occupation?,1.9307,0.6734,0.8105,0.1411,1.3003,True
+"What is Harold Lever, Baron Lever of Manchester's occupation?",2.0849,0.8503,1.0124,0.1135,1.7728,True
+What is Peter Murnoy's occupation?,1.9823,0.7657,0.8852,0.1429,1.5178,True
+What is Spencer Williams's occupation?,1.6837,0.4521,0.6663,0.1155,0.7612,True
+What is Richard Lui's occupation?,1.962,0.5853,0.7396,0.1579,1.1484,True
+What is Charlotte von Hagn's occupation?,2.1222,0.7115,1.0774,0.1296,1.5101,True
+What is James M. Geraghty's occupation?,2.072,0.9035,0.9579,0.1488,1.872,True
+What is Michael Hutchings's occupation?,1.8712,0.6659,0.7661,0.1471,1.246,True
+What is Gideon Olin's occupation?,2.0415,0.8833,0.9535,0.1198,1.8033,True
+What is Cecil Aldin's occupation?,1.9408,0.7702,0.8455,0.1353,1.4948,True
+What is Malcolm David Kelley's occupation?,1.9162,0.6922,0.7941,0.1383,1.3263,True
+What is James Alex Msekela's occupation?,1.9765,0.8761,0.8944,0.1156,1.7317,True
+What is Nancy Landon Kassebaum's occupation?,2.1557,1.0797,1.1118,0.123,2.3275,True
+What is Reinhold Mack's occupation?,1.883,0.7801,0.8175,0.1376,1.469,True
+What is Del Quentin Wilber's occupation?,2.0248,0.9218,0.9808,0.1358,1.8665,True
+What is Pierre Pansu's occupation?,1.9768,0.5522,0.6617,0.1516,1.0916,True
+What is Larry Coon's occupation?,1.7727,0.4805,0.6948,0.1452,0.8517,True
+What is Masayoshi Nataniya's occupation?,2.1506,0.859,0.9618,0.1246,1.8473,True
+What is Leonida Tonelli's occupation?,1.9839,0.7703,0.8651,0.14,1.5282,True
+What is Judith Rakers's occupation?,1.9689,0.8651,0.8787,0.1276,1.7034,True
+What is Hiroyuki Arai's occupation?,1.8111,0.6695,0.7002,0.1174,1.2126,True
+What is Ernst Timme's occupation?,2.0404,0.6955,0.828,0.1506,1.4191,True
+What is Bill Kintner's occupation?,2.0199,0.9166,0.9444,0.1602,1.8515,True
+What is Francesco Vettori's occupation?,1.8391,0.6164,0.6424,0.1297,1.1336,True
+What is Melinda Mullins's occupation?,2.1095,0.8161,1.0835,0.1342,1.7216,True
+What is Tachibana no Moroe's occupation?,1.9632,0.8359,0.9205,0.1056,1.6411,True
+What is Susan Kent's occupation?,1.8932,0.5983,0.8864,0.1336,1.1328,True
+What is Meyer Lutz's occupation?,1.8722,0.6955,0.7191,0.1332,1.3021,True
+What is Ludwig Lichtschein's occupation?,1.8661,0.6642,0.7186,0.14,1.2394,True
+What is Will Smith's occupation?,1.4815,0.0223,0.5104,0.1103,0.0331,True
+What is Marjorie Margolies-Mezvinsky's occupation?,2.1587,0.9899,1.0172,0.1353,2.1369,True
+What is Władysław Sławny's occupation?,1.73,0.6064,0.7276,0.1034,1.049,True
+What is Pierre Chatenet's occupation?,2.0019,0.5856,0.7168,0.1379,1.1723,True
+What is Friedrich Carl von Savigny's occupation?,2.124,0.8024,0.9846,0.1391,1.7044,True
+What is Luciano Vincenzoni's occupation?,1.7371,0.3903,0.4951,0.1236,0.6781,True
+What is Thandiswa Mazwai's occupation?,2.1191,1.0384,1.139,0.1291,2.2004,True
+What is Ameer Sultan's occupation?,1.8276,0.6948,0.7736,0.1143,1.2699,True
+What is Wenceslao Vinzons's occupation?,2.2378,1.1102,1.1485,0.1227,2.4845,True
+What is Maurizio Belpietro's occupation?,1.9753,0.686,0.7705,0.1395,1.3551,True
+What is Dash's occupation?,1.5919,0.6392,0.6781,0.1017,1.0176,True
+What is Baton Haxhiu's occupation?,2.3385,1.2547,1.3763,0.1162,2.9342,True
+What is Johnson's occupation?,1.4659,0.2299,0.4774,0.1145,0.3371,True
+What is Samuel Wells Williams's occupation?,1.963,0.6759,0.8442,0.135,1.3268,True
+What is Walter Köbel's occupation?,1.9821,0.8416,0.8644,0.1544,1.6681,True
+What is Debbie Johnson's occupation?,1.8367,0.6791,0.8215,0.1318,1.2472,True
+What is John Scurti's occupation?,2.0065,0.882,0.9005,0.1358,1.7698,True
+What is John Barnes's occupation?,1.7924,0.5812,0.6579,0.1393,1.0417,True
+What is Kekko Fornarelli's occupation?,2.0524,0.8977,0.9391,0.1455,1.8425,True
+What is T Power's occupation?,1.5555,0.5236,0.5883,0.0846,0.8144,True
+What is Adil Shamoo's occupation?,1.7785,0.5333,0.7434,0.1086,0.9485,True
+What is Patrick Mulvany's occupation?,2.0342,0.7975,0.9643,0.1348,1.6222,True
+What is Graham Collier's occupation?,1.914,0.6091,0.8431,0.1399,1.1658,True
+What is Arcangelo Ghisleri's occupation?,2.0636,0.8521,0.949,0.1213,1.7584,True
+What is Carlos María Ramírez's occupation?,2.0252,0.7459,0.8301,0.1495,1.5106,True
+What is Tina Sloan's occupation?,1.8979,0.8242,0.8671,0.1292,1.5642,True
+What is Andrew Trischitta's occupation?,2.1207,0.8221,1.0059,0.1403,1.7435,True
+What is Gerard Kennedy's occupation?,1.7643,0.5765,0.6774,0.1191,1.0171,True
+What is Giora Godik's occupation?,2.0765,0.9099,1.0201,0.1136,1.8894,True
+What is Lillian Lawrence's occupation?,1.8646,0.3841,0.8241,0.1266,0.7161,True
+What is Philip Rosenberg's occupation?,1.7909,0.7085,0.7147,0.1402,1.2688,True
+What is Sudarshan Faakir's occupation?,2.0782,0.8902,0.9733,0.1332,1.85,True
+What is Shonali Bose's occupation?,1.8238,0.693,0.7532,0.1195,1.2638,True
+What is Bruce Cockburn's occupation?,1.9181,0.5353,0.7979,0.1407,1.0267,True
+What is Archibald Thomas Pechey's occupation?,1.998,0.8237,0.9041,0.1276,1.6457,True
+What is Thomas Challis's occupation?,2.1522,0.7049,0.8737,0.1671,1.517,True
+What is Mariana Vicente's occupation?,1.7857,0.5791,0.6493,0.1223,1.034,True
+What is Huntington Wilson's occupation?,1.8012,0.5349,0.7771,0.1166,0.9635,True
+What is Gaziza Zhubanova's occupation?,2.0295,0.7778,0.9176,0.1285,1.5785,True
+What is Ek Yi Oun's occupation?,1.9906,0.8988,0.9939,0.1095,1.7891,True
+What is Benjamin Mount's occupation?,2.0228,0.927,0.9762,0.1246,1.8752,True
+What is Ivan Mládek's occupation?,1.7642,0.4014,0.5122,0.1259,0.7081,True
+What is Bala's occupation?,1.8038,0.7086,0.8196,0.1128,1.2782,True
+What is Steve Tom's occupation?,1.8843,0.6245,0.8485,0.1536,1.1767,True
+What is Ilja Rosendahl's occupation?,1.9911,0.7958,0.9262,0.1337,1.5845,True
+What is Ron Nyswaner's occupation?,2.0017,0.8298,0.8841,0.1257,1.6611,True
+What is Thanasis Pafilis's occupation?,2.1174,0.8828,0.9935,0.1186,1.8692,True
+What is Nicholas Sanduleak's occupation?,2.0896,0.9962,1.0334,0.1133,2.0817,True
+What is Christopher Butson's occupation?,1.9627,0.7841,0.8764,0.1282,1.5389,True
+What is Otto Frankel's occupation?,1.6219,0.3849,0.5227,0.1274,0.6243,True
+What is Hate Man's occupation?,1.7072,0.7891,0.879,0.0803,1.3471,True
+What is Rich Brightman's occupation?,1.9186,0.7897,0.9021,0.1252,1.5152,True
+What is Mr. Porter's occupation?,1.6679,0.6704,0.7108,0.1295,1.1182,True
+What is Felix Walker's occupation?,1.9041,0.5725,0.8791,0.1218,1.09,True
+What is Javad Maroufi's occupation?,1.8851,0.7566,0.7973,0.1253,1.4262,True
+What is Franz Seitz Sr.'s occupation?,1.7292,0.5586,0.6974,0.1182,0.966,True
+What is Chris Jericho's occupation?,1.7451,0.6648,0.7634,0.1051,1.1602,True
+What is Frederick Dundas's occupation?,1.9391,0.6755,0.7882,0.1287,1.3098,True
+What is Aim's occupation?,1.6051,0.7422,0.8293,0.0834,1.1912,True
+What is Nadia Giosia's occupation?,2.0426,0.801,0.864,0.1413,1.6361,True
+"What is Adele Capell, Countess of Essex's occupation?",2.1987,0.9966,1.128,0.1377,2.1912,True
+What is Edward Francis Hutton's occupation?,1.6753,0.447,0.5827,0.1223,0.7489,True
+What is Kanye West's occupation?,1.4734,0.4327,0.5357,0.0863,0.6376,True
+What is Hawthorne James's occupation?,1.8252,0.6636,0.7507,0.1235,1.2111,True
+What is Sırrı Süreyya Önder's occupation?,2.057,0.8434,0.9136,0.1111,1.7349,True
+What is Edward Norton's occupation?,1.7321,0.5085,0.6129,0.1389,0.8807,True
+What is Linden Ashby's occupation?,1.8511,0.8452,0.871,0.1116,1.5646,True
+What is Lord Frederick Spencer Hamilton's occupation?,1.8297,0.3302,0.6145,0.129,0.6041,True
+What is Ann Friedman's occupation?,1.9121,0.6355,0.8618,0.1337,1.2152,True
+What is Olav T. Laake's occupation?,2.0244,0.7969,0.8984,0.1261,1.6132,True
+What is Carolyn Eisele's occupation?,1.8358,0.8167,0.8509,0.1166,1.4992,True
+What is Jonathan Le Billon's occupation?,2.0401,0.9798,1.0034,0.1196,1.9988,True
+What is Mildred Okwo's occupation?,1.9499,0.9259,0.946,0.1351,1.8054,True
+What is Eliza Lawrence's occupation?,1.8467,0.3115,0.738,0.128,0.5753,True
+What is Charles Combe's occupation?,1.8946,0.6552,0.7501,0.1419,1.2413,True
+What is GQ's occupation?,1.6352,0.615,0.6684,0.1047,1.0057,True
+What is John D. Maurice's occupation?,1.8669,0.6765,0.7461,0.1434,1.263,True
+What is Harvey Benge's occupation?,1.9174,0.6086,0.7876,0.1419,1.1669,True
+What is William Greaves's occupation?,1.7969,0.5565,0.633,0.1409,1.0,True
+What is David Joyce's occupation?,1.9712,0.6676,0.7896,0.1345,1.3159,True
+What is Emmanuel Nnamdi Uba's occupation?,2.0013,0.9449,0.9767,0.1002,1.8911,True
+What is Zhu Houren's occupation?,1.8957,0.7767,0.837,0.1008,1.4724,True
+What is Ayumi Hamasaki's occupation?,1.6893,0.5405,0.6587,0.1252,0.913,True
+What is Kristina Lugn's occupation?,2.043,0.5717,0.96,0.1409,1.1681,True
+What is Luca Coscioni's occupation?,1.8898,0.6893,0.7395,0.1279,1.3027,True
+What is Raymond S. Burton's occupation?,1.8606,0.7787,0.8254,0.1335,1.4489,True
+What is Beth Hart's occupation?,1.6416,0.5998,0.6559,0.1209,0.9846,True
+What is Benazir Bhutto's occupation?,1.6491,0.5982,0.6964,0.1007,0.9864,True
+What is Alan Huckle's occupation?,1.9205,0.6569,0.8342,0.1482,1.2615,True
+What is Gunnar Uldall's occupation?,1.9645,0.6944,0.7621,0.1239,1.3641,True
+What is Vishwanath Rao Ringe's occupation?,1.9707,0.8451,0.9419,0.1104,1.6654,True
+What is Alfred Mombert's occupation?,1.934,0.6644,0.7735,0.1291,1.2849,True
+What is Famke Janssen's occupation?,2.1959,0.9894,1.0498,0.1331,2.1727,True
+What is Sylwester Braun's occupation?,2.0096,0.5081,0.9501,0.1249,1.021,True
+What is Jack Mackenzie's occupation?,1.8151,0.5114,0.7348,0.1213,0.9282,True
+What is Kiko Mizuhara's occupation?,2.0173,0.7688,0.9666,0.127,1.5509,True
+What is Michael Radford's occupation?,1.7919,0.5634,0.6864,0.1324,1.0096,True
+What is Henry Campbell-Bannerman's occupation?,1.9393,0.7828,0.8475,0.1287,1.5181,True
+What is Robert Voisey's occupation?,1.9738,0.4981,0.6875,0.1465,0.9831,True
+What is Richard Vaughan's occupation?,1.8294,0.4692,0.5403,0.1387,0.8583,True
+What is Brian Eno's occupation?,1.655,0.432,0.6168,0.115,0.715,True
+What is Ernst Theodor Echtermeyer's occupation?,1.9576,0.5428,0.7569,0.1383,1.0626,True
+What is Felicia Chateloin's occupation?,2.1884,0.901,1.084,0.1317,1.9717,True
+What is Debra Weeks's occupation?,1.892,0.8344,0.9062,0.1301,1.5786,True
+What is Bedřich Feigl's occupation?,2.0798,0.6483,0.9415,0.1432,1.3485,True
+What is Richard Marles's occupation?,2.0187,0.6061,0.6358,0.1619,1.2235,True
+What is Burna Boy's occupation?,1.8834,0.9352,1.0287,0.0893,1.7613,True
+What is Michael Costa's occupation?,1.8287,0.5173,0.6849,0.1546,0.946,True
+What is Edward F. Cox's occupation?,1.84,0.6009,0.7368,0.1412,1.1057,True
+What is Sven Alkalaj's occupation?,1.9116,0.7154,0.7763,0.1344,1.3675,True
+What is Glenn Gould's occupation?,1.6587,0.4911,0.5611,0.1377,0.8146,True
+What is Alex Reid's occupation?,1.8558,0.5184,0.8323,0.1296,0.9621,True
+What is Isabelle Adriani's occupation?,1.9498,0.6616,0.8118,0.1469,1.2899,True
+What is Edward Gunasekara's occupation?,2.0811,0.9655,0.9931,0.1273,2.0094,True
+What is David M. Westcott's occupation?,2.0554,0.7396,0.8469,0.1374,1.5202,True
+What is Carl Linnaeus's occupation?,1.7161,0.4553,0.5659,0.1203,0.7813,True
+What is Firaq Gorakhpuri's occupation?,1.995,0.9568,0.9925,0.1088,1.9088,True
+What is Gordie Gosse's occupation?,1.8166,0.6876,0.8473,0.109,1.2492,True
+What is Nenad Popović's occupation?,1.9226,0.5734,0.7487,0.1205,1.1025,True
+What is Björn Böhning's occupation?,2.0809,0.8747,0.9051,0.1567,1.8201,True
+What is Frederick Berry's occupation?,1.9799,0.6487,0.7952,0.1458,1.2844,True
+What is Susan Soltero's occupation?,1.9202,0.6182,0.8729,0.1294,1.187,True
+What is Joseph R. Perella's occupation?,1.731,0.5737,0.6871,0.1286,0.993,True
+What is Stanley Peiris's occupation?,1.9909,0.6648,0.7574,0.1439,1.3236,True
+What is P. Palaniappan's occupation?,1.9391,0.7513,0.8819,0.1068,1.4568,True
+What is Alice's occupation?,1.5245,0.4677,0.5511,0.1004,0.713,True
+What is J. Da Silva's occupation?,1.7378,0.6499,0.7475,0.1142,1.1294,True
+What is Carsten Carlsen's occupation?,1.8187,0.6417,0.7361,0.1216,1.167,True
+What is Josh Mankiewicz's occupation?,1.9159,0.8497,0.8798,0.1315,1.6279,True
+What is Shiva Nageswara Rao's occupation?,1.7137,0.6101,0.7114,0.1025,1.0456,True
+What is Abdirizak Haji Hussein's occupation?,1.8656,0.8511,0.9525,0.1023,1.5878,True
+What is Fritz Goos's occupation?,2.0017,0.776,0.8827,0.1434,1.5534,True
+"What is Charles A. Gillespie, Jr.'s occupation?",1.8008,0.6356,0.738,0.129,1.1445,True
+What is Tharman Shanmugaratnam's occupation?,2.0941,0.9466,1.0,0.1307,1.9824,True
+What is Alexander Gadolin's occupation?,1.944,0.6747,0.8016,0.1234,1.3116,True
+What is Levi P. Powers's occupation?,1.8837,0.8219,0.8434,0.1218,1.5481,True
+What is Kamya Panjabi's occupation?,2.054,1.0029,1.0654,0.123,2.0601,True
+What is Robert Gwilym's occupation?,2.0777,0.8164,0.9179,0.1315,1.6962,True
+What is Min's occupation?,1.8176,0.7237,0.8325,0.1157,1.3155,True
+What is John Strange's occupation?,1.8552,0.6454,0.6984,0.1332,1.1974,True
+What is Everley Gregg's occupation?,1.9375,0.9527,0.9997,0.1111,1.8459,True
+What is Ruby Rose's occupation?,1.6409,0.4411,0.6618,0.1025,0.7238,True
+What is Meg McCall's occupation?,1.8888,0.7292,0.8311,0.1379,1.3773,True
+What is Walter de la Pole's occupation?,2.0087,0.8244,0.8779,0.1369,1.656,True
+What is Todd Verow's occupation?,2.0823,0.982,1.0765,0.1326,2.0449,True
+What is Kyaw Swe's occupation?,1.8286,0.6434,0.8113,0.1116,1.1764,True
+What is Guillaume du Tillot's occupation?,2.3179,1.1664,1.2114,0.1493,2.7036,True
+What is James J. Gibson's occupation?,1.8162,0.5575,0.6644,0.1294,1.0126,True
+What is Edwin H. Knopf's occupation?,1.7226,0.4484,0.5275,0.1355,0.7724,True
+What is Apurba Kishore Bir's occupation?,2.1368,1.0356,1.0638,0.1219,2.2129,True
+What is Prince Radu of Romania's occupation?,1.6908,0.5815,0.6562,0.0912,0.9832,True
+What is Tatiana Doronina's occupation?,1.9625,0.7317,0.8898,0.1173,1.436,True
+What is Havergal Brian's occupation?,1.9213,0.7609,0.9469,0.1116,1.462,True
+What is Marina Baker's occupation?,1.9089,0.6303,0.8019,0.1552,1.2031,True
+What is Naathan Phan's occupation?,2.2586,1.1188,1.23,0.1214,2.527,True
+What is Paul Caillaud's occupation?,1.9331,0.6498,0.7359,0.1325,1.2561,True
+What is Rusty Willoughby's occupation?,1.7845,0.7588,0.7998,0.1099,1.3541,True
+What is Matthew Underwood's occupation?,1.819,0.5695,0.7323,0.1413,1.0359,True
+What is George Washington Owen's occupation?,1.7608,0.6215,0.6366,0.1148,1.0944,True
+What is Ebenezer Webster's occupation?,1.8539,0.7723,0.8361,0.1163,1.4318,True
+What is Bridie O'Flaherty's occupation?,1.8799,0.7921,0.8496,0.1027,1.489,True
+What is John Jay's occupation?,1.7182,0.5018,0.5835,0.1389,0.8622,True
+What is Ivan Kulichenko's occupation?,1.9851,0.6574,0.8448,0.1154,1.3049,True
+What is Christopher Beazley's occupation?,1.943,0.8294,0.9169,0.1249,1.6116,True
+What is Christine Juarbe's occupation?,1.9947,0.6829,0.8224,0.1459,1.3622,True
+What is Olivier Alary's occupation?,1.9401,0.6135,0.7683,0.1424,1.1903,True
+What is Giuseppe Demachi's occupation?,2.0103,0.6642,0.7317,0.1325,1.3352,True
+What is Affonso Beato's occupation?,1.968,0.8072,0.9173,0.1212,1.5885,True
+What is Scott Z. Burns's occupation?,1.9376,0.7929,0.8549,0.141,1.5363,True
+What is Vanessa Angel's occupation?,1.7736,0.6582,0.7163,0.1263,1.1675,True
+What is Atsushi Kaneko's occupation?,1.8909,0.7235,0.8082,0.1142,1.368,True
+What is William Molyneux's occupation?,1.9917,0.818,0.9007,0.1307,1.6292,True
+What is Richard Faith's occupation?,1.949,0.5331,0.5801,0.1533,1.039,True
+What is E. David Redwine's occupation?,1.9947,0.7609,0.8132,0.1332,1.5179,True
+What is Kyriakos Mavronikolas's occupation?,2.2297,0.9809,1.0556,0.1187,2.187,True
+"What is John Blake, Jr.'s occupation?",1.8097,0.7022,0.7451,0.1317,1.2707,True
+What is Amitabh Bachchan's occupation?,1.612,0.4521,0.4838,0.1183,0.7287,True
+What is Mami Matsui's occupation?,1.8492,0.7141,0.7583,0.1247,1.3205,True
+What is Marie-France Mignal's occupation?,2.0161,0.7837,0.8414,0.1307,1.58,True
+What is Chiara Zanni's occupation?,1.8849,0.7258,0.7926,0.1335,1.3681,True
+What is P. J. Moloney's occupation?,1.8633,0.7302,0.7561,0.1217,1.3606,True
+What is Andreas Rüdiger's occupation?,1.7823,0.5241,0.6438,0.1447,0.9342,True
+What is Robert Lewis's occupation?,1.8671,0.4341,0.5753,0.1414,0.8105,True
+What is Arthur W. Rice's occupation?,1.9442,0.7556,0.8282,0.159,1.4691,True
+What is Richard Franck's occupation?,1.7721,0.3088,0.4753,0.1559,0.5472,True
+What is Guillem Ramon de Gironella's occupation?,1.9796,0.8658,0.9208,0.1203,1.7138,True
+What is Dima Grigoriev's occupation?,1.8619,0.7582,0.8141,0.1119,1.4116,True
+What is Grace Frankland's occupation?,1.719,0.6174,0.701,0.1048,1.0613,True
+What is Hermann Ahlwardt's occupation?,1.8419,0.6525,0.7039,0.136,1.2019,True
+What is Alexandre Bóveda's occupation?,2.0649,0.8547,0.9332,0.1516,1.7648,True
+What is Paddy Mullins's occupation?,1.8843,0.4145,0.8302,0.125,0.7811,True
+What is Alan Mauritz Swanson's occupation?,1.9832,0.7705,0.9273,0.1471,1.5281,True
+What is Harvey William Burk's occupation?,2.1698,0.7892,0.9989,0.1356,1.7123,True
+What is Richard Sandrak's occupation?,2.046,0.7119,0.8026,0.1556,1.4565,True
+What is Amin Amidu Sulemana's occupation?,2.245,1.1413,1.1816,0.125,2.5621,True
+What is Jim Boyd's occupation?,2.0825,0.648,0.9723,0.1462,1.3495,True
+What is Nosrat Karimi's occupation?,2.0884,0.8133,0.9554,0.1366,1.6986,True
+What is Ashlie Walker's occupation?,1.855,0.6254,0.8666,0.1049,1.1601,True
+What is Jörg A. Eggers's occupation?,1.9158,0.7909,0.8236,0.1416,1.5152,True
+What is Duilio Forte's occupation?,2.0187,0.8455,0.9119,0.1295,1.7068,True
+What is Petru Vlah's occupation?,2.1714,0.8662,0.9664,0.121,1.8809,True
+What is Richard Howland Hunt's occupation?,1.8168,0.5724,0.6475,0.1306,1.04,True
+What is Giovanni Grasso's occupation?,1.9667,0.7799,0.8169,0.1395,1.5338,True
+What is Adam Darr's occupation?,1.8321,0.7163,0.7722,0.1276,1.3123,True
+What is Pierre Abraham's occupation?,1.9328,0.6079,0.6972,0.1377,1.1749,True
+What is Paul Lieber's occupation?,1.7641,0.6037,0.6517,0.1314,1.065,True
+What is Rumi's occupation?,1.7154,0.6317,0.6967,0.1105,1.0836,True
+What is Bernard Peiffer's occupation?,2.0495,0.7948,0.9115,0.1655,1.6288,True
+What is Elvin Penner's occupation?,2.0356,0.9787,1.0161,0.1272,1.9921,True
+What is Keiko Aizawa's occupation?,2.0002,0.6815,0.7659,0.13,1.363,True
+What is Rodrigo Arocena's occupation?,1.9374,0.6202,0.7481,0.1449,1.2016,True
+What is Robert Florey's occupation?,2.0391,0.5863,0.7693,0.1458,1.1956,True
+What is Petros Efthymiou's occupation?,1.9982,0.549,0.8263,0.1124,1.0971,True
+What is Fidel Antuña Batista's occupation?,1.9433,0.761,0.8444,0.1256,1.4788,True
+What is Billy Flynn's occupation?,1.8391,0.477,0.7572,0.1335,0.8772,True
+What is Şefik Birkiye's occupation?,1.8818,0.6002,0.708,0.1016,1.1294,True
+What is Isobel Pravda's occupation?,2.012,0.9142,0.9879,0.1185,1.8393,True
+What is Natasha Leggero's occupation?,2.0739,0.8514,0.9907,0.133,1.7657,True
+What is Dorothy Hewett's occupation?,1.881,0.6246,0.8396,0.1193,1.1749,True
+"What is William Phillips, Sr.'s occupation?",1.7252,0.5571,0.6476,0.1185,0.9611,True
+What is Michael Jackson's occupation?,1.5782,0.2872,0.4998,0.1191,0.4533,True
+What is Rodrigo Cortés's occupation?,1.6709,0.3244,0.5404,0.1392,0.542,True
+What is Richard Rishi's occupation?,2.1761,0.7072,0.7988,0.1622,1.539,True
+What is Seungri's occupation?,1.8003,0.6165,0.7807,0.1035,1.1099,True
+What is Toni Jennings's occupation?,1.9309,0.789,0.9374,0.1353,1.5234,True
+What is Switch's occupation?,1.7168,0.7438,0.7724,0.1017,1.2769,True
+What is Thomas Gifford's occupation?,1.9945,0.6274,0.7908,0.1421,1.2513,True
+What is DM Sevilla's occupation?,2.1782,1.1289,1.1697,0.1195,2.4588,True
+What is Sardar Muhammad Yousaf Zaman's occupation?,2.0648,0.8562,1.0446,0.1096,1.7679,True
+What is Jaclyn Stapp's occupation?,1.8831,0.8694,0.9189,0.1146,1.6371,True
+What is Thomas Jefferson Kaye's occupation?,1.9476,0.7125,0.7616,0.1432,1.3877,True
+What is Pietro Marcenaro's occupation?,1.9451,0.7314,0.7562,0.1304,1.4227,True
+What is William Australia Graham's occupation?,1.9861,0.7,0.8092,0.1217,1.3904,True
+What is Gino Coppedè's occupation?,2.0295,0.8871,0.9397,0.1235,1.8003,True
+What is Richard Myers's occupation?,1.922,0.4907,0.5513,0.157,0.9432,True
+What is Robert Carson's occupation?,1.9374,0.5703,0.7265,0.1387,1.1049,True
+What is Conrad Weiser's occupation?,1.8747,0.7035,0.7508,0.1458,1.3189,True
+What is Paul Hindemith's occupation?,1.7816,0.53,0.5801,0.144,0.9442,True
+What is Carlo Giustini's occupation?,1.8719,0.639,0.6791,0.1363,1.1962,True
+What is Alfredo Narciso's occupation?,2.0133,0.7107,0.8306,0.136,1.431,True
+What is Lindsay Ellingson's occupation?,1.8172,0.8077,0.8177,0.1201,1.4677,True
+What is Shelley Wark-Martyn's occupation?,2.0339,0.8812,1.0314,0.124,1.7922,True
+What is José Feliciano's occupation?,1.7169,0.4781,0.5984,0.1302,0.8209,True
+What is Hugo Becker's occupation?,1.8831,0.6283,0.6967,0.1507,1.1832,True
+What is Frits Castricum's occupation?,2.254,1.0919,1.1903,0.1276,2.4611,True
+What is John Bell's occupation?,1.6135,0.4258,0.4913,0.1277,0.687,True
+What is David Sharp's occupation?,1.8753,0.4794,0.6129,0.1263,0.899,True
+What is Galina Starovoytova's occupation?,1.8815,0.5891,0.7545,0.1127,1.1084,True
+What is Per Risvik's occupation?,1.853,0.6664,0.7483,0.1286,1.2348,True
+What is Eleanor Yule's occupation?,2.0055,0.7215,0.9312,0.13,1.4469,True
+What is Claire Adams's occupation?,1.7582,0.4892,0.7387,0.1309,0.8602,True
+What is Agneta Bolme Börjefors's occupation?,1.9324,0.7691,0.8125,0.1278,1.4861,True
+What is Lothrop Stoddard's occupation?,2.0563,0.7802,1.0166,0.1146,1.6043,True
+What is G.E.M.'s occupation?,1.5333,0.4689,0.5532,0.0864,0.7189,True
+What is Larry Sitsky's occupation?,1.9367,0.6183,0.8738,0.1462,1.1975,True
+What is Brigitte Bardot's occupation?,1.8635,0.6193,0.736,0.1313,1.154,True
+What is Alexander Bogdanov's occupation?,1.7133,0.3014,0.5459,0.1421,0.5163,True
+What is Chris Lang's occupation?,1.8182,0.6992,0.7572,0.141,1.2713,True
+What is Pamela Winslow's occupation?,1.8243,0.7438,0.7973,0.1354,1.3569,True
+What is Alan Bjerga's occupation?,1.9118,0.7096,0.7553,0.1426,1.3567,True
+What is Tadhg Dall Ó hUiginn's occupation?,2.0832,0.8506,1.0011,0.1136,1.7719,True
+What is Leigh Whannell's occupation?,1.9215,0.8557,0.891,0.1173,1.6442,True
+What is Yannis Ritsos's occupation?,1.8475,0.5775,0.7247,0.1179,1.0669,True
+What is Andy C's occupation?,1.8083,0.6294,0.8051,0.1326,1.1382,True
+What is Frequency's occupation?,1.523,0.6088,0.7067,0.0713,0.9271,True
+What is Zoran Rankić's occupation?,1.9835,0.8011,0.8287,0.1096,1.5889,True
+What is Chitra Bahadur K.C.'s occupation?,1.9162,0.7534,0.8461,0.1132,1.4436,True
+What is Ski Beatz's occupation?,2.1561,1.1272,1.1813,0.1096,2.4304,True
+What is Siegfried Czapski's occupation?,1.7693,0.6416,0.6741,0.1269,1.1352,True
+What is George Minor's occupation?,1.887,0.4905,0.683,0.1191,0.9255,True
+What is Lord George Hamilton's occupation?,1.7465,0.2371,0.5786,0.1183,0.4141,True
+What is Mariángel  Carolina Ruiz Diaz's occupation?,2.0062,0.8473,0.8846,0.1313,1.6999,True
+What is Michael Shelley's occupation?,1.7343,0.4538,0.5607,0.1473,0.787,True
+What is Anjali Sudhakar's occupation?,1.8294,0.5337,0.8279,0.1176,0.9764,True
+What is Greg Miller's occupation?,1.7542,0.5008,0.7402,0.1383,0.8785,True
+What is Rose Beaudet's occupation?,1.8474,0.6535,0.7954,0.1165,1.2072,True
+What is Jean Gabriel Marie's occupation?,1.8277,0.4639,0.5914,0.1252,0.8479,True
+What is Ava Deluca-Verley's occupation?,2.1953,1.152,1.1636,0.1283,2.529,True
+What is Sayaka Ichii's occupation?,1.9678,0.6748,0.8222,0.1213,1.3277,True
+What is George Birnie Esslemont's occupation?,2.2877,1.0906,1.1963,0.1166,2.4951,True
+What is Tiffany Pollard's occupation?,2.0252,0.8026,0.9857,0.1365,1.6254,True
+What is Shorty Hamilton's occupation?,1.9564,0.742,1.0004,0.1144,1.4517,True
+What is Ajay Kumar Parida's occupation?,1.8868,0.6711,0.7889,0.1143,1.2663,True
+What is Baruch Steinberg's occupation?,1.9249,0.7797,0.8728,0.115,1.5008,True
+What is Charles Martin Smith's occupation?,1.8676,0.5539,0.6994,0.1307,1.0345,True
+What is Bobby Henon's occupation?,1.9107,0.865,0.9148,0.1353,1.6527,True
+What is Erwin Schulhoff's occupation?,2.0082,0.8515,0.8597,0.1509,1.71,True
+What is A. Lawrence Kocher's occupation?,1.8315,0.6645,0.7641,0.1349,1.2171,True
+What is John Andrew Martin's occupation?,1.8497,0.5217,0.7084,0.1387,0.9651,True
+What is Salvador Allende's occupation?,1.7023,0.5608,0.6207,0.1189,0.9546,True
+What is Nandor Balazs's occupation?,1.9556,0.7302,0.7634,0.1186,1.428,True
+What is Maurice Le Boucher's occupation?,1.9106,0.5071,0.7165,0.1373,0.9688,True
+What is T. P. Poonatchi's occupation?,1.9323,0.6211,0.8413,0.1296,1.2002,True
+What is Joni Jenkins's occupation?,1.845,0.7862,0.8666,0.1238,1.4506,True
+What is Martin Shapiro's occupation?,1.6842,0.5097,0.6023,0.1403,0.8585,True
+What is Gabriel Gonsum Ganaka's occupation?,2.2554,1.1305,1.196,0.1148,2.5499,True
+What is Max Fechner's occupation?,2.0116,0.8485,0.8624,0.1517,1.7068,True
+What is Augustine Steward's occupation?,2.1042,1.0385,1.0892,0.1265,2.1852,True
+What is Andrew Ure's occupation?,1.953,0.63,0.8695,0.1256,1.2303,True
+What is Guy Joseph Bonnet's occupation?,1.9128,0.7106,0.7539,0.1439,1.3592,True
+What is Rhea Silvia's occupation?,1.8442,0.6427,0.775,0.1295,1.1854,True
+What is Jason Reitman's occupation?,1.8308,0.6991,0.7349,0.1465,1.2798,True
+What is Lewis J. Rachmil's occupation?,2.148,0.8784,1.0966,0.1405,1.8869,True
+What is René Bégin's occupation?,1.9476,0.787,0.8263,0.1162,1.5327,True
+What is Johann Heinrich Lambert's occupation?,1.9171,0.6666,0.7049,0.138,1.2779,True
+What is Robert Jonckheere's occupation?,2.0683,0.7373,0.8322,0.1431,1.525,True
+What is Klaus Rainer Röhl's occupation?,2.0363,0.7801,0.8647,0.1381,1.5884,True
+What is Yuki Kaida's occupation?,1.7388,0.4594,0.6513,0.1172,0.7989,True
+What is Tracy Coogan's occupation?,2.0199,0.8695,0.9645,0.1435,1.7562,True
+What is Arafan Camara's occupation?,2.1957,1.1557,1.1671,0.1309,2.5375,True
+What is George Lewis's occupation?,1.7468,0.2998,0.496,0.1256,0.5237,True
+What is Louis O'Dea's occupation?,1.8286,0.637,0.7826,0.1191,1.1649,True
+What is Mohamed Bazoum's occupation?,1.9849,0.8216,0.9402,0.1251,1.6308,True
+What is Dennis Rodman's occupation?,1.7435,0.6671,0.6918,0.136,1.1631,True
+What is Guo Gengmao's occupation?,1.9633,0.8429,0.8841,0.1117,1.6549,True
+What is Derek Ingram Hill's occupation?,2.0244,0.7608,0.9189,0.1337,1.5402,True
+What is Jacques Monasch's occupation?,2.0731,0.7894,0.8846,0.1602,1.6364,True
+What is Sebaki Devi Das Tatma's occupation?,2.1334,1.0952,1.1347,0.1175,2.3365,True
+What is Robert Antoine's occupation?,1.8211,0.4878,0.5762,0.1418,0.8883,True
+What is Howard Fowles's occupation?,2.0064,0.7171,0.9333,0.1423,1.4388,True
+What is Seif Sharif Hamad's occupation?,1.9159,0.8694,0.9233,0.102,1.6657,True
+What is Fernanda Vasconcellos's occupation?,1.96,0.7644,0.8093,0.1261,1.4983,True
+What is Julia de Asensi's occupation?,2.1806,0.8039,0.9774,0.1509,1.7529,True
+What is Đurđa Ivezić's occupation?,1.8356,0.7228,0.7391,0.1128,1.3269,True
+What is Rick Wilson's occupation?,1.8401,0.6386,0.7956,0.1283,1.1752,True
+"What is John Campbell, 3rd Earl of Breadalbane and Holland's occupation?",2.2187,1.0206,1.1649,0.1212,2.2643,True
+What is Ya'akov Ahimeir's occupation?,2.0126,0.9835,1.0864,0.0936,1.9794,True
+What is Jean-Baptiste de Lamarck's occupation?,1.8461,0.6057,0.7476,0.1292,1.1182,True
+What is James Anderson's occupation?,1.7399,0.3385,0.4921,0.1289,0.589,True
+What is Jeet Ganguly's occupation?,1.7052,0.5974,0.6528,0.1075,1.0186,True
+What is Žarko Petan's occupation?,1.7452,0.5345,0.6609,0.1046,0.9329,True
+What is Akimasa Nakamura's occupation?,1.8685,0.4476,0.7269,0.1255,0.8363,True
+What is Thomas Widdrington's occupation?,1.9076,0.6078,0.7223,0.1308,1.1595,True
+What is Will Smith's occupation?,1.4815,0.0223,0.5104,0.1103,0.0331,False
+What is Jean-Marie-Victor Viel's occupation?,1.9134,0.6209,0.7654,0.1391,1.1881,True
+What is Eckart von Hirschhausen's occupation?,2.0573,0.7594,0.9155,0.123,1.5622,True
+What is Enos Thompson Throop's occupation?,2.0873,0.8611,1.1046,0.1182,1.7973,True
+What is Ali Hillis's occupation?,2.1136,0.9294,1.086,0.1258,1.9644,True
+What is Dinesh Singh's occupation?,1.7995,0.7608,0.7994,0.0995,1.369,True
+What is Virginia Haviland's occupation?,1.9636,0.8467,0.9114,0.1219,1.6626,True
+What is Val McLane's occupation?,2.0375,0.9639,0.9866,0.1316,1.9639,True
+What is Heinrich Hofmann's occupation?,1.7487,0.3518,0.5657,0.1359,0.6152,True
+What is Frances Josephy's occupation?,2.0488,0.9485,0.9806,0.1278,1.9432,True
+What is Pyotr Lavrov's occupation?,1.6255,0.5189,0.54,0.1062,0.8435,True
+What is Uri Nakayama's occupation?,1.9369,0.7483,0.8008,0.1175,1.4493,True
+What is Edward Drinker Cope's occupation?,2.0112,0.0429,0.8501,0.1324,0.0863,True
+What is Edwin N. Hubbell's occupation?,1.9546,0.6987,0.8788,0.1357,1.3656,True
+What is Donald Trump's occupation?,1.4226,0.2687,0.4454,0.0998,0.3822,True
+What is John Williams Tobey's occupation?,2.0323,0.8483,0.905,0.1347,1.7241,True
+What is Ivan III Drašković's occupation?,2.0938,0.8119,0.9376,0.116,1.7,True
+What is Michael's occupation?,1.4996,0.1872,0.2539,0.113,0.2808,True
+What is Jorge Traverso's occupation?,2.0031,0.771,0.885,0.1325,1.5444,True
+What is Peter's occupation?,1.4679,0.2352,0.422,0.1066,0.3452,True
+What is Mariví Bilbao's occupation?,1.9343,0.7849,0.8523,0.1197,1.5182,True
+What is Mark T. Vande Hei's occupation?,2.0323,0.9235,0.984,0.1277,1.8769,True
+What is Dick Rude's occupation?,1.9406,0.6963,0.8095,0.1361,1.3513,True
+What is Robert D. Cardona's occupation?,1.8667,0.664,0.737,0.126,1.2394,True
+What is Michael Lynton's occupation?,1.7799,0.5118,0.5994,0.1418,0.911,True
+What is Harding of Bristol's occupation?,2.0363,0.9164,1.0133,0.123,1.8662,True
+What is Brent Huff's occupation?,1.9267,0.7855,0.8176,0.1667,1.5135,True
+What is Gina Krog's occupation?,2.0291,0.9415,0.9773,0.1332,1.9104,True
+What is Arkady Chernetsky's occupation?,1.7737,0.5359,0.6573,0.1118,0.9505,True
+What is Shirley Palmer's occupation?,1.8999,0.7952,0.8483,0.1214,1.5107,True
+What is Paolo Pellizzari's occupation?,2.0021,0.653,0.7557,0.1485,1.3074,True
+What is G. Karunakara Reddy's occupation?,1.7739,0.632,0.7277,0.1216,1.1212,True
+What is Petr Mlsna's occupation?,1.844,0.5337,0.7389,0.116,0.9842,True
+What is Neville Ashenheim's occupation?,2.0741,0.9303,0.9793,0.1317,1.9295,True
+What is Billy Joel's occupation?,1.6582,0.5484,0.6618,0.1151,0.9094,True
+What is Nina Varlamova's occupation?,1.8929,0.5892,0.7188,0.1294,1.1152,True
+What is Ruth Harriet Louise's occupation?,1.8173,0.736,0.8151,0.1105,1.3375,True
+What is Lorena Corona Valdés's occupation?,1.8308,0.6452,0.7031,0.1338,1.1812,True
+What is Darrell Hammond's occupation?,1.784,0.7048,0.7408,0.1333,1.2573,True
+What is Bedřich Smetana's occupation?,1.8279,0.4187,0.699,0.1207,0.7654,True
+"What is Sir Thomas Clarges, 3rd Baronet's occupation?",2.1104,0.9787,1.0371,0.1294,2.0655,True
+What is Donald Robert Macgregor's occupation?,1.9771,0.7516,0.8221,0.127,1.4859,True
+What is Jari Porttila's occupation?,2.1151,1.0281,1.0764,0.114,2.1745,True
+What is David J. Brown's occupation?,1.8267,0.4835,0.5763,0.1347,0.8832,True
+What is Claudio Naranjo's occupation?,1.7819,0.6037,0.6554,0.13,1.0756,True
+What is Eric Flynn's occupation?,1.83,0.504,0.7565,0.1385,0.9222,True
+What is Honor Harger's occupation?,2.1719,1.1088,1.1717,0.1108,2.4082,True
+What is Clement Baker's occupation?,1.8393,0.6204,0.7787,0.1354,1.141,True
+What is Alleppey Vincent's occupation?,2.0994,1.0038,1.1109,0.1141,2.1075,True
+What is Mike Flanagan's occupation?,1.8648,0.712,0.8007,0.1406,1.3277,True
+In what city was Belarmino Mario Chipongue born?,2.1097,0.8271,1.0028,0.1268,1.745,True
+In what city was Antoine Richard born?,1.6968,0.3775,0.4619,0.1255,0.6405,True
+In what city was Sigrid D. Peyerimhoff born?,1.9008,0.652,0.7917,0.1112,1.2393,True
+In what city was Charles Hammock born?,1.8159,0.6592,0.6848,0.1132,1.197,True
+In what city was Izhar Elias born?,2.0575,0.856,0.9604,0.1145,1.7612,True
+In what city was Karim Abdel Aziz born?,1.951,0.8083,0.8281,0.1124,1.577,True
+In what city was Petru Stoianov born?,1.8272,0.3704,0.6231,0.1123,0.6767,True
+In what city was Rafael Reyes born?,1.547,0.3159,0.4664,0.1078,0.4886,True
+In what city was Raju Kaji Shakya born?,1.9198,0.8324,0.8581,0.1045,1.5981,True
+In what city was Lance Hooper born?,1.8038,0.6897,0.7391,0.1064,1.2441,True
+In what city was Jerrold Katz born?,2.0004,0.7917,0.9009,0.1105,1.5837,True
+In what city was Roger McCardell born?,1.9957,0.7536,0.8738,0.1167,1.504,True
+In what city was Alastair Heathcote born?,1.9948,0.804,0.915,0.1116,1.6039,True
+In what city was Antonio Calcagni born?,1.7581,0.5574,0.5804,0.1134,0.9799,True
+In what city was William Marshall Craig born?,1.8811,0.6733,0.7457,0.1092,1.2666,True
+In what city was Philipp Crone born?,2.1168,0.8943,0.9544,0.1201,1.893,True
+In what city was I.P. Paul born?,1.5259,0.2925,0.4095,0.099,0.4463,True
+In what city was Danie Mellor born?,1.848,0.858,0.8669,0.1034,1.5856,True
+In what city was Constantine of Kostenets born?,2.2678,0.9466,1.017,0.1608,2.1468,True
+In what city was Endre Bálint born?,2.1999,0.9722,1.0306,0.1173,2.1388,True
+In what city was Aleksandr Nekrasov born?,1.9449,0.7555,0.7661,0.1133,1.4694,True
+In what city was Charles Joseph Bonaparte born?,1.7521,0.4818,0.5167,0.1268,0.8442,True
+In what city was Shahrzad Sepanlou born?,2.1116,0.6487,0.9768,0.1168,1.3698,True
+In what city was Louis François Antoine Arbogast born?,1.8648,0.6113,0.6284,0.1243,1.1399,True
+In what city was Maria Wetterstrand born?,1.8633,0.6712,0.7373,0.1177,1.2507,True
+In what city was Austin Cuvillier born?,2.0409,0.8708,0.9115,0.1197,1.7772,True
+In what city was Eduard Bargheer born?,2.0011,0.5632,0.7962,0.1272,1.1271,True
+In what city was Neophyte of Bulgaria born?,1.8777,0.7119,0.7406,0.1106,1.3368,True
+In what city was Andrian Mardiansyah born?,2.1327,0.6113,0.8588,0.1242,1.3037,True
+In what city was Bert Myers born?,1.7631,0.4289,0.6195,0.1146,0.7561,True
+In what city was Scott Fraser born?,1.757,0.2584,0.5545,0.114,0.454,True
+In what city was Dakota Collins born?,1.7282,0.4984,0.713,0.1067,0.8613,True
+In what city was Giuseppe Castelli born?,1.9068,0.4581,0.6863,0.1195,0.8735,True
+In what city was Johann Christian Brand born?,2.1184,0.7327,0.8722,0.1261,1.552,True
+In what city was Jacob Duck born?,1.8308,0.6592,0.6958,0.1144,1.2068,True
+In what city was Darley Waddilove born?,2.0834,0.952,0.9648,0.1168,1.9834,True
+In what city was Harold Reetz born?,1.8527,0.7074,0.7347,0.1185,1.3106,True
+In what city was Parnelli Jones born?,1.7393,0.6161,0.6906,0.1121,1.0716,True
+In what city was Fernand Cornez born?,2.0991,0.7918,0.9933,0.1152,1.6621,True
+In what city was Volodymyr O. Kravets born?,2.0427,0.6975,0.9113,0.127,1.4247,True
+In what city was Jack Culcay-Keth born?,2.0334,0.7257,0.9051,0.1102,1.4757,True
+In what city was Yinka Ayenuwa born?,1.8524,0.7367,0.8117,0.1164,1.3647,True
+In what city was Chris Brown born?,1.4955,0.2796,0.4321,0.1125,0.4182,True
+In what city was Phil Williams born?,1.7841,0.6011,0.7456,0.1258,1.0724,True
+In what city was Samantha James born?,1.6876,0.5863,0.6595,0.1181,0.9894,True
+In what city was James M. Bingham born?,1.7457,0.511,0.6157,0.115,0.8921,True
+In what city was Jack Kachkar born?,2.0002,0.7889,0.9005,0.1154,1.578,True
+In what city was Gustavo Grondona born?,2.1323,0.6615,0.9076,0.1247,1.4104,True
+In what city was Bob Geddins born?,1.9957,0.7971,0.8588,0.1181,1.5908,True
+In what city was Ferenc Paragi born?,2.0305,0.4197,0.6927,0.1144,0.8522,True
+In what city was Bastien Lecouffe-Deharme born?,2.0639,0.8098,0.8541,0.1238,1.6713,True
+In what city was Brent Maddock born?,1.9831,0.778,0.9001,0.1089,1.5429,True
+In what city was Betty Francisco born?,1.7327,0.573,0.6562,0.1224,0.9928,True
+In what city was Hans-Jörg Voigt born?,1.7574,0.4477,0.5529,0.1165,0.7869,True
+In what city was Charlie Davis born?,1.7677,0.6556,0.7558,0.1101,1.1589,True
+In what city was V. S. Srinivasa Sastri born?,1.6969,0.5353,0.623,0.0898,0.9084,True
+In what city was Yuriy Vernydub born?,1.9871,0.6326,0.7198,0.1151,1.2572,True
+In what city was Markus Ragger born?,1.8483,0.6829,0.7263,0.1188,1.2622,True
+In what city was Marnus Labuschagne born?,1.798,0.5745,0.6606,0.1174,1.0329,True
+In what city was Leslie Douglas Jackson born?,1.8716,0.7491,0.8074,0.1091,1.4021,True
+In what city was Ricardo Maliandi born?,1.9967,0.7202,0.8048,0.128,1.4381,True
+In what city was Alfred Jefferis Turner born?,1.9513,0.5472,0.8086,0.117,1.0677,True
+In what city was Ernest Willows born?,1.8968,0.7861,0.8402,0.108,1.491,True
+In what city was Afonso II of Portugal born?,1.6089,0.4437,0.4664,0.1126,0.7139,True
+In what city was Derek Lamb born?,1.8471,0.6644,0.7519,0.1147,1.2273,True
+In what city was Andranik Migranyan born?,2.2246,0.9875,1.0004,0.123,2.1967,True
+In what city was Runa Akiyama born?,1.9423,0.5736,0.7455,0.1104,1.1141,True
+In what city was Annika Billstam born?,2.0274,0.8045,0.8911,0.1171,1.631,True
+In what city was Suad Nasr born?,1.9282,0.7591,0.8095,0.1075,1.4637,True
+In what city was Jason Bourque born?,1.9684,0.8289,0.9073,0.1196,1.6316,True
+In what city was Kurt Baschwitz born?,1.7802,0.6138,0.6596,0.1187,1.0926,True
+In what city was Camillo Benso di Cavour born?,1.9229,0.7114,0.7514,0.1107,1.3679,True
+In what city was Beniamino Di Giacomo born?,1.918,0.6191,0.6497,0.1244,1.1874,True
+In what city was Tim Alexander born?,1.6915,0.3662,0.5806,0.112,0.6195,True
+In what city was Léopold Robert born?,1.7574,0.3906,0.5042,0.1307,0.6865,True
+In what city was Eric Defoort born?,1.9439,0.6915,0.757,0.117,1.3442,True
+In what city was Reinaldo Dalcin born?,1.6419,0.4113,0.4639,0.1194,0.6754,True
+In what city was Wang Yaping born?,1.7742,0.5504,0.6188,0.0966,0.9765,True
+In what city was Bob Cremins born?,1.8061,0.5183,0.6811,0.1134,0.9361,True
+In what city was Léon-Lévy Brunswick born?,2.0078,0.845,0.8695,0.1084,1.6967,True
+In what city was David Oppenheim born?,1.913,0.5837,0.7214,0.1134,1.1165,True
+In what city was Juan Luis Guerra born?,1.6706,0.4274,0.4999,0.1085,0.7139,True
+In what city was Luis Reece born?,1.9651,0.7815,0.8518,0.1167,1.5356,True
+In what city was Jaswant Singh of Marwar born?,1.8603,0.7244,0.7532,0.1021,1.3476,True
+In what city was Eduardo Gudiño Kieffer born?,2.0276,0.7742,0.8724,0.118,1.5697,True
+In what city was Greg Windsperger born?,1.9697,0.746,0.9576,0.106,1.4695,True
+In what city was Nelson Vargas born?,1.76,0.4485,0.5897,0.1225,0.7894,True
+In what city was Matt Moralee born?,2.0612,0.9466,1.0143,0.1075,1.9511,True
+In what city was Petar Stambolić born?,1.9775,0.7388,0.8093,0.1152,1.461,True
+In what city was Josephus Nicolaus Laurenti born?,1.934,0.7012,0.7481,0.1379,1.3561,True
+In what city was Mike Gregory born?,1.8122,0.6708,0.7065,0.1154,1.2156,True
+In what city was Jorge Betancourt born?,1.8529,0.5877,0.691,0.1226,1.089,True
+In what city was Neil Robinson born?,1.7166,0.4292,0.6474,0.106,0.7367,True
+In what city was Paul Humphries born?,1.7929,0.5947,0.6532,0.1125,1.0662,True
+In what city was Barbara Engel born?,1.8803,0.5272,0.7852,0.127,0.9914,True
+In what city was Quorey Payne born?,1.7842,0.6349,0.7106,0.1051,1.1328,True
+In what city was Lloyd Ultan born?,2.157,0.9055,1.0663,0.1134,1.9533,True
+In what city was Joseph Bova born?,1.8287,0.4335,0.6833,0.1206,0.7927,True
+In what city was Oi Va Voi born?,1.8199,0.6109,0.7336,0.1147,1.1118,True
+In what city was Elena Romagnolo born?,1.7832,0.5823,0.6057,0.1269,1.0384,True
+"In what city was Dominique, comte de Cassini born?",2.034,0.8126,0.8632,0.1186,1.6528,True
+In what city was Joris Delle born?,1.8197,0.5162,0.6223,0.1206,0.9392,True
+In what city was Stone born?,1.3301,0.0105,0.209,0.13,0.0139,True
+In what city was Ivan Khomukha born?,1.8414,0.5981,0.683,0.1148,1.1013,True
+"In what city was Margaret, Countess of Pembroke born?",1.8023,0.4489,0.7974,0.1146,0.809,True
+In what city was Ferdinand Elle born?,1.9211,0.6897,0.7217,0.1277,1.3251,True
+In what city was Maarten van Severen born?,2.0777,0.7708,0.8176,0.107,1.6016,True
+In what city was Refet Bele born?,2.072,0.7537,0.79,0.1168,1.5617,True
+In what city was Zijah Sokolović born?,1.987,0.7412,0.8339,0.1026,1.4729,True
+In what city was Rahi Masoom Raza born?,1.933,0.8438,0.8523,0.1137,1.631,True
+In what city was Bob Warlick born?,1.9755,0.6594,0.8002,0.1195,1.3026,True
+In what city was Dick Leonard born?,1.5004,0.1555,0.314,0.111,0.2333,True
+In what city was Lucia de Berk born?,2.0434,0.8463,0.8873,0.1302,1.7293,True
+In what city was Clarence Beck born?,1.8442,0.6952,0.7622,0.1081,1.282,True
+In what city was Aloïs Boudry born?,1.8749,0.3867,0.6697,0.1128,0.725,True
+In what city was Tony Shields born?,1.7698,0.5839,0.7206,0.112,1.0335,True
+In what city was Hendrik Gerritsz Pot born?,1.9947,0.6457,0.7312,0.1128,1.288,True
+In what city was Amoene van Haersolte born?,2.0234,0.5948,0.6669,0.1163,1.2036,True
+In what city was Jim Baker born?,1.732,0.3774,0.5691,0.1159,0.6536,True
+In what city was Pete Larson born?,1.8972,0.6052,0.8134,0.1108,1.1482,True
+In what city was Valdemar III of Denmark born?,1.8287,0.4787,0.6789,0.119,0.8755,True
+In what city was Pete Stewart born?,1.8477,0.5452,0.7489,0.1178,1.0074,True
+In what city was Dave Alston born?,2.1123,0.8096,1.0461,0.1236,1.7102,True
+In what city was Piotr Balcerzak born?,2.0081,0.8757,0.942,0.1032,1.7584,True
+In what city was Mariano Chao born?,1.9308,0.6173,0.7015,0.1295,1.1918,True
+In what city was Koudai Tsukakoshi born?,1.9405,0.6544,0.7704,0.1195,1.27,True
+In what city was John Edgerton born?,1.6842,0.4634,0.5224,0.1109,0.7804,True
+In what city was Jerry Best born?,1.9926,0.8439,0.8938,0.1098,1.6816,True
+In what city was Jim born?,1.4869,0.0667,0.2629,0.1225,0.0992,True
+In what city was Barbu Ștefănescu Delavrancea born?,2.2,0.8678,1.016,0.109,1.9091,True
+In what city was Michael Woolston Ash born?,2.2606,1.0278,1.0979,0.1219,2.3235,True
+In what city was Gustavo A. Madero born?,1.8466,0.4333,0.6556,0.1142,0.8001,True
+In what city was James Brown born?,1.5004,0.2914,0.3775,0.1236,0.4372,True
+In what city was Andrea di Alessandro born?,1.7802,0.4126,0.5736,0.1176,0.7346,True
+In what city was Alison Cockburn born?,1.8432,0.4511,0.8179,0.113,0.8314,True
+In what city was Karl Wilhelm Rosenmund born?,1.9934,0.7539,0.8345,0.1243,1.5028,True
+In what city was Francisco Maldonado born?,1.8725,0.6144,0.6716,0.1203,1.1505,True
+In what city was Gilbert Bodart born?,1.8452,0.6967,0.7267,0.1129,1.2856,True
+In what city was Roy A. Roberts born?,1.6777,0.6475,0.6646,0.1085,1.0864,True
+In what city was Edu Nandlal born?,1.7762,0.4973,0.7069,0.1087,0.8834,True
+In what city was Gregorio Selser born?,1.9713,0.7755,0.8557,0.1264,1.5288,True
+In what city was Donald De Lue born?,1.997,0.7977,0.8623,0.1132,1.5931,True
+In what city was Ramón Luis Valcárcel Siso born?,2.0175,0.7424,0.8378,0.1283,1.4978,True
+In what city was Anne Brusletto born?,1.9852,0.7604,0.8284,0.1315,1.5096,True
+In what city was Tameem Al-Kubati born?,2.1387,0.9498,0.9655,0.1149,2.0314,True
+In what city was August Brand born?,1.9901,0.4735,0.8346,0.105,0.9424,True
+In what city was Ilya Nikiforov born?,1.8497,0.6119,0.6515,0.1128,1.1319,True
+In what city was Arthur Thomson born?,1.9595,0.673,0.842,0.1121,1.3188,True
+In what city was Miloš Žeravica born?,1.767,0.4621,0.5761,0.102,0.8166,True
+In what city was Mohammad Esfahani born?,1.9004,0.6332,0.7844,0.105,1.2034,True
+In what city was Brandon Bays born?,1.8936,0.6678,0.7364,0.1235,1.2646,True
+In what city was Aina Kusuda born?,2.0185,0.6907,0.7508,0.1279,1.3942,True
+In what city was Batman born?,1.5616,0.4306,0.4981,0.1153,0.6724,True
+In what city was Lisa Miller born?,1.7,0.5434,0.6459,0.114,0.9239,True
+In what city was Giovanni Speranza born?,1.9383,0.5809,0.66,0.1157,1.126,True
+In what city was William Collins born?,1.8883,0.5493,0.6842,0.1229,1.0373,True
+In what city was Veselin Vujović born?,1.8352,0.5455,0.6506,0.1029,1.0011,True
+In what city was Vitaly Arkhangelsky born?,1.9018,0.6511,0.698,0.1196,1.2382,True
+In what city was Anton Lui born?,1.7588,0.2291,0.5997,0.1215,0.403,True
+In what city was Paul Walker born?,1.6029,0.155,0.4374,0.102,0.2484,True
+In what city was Doug McCombs born?,2.1396,0.8211,1.0364,0.1213,1.7569,True
+In what city was Ed Sullivan born?,1.8684,0.6842,0.7483,0.1134,1.2784,True
+In what city was Margaret Coit born?,1.8366,0.7527,0.7788,0.1078,1.3825,True
+In what city was Serhiy Zayets born?,1.9809,0.5378,0.7273,0.1268,1.0653,True
+In what city was Belly born?,1.2482,0.1665,0.1918,0.1474,0.2079,True
+In what city was William Anderson born?,1.7352,0.3845,0.4567,0.1193,0.6671,True
+In what city was Thomas D. Schall born?,1.9485,0.7321,0.8202,0.1145,1.4266,True
+In what city was Johann Heinrich Roos born?,1.8707,0.5072,0.6501,0.1221,0.9488,True
+In what city was Kristian Outinen born?,1.961,0.7656,0.8439,0.1059,1.5013,True
+In what city was Matthijs Dulken born?,1.9704,0.7268,0.8039,0.1154,1.4321,True
+In what city was Fahd Ananta born?,2.0683,0.9173,0.9964,0.1155,1.8974,True
+In what city was Dee born?,1.6261,0.5175,0.5539,0.1134,0.8415,True
+In what city was Antigoni Goni born?,1.9375,0.779,0.8207,0.1098,1.5093,True
+In what city was Sebastian Hofmann born?,1.767,0.2857,0.5373,0.1281,0.5049,True
+In what city was Emil Marschalk von Ostheim born?,2.0488,0.8225,0.8956,0.1232,1.6852,True
+In what city was Şeref Has born?,1.8776,0.6612,0.7381,0.1178,1.2415,True
+In what city was Kalevi Kull born?,2.0351,0.7329,0.8386,0.1204,1.4916,True
+In what city was Esau Tjiuoro born?,2.0824,0.8389,0.9649,0.1165,1.747,True
+In what city was Gerard Thomas born?,1.8505,0.3807,0.5729,0.1202,0.7045,True
+In what city was Ricardo Sánchez born?,1.6861,0.4122,0.5004,0.1172,0.695,True
+In what city was Leena Peisa born?,1.9491,0.7017,0.8803,0.1236,1.3676,True
+In what city was Robert Kraft born?,1.753,0.4731,0.6331,0.1132,0.8294,True
+In what city was Germaine Aussey born?,2.1811,1.0141,1.0674,0.1235,2.2119,True
+In what city was Bruno Nöckler born?,1.9464,0.7369,0.7877,0.1175,1.4343,True
+In what city was Gloria Porras Valles born?,1.976,0.676,0.8588,0.1249,1.3357,True
+In what city was Harvey born?,1.6971,0.3238,0.5474,0.1048,0.5495,True
+In what city was Glover Morrill Allen born?,1.7847,0.5536,0.6891,0.1091,0.9879,True
+In what city was Annie Oakley born?,1.6421,0.5486,0.6217,0.1171,0.9008,True
+In what city was Gabriella Di Laccio born?,1.8597,0.5336,0.7057,0.1325,0.9923,True
+In what city was Moses the Black born?,1.6306,0.4527,0.503,0.1399,0.7381,True
+In what city was Robert Creamer born?,1.8951,0.5889,0.7382,0.111,1.1159,True
+In what city was Claudio Costamagna born?,1.9118,0.6741,0.7119,0.1176,1.2887,True
+In what city was Andries Bonger born?,2.1593,0.8698,0.962,0.1129,1.8782,True
+In what city was Lois Bancroft Long born?,2.0529,0.7857,0.9735,0.1201,1.613,True
+In what city was Edward Drinker Cope born?,2.0652,0.1942,0.9247,0.1242,0.401,True
+In what city was Klaus-Degenhard Schmidt born?,1.8708,0.505,0.6928,0.1121,0.9447,True
+In what city was Robert B. Scarborough born?,1.8178,0.443,0.6117,0.1166,0.8053,True
+In what city was Manon born?,1.6172,0.3879,0.4526,0.1085,0.6274,True
+In what city was Liz born?,1.5824,0.4179,0.5452,0.1318,0.6614,True
+In what city was Joseph born?,1.5233,0.0163,0.2027,0.1407,0.0248,False
+In what city was Dilson Torres born?,1.9105,0.7608,0.7914,0.1123,1.4534,True
+In what city was Ray Strauss born?,1.7674,0.6344,0.6969,0.1076,1.1212,True
+In what city was Charles Hyder born?,1.7504,0.5497,0.6259,0.1089,0.9622,True
+In what city was Mark Holzemer born?,1.6614,0.5615,0.5778,0.1044,0.9329,True
+In what city was Doug Gwosdz born?,2.1098,0.7238,0.9968,0.1274,1.5271,True
+In what city was Hieronymous Francken I born?,1.7317,0.5201,0.5563,0.1399,0.9006,True
+In what city was Robert Zawada born?,1.8327,0.5693,0.6138,0.1147,1.0433,True
+In what city was Vera Dua born?,1.8471,0.6178,0.7043,0.1262,1.1412,True
+In what city was John A. Shaud born?,1.9043,0.7263,0.8153,0.1061,1.383,True
+In what city was Gianni Lonzi born?,1.8774,0.6482,0.7839,0.1247,1.2169,True
+In what city was Maksim Andreyevich Fyodorov born?,1.8212,0.6067,0.694,0.1087,1.1049,True
+In what city was Paris born?,1.6098,0.0562,0.108,0.1369,0.0905,True
+In what city was Bruce Collie born?,1.9473,0.813,0.8812,0.1086,1.5831,True
+In what city was Joseph Urban born?,1.9144,0.5012,0.7383,0.1241,0.9595,True
+In what city was Peter Philpott born?,1.8228,0.5348,0.6655,0.1169,0.9749,True
+In what city was Martyn Liadov born?,2.0185,0.8828,0.8938,0.1274,1.7821,True
+In what city was Scott McCuaig born?,1.9204,0.4916,0.7688,0.1211,0.944,True
+In what city was K. M. Beenamol born?,1.9263,0.7844,0.8758,0.1014,1.5109,True
+In what city was Paul Singer born?,1.6898,0.4493,0.552,0.1046,0.7593,True
+In what city was Nikolai Kinski born?,1.7509,0.5533,0.631,0.1086,0.9687,True
+In what city was Athīr al-Dīn al-Abharī born?,2.0038,0.8453,0.8964,0.1024,1.6938,True
+In what city was Otto Renner born?,1.9029,0.6491,0.7531,0.1195,1.2352,True
+In what city was Louis-Arsène Lavallée born?,1.7845,0.4418,0.5471,0.1246,0.7883,True
+In what city was Róbert Fazekas born?,1.9137,0.6783,0.7142,0.1189,1.2981,True
+In what city was Clemente Isnard born?,2.1464,0.956,0.981,0.1205,2.0519,True
+In what city was Dale Polley born?,1.9321,0.6913,0.8523,0.1107,1.3357,True
+In what city was Gerd Arntz born?,1.835,0.5489,0.6369,0.1215,1.0072,True
+In what city was Robert Crannell Minor born?,2.2007,0.7983,1.0154,0.1117,1.7568,True
+In what city was Walter Gay born?,1.9571,0.7291,0.802,0.1197,1.4268,True
+In what city was Izumi Iimura born?,2.0827,0.8044,0.935,0.1218,1.6754,True
+In what city was Pierre Charette born?,1.8657,0.4881,0.6095,0.1189,0.9107,True
+In what city was Jean Arp born?,1.8345,0.6486,0.6667,0.1123,1.1899,True
+In what city was Edgar Manas born?,1.9859,0.805,0.915,0.1092,1.5987,True
+In what city was Reinhard Jirgl born?,1.8663,0.5795,0.7172,0.1126,1.0815,True
+In what city was Paul Brill born?,1.7967,0.6135,0.7202,0.1016,1.1022,True
+In what city was Simon Callery born?,2.1818,1.053,1.1126,0.1098,2.2975,True
+In what city was Aleksandar Madžar born?,1.9218,0.5947,0.8385,0.1131,1.1428,True
+In what city was Roland Wieser born?,1.7455,0.4838,0.5977,0.1165,0.8446,True
+In what city was Tony Clark born?,1.6247,0.4249,0.5573,0.1123,0.6903,True
+In what city was Víctor Rabú born?,1.9193,0.7295,0.8038,0.1212,1.4001,True
+In what city was Frederick George Bromberg born?,1.98,0.5514,0.8001,0.1142,1.0918,True
+In what city was Doc Parker born?,1.7125,0.2716,0.6471,0.1074,0.4652,True
+In what city was Giovanni Stefano Marucelli born?,2.1315,0.7617,0.8577,0.1278,1.6235,True
+In what city was Willem van Herp born?,1.8652,0.3298,0.4941,0.1129,0.6151,True
+In what city was Matt Hamilton born?,1.6722,0.3933,0.5975,0.1048,0.6577,True
+In what city was William Perry Hay born?,1.91,0.6595,0.7506,0.116,1.2597,True
+In what city was Kirk O'Bee born?,1.8154,0.7293,0.7567,0.1089,1.324,True
+In what city was Offer Nissim born?,1.9171,0.7425,0.7999,0.1204,1.4235,True
+In what city was Jadranka Šešelj born?,1.9192,0.5264,0.6486,0.1262,1.0103,True
+In what city was Joachim Olsen born?,1.8184,0.6023,0.676,0.1208,1.0952,True
+In what city was Shawn Respert born?,2.0797,0.9695,1.0461,0.1109,2.0163,True
+In what city was John Robinson born?,1.6855,0.3264,0.5058,0.1129,0.5502,True
+In what city was Monster born?,1.3388,0.2264,0.3139,0.1282,0.3031,True
+In what city was Anders Orvin born?,1.9509,0.698,0.8078,0.1172,1.3618,True
+In what city was Nelson Faria born?,1.9816,0.6555,0.8987,0.1117,1.2989,True
+In what city was Willem van Nieulandt II born?,1.8557,0.4139,0.5223,0.1182,0.7681,True
+In what city was Hermann Vezin born?,2.0652,0.8048,0.9002,0.122,1.662,True
+In what city was János Ferencsik born?,2.0249,0.4457,0.6788,0.1144,0.9024,True
+In what city was Florence Marie Harsant born?,1.9152,0.7633,0.7765,0.1212,1.462,True
+In what city was Diana Estrada born?,1.8891,0.5975,0.7485,0.1359,1.1287,True
+In what city was Khalid bin Barghash of Zanzibar born?,2.1683,0.8786,0.9985,0.1233,1.9051,True
+In what city was Terry Hunte born?,1.7639,0.6201,0.6691,0.1098,1.0938,True
+In what city was Steve McDonald born?,1.7683,0.6263,0.7062,0.1045,1.1075,True
+In what city was Izaskun Zubizarreta Gerendiain born?,2.1025,0.7793,0.8927,0.1331,1.6385,True
+In what city was Harry W. Kvebæk born?,1.891,0.7563,0.7793,0.1127,1.4301,True
+In what city was Rose Bampton born?,1.7657,0.5692,0.6593,0.1171,1.0051,True
+In what city was Mélonin Noumonvi born?,1.9366,0.6905,0.7358,0.1272,1.3373,True
+In what city was John M. Wood born?,1.6601,0.4826,0.5531,0.1081,0.8012,True
+In what city was Geert Brusselers born?,1.9901,0.6628,0.7239,0.114,1.3191,True
+In what city was Maurice El Mediouni born?,2.3683,0.998,1.1675,0.1403,2.3636,True
+In what city was Emily Hood Westacott born?,2.3052,1.0951,1.2708,0.1242,2.5245,True
+In what city was Grant Bramwell born?,2.0516,0.9071,0.9317,0.1138,1.861,True
+In what city was Valentin Avrorin born?,1.9246,0.6218,0.7775,0.1176,1.1967,True
+In what city was Giulio Bisegni born?,1.812,0.4876,0.5883,0.1163,0.8834,True
+In what city was Alfred Frank Hardiman born?,2.2235,0.905,1.0848,0.1267,2.0123,True
+In what city was Baptiste Lecaplain born?,1.6126,0.3452,0.3961,0.1243,0.5567,True
+In what city was Matthew J. Ryan born?,1.8361,0.6702,0.7427,0.1055,1.2306,True
+In what city was Julius Erving born?,2.0338,0.8413,0.9081,0.1256,1.7109,True
+In what city was Billy McGinty born?,2.1146,0.8145,1.0031,0.1174,1.7224,True
+In what city was Estevan Peléè born?,2.0088,0.8759,0.9044,0.1134,1.7595,True
+In what city was James Keddy born?,1.9373,0.7793,0.8352,0.118,1.5098,True
+In what city was Angela Leong born?,2.0585,0.8591,0.9827,0.1163,1.7685,True
+In what city was Erick Benzi born?,1.9072,0.8283,0.9054,0.1078,1.5797,True
+In what city was Ko Wen-je born?,1.8567,0.6813,0.7515,0.0979,1.2649,True
+In what city was Sugar Ray Norcia born?,1.9591,0.8611,0.888,0.1141,1.6871,True
+In what city was Zsuzsanna Németh born?,2.1531,0.8483,0.9925,0.1154,1.8265,True
+In what city was Joel Johnson born?,1.7314,0.4413,0.6263,0.1017,0.7641,True
+In what city was Dick Arndt born?,1.8847,0.5682,0.7671,0.1204,1.0709,True
+In what city was Robley Dunglison Evans born?,2.0594,0.9031,0.967,0.1182,1.8598,True
+In what city was Ingvild Bryn born?,1.8125,0.5833,0.714,0.1156,1.0572,True
+In what city was John Anderson born?,1.6091,0.2675,0.4279,0.1149,0.4305,True
+In what city was Sevil Atasoy born?,2.3053,1.0147,1.0899,0.1183,2.3393,True
+In what city was Aleksandar Markovski born?,1.6827,0.3276,0.6172,0.1052,0.5513,True
+In what city was Tsugumi Higasayama born?,1.9209,0.614,0.7783,0.1092,1.1793,True
+In what city was Bobby Ray Baldock born?,1.8697,0.7568,0.8007,0.1105,1.415,True
+In what city was Hansi Niese born?,2.0076,0.7021,0.8881,0.1206,1.4095,True
+In what city was Raimonds Vilde born?,2.1672,0.8744,0.9228,0.12,1.8949,True
+In what city was Mick Flynn born?,1.8532,0.5395,0.7059,0.1052,0.9999,True
+In what city was Wayne Cooper born?,1.74,0.5485,0.6324,0.1057,0.9544,True
+In what city was Nay Myo Thant born?,1.8403,0.6113,0.7312,0.1107,1.125,True
+In what city was Babyface born?,1.5775,0.4168,0.487,0.1252,0.6575,True
+In what city was Zara Turner born?,1.9233,0.6735,0.9082,0.1169,1.2953,True
+In what city was Doris Bell Collier born?,2.0757,0.857,1.0443,0.1168,1.7788,True
+In what city was Aarno Maliniemi born?,2.177,0.9217,0.9656,0.1206,2.0065,True
+In what city was Charles Plumer born?,1.8025,0.4657,0.6137,0.1134,0.8395,True
+In what city was Maarten Biesheuvel born?,1.7782,0.3896,0.5218,0.1125,0.6927,True
+In what city was David Ogrin born?,2.0617,0.7265,0.805,0.1267,1.4979,True
+In what city was Kevin Morton born?,1.8686,0.6955,0.7794,0.109,1.2995,True
+In what city was Moon Joo-won born?,1.9066,0.7392,0.9044,0.0924,1.4094,True
+In what city was Joseph Patrick Addabbo born?,1.931,0.6536,0.7526,0.1179,1.2622,True
+In what city was Amir Syamsuddin born?,1.995,0.8624,0.8663,0.1122,1.7204,True
+In what city was Leobardo Soto born?,1.9752,0.7247,0.8014,0.1247,1.4314,True
+In what city was Hailey McCann born?,1.7519,0.6949,0.7708,0.1142,1.2174,True
+In what city was Helene Liebmann born?,2.0338,0.794,0.868,0.1322,1.6148,True
+In what city was Tuomo Suomalainen born?,1.6226,0.2953,0.4826,0.1068,0.4792,True
+In what city was Donnchad mac Briain born?,1.8213,0.6327,0.7252,0.1053,1.1523,True
+In what city was William Jack born?,1.693,0.3783,0.4635,0.1222,0.6405,True
+In what city was Oleg Govorun born?,1.962,0.6463,0.693,0.123,1.2681,True
+In what city was Masaru Inada born?,1.9071,0.6427,0.729,0.1092,1.2257,True
+In what city was Vladimir Korotkov born?,2.0032,0.5318,0.8208,0.1246,1.0652,True
+In what city was Erasmo Carlos born?,1.841,0.4931,0.6484,0.121,0.9077,True
+In what city was Ryūzaburō Ōtomo born?,1.9784,0.7575,0.876,0.1119,1.4986,True
+In what city was Yaroslav Rybakov born?,1.8428,0.449,0.6186,0.1155,0.8273,True
+In what city was Pierre Petit born?,1.9791,0.6967,0.782,0.1182,1.3789,True
+In what city was Shrichand Kriplani born?,1.8734,0.7204,0.7424,0.0966,1.3496,True
+In what city was Cristina Laslo born?,2.0751,0.8151,0.902,0.1491,1.6915,True
+In what city was Jürgen W. Falter born?,1.8477,0.6158,0.6588,0.1183,1.1377,True
+In what city was Billy Carlson born?,1.7672,0.4669,0.6899,0.1083,0.8251,True
+In what city was Herman Hertzberger born?,1.9213,0.6673,0.6952,0.1254,1.2821,True
+In what city was Blair Bush born?,1.6775,0.4582,0.5208,0.1127,0.7686,True
+In what city was Stan Andrews born?,1.9781,0.8088,0.9225,0.1157,1.5998,True
+In what city was Alexandre-Marie Colin born?,1.9432,0.7151,0.7298,0.1196,1.3896,True
+In what city was Spartaco Schergat born?,2.0142,0.8328,0.891,0.1131,1.6774,True
+In what city was Bogdan Andone born?,1.8406,0.6192,0.6939,0.112,1.1398,True
+In what city was Trae tha Truth born?,1.9734,0.7698,0.9332,0.1264,1.519,True
+In what city was Louis H. Pollak born?,2.069,0.8506,0.9933,0.1152,1.7599,True
+In what city was Italo Viglianesi born?,1.7651,0.5195,0.5714,0.1106,0.917,True
+In what city was Nathaniel Boyden born?,1.8026,0.519,0.6395,0.1225,0.9357,True
+In what city was John of Garland born?,1.8812,0.6044,0.7119,0.1293,1.1371,True
+In what city was Abraham Raimbach born?,2.1109,0.9119,0.9352,0.1244,1.9249,True
+In what city was H. Hugh Bancroft born?,1.8959,0.7318,0.7928,0.1155,1.3875,True
+In what city was Heinrich August Jäschke born?,1.9903,0.7241,0.7559,0.1251,1.4412,True
+In what city was Nina Dittrich born?,2.0113,0.8744,0.9029,0.1192,1.7588,True
+In what city was Erika M. Anderson born?,1.8057,0.6504,0.7029,0.1178,1.1744,True
+In what city was Georg Baumann born?,1.746,0.5669,0.5817,0.1216,0.9898,True
+In what city was Clarrie Millar born?,1.9746,0.8806,0.9152,0.1163,1.7388,True
+In what city was Franklin Rosemont born?,1.9859,0.8084,0.8847,0.1104,1.6054,True
+In what city was Roman Shukhevych born?,2.0608,0.7195,0.8518,0.1329,1.4827,True
+In what city was Julia Jones born?,1.7755,0.4831,0.7125,0.1229,0.8577,True
+In what city was Ge You born?,1.4498,0.1058,0.3196,0.1418,0.1534,True
+In what city was Gary Freear born?,2.0132,0.8292,0.8782,0.1068,1.6694,True
+In what city was Thomas Seaton Scott born?,1.8573,0.5581,0.6811,0.1194,1.0365,True
+In what city was Alfredo Ramos Martínez born?,1.9308,0.4773,0.7236,0.1189,0.9215,True
+In what city was Andrew Carnie born?,1.9997,0.7624,0.853,0.1131,1.5247,True
+In what city was Julee Cruise born?,1.8746,0.8254,0.8753,0.1042,1.5473,True
+In what city was Jiang Mianheng born?,1.9265,0.5639,0.7745,0.1048,1.0863,True
+In what city was Jaime de Angulo born?,2.2088,0.9574,1.0223,0.1274,2.1146,True
+In what city was John XIX born?,1.6999,0.5286,0.5771,0.1102,0.8986,True
+In what city was Irving Amen born?,2.0463,0.8084,0.9325,0.1188,1.6543,True
+In what city was Paweł Blehm born?,1.8125,0.5755,0.745,0.1071,1.0431,True
+In what city was Keri Lees born?,1.8865,0.6999,0.8573,0.1145,1.3204,True
+In what city was Christos Mitsis born?,1.9467,0.6086,0.793,0.1244,1.1847,True
+In what city was Karl-Hans Riehm born?,1.8401,0.5331,0.615,0.1265,0.9809,True
+In what city was Robin Williams born?,1.5443,0.4191,0.445,0.1122,0.6472,True
+In what city was Mike Shaver born?,1.8911,0.6521,0.8066,0.1172,1.2331,True
+In what city was John Keating born?,1.6692,0.4448,0.579,0.1095,0.7425,True
+In what city was Dawson Turner born?,1.7378,0.3998,0.634,0.1159,0.6948,True
+In what city was Chance the Rapper born?,1.9372,0.8063,0.868,0.1223,1.5619,True
+In what city was John O'Brien born?,1.5154,0.3261,0.4151,0.107,0.4941,True
+In what city was Diotima of Mantinea born?,2.2064,0.9354,1.0189,0.1364,2.0637,True
+In what city was Jurgis Karnavičius born?,2.1477,0.9585,1.0184,0.112,2.0585,True
+In what city was David Holmes Black born?,2.0773,0.7276,0.7855,0.1156,1.5115,True
+In what city was Ralph Campney born?,1.8794,0.7319,0.7758,0.1124,1.3755,True
+In what city was Leonard Shure born?,2.0691,0.8493,0.9336,0.1141,1.7574,True
+In what city was Roger Gaudry born?,2.0162,0.7595,0.8976,0.1053,1.5313,True
+In what city was Eduardo Hurtado born?,1.8588,0.4359,0.6527,0.119,0.8102,True
+In what city was Xue Fei born?,1.8521,0.3899,0.6493,0.1103,0.7221,True
+In what city was Jun Murai born?,1.9533,0.7897,0.8696,0.1102,1.5424,True
+In what city was Indians born?,1.312,0.2022,0.2296,0.1367,0.2653,True
+In what city was Din Joe Crowley born?,1.8608,0.7484,0.7815,0.1127,1.3925,True
+In what city was Olatubosun Oladapo born?,2.0528,0.9064,0.9616,0.1194,1.8608,True
+In what city was Narcisse-Fortunat Belleau born?,2.0996,0.8379,0.9081,0.1312,1.7593,True
+In what city was Joachim Zachris Duncker born?,2.0486,0.8247,0.8718,0.1204,1.6895,True
+In what city was Paul Braniff born?,1.7395,0.5983,0.6818,0.1054,1.0408,True
+In what city was Aki Hata born?,1.817,0.4461,0.6387,0.1124,0.8107,True
+In what city was Scott Patterson born?,1.878,0.6003,0.7738,0.1111,1.1273,True
+In what city was George Tintle born?,1.8446,0.5987,0.7116,0.1114,1.1044,True
+In what city was Jakob Kaiser born?,1.5827,0.3807,0.4466,0.1184,0.6025,True
+In what city was Emmanuel Biron born?,1.9844,0.8011,0.8274,0.1294,1.5896,True
+In what city was Henry C Bailey JR born?,1.7707,0.5985,0.6574,0.1198,1.0598,True
+In what city was Yugo Yoshida born?,1.6696,0.5225,0.5776,0.0996,0.8723,True
+In what city was Percy Scholes born?,2.078,0.8231,0.9673,0.1085,1.7104,True
+In what city was Nicholas French born?,1.7825,0.5665,0.59,0.1179,1.0098,True
+In what city was David Harris Willson born?,2.1993,0.8698,1.068,0.1253,1.9129,True
+In what city was Steve Kerr born?,1.6243,0.3523,0.5195,0.1189,0.5722,True
+In what city was Ed Parker Jr. born?,1.8112,0.4683,0.728,0.115,0.8481,True
+In what city was Montxu Miranda born?,2.0466,0.6507,0.9457,0.12,1.3316,True
+In what city was Isaac born?,1.4681,0.1363,0.1696,0.1352,0.2,True
+In what city was Cornelis Springer born?,2.0348,0.7008,0.8449,0.1181,1.4261,True
+In what city was Gerard Reve born?,2.0646,0.597,0.908,0.119,1.2326,True
+In what city was Alois Rašín born?,1.7862,0.579,0.6576,0.1107,1.0342,True
+In what city was Toni Tecuceanu born?,2.0408,0.6808,0.9262,0.1091,1.3893,True
+In what city was Joseph Moncure March born?,2.2917,0.9774,1.0716,0.1256,2.24,True
+In what city was Aleksandra Socha born?,1.7143,0.4826,0.5946,0.1273,0.8274,True
+In what city was Tim Armstrong born?,1.7137,0.4481,0.6701,0.1047,0.7679,True
+In what city was Juha Jokela born?,1.8907,0.6418,0.7717,0.1049,1.2134,True
+In what city was Maja Gojković born?,1.9825,0.7169,0.7851,0.1108,1.4212,True
+In what city was Giuseppe Bezzuoli born?,2.0081,0.4293,0.8077,0.1292,0.8622,True
+In what city was Richard S. Bull born?,1.8229,0.5289,0.5965,0.1175,0.9642,True
+In what city was Maurice Reymond de Broutelles born?,1.9876,0.6593,0.7871,0.1251,1.3103,True
+In what city was Rie Oh born?,1.877,0.6731,0.7404,0.111,1.2634,True
+In what city was Juan Manuel Montero Vázquez born?,1.9014,0.5929,0.7277,0.1182,1.1273,True
+In what city was Bruce Crowder born?,1.9208,0.7194,0.8086,0.1128,1.3818,True
+In what city was Can Bartu born?,1.9146,0.576,0.7334,0.1243,1.1029,True
+In what city was Louis Lloyd Winter born?,2.1695,0.7618,1.0467,0.112,1.6527,True
+In what city was Evan Abraham born?,1.8619,0.5158,0.6118,0.1397,0.9604,True
+In what city was Carlos Nieto born?,1.9255,0.5352,0.7014,0.1198,1.0305,True
+In what city was Dave Marsh born?,1.8893,0.6774,0.8745,0.1076,1.2799,True
+In what city was Mary Sanders born?,1.9746,0.912,0.9441,0.1047,1.8009,True
+In what city was Ian Rutherford born?,1.8592,0.6518,0.7066,0.1135,1.2119,True
+In what city was Andy Keeley born?,2.0025,0.75,0.911,0.1146,1.5019,True
+In what city was Teri DeSario born?,1.9963,0.829,0.9089,0.1252,1.6549,True
+In what city was Alexander Butlerov born?,1.9124,0.6007,0.6333,0.1266,1.1488,True
+In what city was Vladimir Yakovlev born?,1.8583,0.3735,0.6385,0.1188,0.6941,True
+In what city was Fernando García born?,1.7073,0.3452,0.5353,0.1182,0.5894,True
+In what city was Michele Aboro born?,2.2202,0.9969,1.0878,0.1256,2.2134,True
+In what city was Bianca Guaccero born?,1.9374,0.7434,0.8107,0.142,1.4403,True
+In what city was Viator of Lyons born?,1.9961,0.7249,0.8385,0.1209,1.447,True
+In what city was Alonso Cano born?,1.7701,0.4124,0.5671,0.1201,0.7299,True
+In what city was William Franklin Switzler born?,1.8919,0.7514,0.7976,0.1168,1.4215,True
+In what city was Dennis Havig born?,1.8345,0.7193,0.749,0.1034,1.3195,True
+In what city was Alma Karlin born?,1.7398,0.5763,0.6231,0.1189,1.0026,True
+In what city was Petros Tabouris born?,2.1836,0.7469,1.0251,0.1189,1.631,True
+In what city was György Kárpáti born?,1.976,0.5674,0.7843,0.1143,1.1213,True
+In what city was Szymon Kataszek born?,1.9432,0.6819,0.8275,0.1038,1.3251,True
+In what city was Franky Zapata born?,2.1207,0.8117,1.008,0.1198,1.7214,True
+In what city was Rolland Golden born?,2.086,0.8959,0.9375,0.1371,1.8689,True
+In what city was Barbara Harris born?,1.8033,0.5724,0.6826,0.117,1.0322,True
+In what city was Huo Liang born?,2.0553,0.7159,0.8641,0.1104,1.4713,True
+In what city was David Granger born?,1.9872,0.7471,0.8837,0.1239,1.4847,True
+In what city was John Mant born?,1.7879,0.6237,0.6561,0.111,1.1151,True
+In what city was Marilyn Ferguson born?,1.7885,0.7053,0.7429,0.1091,1.2615,True
+In what city was Andrea Magi born?,1.719,0.4272,0.5298,0.1129,0.7344,True
+In what city was Gérard Fromanger born?,2.2355,0.5801,0.9751,0.137,1.2968,True
+In what city was Joe English born?,1.7096,0.5193,0.5974,0.1134,0.8878,True
+In what city was Mukhtar Mukhtarov born?,1.9552,0.6718,0.8075,0.1328,1.3135,True
+In what city was Hank Autry born?,1.6591,0.5512,0.5813,0.1098,0.9144,True
+In what city was Renato Bartilotti born?,1.8784,0.6536,0.7291,0.1237,1.2278,True
+In what city was Mapy Cortés born?,1.8571,0.6145,0.6437,0.1224,1.1411,True
+In what city was Michelle Renaudddd born?,2.0512,0.8855,0.9406,0.1208,1.8163,True
+In what city was Olegarius born?,1.8845,0.4729,0.7212,0.1227,0.8913,True
+In what city was Philibert Orry born?,1.9498,0.7393,0.781,0.1262,1.4415,True
+In what city was Sam Storey born?,1.7703,0.7398,0.7651,0.0963,1.3096,True
+In what city was Israel Horowitz born?,1.8647,0.6234,0.7506,0.1096,1.1625,True
+In what city was Everett Glass born?,1.7833,0.6474,0.7133,0.1076,1.1545,True
+In what city was Shagari Mohammed born?,1.7049,0.5544,0.6108,0.1103,0.9453,True
+In what city was C. N. Annadurai born?,1.9526,0.766,0.7788,0.1052,1.4958,True
+In what city was Frederick Mackenzie born?,1.9055,0.5381,0.6935,0.12,1.0253,True
+In what city was Brian Kerwin born?,2.1641,1.0541,1.1193,0.1236,2.2811,True
+In what city was Ken Irvin born?,1.8949,0.7371,0.7695,0.1138,1.3968,True
+In what city was Gyula Czimra born?,2.1161,0.695,0.8318,0.1137,1.4706,True
+In what city was JB Magsaysay born?,1.7637,0.696,0.7377,0.0931,1.2275,True
+In what city was Serjik Teymourian born?,2.0803,0.6239,0.822,0.1183,1.2979,True
+In what city was Dick Calmus born?,2.0256,0.7362,0.9458,0.1061,1.4912,True
+In what city was Erik Pedersen born?,1.6504,0.3066,0.4932,0.1099,0.5059,True
+In what city was Pete Donohue born?,1.9266,0.6611,0.8542,0.1122,1.2737,True
+In what city was Louis Renault born?,1.6308,0.3722,0.4713,0.1123,0.607,True
+In what city was Tjokorda Ngurah Wim Sukawati born?,2.1339,0.8642,1.0314,0.1146,1.8441,True

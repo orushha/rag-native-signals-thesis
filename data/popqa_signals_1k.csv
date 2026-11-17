@@ -1,0 +1,1001 @@
+query_id,query,top_1_score,gap_1_2,gap_1_5,score_std,composite_signal,hit_top1
+4222362,What is George Rankin's occupation?,1.7589,0.1121,0.9727,0.4275,0.1971,False
+4725190,What is John Mayne's occupation?,1.783,0.9592,1.0561,0.2882,1.7103,False
+4382392,What is Henry Feilden's occupation?,1.6719,0.7741,0.9683,0.2699,1.2942,True
+4822110,What is Kathy Saltzman's occupation?,1.8671,1.0304,1.2616,0.3038,1.924,True
+4011112,What is Eleanor Davis's occupation?,1.6126,0.8555,0.9564,0.248,1.3795,True
+1730929,What is Alexander Rinnooy Kan's occupation?,0.8432,0.135,0.2211,0.1002,0.1139,False
+276787,What is Scooter Braun's occupation?,0.8217,0.0614,0.1648,0.1219,0.0505,False
+1758574,What is Leona Detiège's occupation?,0.7874,0.0505,0.1667,0.0877,0.0398,False
+6339290,"What is William Murray, 1st Earl of Mansfield's occupation?",0.9199,0.0423,0.1277,0.1633,0.0389,True
+6250781,What is Þorsteinn Bachmann's occupation?,0.799,0.048,0.1312,0.1163,0.0384,False
+1223902,What is Herlyn Espinal's occupation?,0.7176,0.0512,0.147,0.1046,0.0367,False
+4607081,What is Jacob Kraemer's occupation?,0.7736,0.0038,0.1232,0.0917,0.0029,False
+596555,What is Fred C. Newmeyer's occupation?,0.8594,0.0485,0.1692,0.1412,0.0417,False
+3994636,What is Edward Corser's occupation?,0.8328,0.0162,0.0999,0.1481,0.0135,False
+394743,What is Bae Geu-rin's occupation?,0.656,0.0015,0.0689,0.0756,0.001,False
+4650739,What is Javier Alva Orlandini's occupation?,0.8015,0.0301,0.114,0.117,0.0241,False
+1085496,What is Edgar Allan Poe's occupation?,0.7782,0.0023,0.1265,0.0965,0.0018,False
+4711830,What is John Finlay's occupation?,0.8926,0.0864,0.1769,0.1308,0.0771,True
+783368,What is John Floyd's occupation?,0.8681,0.0571,0.2202,0.1158,0.0496,True
+2693461,What is Sachiko Kokubu's occupation?,0.8074,0.0598,0.1811,0.0921,0.0483,False
+4419938,What is Rudolf Hilferding's occupation?,0.8129,0.0266,0.1623,0.1062,0.0216,False
+3696050,"What is Charles Strachey, 4th Baron O'Hagan's occupation?",0.8396,0.0212,0.0892,0.1344,0.0178,True
+4651204,What is Akari Hayami's occupation?,0.7534,0.1109,0.1443,0.0863,0.0835,False
+2605479,What is Richard Martin's occupation?,0.9007,0.0401,0.1843,0.1325,0.0361,False
+839130,"What is Harvey Peltier, Sr.'s occupation?",0.9042,0.1118,0.1862,0.127,0.1011,False
+5383283,What is Paris's occupation?,1.066,0.3222,0.4367,0.1291,0.3435,False
+4087826,What is Fairfax M. Cone's occupation?,0.8543,0.1258,0.1787,0.1209,0.1075,False
+3635613,What is Colleen Zenk Pinter's occupation?,0.8786,0.1847,0.2309,0.1087,0.1622,False
+5982132,What is Thomas McMurtry's occupation?,0.8743,0.0652,0.1414,0.1423,0.057,False
+3261572,What is Albert Bates's occupation?,1.0086,0.0788,0.2158,0.165,0.0795,False
+857817,What is Heath's occupation?,0.8085,0.0074,0.1328,0.1036,0.006,False
+6206947,What is Wise's occupation?,0.8064,0.0693,0.1288,0.1108,0.0559,False
+2657379,What is Stevie Cameron's occupation?,0.7654,0.0527,0.1613,0.1044,0.0404,False
+3835721,What is Yoshiki Tonogai's occupation?,0.694,0.0196,0.1205,0.0864,0.0136,False
+4198902,What is Geeling Ng's occupation?,0.6545,0.0066,0.017,0.0774,0.0043,False
+3583128,What is Bruce McDaniel's occupation?,0.8471,0.0381,0.1896,0.1077,0.0323,False
+5807710,What is Thomas R. Whitney's occupation?,0.8312,0.0672,0.1973,0.1166,0.0559,False
+4172941,What is William Lescaze's occupation?,0.8464,0.0672,0.1393,0.1239,0.0569,False
+2303897,What is Edwin Wallock's occupation?,0.8261,0.0183,0.0694,0.1314,0.0152,False
+3121959,What is Tsutomu Seki's occupation?,0.6249,0.0075,0.0416,0.0664,0.0047,False
+5120341,What is Matthew McKay's occupation?,0.8343,0.0313,0.1045,0.1208,0.0261,False
+3931528,What is Dominick Bellizzi's occupation?,0.6598,0.0467,0.1303,0.0779,0.0308,False
+3174290,What is William Watson's occupation?,0.8144,0.0011,0.0792,0.1394,0.0009,False
+1917994,What is Sarah Dawn Finer's occupation?,0.8503,0.015,0.257,0.1067,0.0127,False
+2224150,What is Brendan Canty's occupation?,0.7443,0.0102,0.1097,0.0781,0.0076,False
+1536600,What is María Elena Marqués's occupation?,0.7513,0.0404,0.1729,0.0934,0.0304,False
+2218017,What is Michael Arad's occupation?,0.7637,0.0023,0.0919,0.1024,0.0017,False
+5394168,What is Patrick O'Brien Demsey's occupation?,0.8187,0.1349,0.1654,0.0998,0.1104,False
+6539068,What is Ole Krarup's occupation?,0.8311,0.0738,0.1543,0.1025,0.0614,False
+1772720,What is Antonio Álvarez Alonso's occupation?,0.7393,0.1103,0.1491,0.0887,0.0816,False
+3553522,What is Boutheina Jabnoun's occupation?,0.7448,0.055,0.1395,0.1044,0.041,False
+970059,What is Robert Viharo's occupation?,0.7052,0.0274,0.0893,0.0872,0.0193,False
+2092231,What is Ankita Sharma's occupation?,0.7994,0.0542,0.1818,0.1042,0.0434,False
+2360504,What is Robby Krieger's occupation?,0.7676,0.0464,0.1627,0.0946,0.0356,False
+6416076,What is Paul's occupation?,0.7903,0.0565,0.1091,0.0974,0.0446,False
+130213,What is Shozaburo Nakamura's occupation?,0.6951,0.0287,0.0819,0.1061,0.02,False
+2311611,What is Esquerita's occupation?,0.7397,0.0999,0.157,0.079,0.0739,False
+3901091,What is Derek Wheatley's occupation?,0.8083,0.0196,0.0887,0.1354,0.0158,False
+837389,What is Herman A. Barnett's occupation?,0.7318,0.0271,0.1011,0.0926,0.0198,False
+2523400,What is Modou Dia's occupation?,0.6603,0.0134,0.0944,0.084,0.0089,False
+3275327,What is Alex Krieps's occupation?,0.8726,0.1281,0.2047,0.114,0.1117,False
+1976296,What is Veronica Franco's occupation?,0.8337,0.1174,0.1762,0.1082,0.0979,False
+5052828,What is Maev-Ann Wren's occupation?,0.9455,0.2255,0.344,0.1135,0.2132,False
+5304362,"What is Norman Crowther Hunt, Baron Crowther-Hunt's occupation?",1.0227,0.1753,0.2794,0.154,0.1792,True
+6110369,What is Vincenzo Di Nicola's occupation?,0.8092,0.0987,0.1963,0.0996,0.0799,False
+6055820,What is Tor Aulin's occupation?,0.7419,0.1386,0.1755,0.0804,0.1029,False
+6384726,What is Henry Tizard's occupation?,1.0807,0.1808,0.3244,0.1755,0.1954,False
+4251288,What is Glenn Albrecht's occupation?,0.7892,0.0047,0.1055,0.1054,0.0037,False
+1872067,What is Thomas Hinds's occupation?,0.8562,0.0543,0.1335,0.1262,0.0465,True
+1905981,What is Tobias Lindholm's occupation?,0.7635,0.0061,0.1143,0.0892,0.0047,False
+4973369,What is Lisa McRee's occupation?,0.9541,0.192,0.266,0.1188,0.1832,False
+5582866,What is Rick Gilmore's occupation?,0.8667,0.0967,0.2379,0.1206,0.0838,False
+3154588,What is Jon Eikemo's occupation?,0.7628,0.0601,0.1644,0.0972,0.0458,False
+1094065,What is Jilly Cooper's occupation?,0.7716,0.0547,0.2595,0.1096,0.0422,False
+3780672,What is Ingrid Martinez's occupation?,0.9384,0.1166,0.2891,0.136,0.1094,False
+6430975,What is Teddy Riley's occupation?,1.0472,0.2236,0.3804,0.18,0.2342,False
+4244332,What is Gillian Raine's occupation?,0.8324,0.0645,0.2271,0.1179,0.0537,False
+1805806,What is Tolis Voskopoulos's occupation?,0.7548,0.0213,0.1299,0.1094,0.0161,False
+900521,What is Marco Ameglio's occupation?,0.8223,0.0383,0.1361,0.1039,0.0315,False
+1044970,What is Mohd Sharkar Shamsudin's occupation?,0.6652,0.0135,0.1148,0.0772,0.009,True
+6042978,What is Anthony Sharp's occupation?,0.7434,0.0288,0.0576,0.0981,0.0214,False
+4062418,What is Valgerður Bjarnadóttir's occupation?,0.7396,0.0117,0.1149,0.1074,0.0086,True
+6135583,What is Wallace Dollase's occupation?,0.8102,0.01,0.0972,0.1248,0.0081,False
+177542,What is Claire Berlinski's occupation?,0.9465,0.1959,0.2657,0.1249,0.1854,False
+5571000,What is James Cook's occupation?,0.8375,0.0296,0.0901,0.1299,0.0247,False
+5651252,What is Russell Stokes's occupation?,0.8514,0.0964,0.1732,0.1307,0.0821,False
+4265255,What is Henk Bleker's occupation?,0.7171,0.0084,0.0761,0.0916,0.006,False
+4674890,What is Jim Brown's occupation?,0.8425,0.0188,0.1437,0.1105,0.0158,False
+3111664,What is Christoph Schlingensief's occupation?,0.7461,0.0142,0.0421,0.1077,0.0106,False
+1505982,What is C. E. Webber's occupation?,0.859,0.0193,0.1572,0.1464,0.0166,False
+371747,What is Gladwyn Jebb's occupation?,0.8295,0.0374,0.1738,0.1245,0.031,True
+3882000,What is Dean Alfange's occupation?,0.804,0.0269,0.1975,0.1063,0.0216,True
+1056532,"What is Tyler, the Creator's occupation?",0.9206,0.1349,0.271,0.1281,0.1242,False
+843797,What is Edwin E. Ellis's occupation?,0.8542,0.0307,0.1347,0.1412,0.0262,False
+5178335,What is Muhammad Ali Luqman's occupation?,0.8241,0.1305,0.1663,0.1026,0.1075,False
+1901465,What is Ivo Perilli's occupation?,0.8384,0.0973,0.1856,0.1005,0.0816,False
+5254909,What is Nathan Purdee's occupation?,0.7594,0.0129,0.1108,0.1009,0.0098,False
+1701577,What is Joseph Weydemeyer's occupation?,0.8601,0.0361,0.1192,0.1582,0.031,False
+2951170,What is Ai's occupation?,0.719,0.0402,0.1139,0.0767,0.0289,False
+5586772,What is Rinaldo del Mel's occupation?,0.726,0.1311,0.1617,0.0698,0.0952,False
+584816,"What is Francis Howard, 5th Baron Howard of Effingham's occupation?",0.9771,0.1186,0.2065,0.1495,0.1158,True
+257764,What is Luís Marques Guedes's occupation?,0.791,0.0616,0.1434,0.1174,0.0487,False
+3116649,What is Nigel Sheinwald's occupation?,0.7457,0.0346,0.0651,0.0997,0.0258,False
+2043042,What is Ge You's occupation?,0.7072,0.0016,0.1094,0.0742,0.0011,False
+2171332,What is Annie Beustes's occupation?,0.859,0.0708,0.2153,0.1136,0.0609,False
+2062111,What is Kazuyoshi Sekine's occupation?,0.6884,0.0232,0.0435,0.0681,0.016,False
+6392317,What is Elisa Bridges's occupation?,0.8666,0.0377,0.2618,0.1179,0.0327,False
+3930846,What is Domingo Eyzaguirre's occupation?,0.9146,0.1794,0.2814,0.1048,0.1641,False
+4817052,What is Karol Życzkowski's occupation?,0.7151,0.01,0.0848,0.0827,0.0072,False
+2139096,What is Joyce Tang's occupation?,0.8867,0.1209,0.2716,0.1029,0.1072,False
+1479687,What is Suzanne Lilar's occupation?,0.7815,0.0015,0.1855,0.109,0.0012,False
+2428794,What is Karen Redman's occupation?,0.8749,0.0558,0.2031,0.108,0.0488,True
+6490517,What is Jean-Yves Daniel-Lesur's occupation?,0.831,0.0274,0.152,0.1288,0.0228,False
+743705,What is Eduard Looijenga's occupation?,0.81,0.0613,0.1143,0.1048,0.0497,False
+2861972,What is Petrus Camper's occupation?,0.6984,0.0134,0.0699,0.0891,0.0093,False
+3689415,What is Charles Harrison's occupation?,0.9041,0.0405,0.1468,0.1445,0.0366,False
+399341,What is Pathit Pisitkul's occupation?,0.6247,0.0034,0.0665,0.0609,0.0021,False
+2201087,What is Jacopo Melani's occupation?,0.7453,0.0782,0.1246,0.0828,0.0583,False
+2101249,What is Jeremiah Smith's occupation?,0.757,0.0263,0.1015,0.1047,0.0199,True
+5574760,What is Richard Harris's occupation?,0.9116,0.0688,0.1739,0.1392,0.0627,False
+1642428,What is Peter W. Barca's occupation?,0.7268,0.028,0.0485,0.0855,0.0203,False
+2533751,"What is Harold Lever, Baron Lever of Manchester's occupation?",1.0053,0.1449,0.3211,0.1427,0.1456,False
+5431559,What is Peter Murnoy's occupation?,0.7687,0.0225,0.062,0.0925,0.0173,False
+380651,What is Spencer Williams's occupation?,0.8354,0.0218,0.1648,0.1241,0.0182,False
+5576709,What is Richard Lui's occupation?,0.7575,0.0385,0.0954,0.1064,0.0291,False
+5981733,What is Charlotte von Hagn's occupation?,0.8382,0.0622,0.1316,0.1228,0.0522,False
+4626587,What is James M. Geraghty's occupation?,0.9361,0.1387,0.181,0.1384,0.1298,False
+896602,What is Michael Hutchings's occupation?,0.8319,0.0018,0.1035,0.131,0.0015,False
+705614,What is Gideon Olin's occupation?,0.8125,0.036,0.1408,0.1211,0.0292,False
+6517629,What is Cecil Aldin's occupation?,0.8925,0.0176,0.1366,0.1329,0.0157,False
+2348074,What is Malcolm David Kelley's occupation?,0.7437,0.0036,0.1129,0.1047,0.0027,False
+3954287,What is James Alex Msekela's occupation?,0.8726,0.0404,0.1787,0.1263,0.0352,False
+3151249,What is Nancy Landon Kassebaum's occupation?,0.9067,0.0452,0.2891,0.126,0.041,True
+4653283,What is Reinhold Mack's occupation?,0.7649,0.0538,0.0735,0.1203,0.0411,False
+3889778,What is Del Quentin Wilber's occupation?,0.7785,0.0203,0.1046,0.1119,0.0158,False
+332566,What is Pierre Pansu's occupation?,0.8503,0.0418,0.1079,0.1281,0.0355,False
+4918912,What is Larry Coon's occupation?,0.8437,0.036,0.1602,0.1274,0.0304,False
+5111257,What is Masayoshi Nataniya's occupation?,0.7295,0.0272,0.1241,0.0889,0.0199,False
+1348390,What is Leonida Tonelli's occupation?,0.8319,0.1571,0.1884,0.0999,0.1307,False
+4760447,What is Judith Rakers's occupation?,0.9014,0.1366,0.3506,0.1205,0.1231,False
+4411817,What is Hiroyuki Arai's occupation?,0.711,0.0649,0.1573,0.0827,0.0461,False
+4057234,What is Ernst Timme's occupation?,0.9217,0.137,0.2123,0.1247,0.1263,False
+917458,What is Bill Kintner's occupation?,0.8932,0.0365,0.1961,0.1414,0.0326,True
+415791,What is Francesco Vettori's occupation?,0.7421,0.0576,0.1186,0.0976,0.0427,False
+5138925,What is Melinda Mullins's occupation?,0.7434,0.0268,0.1561,0.0887,0.0199,False
+2376692,What is Tachibana no Moroe's occupation?,0.5677,0.0047,0.0326,0.063,0.0027,False
+5855941,What is Susan Kent's occupation?,0.7316,0.0601,0.0879,0.1101,0.044,False
+5148350,What is Meyer Lutz's occupation?,0.8744,0.1438,0.2198,0.1243,0.1257,False
+5032330,What is Ludwig Lichtschein's occupation?,0.8753,0.0341,0.086,0.143,0.0299,False
+2942698,What is Will Smith's occupation?,0.7387,0.0105,0.1081,0.1082,0.0077,False
+3727391,What is Marjorie Margolies-Mezvinsky's occupation?,0.9426,0.1839,0.2642,0.1274,0.1733,False
+2712125,What is Władysław Sławny's occupation?,0.6895,0.0005,0.0508,0.069,0.0004,False
+2629344,What is Pierre Chatenet's occupation?,0.7902,0.0355,0.0576,0.1284,0.0281,True
+5887509,What is Friedrich Carl von Savigny's occupation?,0.8714,0.0126,0.0642,0.1543,0.0109,False
+5704779,What is Luciano Vincenzoni's occupation?,0.8534,0.1199,0.1807,0.1055,0.1023,False
+3049219,What is Thandiswa Mazwai's occupation?,0.6719,0.0538,0.0996,0.0734,0.0361,False
+3310098,What is Ameer Sultan's occupation?,0.6278,0.0031,0.0431,0.0654,0.002,False
+2411732,What is Wenceslao Vinzons's occupation?,0.8604,0.0686,0.2592,0.1076,0.059,False
+2876983,What is Maurizio Belpietro's occupation?,0.7791,0.1063,0.1834,0.0848,0.0828,False
+1371300,What is Dash's occupation?,0.6827,0.0444,0.0783,0.0852,0.0303,False
+3455880,What is Baton Haxhiu's occupation?,0.7733,0.0369,0.1303,0.0861,0.0285,False
+2675510,What is Johnson's occupation?,0.7402,0.0012,0.0825,0.1068,0.0009,False
+1790865,What is Samuel Wells Williams's occupation?,0.8486,0.0181,0.1217,0.1245,0.0154,False
+141296,What is Walter Köbel's occupation?,0.9226,0.0944,0.2281,0.1271,0.0871,False
+3884509,What is Debbie Johnson's occupation?,0.9438,0.1689,0.2864,0.1296,0.1594,True
+1412677,What is John Scurti's occupation?,0.8066,0.0052,0.1182,0.1321,0.0042,False
+4700304,What is John Barnes's occupation?,0.9566,0.1272,0.2979,0.1334,0.1217,False
+2513644,What is Kekko Fornarelli's occupation?,0.7354,0.034,0.1395,0.0891,0.025,False
+1046826,What is T Power's occupation?,0.7165,0.0021,0.0928,0.066,0.0015,False
+3228628,What is Adil Shamoo's occupation?,0.7643,0.1246,0.1785,0.0806,0.0952,False
+5394014,What is Patrick Mulvany's occupation?,0.8359,0.0459,0.1229,0.115,0.0384,False
+707302,What is Graham Collier's occupation?,0.879,0.0056,0.0972,0.1543,0.0049,False
+2738003,What is Arcangelo Ghisleri's occupation?,0.7637,0.0023,0.1631,0.0944,0.0018,False
+488360,What is Carlos María Ramírez's occupation?,0.9372,0.0658,0.2644,0.1671,0.0617,False
+4032681,What is Tina Sloan's occupation?,0.8092,0.007,0.1815,0.1349,0.0056,False
+969078,What is Andrew Trischitta's occupation?,0.8044,0.0159,0.107,0.1111,0.0128,False
+381474,What is Gerard Kennedy's occupation?,0.8399,0.0627,0.2,0.1097,0.0527,False
+4245478,What is Giora Godik's occupation?,0.8652,0.1689,0.2518,0.1149,0.1462,False
+267222,What is Lillian Lawrence's occupation?,0.9907,0.261,0.3531,0.1179,0.2585,False
+1649869,What is Philip Rosenberg's occupation?,0.7875,0.029,0.1109,0.1,0.0228,False
+5761278,What is Sudarshan Faakir's occupation?,0.7407,0.0799,0.0922,0.0882,0.0592,False
+5749211,What is Shonali Bose's occupation?,0.6564,0.0419,0.1115,0.057,0.0275,False
+5930534,What is Bruce Cockburn's occupation?,0.8193,0.0253,0.1386,0.1094,0.0207,False
+3369181,What is Archibald Thomas Pechey's occupation?,0.8986,0.0459,0.1476,0.1477,0.0412,False
+873819,What is Thomas Challis's occupation?,0.7698,0.0369,0.1222,0.1011,0.0284,False
+2873463,What is Mariana Vicente's occupation?,0.751,0.0298,0.1398,0.0971,0.0224,False
+190883,What is Huntington Wilson's occupation?,0.8421,0.0555,0.1706,0.1141,0.0467,False
+650179,What is Gaziza Zhubanova's occupation?,0.755,0.0971,0.1117,0.089,0.0733,False
+4007034,What is Ek Yi Oun's occupation?,0.6851,0.0631,0.1383,0.0937,0.0432,False
+1888642,What is Benjamin Mount's occupation?,0.8558,0.0083,0.1243,0.1318,0.0071,False
+503998,What is Ivan Mládek's occupation?,0.7144,0.0021,0.0607,0.0854,0.0015,False
+2604063,What is Bala's occupation?,0.6644,0.0438,0.0983,0.0772,0.0291,False
+2464553,What is Steve Tom's occupation?,0.912,0.1488,0.191,0.1145,0.1357,False
+149790,What is Ilja Rosendahl's occupation?,0.7972,0.01,0.2094,0.1138,0.008,False
+378956,What is Ron Nyswaner's occupation?,0.7929,0.0049,0.1116,0.113,0.0039,False
+1809727,What is Thanasis Pafilis's occupation?,0.7659,0.0071,0.1462,0.1018,0.0054,False
+2111491,What is Nicholas Sanduleak's occupation?,0.7557,0.0165,0.123,0.1033,0.0124,False
+262900,What is Christopher Butson's occupation?,0.8296,0.1065,0.1242,0.1074,0.0884,False
+5358173,What is Otto Frankel's occupation?,0.9048,0.069,0.2271,0.1233,0.0625,False
+4349875,What is Hate Man's occupation?,0.7327,0.0207,0.137,0.0721,0.0151,False
+1451981,What is Rich Brightman's occupation?,0.799,0.0283,0.0842,0.0964,0.0226,False
+3192627,What is Mr. Porter's occupation?,0.7698,0.0394,0.1075,0.123,0.0303,False
+549048,What is Felix Walker's occupation?,0.8609,0.1041,0.1607,0.1243,0.0896,False
+2116285,What is Javad Maroufi's occupation?,0.6925,0.0111,0.0906,0.1143,0.0077,False
+6408631,What is Franz Seitz Sr.'s occupation?,0.8652,0.054,0.1798,0.1251,0.0467,False
+3078887,What is Chris Jericho's occupation?,0.8244,0.0854,0.1869,0.1198,0.0704,False
+4161947,What is Frederick Dundas's occupation?,1.0522,0.1426,0.3271,0.1918,0.15,True
+1576553,What is Aim's occupation?,0.8087,0.1726,0.2195,0.1039,0.1396,False
+5243569,What is Nadia Giosia's occupation?,0.9237,0.114,0.257,0.1252,0.1053,False
+3227256,"What is Adele Capell, Countess of Essex's occupation?",0.8242,0.1049,0.2104,0.1161,0.0865,False
+2303335,What is Edward Francis Hutton's occupation?,0.9269,0.0505,0.1167,0.1754,0.0468,False
+809091,What is Kanye West's occupation?,0.802,0.0631,0.1689,0.1058,0.0506,False
+969340,What is Hawthorne James's occupation?,0.799,0.073,0.1715,0.1079,0.0583,False
+6541952,What is Sırrı Süreyya Önder's occupation?,0.7496,0.0876,0.1566,0.0788,0.0657,False
+3998967,What is Edward Norton's occupation?,0.8729,0.1105,0.1514,0.1293,0.0965,False
+3098902,What is Linden Ashby's occupation?,0.8837,0.1509,0.2459,0.118,0.1333,False
+1422402,What is Lord Frederick Spencer Hamilton's occupation?,0.944,0.117,0.1912,0.1434,0.1105,True
+914998,What is Ann Friedman's occupation?,0.9232,0.1283,0.2828,0.1239,0.1184,False
+5331265,What is Olav T. Laake's occupation?,0.7602,0.0661,0.1328,0.0964,0.0502,False
+1234983,What is Carolyn Eisele's occupation?,0.8101,0.0441,0.1765,0.1084,0.0358,False
+4749534,What is Jonathan Le Billon's occupation?,0.6837,0.013,0.034,0.0895,0.0089,False
+1368385,What is Mildred Okwo's occupation?,0.7707,0.0296,0.1351,0.1108,0.0228,False
+4018853,What is Eliza Lawrence's occupation?,0.9535,0.1502,0.242,0.1372,0.1432,False
+3685425,What is Charles Combe's occupation?,0.914,0.1191,0.1552,0.1393,0.1089,False
+4179149,What is GQ's occupation?,0.7165,0.0024,0.0765,0.0991,0.0017,False
+4707538,What is John D. Maurice's occupation?,0.8993,0.0935,0.2004,0.1334,0.0841,False
+4345863,What is Harvey Benge's occupation?,0.7465,0.0102,0.0289,0.1101,0.0076,False
+6184317,What is William Greaves's occupation?,0.8444,0.012,0.1031,0.1452,0.0101,False
+6530934,What is David Joyce's occupation?,0.7795,0.0267,0.1228,0.1119,0.0208,True
+4033957,What is Emmanuel Nnamdi Uba's occupation?,0.6485,0.0018,0.0256,0.0945,0.0012,False
+2308304,What is Zhu Houren's occupation?,0.7465,0.0727,0.1291,0.0886,0.0542,False
+1440910,What is Ayumi Hamasaki's occupation?,0.7006,0.0093,0.1236,0.0746,0.0065,False
+2083847,What is Kristina Lugn's occupation?,0.8608,0.081,0.2542,0.114,0.0698,False
+4819464,What is Luca Coscioni's occupation?,0.7835,0.0287,0.1619,0.0877,0.0224,False
+5545849,What is Raymond S. Burton's occupation?,0.7378,0.0745,0.1338,0.0893,0.0549,True
+1614694,What is Beth Hart's occupation?,1.0176,0.3022,0.4097,0.1239,0.3076,False
+2616411,What is Benazir Bhutto's occupation?,0.7579,0.0617,0.1613,0.0977,0.0467,False
+4402552,What is Alan Huckle's occupation?,0.799,0.02,0.0634,0.11,0.016,False
+115067,What is Gunnar Uldall's occupation?,0.771,0.0089,0.0727,0.1087,0.0068,False
+6113213,What is Vishwanath Rao Ringe's occupation?,0.7394,0.0167,0.0576,0.1141,0.0124,False
+63804,What is Alfred Mombert's occupation?,0.8594,0.0519,0.1419,0.1174,0.0446,False
+1467376,What is Famke Janssen's occupation?,0.7312,0.0327,0.0945,0.0798,0.0239,False
+5865732,What is Sylwester Braun's occupation?,0.8039,0.063,0.1166,0.1073,0.0506,False
+4601630,What is Jack Mackenzie's occupation?,1.0376,0.0879,0.3746,0.1663,0.0912,False
+71982,What is Kiko Mizuhara's occupation?,0.7795,0.141,0.2187,0.0854,0.1099,False
+3255483,What is Michael Radford's occupation?,0.832,0.0257,0.1069,0.1202,0.0214,False
+99158,What is Henry Campbell-Bannerman's occupation?,1.0607,0.2216,0.3598,0.1614,0.2351,True
+1398108,What is Robert Voisey's occupation?,0.8386,0.0694,0.0959,0.1289,0.0582,False
+5580384,What is Richard Vaughan's occupation?,0.9585,0.1727,0.1987,0.1432,0.1656,False
+4355272,What is Brian Eno's occupation?,0.7318,0.0509,0.1078,0.0736,0.0373,False
+6498315,What is Ernst Theodor Echtermeyer's occupation?,0.9935,0.1957,0.2883,0.1403,0.1944,False
+3592141,What is Felicia Chateloin's occupation?,0.7575,0.0604,0.1266,0.1049,0.0458,False
+3885333,What is Debra Weeks's occupation?,0.8159,0.0285,0.1803,0.0968,0.0233,False
+3465542,What is Bedřich Feigl's occupation?,1.1295,0.3713,0.4542,0.1652,0.4193,False
+5576971,What is Richard Marles's occupation?,0.8954,0.0365,0.1877,0.1404,0.0327,True
+1208074,What is Burna Boy's occupation?,0.6828,0.0511,0.0796,0.0825,0.0349,False
+1487383,What is Michael Costa's occupation?,0.7492,0.0288,0.0691,0.1124,0.0216,False
+3995369,What is Edward F. Cox's occupation?,0.7938,0.0303,0.0717,0.1501,0.024,False
+541381,What is Sven Alkalaj's occupation?,0.8306,0.092,0.1819,0.0988,0.0764,False
+1706404,What is Glenn Gould's occupation?,0.8456,0.0728,0.1529,0.1172,0.0615,False
+3061785,What is Alex Reid's occupation?,0.8422,0.0803,0.1427,0.115,0.0676,False
+2840460,What is Isabelle Adriani's occupation?,0.7274,0.0033,0.1242,0.0825,0.0024,False
+3996035,What is Edward Gunasekara's occupation?,0.7419,0.0634,0.0994,0.089,0.047,True
+3869212,What is David M. Westcott's occupation?,0.853,0.0365,0.169,0.1331,0.0311,True
+54966,What is Carl Linnaeus's occupation?,0.8571,0.0322,0.1123,0.1116,0.0276,False
+6269132,What is Firaq Gorakhpuri's occupation?,0.6744,0.025,0.0379,0.0968,0.0169,False
+4265197,What is Gordie Gosse's occupation?,0.8409,0.0686,0.1771,0.1135,0.0577,False
+3062555,What is Nenad Popović's occupation?,0.8078,0.0303,0.1236,0.104,0.0245,False
+138405,What is Björn Böhning's occupation?,0.7694,0.0906,0.1117,0.0915,0.0697,False
+4161309,What is Frederick Berry's occupation?,0.9118,0.0095,0.1247,0.1656,0.0087,True
+1175079,What is Susan Soltero's occupation?,0.7677,0.0093,0.1722,0.0998,0.0072,False
+4760220,What is Joseph R. Perella's occupation?,0.8658,0.1137,0.1742,0.1219,0.0985,False
+5814752,What is Stanley Peiris's occupation?,0.8826,0.0035,0.1726,0.1443,0.0031,False
+5365158,What is P. Palaniappan's occupation?,0.6992,0.0328,0.0998,0.0637,0.0229,False
+2179514,What is Alice's occupation?,0.8318,0.1074,0.1934,0.0936,0.0894,False
+925304,What is J. Da Silva's occupation?,0.7163,0.0015,0.0867,0.0885,0.0011,False
+832142,What is Carsten Carlsen's occupation?,0.766,0.0212,0.0576,0.103,0.0162,False
+4762905,What is Josh Mankiewicz's occupation?,0.8655,0.0439,0.201,0.1295,0.038,False
+5748053,What is Shiva Nageswara Rao's occupation?,0.6988,0.0019,0.0665,0.102,0.0013,False
+1594309,What is Abdirizak Haji Hussein's occupation?,0.763,0.0068,0.1089,0.1035,0.0052,False
+610662,What is Fritz Goos's occupation?,0.8428,0.0631,0.1694,0.1137,0.0532,True
+3682685,"What is Charles A. Gillespie, Jr.'s occupation?",0.8775,0.115,0.1922,0.1327,0.1009,False
+6545655,What is Tharman Shanmugaratnam's occupation?,0.7468,0.0943,0.1282,0.088,0.0704,True
+1693978,What is Alexander Gadolin's occupation?,0.7693,0.0428,0.0928,0.0961,0.0329,False
+1369273,What is Levi P. Powers's occupation?,0.7946,0.0599,0.1303,0.106,0.0476,False
+4807954,What is Kamya Panjabi's occupation?,0.6413,0.0172,0.0792,0.0538,0.011,False
+5600889,What is Robert Gwilym's occupation?,0.827,0.0525,0.1427,0.109,0.0434,False
+3553978,What is Min's occupation?,0.6597,0.0215,0.0554,0.0661,0.0142,False
+4736716,What is John Strange's occupation?,0.8292,0.1037,0.1928,0.1165,0.086,False
+4076650,What is Everley Gregg's occupation?,0.8039,0.1291,0.1913,0.0912,0.1038,False
+2918829,What is Ruby Rose's occupation?,0.7269,0.0467,0.1094,0.0826,0.034,False
+5134878,What is Meg McCall's occupation?,0.865,0.131,0.2111,0.1188,0.1134,False
+1074965,What is Walter de la Pole's occupation?,0.9301,0.086,0.1287,0.1538,0.08,True
+1881398,What is Todd Verow's occupation?,0.7766,0.0122,0.1862,0.1164,0.0095,False
+4895544,What is Kyaw Swe's occupation?,0.7283,0.0102,0.1041,0.0915,0.0075,False
+4516560,What is Guillaume du Tillot's occupation?,0.8005,0.0661,0.1274,0.1302,0.0529,True
+5646991,What is James J. Gibson's occupation?,0.9972,0.193,0.2533,0.1501,0.1924,False
+393580,What is Edwin H. Knopf's occupation?,0.8712,0.0851,0.1782,0.1188,0.0741,False
+4702733,What is Apurba Kishore Bir's occupation?,0.6855,0.0606,0.1175,0.0744,0.0416,False
+2289441,What is Prince Radu of Romania's occupation?,0.7666,0.0149,0.0958,0.1009,0.0114,False
+2992879,What is Tatiana Doronina's occupation?,0.7219,0.0617,0.1313,0.0825,0.0445,False
+4185917,What is Havergal Brian's occupation?,0.8471,0.0941,0.1762,0.1225,0.0797,False
+6388150,What is Marina Baker's occupation?,0.9727,0.1536,0.365,0.1318,0.1494,False
+5242688,What is Naathan Phan's occupation?,0.6736,0.0499,0.086,0.083,0.0336,False
+2562576,What is Paul Caillaud's occupation?,0.7856,0.0036,0.0356,0.1075,0.0028,False
+303478,What is Rusty Willoughby's occupation?,0.865,0.0021,0.1133,0.1544,0.0018,False
+4271174,What is Matthew Underwood's occupation?,0.8489,0.0721,0.1502,0.1249,0.0612,False
+5835166,What is George Washington Owen's occupation?,1.0756,0.1018,0.2847,0.1986,0.1095,False
+3978839,What is Ebenezer Webster's occupation?,0.9571,0.1342,0.2528,0.1548,0.1284,True
+6406481,What is Bridie O'Flaherty's occupation?,0.7887,0.0188,0.1054,0.1321,0.0148,False
+4487088,What is John Jay's occupation?,0.8569,0.0738,0.1954,0.1128,0.0632,False
+1557995,What is Ivan Kulichenko's occupation?,0.804,0.0673,0.113,0.0963,0.0541,False
+2976764,What is Christopher Beazley's occupation?,0.8159,0.0447,0.0953,0.1227,0.0365,True
+3730569,What is Christine Juarbe's occupation?,0.9136,0.0839,0.2904,0.1264,0.0766,False
+2546796,What is Olivier Alary's occupation?,0.7169,0.03,0.0683,0.0838,0.0215,False
+719085,What is Giuseppe Demachi's occupation?,0.8003,0.0967,0.1821,0.1019,0.0774,False
+2863647,What is Affonso Beato's occupation?,0.8029,0.0704,0.1518,0.0952,0.0565,False
+1914727,What is Scott Z. Burns's occupation?,0.7805,0.0174,0.1317,0.1078,0.0136,False
+2059763,What is Vanessa Angel's occupation?,0.8291,0.1129,0.1914,0.1277,0.0936,False
+2181704,What is Atsushi Kaneko's occupation?,0.7295,0.0142,0.1547,0.092,0.0104,False
+1658579,What is William Molyneux's occupation?,0.8324,0.0095,0.0866,0.1314,0.0079,True
+5573629,What is Richard Faith's occupation?,0.974,0.0499,0.2899,0.1531,0.0486,False
+3970041,What is E. David Redwine's occupation?,0.8881,0.047,0.1958,0.1288,0.0417,True
+819155,What is Kyriakos Mavronikolas's occupation?,0.8056,0.115,0.2206,0.0951,0.0927,False
+1136027,"What is John Blake, Jr.'s occupation?",0.7972,0.0027,0.158,0.1296,0.0022,True
+6493078,What is Amitabh Bachchan's occupation?,0.6393,0.0155,0.0731,0.0762,0.0099,False
+2492953,What is Mami Matsui's occupation?,0.8191,0.1627,0.2305,0.0959,0.1333,False
+2499057,What is Marie-France Mignal's occupation?,0.7833,0.0705,0.1494,0.0974,0.0552,False
+2513245,What is Chiara Zanni's occupation?,0.7743,0.1242,0.2191,0.0893,0.0962,False
+5364913,What is P. J. Moloney's occupation?,0.7991,0.0221,0.0946,0.1038,0.0176,True
+3073609,What is Andreas Rüdiger's occupation?,0.8106,0.1019,0.1605,0.098,0.0826,False
+5604342,What is Robert Lewis's occupation?,0.9158,0.1239,0.2694,0.1238,0.1135,False
+1338317,What is Arthur W. Rice's occupation?,0.9429,0.0199,0.2177,0.1497,0.0188,False
+5154012,What is Richard Franck's occupation?,0.827,0.0004,0.1467,0.1308,0.0003,False
+2827342,What is Guillem Ramon de Gironella's occupation?,0.8105,0.0376,0.1458,0.0953,0.0305,False
+3917737,What is Dima Grigoriev's occupation?,0.7506,0.007,0.1142,0.0949,0.0053,False
+3378338,What is Grace Frankland's occupation?,0.9137,0.2109,0.2952,0.107,0.1927,False
+5463140,What is Hermann Ahlwardt's occupation?,0.9018,0.1017,0.2553,0.1098,0.0917,False
+2525215,What is Alexandre Bóveda's occupation?,0.6944,0.0282,0.0752,0.1014,0.0196,False
+5369942,What is Paddy Mullins's occupation?,0.82,0.079,0.1365,0.1086,0.0648,False
+1542205,What is Alan Mauritz Swanson's occupation?,0.8275,0.061,0.1334,0.1179,0.0505,False
+4346605,What is Harvey William Burk's occupation?,0.78,0.0035,0.0729,0.1139,0.0027,True
+5367070,What is Richard Sandrak's occupation?,0.824,0.0516,0.1028,0.1235,0.0425,False
+1046216,What is Amin Amidu Sulemana's occupation?,0.7691,0.0883,0.141,0.114,0.0679,True
+1419550,What is Jim Boyd's occupation?,0.8451,0.0111,0.1093,0.1225,0.0094,False
+2542370,What is Nosrat Karimi's occupation?,0.7355,0.0023,0.1209,0.1029,0.0017,False
+3393810,What is Ashlie Walker's occupation?,0.8225,0.052,0.1872,0.0922,0.0428,False
+283289,What is Jörg A. Eggers's occupation?,0.753,0.0014,0.0861,0.1135,0.001,False
+2297573,What is Duilio Forte's occupation?,0.7281,0.062,0.1041,0.0907,0.0452,False
+5436371,What is Petru Vlah's occupation?,0.6771,0.0304,0.0876,0.0823,0.0206,True
+5575241,What is Richard Howland Hunt's occupation?,0.9635,0.1373,0.2155,0.1542,0.1323,False
+164717,What is Giovanni Grasso's occupation?,0.8575,0.1459,0.2427,0.1151,0.1251,False
+2649572,What is Adam Darr's occupation?,0.7084,0.0483,0.0808,0.0863,0.0342,False
+2573242,What is Pierre Abraham's occupation?,0.7529,0.0026,0.0212,0.1148,0.002,False
+1832547,What is Paul Lieber's occupation?,0.7948,0.0047,0.1382,0.1044,0.0037,False
+3042619,What is Rumi's occupation?,0.6881,0.0336,0.0879,0.0781,0.0232,False
+3056492,What is Bernard Peiffer's occupation?,0.857,0.0126,0.1019,0.1363,0.0108,False
+4027096,What is Elvin Penner's occupation?,0.8113,0.1024,0.1652,0.097,0.0831,False
+1654794,What is Keiko Aizawa's occupation?,0.8107,0.1394,0.232,0.0961,0.113,False
+3146386,What is Rodrigo Arocena's occupation?,0.8161,0.0203,0.1722,0.1055,0.0166,False
+465467,What is Robert Florey's occupation?,0.8561,0.097,0.1676,0.1254,0.083,False
+5436227,What is Petros Efthymiou's occupation?,0.7949,0.1472,0.1789,0.091,0.117,False
+1412527,What is Fidel Antuña Batista's occupation?,0.8719,0.0958,0.1848,0.1219,0.0836,False
+1245440,What is Billy Flynn's occupation?,0.9059,0.1095,0.1835,0.1337,0.0992,False
+1424448,What is Şefik Birkiye's occupation?,0.7171,0.0517,0.0678,0.0785,0.0371,False
+1197254,What is Isobel Pravda's occupation?,0.8466,0.0689,0.1103,0.1258,0.0583,False
+1541610,What is Natasha Leggero's occupation?,0.8334,0.1089,0.1525,0.1168,0.0908,False
+1585914,What is Dorothy Hewett's occupation?,0.8398,0.0962,0.1612,0.0987,0.0808,True
+6194521,"What is William Phillips, Sr.'s occupation?",0.8551,0.0878,0.1943,0.1176,0.0751,False
+2155451,What is Michael Jackson's occupation?,0.8995,0.0966,0.1449,0.1303,0.0869,False
+1446642,What is Rodrigo Cortés's occupation?,0.8116,0.0097,0.0934,0.1259,0.0078,False
+5578702,What is Richard Rishi's occupation?,0.8877,0.0424,0.2044,0.1376,0.0377,False
+3025283,What is Seungri's occupation?,0.6955,0.0884,0.1364,0.0607,0.0615,False
+6016753,What is Toni Jennings's occupation?,0.8686,0.0635,0.3294,0.1284,0.0552,False
+2344027,What is Switch's occupation?,0.6311,0.0294,0.0672,0.062,0.0186,False
+5978662,What is Thomas Gifford's occupation?,0.8321,0.036,0.1495,0.1214,0.03,False
+3820915,What is DM Sevilla's occupation?,0.7135,0.0649,0.1124,0.0904,0.0463,False
+5695286,What is Sardar Muhammad Yousaf Zaman's occupation?,0.7158,0.0239,0.0757,0.0875,0.0171,False
+1761978,What is Jaclyn Stapp's occupation?,0.7816,0.0038,0.2378,0.0958,0.0029,False
+5980495,What is Thomas Jefferson Kaye's occupation?,0.8494,0.0625,0.2004,0.1263,0.0531,False
+2901881,What is Pietro Marcenaro's occupation?,0.7557,0.0277,0.1007,0.0883,0.0209,False
+6175762,What is William Australia Graham's occupation?,0.9666,0.0204,0.0677,0.193,0.0197,True
+4155023,What is Gino Coppedè's occupation?,0.8451,0.097,0.2062,0.1051,0.082,False
+5577511,What is Richard Myers's occupation?,0.8994,0.1267,0.1738,0.1349,0.1139,False
+1697175,What is Robert Carson's occupation?,0.749,0.0593,0.0922,0.0894,0.0444,False
+1688093,What is Conrad Weiser's occupation?,0.7964,0.0094,0.0893,0.1214,0.0075,False
+4381377,What is Paul Hindemith's occupation?,0.9432,0.0664,0.2002,0.131,0.0626,False
+2758402,What is Carlo Giustini's occupation?,0.8344,0.1211,0.2022,0.102,0.101,False
+3287643,What is Alfredo Narciso's occupation?,0.8074,0.1382,0.1569,0.0787,0.1115,False
+1990787,What is Lindsay Ellingson's occupation?,0.8029,0.0802,0.1645,0.1045,0.0644,False
+5741933,What is Shelley Wark-Martyn's occupation?,0.7708,0.048,0.1083,0.112,0.037,False
+2393310,What is José Feliciano's occupation?,0.7172,0.0818,0.1535,0.0768,0.0587,False
+996280,What is Hugo Becker's occupation?,0.8129,0.0072,0.0973,0.1321,0.0058,False
+609565,What is Frits Castricum's occupation?,0.7176,0.0007,0.0559,0.1023,0.0005,False
+2416276,What is John Bell's occupation?,0.9219,0.1214,0.2118,0.1335,0.112,False
+6452892,What is David Sharp's occupation?,0.8565,0.0502,0.1474,0.133,0.043,False
+3528532,What is Galina Starovoytova's occupation?,0.7217,0.0222,0.1378,0.0728,0.016,False
+5417853,What is Per Risvik's occupation?,0.7803,0.0475,0.0527,0.1128,0.037,False
+4011407,What is Eleanor Yule's occupation?,1.2474,0.4636,0.5647,0.1807,0.5783,False
+2251381,What is Claire Adams's occupation?,0.9104,0.1946,0.285,0.1181,0.1772,False
+2566059,What is Agneta Bolme Börjefors's occupation?,0.8426,0.0449,0.1349,0.1055,0.0379,False
+1425557,What is Lothrop Stoddard's occupation?,0.8705,0.0697,0.164,0.1242,0.0607,False
+4999192,What is G.E.M.'s occupation?,0.7772,0.0301,0.0844,0.0976,0.0234,False
+4920389,What is Larry Sitsky's occupation?,0.8407,0.0238,0.1544,0.1283,0.02,False
+2740658,What is Brigitte Bardot's occupation?,0.8044,0.029,0.1899,0.1148,0.0233,False
+2547392,What is Alexander Bogdanov's occupation?,0.7745,0.0105,0.068,0.1119,0.0081,False
+969914,What is Chris Lang's occupation?,0.7783,0.0163,0.0908,0.1057,0.0127,False
+5375427,What is Pamela Winslow's occupation?,0.7878,0.0142,0.208,0.1199,0.0112,False
+3255842,What is Alan Bjerga's occupation?,0.7876,0.0195,0.0687,0.1043,0.0154,False
+542248,What is Tadhg Dall Ó hUiginn's occupation?,0.8485,0.0575,0.1423,0.124,0.0488,False
+3266488,What is Leigh Whannell's occupation?,0.7897,0.0194,0.1161,0.1052,0.0154,False
+2250993,What is Yannis Ritsos's occupation?,0.7534,0.0285,0.1851,0.0988,0.0214,False
+2885537,What is Andy C's occupation?,0.7273,0.0241,0.0547,0.0921,0.0175,False
+4168123,What is Frequency's occupation?,0.6247,0.0161,0.0464,0.0702,0.0101,False
+765693,What is Zoran Rankić's occupation?,0.7545,0.0338,0.1102,0.0923,0.0255,False
+2765775,What is Chitra Bahadur K.C.'s occupation?,0.6671,0.0109,0.036,0.0768,0.0073,True
+5773194,What is Ski Beatz's occupation?,0.7134,0.0081,0.1311,0.1185,0.0058,False
+23500,What is Siegfried Czapski's occupation?,0.7798,0.0065,0.0454,0.1042,0.0051,True
+4219992,What is George Minor's occupation?,1.1528,0.0249,0.3268,0.2249,0.0287,False
+2536013,What is Lord George Hamilton's occupation?,0.9925,0.0019,0.295,0.1812,0.0019,False
+1566723,What is Mariángel  Carolina Ruiz Diaz's occupation?,0.8046,0.1541,0.246,0.0962,0.124,False
+5157909,What is Michael Shelley's occupation?,0.8908,0.0214,0.1977,0.1486,0.0191,False
+3342671,What is Anjali Sudhakar's occupation?,0.7757,0.0089,0.1934,0.0937,0.0069,False
+4285368,What is Greg Miller's occupation?,0.6978,0.0202,0.0816,0.0655,0.0141,True
+1053271,What is Rose Beaudet's occupation?,0.7926,0.0556,0.1595,0.0957,0.044,False
+836769,What is Jean Gabriel Marie's occupation?,0.8422,0.0444,0.1307,0.1367,0.0374,False
+932712,What is Ava Deluca-Verley's occupation?,0.9096,0.1987,0.31,0.122,0.1808,False
+508193,What is Sayaka Ichii's occupation?,0.6647,0.0142,0.0535,0.0816,0.0095,False
+4208555,What is George Birnie Esslemont's occupation?,1.1226,0.0427,0.34,0.2123,0.0479,False
+3950869,What is Tiffany Pollard's occupation?,0.8425,0.1536,0.2807,0.1063,0.1294,False
+3588016,What is Shorty Hamilton's occupation?,0.8923,0.1623,0.2358,0.1147,0.1448,False
+1057932,What is Ajay Kumar Parida's occupation?,0.6788,0.0141,0.072,0.0731,0.0095,False
+3109247,What is Baruch Steinberg's occupation?,0.7705,0.0324,0.1472,0.1085,0.0249,False
+5547877,What is Charles Martin Smith's occupation?,0.8645,0.0115,0.1537,0.1399,0.0099,False
+3538090,What is Bobby Henon's occupation?,0.7509,0.0541,0.1748,0.1054,0.0407,False
+6375207,What is Erwin Schulhoff's occupation?,0.8092,0.046,0.1377,0.1106,0.0372,False
+1406824,What is A. Lawrence Kocher's occupation?,0.8084,0.0838,0.1181,0.1201,0.0677,False
+1134377,What is John Andrew Martin's occupation?,0.9395,0.0912,0.2113,0.1579,0.0857,True
+3072617,What is Salvador Allende's occupation?,0.7207,0.0092,0.0493,0.0767,0.0066,True
+2011238,What is Nandor Balazs's occupation?,0.708,0.0617,0.12,0.0843,0.0437,False
+4805477,What is Maurice Le Boucher's occupation?,0.8156,0.0431,0.125,0.1261,0.0351,False
+1046764,What is T. P. Poonatchi's occupation?,0.7985,0.092,0.1543,0.0866,0.0735,False
+1074391,What is Joni Jenkins's occupation?,0.8337,0.0582,0.3029,0.1206,0.0485,True
+923364,What is Martin Shapiro's occupation?,0.9185,0.1839,0.2712,0.1354,0.169,False
+4180541,What is Gabriel Gonsum Ganaka's occupation?,0.7196,0.0255,0.0743,0.0926,0.0183,False
+6422375,What is Max Fechner's occupation?,0.8225,0.0039,0.1044,0.1242,0.0032,False
+3407518,What is Augustine Steward's occupation?,0.7884,0.1122,0.1574,0.1062,0.0884,False
+3694493,What is Andrew Ure's occupation?,0.8478,0.0508,0.0882,0.1294,0.0431,False
+2363117,What is Guy Joseph Bonnet's occupation?,0.88,0.0657,0.1298,0.1458,0.0578,False
+1722071,What is Rhea Silvia's occupation?,0.7635,0.1219,0.1922,0.0973,0.0931,False
+2384728,What is Jason Reitman's occupation?,0.8534,0.1578,0.1864,0.1187,0.1347,False
+4562802,What is Lewis J. Rachmil's occupation?,0.8618,0.1566,0.1987,0.1158,0.135,False
+1688359,What is René Bégin's occupation?,0.8131,0.001,0.1338,0.1082,0.0008,False
+326188,What is Johann Heinrich Lambert's occupation?,0.7632,0.0042,0.1027,0.1192,0.0032,True
+980948,What is Robert Jonckheere's occupation?,0.8934,0.1038,0.1862,0.1266,0.0927,False
+5275031,What is Klaus Rainer Röhl's occupation?,0.8624,0.1134,0.1681,0.1009,0.0978,False
+1862353,What is Yuki Kaida's occupation?,0.7807,0.1775,0.2014,0.0832,0.1385,False
+6027741,What is Tracy Coogan's occupation?,0.7796,0.0458,0.1533,0.105,0.0357,False
+2175983,What is Arafan Camara's occupation?,0.6711,0.0426,0.062,0.0773,0.0286,True
+4218380,What is George Lewis's occupation?,1.154,0.095,0.3917,0.2095,0.1096,False
+5022237,What is Louis O'Dea's occupation?,0.7948,0.0529,0.1417,0.1155,0.0421,False
+2523660,What is Mohamed Bazoum's occupation?,0.7129,0.0233,0.1069,0.0947,0.0166,False
+1587190,What is Dennis Rodman's occupation?,0.8251,0.0844,0.2065,0.1022,0.0697,False
+2823825,What is Guo Gengmao's occupation?,0.7517,0.0338,0.0985,0.1056,0.0254,False
+3900281,What is Derek Ingram Hill's occupation?,0.8008,0.0416,0.142,0.1283,0.0333,False
+1817033,What is Jacques Monasch's occupation?,0.9007,0.1443,0.1817,0.1296,0.13,False
+5713334,What is Sebaki Devi Das Tatma's occupation?,0.6653,0.0599,0.1126,0.0784,0.0399,True
+2609028,What is Robert Antoine's occupation?,0.851,0.058,0.152,0.1463,0.0493,False
+4503284,What is Howard Fowles's occupation?,0.9123,0.0216,0.1393,0.1523,0.0197,False
+5716400,What is Seif Sharif Hamad's occupation?,0.7199,0.0284,0.0979,0.0678,0.0205,False
+2529132,What is Fernanda Vasconcellos's occupation?,0.8279,0.072,0.2192,0.1092,0.0596,False
+4776718,What is Julia de Asensi's occupation?,0.8948,0.17,0.2866,0.0993,0.1521,False
+394628,What is Đurđa Ivezić's occupation?,0.783,0.0018,0.2053,0.1062,0.0014,False
+922670,What is Rick Wilson's occupation?,0.8155,0.0784,0.1788,0.1064,0.0639,False
+5731128,"What is John Campbell, 3rd Earl of Breadalbane and Holland's occupation?",0.8385,0.0562,0.1765,0.1318,0.0471,True
+6220880,What is Ya'akov Ahimeir's occupation?,0.6605,0.0014,0.0791,0.0584,0.0009,False
+6269853,What is Jean-Baptiste de Lamarck's occupation?,0.7681,0.0301,0.1316,0.0973,0.0231,False
+4168234,What is James Anderson's occupation?,0.9278,0.0858,0.2027,0.1461,0.0796,False
+4657607,What is Jeet Ganguly's occupation?,0.6938,0.0317,0.0513,0.0814,0.022,False
+2915101,What is Žarko Petan's occupation?,0.6781,0.0069,0.0506,0.072,0.0047,False
+2996750,What is Akimasa Nakamura's occupation?,0.7257,0.0969,0.1619,0.0878,0.0704,False
+5985932,What is Thomas Widdrington's occupation?,0.8839,0.1063,0.2025,0.1363,0.094,True
+6173288,What is Will Smith's occupation?,0.7387,0.0105,0.1081,0.1082,0.0077,False
+1484274,What is Jean-Marie-Victor Viel's occupation?,0.722,0.0038,0.0711,0.1159,0.0028,False
+285248,What is Eckart von Hirschhausen's occupation?,0.8096,0.0331,0.0851,0.1339,0.0268,False
+6355702,What is Enos Thompson Throop's occupation?,0.7929,0.0401,0.1318,0.1023,0.0318,True
+2263587,What is Ali Hillis's occupation?,0.8547,0.1149,0.2501,0.1277,0.0982,False
+3919096,What is Dinesh Singh's occupation?,0.7137,0.0328,0.124,0.0976,0.0234,True
+6112233,What is Virginia Haviland's occupation?,0.9567,0.1372,0.2922,0.1273,0.1313,False
+6088731,What is Val McLane's occupation?,0.9023,0.1274,0.2314,0.1223,0.1149,False
+2385161,What is Heinrich Hofmann's occupation?,0.8897,0.0566,0.1878,0.1205,0.0504,False
+658003,What is Frances Josephy's occupation?,0.8026,0.0649,0.1582,0.1014,0.0521,False
+2567490,What is Pyotr Lavrov's occupation?,0.7235,0.0249,0.0891,0.0781,0.018,False
+2690917,What is Uri Nakayama's occupation?,0.764,0.1233,0.1777,0.0915,0.0942,False
+2260298,What is Edward Drinker Cope's occupation?,0.7781,0.0016,0.0987,0.1295,0.0013,False
+1989375,What is Edwin N. Hubbell's occupation?,0.8811,0.119,0.1648,0.126,0.1049,False
+1762839,What is Donald Trump's occupation?,0.7531,0.0009,0.1013,0.0968,0.0007,False
+4741585,What is John Williams Tobey's occupation?,0.7884,0.0283,0.1178,0.1239,0.0223,False
+5276362,What is Ivan III Drašković's occupation?,0.781,0.0176,0.0812,0.0999,0.0137,False
+5149643,What is Michael's occupation?,0.8087,0.045,0.0762,0.1128,0.0364,False
+1158868,What is Jorge Traverso's occupation?,0.8593,0.1096,0.2577,0.1159,0.0942,False
+2576955,What is Peter's occupation?,0.6991,0.0084,0.0503,0.079,0.0059,False
+1938800,What is Mariví Bilbao's occupation?,0.868,0.1277,0.2543,0.0987,0.1108,False
+2501291,What is Mark T. Vande Hei's occupation?,0.73,0.0016,0.0878,0.0999,0.0012,False
+154906,What is Dick Rude's occupation?,0.7617,0.0001,0.091,0.0999,0.0001,False
+5598035,What is Robert D. Cardona's occupation?,0.8036,0.0634,0.1579,0.1006,0.0509,False
+652177,What is Michael Lynton's occupation?,0.8129,0.0352,0.0463,0.1192,0.0286,False
+4331418,What is Harding of Bristol's occupation?,0.8733,0.0531,0.1798,0.1363,0.0463,False
+3869040,What is Brent Huff's occupation?,0.783,0.0789,0.1457,0.105,0.0618,False
+2051142,What is Gina Krog's occupation?,0.8168,0.0076,0.2588,0.1033,0.0062,False
+1713701,What is Arkady Chernetsky's occupation?,0.6632,0.0047,0.0442,0.0714,0.0031,False
+5747555,What is Shirley Palmer's occupation?,0.8029,0.0032,0.1162,0.1145,0.0026,False
+5378331,What is Paolo Pellizzari's occupation?,0.8466,0.008,0.1392,0.1152,0.0068,False
+4177778,What is G. Karunakara Reddy's occupation?,0.6971,0.0166,0.0512,0.0911,0.0116,True
+298388,What is Petr Mlsna's occupation?,0.6475,0.0002,0.0337,0.0739,0.0001,True
+841679,What is Neville Ashenheim's occupation?,0.8685,0.0072,0.0936,0.1449,0.0062,False
+1504171,What is Billy Joel's occupation?,0.8707,0.0877,0.1892,0.114,0.0763,False
+5294096,What is Nina Varlamova's occupation?,0.796,0.0384,0.2298,0.094,0.0306,False
+392596,What is Ruth Harriet Louise's occupation?,0.9029,0.0622,0.1942,0.1233,0.0562,False
+1419959,What is Lorena Corona Valdés's occupation?,0.7953,0.0118,0.1965,0.1076,0.0094,False
+2120061,What is Darrell Hammond's occupation?,0.8404,0.0597,0.1223,0.1343,0.0502,False
+3403435,What is Bedřich Smetana's occupation?,0.7205,0.0258,0.1266,0.0924,0.0186,False
+1204905,"What is Sir Thomas Clarges, 3rd Baronet's occupation?",0.9382,0.1584,0.2476,0.1331,0.1486,True
+3939174,What is Donald Robert Macgregor's occupation?,0.9425,0.0355,0.2257,0.1555,0.0334,False
+4646096,What is Jari Porttila's occupation?,0.8356,0.105,0.2043,0.11,0.0877,False
+3866633,What is David J. Brown's occupation?,0.7909,0.0981,0.1466,0.1047,0.0776,False
+149716,What is Claudio Naranjo's occupation?,0.8279,0.0812,0.1605,0.12,0.0673,False
+4046450,What is Eric Flynn's occupation?,0.7315,0.0062,0.1173,0.0847,0.0045,False
+4493412,What is Honor Harger's occupation?,0.79,0.0074,0.0568,0.1261,0.0058,False
+3752840,What is Clement Baker's occupation?,0.797,0.0085,0.0896,0.1096,0.0068,True
+1236346,What is Alleppey Vincent's occupation?,0.6736,0.0051,0.0562,0.0603,0.0034,False
+1546461,What is Mike Flanagan's occupation?,0.8405,0.0775,0.1726,0.1226,0.0651,False
+2197943,In what city was Belarmino Mario Chipongue born?,0.9102,0.247,0.3263,0.1065,0.2249,False
+4482534,In what city was Antoine Richard born?,0.9191,0.0659,0.2404,0.1495,0.0606,False
+4296043,In what city was Sigrid D. Peyerimhoff born?,0.8444,0.0122,0.1039,0.1229,0.0103,False
+3689273,In what city was Charles Hammock born?,0.9342,0.1361,0.2654,0.1246,0.1271,True
+3119947,In what city was Izhar Elias born?,0.8962,0.092,0.2196,0.1223,0.0824,False
+4814012,In what city was Karim Abdel Aziz born?,0.9034,0.1865,0.266,0.135,0.1685,False
+1644539,In what city was Petru Stoianov born?,0.8546,0.0353,0.1914,0.1278,0.0302,False
+1158077,In what city was Rafael Reyes born?,0.8139,0.0353,0.2666,0.115,0.0287,False
+1356748,In what city was Raju Kaji Shakya born?,0.8515,0.0589,0.248,0.1267,0.0501,False
+4914600,In what city was Lance Hooper born?,0.9297,0.0133,0.2364,0.1515,0.0124,False
+1089786,In what city was Jerrold Katz born?,1.0454,0.1326,0.3026,0.166,0.1386,False
+5621482,In what city was Roger McCardell born?,1.0408,0.1634,0.311,0.1556,0.1701,False
+1251460,In what city was Alastair Heathcote born?,0.8171,0.0155,0.1217,0.1209,0.0126,False
+2737157,In what city was Antonio Calcagni born?,0.9096,0.0998,0.2556,0.1151,0.0907,False
+6191678,In what city was William Marshall Craig born?,1.0031,0.1797,0.234,0.1577,0.1802,False
+324999,In what city was Philipp Crone born?,0.8977,0.0498,0.1949,0.1442,0.0447,False
+4528405,In what city was I.P. Paul born?,0.9268,0.0345,0.1766,0.14,0.032,False
+3834239,In what city was Danie Mellor born?,0.898,0.209,0.2769,0.1205,0.1877,False
+1291139,In what city was Constantine of Kostenets born?,0.9906,0.1868,0.2585,0.1457,0.1851,False
+6315935,In what city was Endre Bálint born?,0.9363,0.124,0.2245,0.1388,0.1161,False
+3036567,In what city was Aleksandr Nekrasov born?,0.8916,0.122,0.2271,0.1176,0.1088,False
+6414075,In what city was Charles Joseph Bonaparte born?,0.8411,0.089,0.1352,0.1269,0.0748,False
+5728623,In what city was Shahrzad Sepanlou born?,0.904,0.0938,0.2601,0.1303,0.0848,False
+1974597,In what city was Louis François Antoine Arbogast born?,0.9193,0.0909,0.1864,0.1436,0.0835,False
+3089923,In what city was Maria Wetterstrand born?,0.8202,0.0494,0.1616,0.1043,0.0405,False
+3409836,In what city was Austin Cuvillier born?,0.9202,0.1249,0.2318,0.1401,0.1149,False
+386932,In what city was Eduard Bargheer born?,0.9286,0.062,0.254,0.1347,0.0576,False
+3916727,In what city was Neophyte of Bulgaria born?,0.8683,0.0372,0.1366,0.1276,0.0323,False
+3332240,In what city was Andrian Mardiansyah born?,0.785,0.066,0.1277,0.1014,0.0518,False
+3485927,In what city was Bert Myers born?,1.0058,0.0981,0.2924,0.1613,0.0987,False
+298892,In what city was Scott Fraser born?,0.9408,0.1601,0.2422,0.1367,0.1506,False
+1040220,In what city was Dakota Collins born?,0.791,0.0087,0.1811,0.1228,0.0069,False
+880910,In what city was Giuseppe Castelli born?,0.8744,0.0758,0.18,0.1256,0.0663,False
+5178526,In what city was Johann Christian Brand born?,0.8799,0.0736,0.1984,0.1325,0.0648,True
+383351,In what city was Jacob Duck born?,0.9366,0.1134,0.2659,0.1413,0.1062,False
+3847314,In what city was Darley Waddilove born?,1.0135,0.1478,0.408,0.1659,0.1498,False
+4335578,In what city was Harold Reetz born?,1.1108,0.1496,0.4214,0.1621,0.1662,False
+3093988,In what city was Parnelli Jones born?,0.8742,0.0414,0.2684,0.1294,0.0362,False
+232809,In what city was Fernand Cornez born?,0.8725,0.1114,0.1795,0.1334,0.0972,False
+3009952,In what city was Volodymyr O. Kravets born?,0.8632,0.1371,0.2342,0.1158,0.1183,False
+325021,In what city was Jack Culcay-Keth born?,1.0603,0.1805,0.2661,0.166,0.1914,False
+1360393,In what city was Yinka Ayenuwa born?,0.7274,0.0637,0.0723,0.1056,0.0464,False
+760352,In what city was Chris Brown born?,0.8521,0.1,0.181,0.1203,0.0853,False
+5440620,In what city was Phil Williams born?,1.0004,0.1219,0.3075,0.1659,0.1219,False
+5677592,In what city was Samantha James born?,0.8063,0.0304,0.1658,0.1308,0.0245,False
+4626488,In what city was James M. Bingham born?,1.0496,0.2055,0.2863,0.1616,0.2157,False
+2392547,In what city was Jack Kachkar born?,1.0282,0.2346,0.3055,0.1509,0.2412,False
+4300406,In what city was Gustavo Grondona born?,0.9052,0.0485,0.2529,0.1191,0.0439,False
+6365723,In what city was Bob Geddins born?,0.9713,0.2085,0.2997,0.1387,0.2025,False
+2629754,In what city was Ferenc Paragi born?,0.893,0.0853,0.2016,0.124,0.0762,False
+3454738,In what city was Bastien Lecouffe-Deharme born?,0.9834,0.1618,0.2336,0.149,0.1591,False
+37346,In what city was Brent Maddock born?,0.9025,0.1235,0.2022,0.1292,0.1115,True
+3390452,In what city was Betty Francisco born?,0.9287,0.0742,0.2867,0.1358,0.0689,False
+790430,In what city was Hans-Jörg Voigt born?,0.9325,0.0357,0.2458,0.1422,0.0333,False
+2762597,In what city was Charlie Davis born?,1.0584,0.0663,0.4038,0.1822,0.0702,False
+6086681,In what city was V. S. Srinivasa Sastri born?,0.868,0.0488,0.1793,0.1096,0.0423,False
+1566943,In what city was Yuriy Vernydub born?,0.887,0.1669,0.2273,0.1174,0.148,False
+5193895,In what city was Markus Ragger born?,0.9131,0.1232,0.2537,0.1235,0.1125,False
+1411599,In what city was Marnus Labuschagne born?,0.9094,0.1063,0.2089,0.1324,0.0967,False
+4953132,In what city was Leslie Douglas Jackson born?,1.0776,0.2399,0.3452,0.1783,0.2585,False
+4320975,In what city was Ricardo Maliandi born?,0.8927,0.1847,0.2397,0.1158,0.1649,False
+6506409,In what city was Alfred Jefferis Turner born?,0.9898,0.0642,0.2725,0.1454,0.0635,False
+167666,In what city was Ernest Willows born?,0.9243,0.0642,0.2195,0.1443,0.0594,False
+2245900,In what city was Afonso II of Portugal born?,0.8972,0.1451,0.2194,0.1169,0.1302,False
+293476,In what city was Derek Lamb born?,0.8931,0.0965,0.174,0.149,0.0862,False
+3027836,In what city was Andranik Migranyan born?,0.7887,0.0547,0.1389,0.1128,0.0431,False
+2962543,In what city was Runa Akiyama born?,0.8301,0.0421,0.2232,0.1117,0.035,False
+3075565,In what city was Annika Billstam born?,0.8799,0.0187,0.1726,0.1299,0.0165,False
+2693771,In what city was Suad Nasr born?,0.837,0.1069,0.1521,0.1023,0.0894,False
+1011657,In what city was Jason Bourque born?,0.9489,0.2549,0.306,0.1332,0.2418,False
+6536296,In what city was Kurt Baschwitz born?,1.02,0.1134,0.3149,0.146,0.1157,False
+1030164,In what city was Camillo Benso di Cavour born?,0.8185,0.0437,0.2064,0.112,0.0358,False
+2746781,In what city was Beniamino Di Giacomo born?,0.9014,0.1198,0.2675,0.1267,0.108,False
+5993862,In what city was Tim Alexander born?,0.8224,0.0081,0.1391,0.1317,0.0067,False
+4996780,In what city was Léopold Robert born?,1.0173,0.112,0.237,0.1749,0.1139,False
+467655,In what city was Eric Defoort born?,0.9443,0.1877,0.2445,0.1277,0.1772,False
+1141201,In what city was Reinaldo Dalcin born?,0.9322,0.2384,0.3158,0.1194,0.2222,False
+5308304,In what city was Wang Yaping born?,0.8375,0.0425,0.1286,0.1266,0.0356,False
+3531642,In what city was Bob Cremins born?,1.0,0.1889,0.2797,0.142,0.1889,False
+2478495,In what city was Léon-Lévy Brunswick born?,1.0255,0.1495,0.2423,0.1595,0.1533,False
+3871417,In what city was David Oppenheim born?,0.868,0.0737,0.2168,0.1401,0.064,False
+801894,In what city was Juan Luis Guerra born?,0.995,0.22,0.3023,0.156,0.2189,False
+5034119,In what city was Luis Reece born?,0.9252,0.0923,0.2712,0.1504,0.0854,False
+3738444,In what city was Jaswant Singh of Marwar born?,0.8082,0.0747,0.101,0.1263,0.0604,False
+389916,In what city was Eduardo Gudiño Kieffer born?,0.9162,0.1229,0.231,0.1262,0.1126,False
+903653,In what city was Greg Windsperger born?,0.9098,0.0606,0.2487,0.1334,0.0551,False
+5269564,In what city was Nelson Vargas born?,0.9824,0.2148,0.3339,0.137,0.2111,False
+5117704,In what city was Matt Moralee born?,0.8623,0.0487,0.1995,0.1437,0.042,False
+224059,In what city was Petar Stambolić born?,0.9293,0.1569,0.2094,0.1154,0.1458,False
+3113315,In what city was Josephus Nicolaus Laurenti born?,0.8882,0.0847,0.186,0.1448,0.0753,True
+1692428,In what city was Mike Gregory born?,1.0852,0.2805,0.3879,0.1636,0.3044,False
+1158175,In what city was Jorge Betancourt born?,0.9722,0.2483,0.3347,0.1321,0.2414,False
+5267967,In what city was Neil Robinson born?,1.0355,0.1747,0.3323,0.1572,0.1809,False
+4980703,In what city was Paul Humphries born?,0.898,0.0516,0.1161,0.1329,0.0464,False
+596918,In what city was Barbara Engel born?,0.9046,0.1667,0.2374,0.1272,0.1508,False
+1233512,In what city was Quorey Payne born?,1.0138,0.1136,0.2932,0.1715,0.1152,False
+5006548,In what city was Lloyd Ultan born?,1.0067,0.252,0.3415,0.137,0.2537,False
+3320295,In what city was Joseph Bova born?,0.9216,0.0854,0.2605,0.142,0.0787,False
+1231270,In what city was Oi Va Voi born?,0.8926,0.0241,0.1996,0.1466,0.0215,False
+197777,In what city was Elena Romagnolo born?,0.8631,0.0996,0.1553,0.1166,0.0859,False
+3597399,"In what city was Dominique, comte de Cassini born?",0.8822,0.005,0.1998,0.1363,0.0044,False
+1159122,In what city was Joris Delle born?,0.8508,0.0578,0.2306,0.1148,0.0492,False
+2657850,In what city was Stone born?,0.9603,0.1795,0.2573,0.1443,0.1724,False
+967077,In what city was Ivan Khomukha born?,0.9426,0.0866,0.3013,0.137,0.0816,False
+1302705,"In what city was Margaret, Countess of Pembroke born?",0.864,0.1159,0.2063,0.1155,0.1001,False
+2318096,In what city was Ferdinand Elle born?,0.8943,0.0466,0.1495,0.1394,0.0417,False
+553274,In what city was Maarten van Severen born?,0.888,0.0515,0.1951,0.1333,0.0457,False
+565838,In what city was Refet Bele born?,0.9217,0.1149,0.2512,0.1393,0.1059,False
+2609987,In what city was Zijah Sokolović born?,0.894,0.0841,0.2744,0.1189,0.0752,False
+2743141,In what city was Rahi Masoom Raza born?,0.8604,0.1321,0.2681,0.113,0.1136,False
+2748982,In what city was Bob Warlick born?,0.9283,0.137,0.2717,0.1385,0.1272,False
+5576441,In what city was Dick Leonard born?,0.9705,0.0415,0.2644,0.1621,0.0403,False
+2996059,In what city was Lucia de Berk born?,0.9126,0.0676,0.2228,0.1166,0.0617,False
+3746560,In what city was Clarence Beck born?,0.9069,0.0466,0.2217,0.156,0.0423,False
+2312795,In what city was Aloïs Boudry born?,0.9026,0.1124,0.2194,0.132,0.1014,False
+6020401,In what city was Tony Shields born?,0.8145,0.0219,0.176,0.1259,0.0178,False
+1756417,In what city was Hendrik Gerritsz Pot born?,0.8816,0.0725,0.1397,0.1192,0.0639,False
+1632004,In what city was Amoene van Haersolte born?,0.9428,0.0218,0.1527,0.1454,0.0206,False
+4246734,In what city was Jim Baker born?,0.9976,0.183,0.2714,0.1498,0.1825,False
+5424079,In what city was Pete Larson born?,0.9834,0.0874,0.2842,0.1598,0.086,False
+2848601,In what city was Valdemar III of Denmark born?,0.9082,0.1084,0.1812,0.1147,0.0984,False
+5424513,In what city was Pete Stewart born?,1.037,0.3178,0.349,0.1609,0.3296,False
+3853710,In what city was Dave Alston born?,0.9273,0.1858,0.2937,0.1315,0.1722,False
+5456079,In what city was Piotr Balcerzak born?,0.8785,0.119,0.2368,0.1205,0.1046,False
+940200,In what city was Mariano Chao born?,0.9509,0.2611,0.3142,0.1275,0.2483,False
+6527690,In what city was Koudai Tsukakoshi born?,0.8134,0.0421,0.2254,0.1245,0.0342,False
+1427860,In what city was John Edgerton born?,1.0607,0.1988,0.3328,0.1525,0.2108,False
+1139143,In what city was Jerry Best born?,0.9922,0.1484,0.3241,0.1467,0.1472,False
+4674280,In what city was Jim born?,0.9981,0.1285,0.2556,0.1592,0.1283,False
+5867034,In what city was Barbu Ștefănescu Delavrancea born?,1.0025,0.245,0.3312,0.1274,0.2456,False
+5159397,In what city was Michael Woolston Ash born?,0.9302,0.0667,0.1585,0.157,0.0621,True
+2099338,In what city was Gustavo A. Madero born?,0.9173,0.1938,0.286,0.1255,0.1778,False
+2842700,In what city was James Brown born?,0.9321,0.1582,0.2283,0.1332,0.1475,False
+3324967,In what city was Andrea di Alessandro born?,0.8478,0.0094,0.2066,0.1296,0.0079,False
+3292682,In what city was Alison Cockburn born?,0.8823,0.0865,0.1544,0.1477,0.0764,False
+5200244,In what city was Karl Wilhelm Rosenmund born?,0.8757,0.0296,0.2089,0.124,0.0259,False
+2109248,In what city was Francisco Maldonado born?,0.9002,0.1896,0.2636,0.1298,0.1706,False
+2086865,In what city was Gilbert Bodart born?,0.9212,0.1142,0.1731,0.1485,0.1052,False
+5639301,In what city was Roy A. Roberts born?,1.0602,0.276,0.3665,0.1637,0.2926,False
+1918732,In what city was Edu Nandlal born?,0.8493,0.0481,0.0898,0.1306,0.0408,False
+4286548,In what city was Gregorio Selser born?,0.9389,0.1425,0.3063,0.1202,0.1337,False
+3937456,In what city was Donald De Lue born?,0.9847,0.0915,0.2578,0.1613,0.0901,False
+21897,In what city was Ramón Luis Valcárcel Siso born?,0.9401,0.1842,0.2957,0.1149,0.1731,False
+3827230,In what city was Anne Brusletto born?,0.9167,0.0259,0.2394,0.1406,0.0238,False
+2118274,In what city was Tameem Al-Kubati born?,0.7877,0.0186,0.1604,0.1161,0.0147,False
+815798,In what city was August Brand born?,0.9057,0.0032,0.2526,0.1488,0.0029,False
+4548858,In what city was Ilya Nikiforov born?,0.9458,0.1746,0.2721,0.1249,0.1651,False
+3387429,In what city was Arthur Thomson born?,1.0726,0.1878,0.2799,0.1725,0.2014,False
+2412381,In what city was Miloš Žeravica born?,0.8887,0.0462,0.2236,0.1202,0.0411,False
+4557690,In what city was Mohammad Esfahani born?,0.8432,0.1071,0.1911,0.1018,0.0903,False
+3981349,In what city was Brandon Bays born?,0.8721,0.1083,0.1868,0.1388,0.0945,True
+223230,In what city was Aina Kusuda born?,0.9251,0.1312,0.3066,0.1124,0.1214,False
+2065688,In what city was Batman born?,0.8409,0.0707,0.1715,0.1149,0.0595,False
+3028114,In what city was Lisa Miller born?,0.9758,0.1591,0.352,0.1485,0.1552,True
+714110,In what city was Giovanni Speranza born?,0.9109,0.0951,0.2561,0.1382,0.0866,False
+2013686,In what city was William Collins born?,0.9222,0.0941,0.2088,0.1483,0.0868,False
+5473087,In what city was Veselin Vujović born?,0.9042,0.1216,0.1963,0.123,0.11,False
+2702752,In what city was Vitaly Arkhangelsky born?,0.9195,0.1166,0.2272,0.1228,0.1072,False
+3356649,In what city was Anton Lui born?,0.8917,0.1031,0.2363,0.1282,0.092,False
+5405575,In what city was Paul Walker born?,0.8769,0.0193,0.1156,0.1424,0.0169,False
+3946774,In what city was Doug McCombs born?,0.9685,0.211,0.2889,0.1513,0.2043,False
+6292892,In what city was Ed Sullivan born?,1.0148,0.1889,0.3149,0.1637,0.1916,False
+5079256,In what city was Margaret Coit born?,0.9726,0.1517,0.2419,0.1321,0.1476,False
+2996652,In what city was Serhiy Zayets born?,0.9089,0.1475,0.2578,0.1184,0.1341,False
+6453369,In what city was Belly born?,0.8089,0.0596,0.1377,0.1242,0.0482,False
+6175216,In what city was William Anderson born?,1.0327,0.2022,0.2703,0.168,0.2088,False
+559300,In what city was Thomas D. Schall born?,0.8947,0.1181,0.2286,0.1292,0.1057,False
+3265386,In what city was Johann Heinrich Roos born?,0.8925,0.0372,0.1578,0.1375,0.0332,False
+4886186,In what city was Kristian Outinen born?,0.9149,0.1753,0.2167,0.1207,0.1603,False
+1715386,In what city was Matthijs Dulken born?,0.9547,0.1122,0.2411,0.1285,0.1071,False
+1349825,In what city was Fahd Ananta born?,0.8125,0.0997,0.1932,0.0943,0.081,False
+3886435,In what city was Dee born?,0.9068,0.122,0.2211,0.1437,0.1107,False
+3150882,In what city was Antigoni Goni born?,0.9219,0.0521,0.2405,0.1401,0.048,False
+1609681,In what city was Sebastian Hofmann born?,0.9616,0.1158,0.2582,0.1306,0.1113,False
+15917,In what city was Emil Marschalk von Ostheim born?,1.0693,0.2567,0.35,0.1556,0.2745,False
+2894564,In what city was Şeref Has born?,0.8635,0.0549,0.199,0.1235,0.0474,False
+2009603,In what city was Kalevi Kull born?,0.8887,0.0989,0.1696,0.1344,0.0879,False
+500004,In what city was Esau Tjiuoro born?,0.8788,0.0303,0.1961,0.1408,0.0266,False
+2167964,In what city was Gerard Thomas born?,0.9243,0.1751,0.2248,0.1074,0.1618,False
+6450718,In what city was Ricardo Sánchez born?,0.981,0.2305,0.2899,0.1385,0.2261,False
+3899079,In what city was Leena Peisa born?,0.9567,0.074,0.3343,0.1475,0.0708,False
+5316162,In what city was Robert Kraft born?,1.0448,0.2724,0.3233,0.1607,0.2846,False
+2346730,In what city was Germaine Aussey born?,0.8288,0.0164,0.0961,0.124,0.0136,True
+617409,In what city was Bruno Nöckler born?,0.9432,0.0212,0.2297,0.1394,0.02,False
+1514591,In what city was Gloria Porras Valles born?,0.9347,0.2125,0.2647,0.1315,0.1986,False
+901608,In what city was Harvey born?,0.9198,0.0946,0.1776,0.151,0.087,True
+724502,In what city was Glover Morrill Allen born?,0.9111,0.0108,0.195,0.1577,0.0098,False
+1789490,In what city was Annie Oakley born?,0.9262,0.0726,0.3093,0.1395,0.0672,False
+1040610,In what city was Gabriella Di Laccio born?,0.9154,0.1571,0.3192,0.1284,0.1438,False
+1582387,In what city was Moses the Black born?,0.8448,0.0626,0.228,0.1372,0.0529,False
+2609523,In what city was Robert Creamer born?,0.9234,0.1068,0.2296,0.1386,0.0987,False
+775412,In what city was Claudio Costamagna born?,0.9479,0.1359,0.2933,0.1323,0.1288,False
+1695756,In what city was Andries Bonger born?,0.9186,0.125,0.202,0.1113,0.1148,False
+1849941,In what city was Lois Bancroft Long born?,0.9238,0.0859,0.2827,0.1378,0.0794,False
+2260300,In what city was Edward Drinker Cope born?,0.9205,0.0915,0.2505,0.1599,0.0842,True
+4870620,In what city was Klaus-Degenhard Schmidt born?,0.9377,0.0115,0.2145,0.1323,0.0108,False
+645909,In what city was Robert B. Scarborough born?,1.0607,0.2002,0.3478,0.1699,0.2123,False
+1449832,In what city was Manon born?,0.8751,0.1079,0.1691,0.1215,0.0945,False
+1545923,In what city was Liz born?,0.9344,0.0275,0.289,0.1518,0.0257,False
+3001169,In what city was Joseph born?,0.8895,0.0284,0.1889,0.15,0.0252,False
+3917655,In what city was Dilson Torres born?,1.1058,0.3045,0.3918,0.1661,0.3368,False
+823276,In what city was Ray Strauss born?,0.9175,0.0075,0.2515,0.1466,0.0069,False
+3106384,In what city was Charles Hyder born?,0.8963,0.0645,0.1577,0.1318,0.0578,False
+5091341,In what city was Mark Holzemer born?,0.9689,0.1769,0.3058,0.1366,0.1714,False
+3946349,In what city was Doug Gwosdz born?,0.9446,0.1847,0.2399,0.137,0.1745,False
+2831250,In what city was Hieronymous Francken I born?,0.8064,0.0187,0.1934,0.1139,0.0151,False
+5245724,In what city was Robert Zawada born?,1.0674,0.2493,0.4138,0.1551,0.2661,False
+2118085,In what city was Vera Dua born?,1.0142,0.1864,0.3462,0.1269,0.189,False
+604250,In what city was John A. Shaud born?,0.956,0.0504,0.29,0.1519,0.0482,False
+491829,In what city was Gianni Lonzi born?,0.805,0.1299,0.2014,0.113,0.1046,False
+5060276,In what city was Maksim Andreyevich Fyodorov born?,0.851,0.1019,0.1822,0.1086,0.0867,False
+3821193,In what city was Paris born?,0.9503,0.0933,0.2773,0.1429,0.0887,False
+3581916,In what city was Bruce Collie born?,0.8934,0.1211,0.1683,0.121,0.1082,False
+6312455,In what city was Joseph Urban born?,0.9585,0.1706,0.2696,0.1621,0.1635,True
+5432259,In what city was Peter Philpott born?,0.9442,0.0141,0.1839,0.157,0.0134,False
+3020486,In what city was Martyn Liadov born?,0.7621,0.0481,0.095,0.1088,0.0367,False
+5707753,In what city was Scott McCuaig born?,0.9561,0.1704,0.2584,0.1344,0.1629,False
+4788687,In what city was K. M. Beenamol born?,0.8823,0.1005,0.2137,0.1245,0.0887,False
+5047005,In what city was Paul Singer born?,0.906,0.0327,0.1837,0.1503,0.0296,False
+5371008,In what city was Nikolai Kinski born?,0.972,0.1109,0.2813,0.1477,0.1078,False
+4886017,In what city was Athīr al-Dīn al-Abharī born?,0.8541,0.0739,0.1991,0.1218,0.0631,False
+5316517,In what city was Otto Renner born?,0.988,0.0039,0.2756,0.1502,0.0038,False
+2470274,In what city was Louis-Arsène Lavallée born?,0.9759,0.1757,0.2624,0.1405,0.1715,False
+5369598,In what city was Róbert Fazekas born?,1.0112,0.1528,0.3189,0.1611,0.1545,False
+3048422,In what city was Clemente Isnard born?,0.8433,0.0701,0.1936,0.1183,0.0591,False
+3825824,In what city was Dale Polley born?,1.0455,0.17,0.3671,0.159,0.1778,False
+1684735,In what city was Gerd Arntz born?,0.9559,0.0286,0.2779,0.1574,0.0273,False
+564506,In what city was Robert Crannell Minor born?,1.1176,0.2345,0.3225,0.1769,0.2621,False
+2843976,In what city was Walter Gay born?,1.012,0.111,0.2636,0.1681,0.1123,False
+4591465,In what city was Izumi Iimura born?,0.9595,0.1474,0.3385,0.1306,0.1414,False
+5451035,In what city was Pierre Charette born?,0.8736,0.0693,0.1386,0.1211,0.0606,False
+729239,In what city was Jean Arp born?,0.9451,0.0877,0.2354,0.1384,0.0829,False
+3987120,In what city was Edgar Manas born?,0.8758,0.0229,0.2169,0.1434,0.02,False
+5415509,In what city was Reinhard Jirgl born?,0.9683,0.0759,0.29,0.148,0.0735,False
+4067819,In what city was Paul Brill born?,0.9278,0.0308,0.2584,0.1281,0.0285,False
+5760382,In what city was Simon Callery born?,0.8634,0.0413,0.1969,0.1343,0.0356,False
+3270447,In what city was Aleksandar Madžar born?,0.8789,0.1078,0.1863,0.0997,0.0947,False
+4338636,In what city was Roland Wieser born?,0.948,0.0596,0.3037,0.1421,0.0565,False
+189795,In what city was Tony Clark born?,0.7899,0.1125,0.1448,0.1176,0.0889,False
+4651098,In what city was Víctor Rabú born?,0.953,0.1909,0.2741,0.1495,0.182,False
+597584,In what city was Frederick George Bromberg born?,1.0973,0.1975,0.3088,0.1809,0.2168,False
+3927677,In what city was Doc Parker born?,0.9822,0.2239,0.3069,0.1714,0.2199,False
+2820569,In what city was Giovanni Stefano Marucelli born?,0.9417,0.1084,0.2861,0.1383,0.102,False
+2314595,In what city was Willem van Herp born?,0.9434,0.1251,0.27,0.1303,0.118,False
+5117100,In what city was Matt Hamilton born?,0.9002,0.1533,0.2184,0.1265,0.138,False
+2014591,In what city was William Perry Hay born?,0.9921,0.1728,0.2292,0.1517,0.1715,False
+2483706,In what city was Kirk O'Bee born?,0.9887,0.2057,0.3339,0.1401,0.2034,False
+1952542,In what city was Offer Nissim born?,0.9817,0.1493,0.3172,0.1448,0.1466,False
+3117060,In what city was Jadranka Šešelj born?,0.8522,0.0742,0.1912,0.1023,0.0632,False
+2738040,In what city was Joachim Olsen born?,0.9063,0.0422,0.2127,0.1242,0.0382,False
+1002532,In what city was Shawn Respert born?,0.9125,0.0738,0.2774,0.1321,0.0673,False
+4733160,In what city was John Robinson born?,0.9917,0.0543,0.2588,0.1699,0.0539,False
+5206146,In what city was Monster born?,0.8103,0.0602,0.1792,0.1187,0.0488,False
+2603928,In what city was Anders Orvin born?,0.9647,0.1597,0.251,0.1325,0.1541,False
+5269196,In what city was Nelson Faria born?,0.8831,0.1234,0.2546,0.1245,0.109,False
+4994752,In what city was Willem van Nieulandt II born?,0.9432,0.1654,0.2407,0.1205,0.156,False
+4395119,In what city was Hermann Vezin born?,0.9555,0.0512,0.2446,0.1461,0.0489,False
+6515003,In what city was János Ferencsik born?,0.8833,0.0581,0.2291,0.1306,0.0513,False
+4118504,In what city was Florence Marie Harsant born?,0.9097,0.1117,0.2135,0.1304,0.1016,False
+3909798,In what city was Diana Estrada born?,0.8706,0.1503,0.2725,0.1221,0.1309,False
+3255449,In what city was Khalid bin Barghash of Zanzibar born?,0.8737,0.1318,0.226,0.1269,0.1152,False
+5900142,In what city was Terry Hunte born?,0.9913,0.2243,0.2945,0.159,0.2224,False
+5829140,In what city was Steve McDonald born?,1.0456,0.2254,0.3468,0.1691,0.2357,False
+1056000,In what city was Izaskun Zubizarreta Gerendiain born?,0.9423,0.0986,0.2867,0.1229,0.0929,False
+4344063,In what city was Harry W. Kvebæk born?,0.9348,0.1283,0.221,0.135,0.1199,False
+2118978,In what city was Rose Bampton born?,0.8031,0.0422,0.1086,0.1173,0.0339,False
+6506233,In what city was Mélonin Noumonvi born?,0.8012,0.052,0.1766,0.1068,0.0417,False
+804877,In what city was John M. Wood born?,1.0407,0.1146,0.3582,0.163,0.1193,False
+1690931,In what city was Geert Brusselers born?,0.905,0.1052,0.2476,0.1189,0.0952,False
+1697468,In what city was Maurice El Mediouni born?,1.0254,0.2301,0.2776,0.1574,0.236,False
+3042410,In what city was Emily Hood Westacott born?,0.8446,0.0466,0.1724,0.1108,0.0394,False
+2320443,In what city was Grant Bramwell born?,1.1021,0.2624,0.3169,0.1702,0.2892,False
+2961690,In what city was Valentin Avrorin born?,0.8003,0.0617,0.1182,0.1135,0.0493,False
+1195104,In what city was Giulio Bisegni born?,0.9151,0.0926,0.2187,0.1232,0.0847,False
+3285260,In what city was Alfred Frank Hardiman born?,0.9786,0.1175,0.2423,0.1404,0.115,False
+2189830,In what city was Baptiste Lecaplain born?,0.9142,0.1672,0.1947,0.1356,0.1529,False
+5119986,In what city was Matthew J. Ryan born?,0.9242,0.1459,0.2302,0.1334,0.1348,True
+1660128,In what city was Julius Erving born?,0.9743,0.0637,0.3249,0.1399,0.062,False
+3512012,In what city was Billy McGinty born?,1.1812,0.328,0.4363,0.1748,0.3875,False
+2657296,In what city was Estevan Peléè born?,0.9313,0.1555,0.2125,0.1543,0.1448,False
+4625104,In what city was James Keddy born?,1.0781,0.2269,0.3089,0.17,0.2446,False
+4949164,In what city was Angela Leong born?,0.73,0.0031,0.0732,0.1082,0.0022,False
+4596034,In what city was Erick Benzi born?,0.8493,0.1437,0.247,0.1303,0.122,False
+1323570,In what city was Ko Wen-je born?,0.8307,0.012,0.1535,0.1176,0.0099,False
+365151,In what city was Sugar Ray Norcia born?,0.9174,0.1549,0.3462,0.1296,0.1421,False
+318476,In what city was Zsuzsanna Németh born?,0.8069,0.0187,0.1452,0.1121,0.0151,False
+4694191,In what city was Joel Johnson born?,0.8766,0.0163,0.1301,0.1464,0.0143,False
+3911552,In what city was Dick Arndt born?,0.9414,0.0587,0.2301,0.1467,0.0553,False
+424678,In what city was Robley Dunglison Evans born?,1.0891,0.27,0.369,0.1752,0.2941,False
+3128409,In what city was Ingvild Bryn born?,0.8744,0.0401,0.1868,0.1172,0.035,False
+4698627,In what city was John Anderson born?,1.0066,0.0085,0.2687,0.1816,0.0085,False
+5725044,In what city was Sevil Atasoy born?,0.9652,0.1793,0.2561,0.1204,0.173,False
+3270459,In what city was Aleksandar Markovski born?,0.7886,0.0159,0.1241,0.1037,0.0126,False
+6041173,In what city was Tsugumi Higasayama born?,0.853,0.0728,0.1902,0.1202,0.0621,False
+3538899,In what city was Bobby Ray Baldock born?,0.9143,0.1656,0.257,0.1294,0.1514,False
+6323407,In what city was Hansi Niese born?,0.9309,0.0246,0.2649,0.1494,0.0229,False
+2974966,In what city was Raimonds Vilde born?,1.0219,0.2151,0.2582,0.1383,0.2198,False
+5162484,In what city was Mick Flynn born?,0.9169,0.0589,0.1966,0.1373,0.054,False
+5130344,In what city was Wayne Cooper born?,0.8371,0.0689,0.1929,0.1259,0.0577,False
+5263443,In what city was Nay Myo Thant born?,0.8379,0.1365,0.176,0.1121,0.1144,False
+2622429,In what city was Babyface born?,0.8868,0.021,0.2283,0.139,0.0186,False
+633894,In what city was Zara Turner born?,0.811,0.0329,0.2094,0.1206,0.0267,False
+4762015,In what city was Doris Bell Collier born?,0.9594,0.0652,0.3169,0.1502,0.0626,False
+2276352,In what city was Aarno Maliniemi born?,0.9568,0.2196,0.2499,0.1308,0.2101,False
+3694201,In what city was Charles Plumer born?,0.9669,0.1656,0.1926,0.1452,0.1601,False
+1662253,In what city was Maarten Biesheuvel born?,0.8053,0.0528,0.1549,0.1035,0.0425,False
+3871368,In what city was David Ogrin born?,0.9805,0.1733,0.2508,0.1443,0.17,False
+926802,In what city was Kevin Morton born?,0.9045,0.0399,0.2724,0.1421,0.0361,False
+1669298,In what city was Moon Joo-won born?,0.8079,0.0558,0.1596,0.1194,0.0451,False
+4759923,In what city was Joseph Patrick Addabbo born?,0.9078,0.1484,0.2434,0.1321,0.1347,False
+2944882,In what city was Amir Syamsuddin born?,0.7042,0.0189,0.087,0.0916,0.0133,False
+1496612,In what city was Leobardo Soto born?,0.9614,0.0905,0.3008,0.1492,0.087,False
+776916,In what city was Hailey McCann born?,0.8603,0.1746,0.2477,0.1329,0.1502,False
+6419988,In what city was Helene Liebmann born?,0.8995,0.016,0.1974,0.1471,0.0144,False
+3613977,In what city was Tuomo Suomalainen born?,0.889,0.1946,0.2245,0.1294,0.173,False
+2294459,In what city was Donnchad mac Briain born?,0.9498,0.1673,0.2392,0.1352,0.1589,False
+747913,In what city was William Jack born?,1.0346,0.2559,0.3053,0.1608,0.2648,False
+2986317,In what city was Oleg Govorun born?,0.908,0.1204,0.2113,0.1244,0.1093,False
+748060,In what city was Masaru Inada born?,0.8565,0.1116,0.2289,0.1287,0.0956,False
+345035,In what city was Vladimir Korotkov born?,0.9138,0.111,0.2443,0.1253,0.1014,False
+1648721,In what city was Erasmo Carlos born?,0.9785,0.2105,0.3118,0.1344,0.206,False
+305241,In what city was Ryūzaburō Ōtomo born?,0.9111,0.1654,0.2849,0.1404,0.1507,False
+760398,In what city was Yaroslav Rybakov born?,0.8391,0.0867,0.2254,0.0986,0.0728,False
+1185324,In what city was Pierre Petit born?,0.9271,0.1004,0.1603,0.1376,0.0931,False
+5751107,In what city was Shrichand Kriplani born?,0.7977,0.0234,0.1519,0.1117,0.0186,False
+1235248,In what city was Cristina Laslo born?,0.8929,0.0533,0.207,0.1615,0.0476,False
+2757,In what city was Jürgen W. Falter born?,0.9428,0.0675,0.1889,0.1396,0.0636,False
+3510203,In what city was Billy Carlson born?,1.1818,0.3057,0.4402,0.1984,0.3613,False
+2419948,In what city was Herman Hertzberger born?,1.0033,0.0954,0.3433,0.1572,0.0958,False
+3522901,In what city was Blair Bush born?,0.9626,0.0532,0.2291,0.1589,0.0512,False
+5811718,In what city was Stan Andrews born?,0.8912,0.0439,0.2198,0.1432,0.0391,False
+2157908,In what city was Alexandre-Marie Colin born?,0.9002,0.0678,0.1899,0.1312,0.061,False
+2926212,In what city was Spartaco Schergat born?,0.9374,0.0599,0.3103,0.146,0.0562,False
+2038506,In what city was Bogdan Andone born?,0.9553,0.1277,0.2683,0.1404,0.122,False
+516959,In what city was Trae tha Truth born?,0.744,0.0125,0.0829,0.093,0.0093,False
+5021556,In what city was Louis H. Pollak born?,0.9764,0.1046,0.3145,0.1559,0.1022,False
+2021037,In what city was Italo Viglianesi born?,0.9464,0.0977,0.1967,0.1471,0.0925,False
+1545214,In what city was Nathaniel Boyden born?,0.816,0.0033,0.1769,0.114,0.0027,False
+325841,In what city was John of Garland born?,1.0294,0.1093,0.3537,0.1803,0.1125,False
+3213622,In what city was Abraham Raimbach born?,0.9058,0.027,0.2464,0.1381,0.0245,False
+995399,In what city was H. Hugh Bancroft born?,0.8736,0.0231,0.1223,0.155,0.0202,False
+4903677,In what city was Heinrich August Jäschke born?,0.9908,0.0684,0.2932,0.1588,0.0678,False
+1567459,In what city was Nina Dittrich born?,1.0188,0.1707,0.3741,0.1484,0.1739,False
+2796864,In what city was Erika M. Anderson born?,0.8959,0.0107,0.1946,0.1565,0.0095,False
+4205932,In what city was Georg Baumann born?,1.0076,0.1054,0.2725,0.1554,0.1062,False
+3748555,In what city was Clarrie Millar born?,0.9104,0.1885,0.2354,0.1222,0.1717,False
+3080072,In what city was Franklin Rosemont born?,1.0284,0.1392,0.2504,0.1818,0.1432,False
+3182757,In what city was Roman Shukhevych born?,0.9166,0.2417,0.2616,0.1181,0.2216,False
+914940,In what city was Julia Jones born?,1.0005,0.287,0.3768,0.1334,0.2871,False
+2043043,In what city was Ge You born?,0.8413,0.0418,0.1869,0.1303,0.0351,False
+4192425,In what city was Gary Freear born?,1.0274,0.1747,0.3621,0.1552,0.1795,False
+5984249,In what city was Thomas Seaton Scott born?,0.9372,0.1141,0.188,0.1491,0.1069,False
+1080826,In what city was Alfredo Ramos Martínez born?,0.9453,0.1795,0.3347,0.1282,0.1697,False
+44615,In what city was Andrew Carnie born?,0.9977,0.0547,0.1901,0.1645,0.0546,False
+2095345,In what city was Julee Cruise born?,0.8393,0.0755,0.182,0.1433,0.0634,False
+2981443,In what city was Jiang Mianheng born?,0.941,0.0355,0.2417,0.1555,0.0334,False
+2395376,In what city was Jaime de Angulo born?,0.9381,0.1884,0.2504,0.1367,0.1768,False
+1770365,In what city was John XIX born?,0.9835,0.0185,0.2295,0.1742,0.0182,False
+4576760,In what city was Irving Amen born?,0.9092,0.0219,0.1981,0.1462,0.0199,False
+2715735,In what city was Paweł Blehm born?,0.8823,0.0719,0.2368,0.1078,0.0634,False
+936266,In what city was Keri Lees born?,0.9835,0.1341,0.2941,0.1408,0.1319,False
+3734310,In what city was Christos Mitsis born?,0.8873,0.0212,0.2505,0.1512,0.0188,False
+4915538,In what city was Karl-Hans Riehm born?,1.049,0.1041,0.287,0.1564,0.1092,False
+5613652,In what city was Robin Williams born?,0.9581,0.1143,0.2891,0.1432,0.1095,False
+5174075,In what city was Mike Shaver born?,0.9832,0.2853,0.3095,0.1305,0.2805,False
+251876,In what city was John Keating born?,1.0196,0.164,0.2898,0.1562,0.1672,False
+2018481,In what city was Dawson Turner born?,1.0908,0.2627,0.3184,0.1805,0.2866,False
+342569,In what city was Chance the Rapper born?,0.9738,0.1089,0.2716,0.1567,0.1061,False
+4728629,In what city was John O'Brien born?,0.9835,0.1161,0.282,0.158,0.1142,False
+323522,In what city was Diotima of Mantinea born?,0.8486,0.0853,0.2169,0.1103,0.0723,False
+181481,In what city was Jurgis Karnavičius born?,0.9335,0.1737,0.2255,0.1418,0.1622,False
+3866149,In what city was David Holmes Black born?,1.0,0.2204,0.2867,0.1635,0.2204,False
+5529419,In what city was Ralph Campney born?,1.0687,0.1993,0.2921,0.1634,0.213,False
+3118809,In what city was Leonard Shure born?,0.9706,0.0963,0.2345,0.154,0.0935,True
+2614119,In what city was Roger Gaudry born?,0.9682,0.1717,0.2467,0.1184,0.1663,False
+389972,In what city was Eduardo Hurtado born?,0.8914,0.1467,0.283,0.1203,0.1308,False
+6445857,In what city was Xue Fei born?,0.896,0.0195,0.1415,0.1681,0.0175,False
+4780493,In what city was Jun Murai born?,0.8232,0.0425,0.22,0.1251,0.035,False
+4557797,In what city was Indians born?,0.8423,0.0401,0.2094,0.1259,0.0338,False
+3918710,In what city was Din Joe Crowley born?,1.0198,0.2336,0.3232,0.1664,0.2382,False
+5331042,In what city was Olatubosun Oladapo born?,0.8899,0.0385,0.2423,0.1329,0.0342,False
+3666171,In what city was Narcisse-Fortunat Belleau born?,0.9116,0.0913,0.2156,0.1345,0.0832,False
+6525564,In what city was Joachim Zachris Duncker born?,0.9411,0.1156,0.2815,0.1447,0.1088,False
+926322,In what city was Paul Braniff born?,0.965,0.1395,0.1822,0.1603,0.1346,False
+6398294,In what city was Aki Hata born?,0.7956,0.0026,0.2201,0.1153,0.0021,False
+5708121,In what city was Scott Patterson born?,0.9123,0.0299,0.2493,0.1288,0.0273,False
+4225256,In what city was George Tintle born?,1.1701,0.179,0.4317,0.2026,0.2094,False
+4897248,In what city was Jakob Kaiser born?,1.039,0.1822,0.369,0.1508,0.1893,False
+2307298,In what city was Emmanuel Biron born?,0.8281,0.0268,0.1914,0.1236,0.0222,False
+4374533,In what city was Henry C Bailey JR born?,1.2031,0.3162,0.3821,0.2163,0.3804,False
+949248,In what city was Yugo Yoshida born?,0.8984,0.0808,0.2053,0.1325,0.0726,False
+5419090,In what city was Percy Scholes born?,1.188,0.1761,0.3375,0.2118,0.2092,False
+2538608,In what city was Nicholas French born?,0.8607,0.0595,0.1593,0.1318,0.0513,False
+3865555,In what city was David Harris Willson born?,1.0193,0.1818,0.3258,0.1777,0.1854,True
+3868065,In what city was Steve Kerr born?,0.9753,0.1843,0.2491,0.1266,0.1798,False
+3982709,In what city was Ed Parker Jr. born?,0.9957,0.2573,0.3653,0.1551,0.2562,False
+5208267,In what city was Montxu Miranda born?,0.9279,0.1518,0.2268,0.1325,0.1409,False
+5045805,In what city was Isaac born?,0.9229,0.0119,0.1609,0.1474,0.011,False
+3308605,In what city was Cornelis Springer born?,0.7508,0.0063,0.0914,0.101,0.0047,False
+2749201,In what city was Gerard Reve born?,0.8493,0.0759,0.1425,0.1061,0.0645,False
+1014963,In what city was Alois Rašín born?,0.9252,0.0684,0.2435,0.1314,0.0633,False
+2479093,In what city was Toni Tecuceanu born?,0.8652,0.0793,0.2294,0.1181,0.0686,False
+452247,In what city was Joseph Moncure March born?,0.9027,0.0338,0.1812,0.1538,0.0305,False
+1015466,In what city was Aleksandra Socha born?,0.8774,0.1659,0.2108,0.108,0.1456,False
+5993908,In what city was Tim Armstrong born?,0.8404,0.008,0.1763,0.1221,0.0067,True
+4775307,In what city was Juha Jokela born?,0.9174,0.0757,0.2453,0.1443,0.0694,False
+377726,In what city was Maja Gojković born?,0.9058,0.0422,0.1968,0.1199,0.0382,False
+3897677,In what city was Giuseppe Bezzuoli born?,0.9628,0.153,0.2868,0.1356,0.1473,False
+5578918,In what city was Richard S. Bull born?,0.9915,0.053,0.2082,0.1757,0.0525,False
+406050,In what city was Maurice Reymond de Broutelles born?,0.9617,0.174,0.215,0.1372,0.1673,False
+5585260,In what city was Rie Oh born?,0.9198,0.0194,0.2952,0.1619,0.0178,False
+1180309,In what city was Juan Manuel Montero Vázquez born?,0.9736,0.1972,0.2765,0.1369,0.192,False
+3581973,In what city was Bruce Crowder born?,0.8771,0.0547,0.199,0.1345,0.048,False
+37249,In what city was Can Bartu born?,0.8681,0.1173,0.2139,0.124,0.1018,False
+5022008,In what city was Louis Lloyd Winter born?,1.0241,0.1963,0.3616,0.1463,0.201,True
+4074008,In what city was Evan Abraham born?,0.8613,0.0782,0.1365,0.1323,0.0674,False
+2232591,In what city was Carlos Nieto born?,0.9255,0.1929,0.2847,0.1201,0.1785,False
+5773162,In what city was Dave Marsh born?,0.8274,0.0245,0.2065,0.1268,0.0203,False
+5108784,In what city was Mary Sanders born?,0.8991,0.0381,0.2319,0.1508,0.0343,False
+4538912,In what city was Ian Rutherford born?,0.8463,0.0155,0.1479,0.1484,0.0131,False
+3335561,In what city was Andy Keeley born?,0.9748,0.1553,0.296,0.1308,0.1514,False
+3820140,In what city was Teri DeSario born?,0.8442,0.037,0.225,0.1289,0.0312,False
+2388681,In what city was Alexander Butlerov born?,0.858,0.1406,0.1858,0.1235,0.1206,False
+3122115,In what city was Vladimir Yakovlev born?,0.8852,0.103,0.2437,0.1182,0.0912,False
+551266,In what city was Fernando García born?,0.9181,0.1943,0.3086,0.1196,0.1784,False
+5160930,In what city was Michele Aboro born?,0.9959,0.2279,0.3547,0.1486,0.227,False
+144024,In what city was Bianca Guaccero born?,0.9857,0.2152,0.3679,0.1261,0.2121,False
+2943074,In what city was Viator of Lyons born?,0.8871,0.0335,0.2167,0.1418,0.0297,False
+2832739,In what city was Alonso Cano born?,0.7959,0.0603,0.1992,0.1002,0.048,False
+1432988,In what city was William Franklin Switzler born?,1.0121,0.124,0.2722,0.1594,0.1255,False
+3896078,In what city was Dennis Havig born?,0.8681,0.0976,0.207,0.1106,0.0847,False
+6092598,In what city was Alma Karlin born?,0.8684,0.043,0.2078,0.12,0.0373,False
+5436280,In what city was Petros Tabouris born?,0.8553,0.033,0.2424,0.1288,0.0282,False
+178789,In what city was György Kárpáti born?,0.9276,0.1057,0.2705,0.123,0.098,False
+6449002,In what city was Szymon Kataszek born?,0.8305,0.0554,0.1648,0.0931,0.046,False
+1041192,In what city was Franky Zapata born?,0.9271,0.1363,0.2944,0.1194,0.1264,False
+5624764,In what city was Rolland Golden born?,0.877,0.1114,0.1606,0.131,0.0977,False
+2112582,In what city was Barbara Harris born?,0.8583,0.0509,0.2131,0.1307,0.0437,False
+6447500,In what city was Huo Liang born?,0.8581,0.0071,0.191,0.1298,0.0061,False
+2612733,In what city was David Granger born?,0.7961,0.0846,0.179,0.1223,0.0674,False
+4724551,In what city was John Mant born?,0.9945,0.0487,0.2895,0.1565,0.0485,False
+2088629,In what city was Marilyn Ferguson born?,0.8732,0.0135,0.1603,0.1327,0.0118,False
+3324646,In what city was Andrea Magi born?,0.8685,0.0637,0.171,0.1333,0.0553,False
+1609532,In what city was Gérard Fromanger born?,0.9391,0.1435,0.2364,0.1101,0.1347,False
+4689711,In what city was Joe English born?,1.1568,0.3326,0.4235,0.1992,0.3848,False
+4107069,In what city was Mukhtar Mukhtarov born?,0.911,0.194,0.2457,0.1129,0.1767,False
+4325633,In what city was Hank Autry born?,1.0087,0.2001,0.2706,0.1588,0.2019,False
+5559137,In what city was Renato Bartilotti born?,0.9212,0.108,0.2633,0.1255,0.0994,False
+4068085,In what city was Mapy Cortés born?,0.8531,0.0004,0.2692,0.1136,0.0003,False
+2517792,In what city was Michelle Renaudddd born?,0.9076,0.0659,0.2397,0.1297,0.0598,False
+994728,In what city was Olegarius born?,0.9734,0.228,0.285,0.1438,0.222,False
+6418625,In what city was Philibert Orry born?,1.057,0.2351,0.3204,0.1502,0.2485,False
+5676902,In what city was Sam Storey born?,0.9292,0.1327,0.1962,0.1415,0.1233,False
+4583018,In what city was Israel Horowitz born?,0.9065,0.0662,0.2642,0.1354,0.06,False
+2313321,In what city was Everett Glass born?,0.983,0.0588,0.2525,0.1634,0.0578,False
+65541,In what city was Shagari Mohammed born?,0.8498,0.0329,0.2452,0.1291,0.028,False
+529887,In what city was C. N. Annadurai born?,0.8738,0.032,0.1711,0.1198,0.0279,False
+2332141,In what city was Frederick Mackenzie born?,1.0363,0.1652,0.247,0.1828,0.1711,False
+4990707,In what city was Brian Kerwin born?,0.9821,0.2378,0.318,0.1341,0.2336,False
+4836751,In what city was Ken Irvin born?,0.9537,0.1559,0.3366,0.1335,0.1487,False
+4305353,In what city was Gyula Czimra born?,0.8763,0.0341,0.2107,0.1236,0.0299,False
+4595425,In what city was JB Magsaysay born?,0.928,0.1374,0.189,0.1273,0.1275,False
+5722743,In what city was Serjik Teymourian born?,0.8807,0.1925,0.2229,0.1168,0.1695,False
+3911811,In what city was Dick Calmus born?,0.8897,0.0435,0.2506,0.142,0.0387,True
+1287272,In what city was Erik Pedersen born?,0.897,0.1187,0.2302,0.1149,0.1065,False
+5423736,In what city was Pete Donohue born?,0.9265,0.178,0.22,0.1408,0.1649,False
+1788652,In what city was Louis Renault born?,0.8628,0.0112,0.131,0.1485,0.0096,False
+823225,In what city was Tjokorda Ngurah Wim Sukawati born?,0.8529,0.0949,0.1721,0.1244,0.081,False

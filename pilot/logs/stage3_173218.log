@@ -1,0 +1,49 @@
+=== Stage 3: Real Native Signals & Adaptive Routing ===
+Generating candidate passage corpus...
+Pre-computing corpus & query embeddings...
+Extracting per-query retrieval scores & native confidence signals...
+Saved native signal extraction results to 'data/popqa_signals_extracted.csv'.
+
+=================================================================
+      STAGE 3: ADAPTIVE ROUTING EVALUATION (REAL DATA)       
+=================================================================
+Threshold norm_gap_1_2 >= 0.10:
+  -> RAG Coverage (Direct Rank-1) : 88.97% (12694/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 94.49%
+  -> Selective LLM/Rerank Route   : 11.03%
+
+Threshold norm_gap_1_2 >= 0.20:
+  -> RAG Coverage (Direct Rank-1) : 79.74% (11377/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 97.70%
+  -> Selective LLM/Rerank Route   : 20.26%
+
+Threshold norm_gap_1_2 >= 0.30:
+  -> RAG Coverage (Direct Rank-1) : 73.46% (10481/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 98.83%
+  -> Selective LLM/Rerank Route   : 26.54%
+
+Threshold norm_gap_1_2 >= 0.40:
+  -> RAG Coverage (Direct Rank-1) : 66.95% (9552/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 99.43%
+  -> Selective LLM/Rerank Route   : 33.05%
+
+Threshold norm_gap_1_2 >= 0.50:
+  -> RAG Coverage (Direct Rank-1) : 59.63% (8507/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 99.74%
+  -> Selective LLM/Rerank Route   : 40.37%
+
+Threshold norm_gap_1_2 >= 0.60:
+  -> RAG Coverage (Direct Rank-1) : 51.52% (7351/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 99.85%
+  -> Selective LLM/Rerank Route   : 48.48%
+
+Threshold norm_gap_1_2 >= 0.70:
+  -> RAG Coverage (Direct Rank-1) : 40.53% (5782/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 99.93%
+  -> Selective LLM/Rerank Route   : 59.47%
+
+Threshold norm_gap_1_2 >= 0.80:
+  -> RAG Coverage (Direct Rank-1) : 24.67% (3520/14267 queries)
+  -> Retained RAG Top-1 Accuracy   : 99.97%
+  -> Selective LLM/Rerank Route   : 75.33%
+

@@ -1,0 +1,262 @@
+"""Step 2: baseline and reranking evaluation, one row per query.
+
+Run on a GPU node, after inspect_popqa.py has confirmed the field names:
+    srun --gpus=1 --mem=16G --time=01:00:00 python3 src/rerank_eval.py \
+        --data data/popqa_longtail_w_gs.jsonl \
+        --models models/ms-marco-MiniLM-L-6-v2 models/bge-reranker-base \
+        --k 10 --out results/rerank_per_query.csv [--match word]
+
+What it produces:
+  1. results/rerank_per_query.csv: one row per query with the rank of the first
+     answer-bearing passage before and after each reranker, plus latency.
+     Every later number (matrices, bootstrap, router features) is computed
+     from this one file, so all figures in the thesis trace back to it.
+  2. A printed summary: Hit@1/5/10 and MRR per system, transition counts at
+     rank 1, and a bootstrap 95% CI for the change in Hit@1.
+
+Differences from the old run_matrix_eval.py:
+  - Uses the real 'question' field and stops if it is missing (no 'subj' fallback).
+  - Parses ctxs as JSON first, so true/false/null do not silently drop rows.
+  - Counts and reports skipped rows.
+  - Keeps queries with no hit in the top-k (rank 0) instead of dropping them.
+Relevance label: an answer string appears in the passage text (case-insensitive).
+--match chooses how strictly:
+  substring (default): the answer appears anywhere in the passage. This is the
+      PopQA convention, but it is lenient for very short answers ("US" matches
+      "focus"); the script reports how many queries have an answer of 2
+      characters or fewer.
+  word: the answer must appear as a whole word, i.e. not preceded or followed
+      by a letter, digit or underscore (regex (?<!\w)answer(?!\w), lowercase).
+The chosen mode is printed at the start of the run.
+Python 3.6 compatible.
+"""
+import argparse
+import ast
+import csv
+import json
+import os
+import re
+import time
+
+import numpy as np
+
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+os.environ["HF_HUB_OFFLINE"] = "1"
+
+
+def as_list(val):
+    if isinstance(val, list):
+        return val
+    if isinstance(val, str):
+        for parser in (json.loads, ast.literal_eval):
+            try:
+                out = parser(val)
+                if isinstance(out, list):
+                    return out
+            except Exception:
+                pass
+        return [val]
+    return []
+
+
+def load_rows(path):
+    with open(path, encoding="utf-8") as f:
+        first = f.readline()
+    try:
+        json.loads(first)
+        with open(path, encoding="utf-8") as f:
+            return [json.loads(l) for l in f if l.strip()]
+    except ValueError:
+        import pandas as pd
+        return pd.read_csv(path, sep="\t").to_dict("records")
+
+
+def get_answers(row):
+    for key in ("answers", "possible_answers"):
+        if key in row:
+            return [str(a) for a in as_list(row[key]) if str(a).strip()]
+    raise KeyError("No 'answers' or 'possible_answers' field; check inspect_popqa.py output.")
+
+
+def passage_text(c):
+    if isinstance(c, dict):
+        return str(c.get("text", ""))
+    return str(c)
+
+
+FEATS = ["s1", "gap12", "gap15", "score_std"]
+
+
+def score_features(ctxs):
+    """Retriever-score features for the router and the figures; empty strings if scores are missing."""
+    try:
+        sc = [float(c["score"]) for c in ctxs]
+    except (KeyError, TypeError, ValueError):
+        return dict((k, "") for k in FEATS)
+    if len(sc) < 2:
+        return dict((k, "") for k in FEATS)
+    return {"s1": sc[0], "gap12": sc[0] - sc[1],
+            "gap15": sc[0] - sc[min(4, len(sc) - 1)], "score_std": float(np.std(sc))}
+
+
+MATCH_MODES = ("substring", "word")
+
+
+def answer_matcher(answers, mode="substring"):
+    """Return a function text -> bool that is True if the text contains any answer.
+
+    substring: plain lowercase substring test.
+    word: lowercase whole-word test, (?<!\\w)answer(?!\\w).
+    """
+    answers_lower = [a.lower() for a in answers]
+    if mode == "substring":
+        return lambda tl: any(a in tl for a in answers_lower)
+    if mode == "word":
+        patterns = [re.compile(r"(?<!\w)" + re.escape(a) + r"(?!\w)") for a in answers_lower]
+        return lambda tl: any(p.search(tl) for p in patterns)
+    raise ValueError("Unknown match mode: %r (expected one of %s)" % (mode, ", ".join(MATCH_MODES)))
+
+
+def first_hit_rank(texts, answers, mode="substring"):
+    """1-based rank of the first passage containing any answer; 0 if none."""
+    contains = answer_matcher(answers, mode)
+    for i, t in enumerate(texts):
+        if contains(t.lower()):
+            return i + 1
+    return 0
+
+
+def mrr(ranks):
+    return float(np.mean([1.0 / r if r > 0 else 0.0 for r in ranks]))
+
+
+def hit_at(ranks, k):
+    return float(np.mean([1.0 if 0 < r <= k else 0.0 for r in ranks]))
+
+
+def bootstrap_delta_hit1(base, new, n_boot=10000, seed=42):
+    """Paired bootstrap CI for Hit@1(new) minus Hit@1(base)."""
+    rng = np.random.RandomState(seed)
+    b = np.array([1.0 if r == 1 else 0.0 for r in base])
+    n = np.array([1.0 if r == 1 else 0.0 for r in new])
+    diffs = []
+    for _ in range(n_boot):
+        idx = rng.randint(0, len(b), len(b))
+        diffs.append(n[idx].mean() - b[idx].mean())
+    return float(n.mean() - b.mean()), float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))
+
+
+def load_model(path, device):
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(path, local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(path, local_files_only=True).to(device)
+    model.eval()
+    return tok, model
+
+
+def score_pairs(tok, model, device, query, texts):
+    import torch
+    inputs = tok([query] * len(texts), texts, padding=True, truncation=True,
+                 max_length=512, return_tensors="pt").to(device)
+    with torch.no_grad():
+        logits = model(**inputs).logits
+    if logits.shape[-1] > 1:  # some rerankers output two classes; use the 'relevant' one
+        logits = logits[:, -1]
+    return logits.view(-1).float().cpu().numpy()
+
+
+def main():
+    import torch
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--models", nargs="+", required=True)
+    ap.add_argument("--k", type=int, default=10)
+    ap.add_argument("--out", default="results/rerank_per_query.csv")
+    ap.add_argument("--match", choices=MATCH_MODES, default="substring",
+                    help="How an answer must appear in a passage: anywhere (substring) or as a whole word (word).")
+    args = ap.parse_args()
+
+    print("Answer matching:", args.match)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print("Device:", device)
+    rows = load_rows(args.data)
+    if not str(rows[0].get("question", "")).strip():
+        raise SystemExit("No 'question' field in the data. Stopping rather than scoring the entity name.")
+
+    # Prepare queries once.
+    queries, skipped, short_answer = [], 0, 0
+    for r in rows:
+        ctxs = as_list(r.get("ctxs"))[: args.k]
+        if not ctxs or not str(r.get("question", "")).strip():
+            skipped += 1
+            continue
+        answers = get_answers(r)
+        if any(len(a) <= 2 for a in answers):
+            short_answer += 1
+        texts = [passage_text(c) for c in ctxs]
+        q = {"id": r.get("id", len(queries)), "question": str(r["question"]),
+             "answers": answers, "texts": texts,
+             "init_rank": first_hit_rank(texts, answers, args.match)}
+        q.update(score_features(ctxs))
+        queries.append(q)
+    print("Rows in file: %d | scored: %d | skipped: %d" % (len(rows), len(queries), skipped))
+    print("Queries with an answer of 2 characters or fewer (lenient matching risk):", short_answer)
+
+    names = [os.path.basename(m.rstrip("/")) for m in args.models]
+    for path, name in zip(args.models, names):
+        tok, model = load_model(path, device)
+        for q in queries:
+            t0 = time.time()
+            scores = score_pairs(tok, model, device, q["question"], q["texts"])
+            if device.type == "cuda":
+                torch.cuda.synchronize()
+            q["lat_" + name] = (time.time() - t0) * 1000.0
+            order = np.argsort(-scores, kind="stable")
+            q["rank_" + name] = first_hit_rank([q["texts"][i] for i in order], q["answers"], args.match)
+        del model
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+
+    out_dir = os.path.dirname(args.out)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    fields = (["id", "question", "n_ctx", "init_rank"] + ["rank_" + n for n in names]
+              + ["lat_" + n for n in names] + FEATS)
+    with open(args.out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(fields)
+        for q in queries:
+            w.writerow([q["id"], q["question"], len(q["texts"]), q["init_rank"]]
+                       + [q["rank_" + n] for n in names]
+                       + ["%.2f" % q["lat_" + n] for n in names]
+                       + [q[k] for k in FEATS])
+    print("Per-query results written to", args.out)
+
+    base = [q["init_rank"] for q in queries]
+    print()
+    print("%-28s %7s %7s %7s %7s" % ("System", "Hit@1", "Hit@5", "Hit@10", "MRR"))
+    print("%-28s %7.4f %7.4f %7.4f %7.4f" % ("retriever order", hit_at(base, 1), hit_at(base, 5),
+                                             hit_at(base, 10), mrr(base)))
+    for n in names:
+        rr = [q["rank_" + n] for q in queries]
+        print("%-28s %7.4f %7.4f %7.4f %7.4f" % (n, hit_at(rr, 1), hit_at(rr, 5), hit_at(rr, 10), mrr(rr)))
+
+    print()
+    for n in names:
+        rr = [q["rank_" + n] for q in queries]
+        stable = sum(1 for b, a in zip(base, rr) if b == 1 and a == 1)
+        demoted = sum(1 for b, a in zip(base, rr) if b == 1 and a != 1)
+        promoted = sum(1 for b, a in zip(base, rr) if b > 1 and a == 1)
+        neither = sum(1 for b, a in zip(base, rr) if b != 1 and a != 1)
+        no_hit = sum(1 for b in base if b == 0)
+        d, lo, hi = bootstrap_delta_hit1(base, rr)
+        print("%s: stable@1=%d demoted=%d promoted=%d neither=%d (of which no hit in top-%d: %d)"
+              % (n, stable, demoted, promoted, neither, args.k, no_hit))
+        print("   change in Hit@1 = %+.4f, 95%% bootstrap CI [%+.4f, %+.4f]" % (d, lo, hi))
+        if promoted == 0 and sum(1 for b in base if b > 1) > 50:
+            print("   WARNING: zero promotions despite many queries with the answer below rank 1. Check the inputs.")
+
+
+if __name__ == "__main__":
+    main()
