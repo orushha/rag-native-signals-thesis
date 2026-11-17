@@ -215,3 +215,61 @@ the best fixed strategy, based on the literature reviewed so far.
 `rerank_eval.py` now also writes `top1pos_<model>`, `margin_<model>` and a
 `*_scores.jsonl` file with per-passage scores and relevance flags (also needed for RQ1
 manual inspection of demotions).
+
+---
+
+## E4b: cascade router (`src/cascade_e4b.py`, title + text, loose label)
+
+**Goal.** E4 showed that pre-rerank features do no better than mixing fixed strategies.
+Test a cascade: always run MiniLM, then decide whether BGE is worth calling from what
+MiniLM did.
+
+**Setup.** Same splits and protocol as E4 (seeds 0 to 4, 60/20/20, tuned on validation,
+scored once on test). E2c re-run (job 182569, commit ea33a65, identical ranks) to save
+MiniLM's top-1 position, score margin and per-passage scores
+(`results/rerank_per_query_title_scores.jsonl`). Cascade time = MiniLM time on every
+question + BGE time when called.
+
+- agree_rule: call BGE only if MiniLM's top-1 is not the retriever's top-1. No tuning.
+- margin_rule: call BGE only if MiniLM's top-1 vs top-2 margin is below t.
+- lr_cascade: logistic regression P(rank 1) for MiniLM order and BGE order from retriever
+  and MiniLM features; call BGE if P_BGE - P_MiniLM > lambda * BGE time.
+
+MiniLM keeps the retriever's top-1 on 55.2% of questions.
+
+**Result (mean over 5 seeds, test sets of 280).**
+
+| Method | Hit@1 | MRR | ms/query | BGE called |
+|---|---|---|---|---|
+| keep | 0.539 | 0.603 | 0 | 0% |
+| always MiniLM | 0.584 | 0.638 | 18.3 | 0% |
+| always BGE | 0.599 | 0.649 | 89.7 | 100% |
+| agree_rule | 0.604 | 0.650 | 57.8 | 44.6% |
+| margin_rule (match) | 0.594 | 0.646 | 55.2 | 42.2% |
+| lr_cascade (max) | 0.599 | 0.646 | 49.2 | 34.8% |
+| cascade oracle | 0.636 | 0.669 | 23.0 | 5.3% |
+
+Seed 0, paired bootstrap vs always BGE: agree_rule -0.004 [-0.018, +0.007];
+lr_cascade/max +0.004 [-0.014, +0.021].
+
+Against mixing always MiniLM and always BGE at the same average time:
+agree_rule +1.1 points, lr_cascade/max +0.8, margin_rule +0.2.
+
+**Meaning.**
+
+1. First positive RQ2 result (pilot): the agreement rule, with no tuning, matches
+   always BGE (0.604 vs 0.599) while calling BGE on 45% of questions and using 36% less
+   time. The learned cascade matches it at 45% less time.
+2. Unlike E4, the cascades sit above the line between the fixed strategies, so the
+   cheap reranker's behaviour carries information the pre-rerank features do not:
+   when MiniLM disagrees with the retriever, the question is worth a second opinion.
+3. Differences to always BGE are within the CIs; the claim is "matches at lower cost",
+   not "beats".
+4. The cascade oracle (0.636 at 23 ms, BGE on 5%) shows there is still room.
+
+**Caveats.** One dataset, 280-question test sets, loose label. The cascade always pays for
+MiniLM, so "reranker calls" should be reported separately for each reranker.
+
+**Next.** Robustness (strict label; text-only input), transfer to TriviaQA, RQ1 manual
+inspection of BGE demotions using the per-passage scores, MLP methods (needs a newer
+Python environment).
