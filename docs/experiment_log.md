@@ -559,3 +559,30 @@ Test sets are only 60 claims, so these are noisy (sd 0.01 to 0.03).
    datasets the agreement rule is the most robust cascade.
 4. Because the labels are human judgments, the RQ1 label-artefact issue does not apply here,
    and the reranker gains (+8.7 points BGE at k = 10) are not inflated by it.
+
+---
+
+## E7 (part 1): small MLP instead of logistic regression (`src/mlp_e7.py`)
+
+**Setup.** Same features, splits and operating points as E4 (pre-rerank routers) and E4b
+(cascades); every logistic regression replaced by `MLPClassifier(hidden_layer_sizes=(32, 16),
+alpha=1e-3, early_stopping=True)`. Run in the cloud session (scikit-learn 1.9). Mean Hit@1 over
+5 seeds (ms per question in brackets).
+
+| Method | PopQA | TriviaQA | SciFact (k = 10) |
+|---|---|---|---|
+| always BGE | 0.599 (90) | 0.611 (84) | 0.583 (230) |
+| agree_rule (no training) | 0.604 (58) | 0.611 (68) | 0.583 (146) |
+| pre-rerank router on scores, LR | 0.589 (43) | 0.610 (58) | 0.570 (39) |
+| pre-rerank router on scores, MLP | 0.590 (56) | 0.602 (42) | 0.543 (65) |
+| question-only router, LR | 0.594 (52) | 0.605 (47) | 0.553 (92) |
+| question-only router, MLP | 0.574 (38) | 0.600 (48) | 0.550 (111) |
+| learned cascade, LR | 0.599 (49) | 0.609 (63) | 0.577 (101) |
+| learned cascade, MLP | 0.589 (52) | 0.607 (51) | 0.567 (83) |
+
+**Meaning.** On these small feature sets, a small neural network is no better than logistic
+regression and often worse (PopQA cascade 0.589 vs 0.599; SciFact router 0.543 vs 0.570), most
+likely because there are few training questions (839, 6,787, 180) and few features. The
+training-free agreement rule stays the best or equal-best cascade on all three datasets.
+Next: E7 part 2, an MLP on Contriever vectors of the question and top-3 passages (richer input),
+which needs an embedding job in `env310`.
