@@ -10,6 +10,6 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate ./env310
 pip install --upgrade pip
 pip install torch --index-url https://download.pytorch.org/whl/cu121
-pip install "transformers>=4.44" accelerate scikit-learn pandas sentencepiece
+pip install "transformers>=4.44,<4.50" accelerate scikit-learn pandas sentencepiece
 python -c "import torch, transformers, sklearn; print('torch', torch.__version__, 'cuda build', torch.version.cuda, '| transformers', transformers.__version__, '| sklearn', sklearn.__version__)"
 echo "Done. Activate later with: module load Miniconda3 && source \$(conda info --base)/etc/profile.d/conda.sh && conda activate ~/rag-native-signals-thesis/env310"
