@@ -493,3 +493,67 @@ MiniLM +0.0400 [+0.0207, +0.0593].
    and the oracle headroom grows with depth (0.654 to 0.665).
 4. Depth is a cost lever separate from the choice of reranker: for rank 1 alone, k = 5 gives
    nearly everything; for a top-5 context, k = 10 to 20 adds a few points of Hit@5.
+
+---
+
+## E5b: TriviaQA depth up to k = 20 (job 182587, title + text, loose)
+
+`results/e2e_depth_trivia_rerank_per_query_title_k20.txt` (ms scaled from measured k = 20 times).
+
+| k | answer in top-k | keep | MiniLM | BGE | cascade (agree) | BGE Hit@5 | ms BGE / cascade |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.679 | 0.516 | 0.572 | 0.578 | 0.579 | 0.679 | 25 / 17 |
+| 5 | 0.732 | 0.516 | 0.585 | 0.595 | 0.595 | 0.732 | 41 / 31 |
+| 10 | 0.783 | 0.516 | 0.599 | 0.608 | 0.608 | 0.757 | 83 / 68 |
+| 20 | 0.818 | 0.516 | 0.601 | 0.609 | 0.611 | 0.767 | 165 / 140 |
+
+Same shape as PopQA: rank 1 flattens after k = 10 while cost doubles; the cascade calls BGE
+more often on TriviaQA (48 to 65%), so it saves less time there.
+
+---
+
+## E6: BEIR SciFact, Contriever top-100 (job 182601; `src/beir_retrieve.py`, `--match qrels`)
+
+**Data.** BEIR SciFact test: 300 claims, corpus 5,183 abstracts, 339 human relevance judgments
+(md5 corpus `26537f8ae036fdb77d847ec4f7ac1858`, qrels `cd0b61fe12d16a9605897affe40e3f02`).
+Retrieval by my own Contriever run over the whole corpus (`models/contriever`; which checkpoint,
+plain or MS MARCO fine-tuned, is still to be confirmed from its config). Relevance = qrels, so no
+answer-string artefacts. Rerankers see "title. text"; batches of 32 pairs.
+
+**Depth (`results/e2e_depth_scifact_rerank_per_query_k100.txt`; ms measured at k = 100, scaled below).**
+
+| k | gold in top-k | keep | MiniLM | BGE | cascade (agree) | oracle | BGE Hit@5 | ms MiniLM / BGE / cascade |
+|---|---|---|---|---|---|---|---|---|
+| 10 | 0.803 | 0.517 | 0.577 | 0.603 | 0.610 | 0.683 | 0.770 | 52 / 229 / 149 |
+| 20 | 0.840 | 0.517 | 0.577 | 0.600 | 0.603 | 0.690 | 0.790 | 104 / 459 / 305 |
+| 50 | 0.907 | 0.517 | 0.577 | 0.607 | 0.613 | 0.697 | 0.803 | 261 / 1147 / 769 |
+| 100 | 0.930 | 0.517 | 0.577 | 0.607 | 0.617 | 0.700 | 0.803 | 522 / 2294 / 1562 |
+
+**Held-out routers at k = 10** (`src/slice_k.py` makes the k = 10 file from the k = 100 run;
+validated on PopQA: slicing k = 20 to 10 reproduces the real k = 10 run with 0 mismatches).
+Test sets are only 60 claims, so these are noisy (sd 0.01 to 0.03).
+
+| Method (mean over 5 seeds) | Hit@1 | ms/query |
+|---|---|---|
+| always MiniLM | 0.567 | 52 |
+| always BGE | 0.583 | 230 |
+| agree_rule (no training) | 0.583 | 146 |
+| lr_cascade/max, trained on SciFact | 0.577 | 101 |
+| lr_cascade/max, trained on PopQA | 0.577 | 150 |
+| lr_cascade/max, trained on TriviaQA | 0.577 | 153 |
+| lr_score router/max, trained on SciFact | 0.570 | 39 |
+| oracle | 0.650 | 21 |
+
+**Meaning.**
+
+1. Third dataset, different domain and human labels, same depth result: the pool holds the
+   gold abstract far more often at k = 100 (93% vs 80% at k = 10), but BGE's rank 1 stays at
+   0.60 to 0.61 while its time grows tenfold (229 ms to 2.3 s per claim). Hit@5 rises a little
+   (0.770 to 0.803).
+2. The agreement cascade is at or slightly above always BGE at every depth and calls BGE on
+   42 to 45% of claims; at k = 100 that saves about 0.7 s per claim.
+3. On SciFact the learned cascades and routers do not beat the training-free agreement rule,
+   whether trained on SciFact (180 claims) or transferred from PopQA or TriviaQA. Across three
+   datasets the agreement rule is the most robust cascade.
+4. Because the labels are human judgments, the RQ1 label-artefact issue does not apply here,
+   and the reranker gains (+8.7 points BGE at k = 10) are not inflated by it.

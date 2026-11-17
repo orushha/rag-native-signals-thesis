@@ -1,0 +1,11 @@
+E5 transfer | train on results/trivia_rerank_per_query_title.csv | test on results/scifact_rerank_per_query_k10.csv | seeds [0, 1, 2, 3, 4]
+Target test splits are the same seeded splits as the in-domain runs.
+
+method                        Hit@1              MRR         ms/query
+keep                 0.4933 (0.0291)   0.5894 (0.0183)      0.0 (  0.0)
+always_cheap         0.5667 (0.0105)   0.6379 (0.0135)     52.2 (  0.2)
+always_exp           0.5833 (0.0236)   0.6558 (0.0164)    229.6 (  0.4)
+agree_rule           0.5833 (0.0279)   0.6538 (0.0214)    146.2 (  5.7)
+margin_rule/max      0.5667 (0.0350)   0.6415 (0.0293)    109.5 ( 15.7)
+lr_score/max         0.5667 (0.0183)   0.6417 (0.0166)    131.7 ( 40.8)
+lr_cascade/max       0.5767 (0.0170)   0.6499 (0.0175)    153.0 ( 49.4)
