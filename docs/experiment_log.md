@@ -273,3 +273,75 @@ MiniLM, so "reranker calls" should be reported separately for each reranker.
 **Next.** Robustness (strict label; text-only input), transfer to TriviaQA, RQ1 manual
 inspection of BGE demotions using the per-passage scores, MLP methods (needs a newer
 Python environment).
+
+---
+
+## E2d + E4b strict: title + text with the strict whole-word label (job 182571)
+
+| System | Hit@1 | Hit@5 | MRR | Change in Hit@1 vs retriever |
+|---|---|---|---|---|
+| Retriever order | 0.4789 | 0.6447 | 0.5504 | |
+| MiniLM | 0.5261 | 0.6733 | 0.5891 | +0.0472 [+0.0286, +0.0658] |
+| BGE | 0.5325 | 0.6755 | 0.5930 | +0.0536 [+0.0350, +0.0729] |
+
+Cascade on the strict label (`results/e4b_cascade_title_word.txt`, generated in the cloud
+session with scikit-learn 1.9; mean over 5 seeds): always BGE 0.537 at 89.5 ms;
+agree_rule 0.544 at 56.7 ms (BGE on 43.6%); lr_cascade/max 0.540 at 35.2 ms (BGE on 19.6%).
+
+**Meaning.** The E4b conclusion holds under the strict label: the cascade matches always
+BGE at 37 to 61% less time.
+
+---
+
+## RQ1: why do rerankers demote the answer-bearing passage? (`src/inspect_demotions.py`)
+
+**Setup.** Title + text, loose label. For each break (retriever had a relevant passage at
+rank 1, reranker does not) and fix, compare the answer-string label with a gold-page label
+(passage title equals the question's `s_wiki_title`). Cases with passage text are in
+`results/rq1_<model>_cases.md`; per-question metadata in `results/rq1_meta_rerank_per_query_title.csv`.
+
+**Gold-page label, whole set.** The gold page is in the top 10 for 61.3% of questions.
+Top-1 passage is from the gold page: retriever 0.490, MiniLM 0.504, BGE 0.528.
+
+**Breaks, classified.**
+
+| Type | BGE (51) | MiniLM (67) |
+|---|---|---|
+| A. Retriever top-1 is the gold page; reranker moves a different page to rank 1 | 26 (51%) | 33 (49%) |
+| B. Reranker picks another passage of the gold page that lacks the answer string | 5 (10%) | 4 (6%) |
+| C. Retriever top-1 is not the gold page; it contained the answer string anyway | 20 (39%) | 30 (45%) |
+
+**Fixes.** BGE's new top-1 is from the gold page in 94 of 129 fixes (73%); MiniLM 87 of 121 (72%).
+
+**Reading all 51 BGE breaks by hand (first pass).**
+
+- Type A is almost always **same-name entity confusion**. PopQA long-tail questions name the
+  subject only by its surface form, and BGE moves a different entity with the same or a
+  similar name to rank 1: "Miss You" (1929 song vs the Rolling Stones song), "Fire",
+  "Empire", "Eclipse", "Falling", "Opus" (different novels), "Vanity" (1935 vs 1947 film),
+  "Henry Feilden" (politician vs Arctic explorer), "Walter Pfeiffer" (footballer vs rower).
+  Often the other entity is better known, and its passage matches the question words well
+  (for example "novel by", "song by") but is about the wrong subject.
+- Type B: the right page, but a chunk without the answer (for example a career paragraph
+  instead of the birth-date paragraph).
+- Type C: mostly **label coincidences**. The retriever's top passage was about another
+  entity but happened to contain a frequent answer string ("United States", "football",
+  "Paris"), so it counted as correct. These are not real ranking errors by the reranker.
+  A few are genuinely relevant (for example "South Orange Open", formerly the gold
+  tournament's name).
+
+**Meaning (pilot, one dataset).**
+
+1. About 40% of measured demotions are artefacts of the answer-string label (type C), so
+   the answer-string label overstates reranker harm. RQ1 should report both labels.
+2. The main real failure is entity disambiguation: with titles, rerankers mostly fix
+   questions by finding the gold page, and mostly break them by moving to a same-name
+   entity. This also explains E2c: without titles, many passages do not say which entity
+   they are about.
+3. Router implication: questions whose top-10 contains several pages with the same base
+   name (same title before the parenthesis) are where reranking is risky. This is a
+   candidate feature for the next router round.
+
+**Caveat.** The A/B/C split uses exact title match with `s_wiki_title`; redirects or
+renamed pages can make a gold page look like "other page". The hand reading is a first
+pass by one reader; categories should be double-checked on a second dataset.
