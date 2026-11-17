@@ -12,3 +12,75 @@ Corpus encoded in 113.7 s
   encoded 64 / 300
 Wrote 300 queries x 100 passages to data/beir/scifact_msmarco_top100.jsonl
 Mean recall of gold docs in top-100: 0.9470
+Answer matching: qrels
+Reranker input: title+text
+Device: cuda
+Rows in file: 300 | scored: 300 | skipped: 0
+Queries with an answer of 2 characters or fewer (lenient matching risk): 0
+Per-query results written to results/scifact_msmarco_rerank_per_query_k100.csv
+Per-passage scores written to results/scifact_msmarco_rerank_per_query_k100_scores.jsonl
+
+System                         Hit@1   Hit@5  Hit@10     MRR
+retriever order               0.5567  0.7633  0.8267  0.6469
+bge-reranker-base             0.6033  0.7967  0.8433  0.6920
+ms-marco-MiniLM-L-6-v2        0.5733  0.7633  0.8200  0.6628
+
+bge-reranker-base: stable@1=148 demoted=19 promoted=33 neither=100 (of which no hit in top-100: 15)
+   change in Hit@1 = +0.0467, 95% bootstrap CI [+0.0000, +0.0933]
+ms-marco-MiniLM-L-6-v2: stable@1=142 demoted=25 promoted=30 neither=103 (of which no hit in top-100: 15)
+   change in Hit@1 = +0.0167, 95% bootstrap CI [-0.0300, +0.0667]
+E2e depth | results/scifact_msmarco_rerank_per_query_k100.csv | questions 300 | max passages 100
+cheap = ms-marco-MiniLM-L-6-v2, expensive = bge-reranker-base. ms/query at k is estimated as time at k=100 x k/100.
+
+  k strategy     Hit@1   Hit@5     MRR  ms (est)
+  1 keep        0.5567  0.5567  0.5567       0.0
+  1 cheap       0.5567  0.5567  0.5567       5.3
+  1 exp         0.5567  0.5567  0.5567      23.2
+  1 cascade     0.5567  0.5567  0.5567       5.3
+  1 oracle      0.5567  0.5567  0.5567       nan
+  1            answer anywhere in top-k: 0.5567 | cascade calls expensive on 0.0%
+
+  3 keep        0.5567  0.7000  0.6189       0.0
+  3 cheap       0.5833  0.7000  0.6372      16.0
+  3 exp         0.6100  0.7000  0.6511      69.6
+  3 cascade     0.6033  0.7000  0.6472      34.5
+  3 oracle      0.6467  0.7000  0.6722       nan
+  3            answer anywhere in top-k: 0.7000 | cascade calls expensive on 26.7%
+
+  5 keep        0.5567  0.7633  0.6332       0.0
+  5 cheap       0.5967  0.7633  0.6656      26.6
+  5 exp         0.6233  0.7633  0.6791     115.9
+  5 cascade     0.6133  0.7633  0.6719      61.8
+  5 oracle      0.6700  0.7633  0.7109       nan
+  5            answer anywhere in top-k: 0.7633 | cascade calls expensive on 30.3%
+
+ 10 keep        0.5567  0.7633  0.6415       0.0
+ 10 cheap       0.5833  0.7767  0.6683      53.3
+ 10 exp         0.6067  0.7967  0.6870     231.9
+ 10 cascade     0.6067  0.7900  0.6789     132.9
+ 10 oracle      0.6833  0.8167  0.7412       nan
+ 10            answer anywhere in top-k: 0.8267 | cascade calls expensive on 34.3%
+
+ 20 keep        0.5567  0.7633  0.6449       0.0
+ 20 cheap       0.5800  0.7800  0.6698     106.6
+ 20 exp         0.6033  0.8100  0.6892     463.8
+ 20 cascade     0.6033  0.7867  0.6809     276.6
+ 20 oracle      0.6900  0.8467  0.7542       nan
+ 20            answer anywhere in top-k: 0.8733 | cascade calls expensive on 36.7%
+
+ 50 keep        0.5567  0.7633  0.6464       0.0
+ 50 cheap       0.5767  0.7700  0.6663     266.4
+ 50 exp         0.5967  0.7933  0.6859    1159.4
+ 50 cascade     0.6100  0.7867  0.6893     710.8
+ 50 oracle      0.6900  0.8533  0.7600       nan
+ 50            answer anywhere in top-k: 0.9167 | cascade calls expensive on 38.3%
+
+100 keep        0.5567  0.7633  0.6469       0.0
+100 cheap       0.5733  0.7633  0.6628     532.8
+100 exp         0.6033  0.7967  0.6920    2318.8
+100 cascade     0.6167  0.7900  0.6958    1429.4
+100 oracle      0.7000  0.8600  0.7694       nan
+100            answer anywhere in top-k: 0.9500 | cascade calls expensive on 38.7%
+
+Wrote results/e2e_depth_scifact_msmarco_rerank_per_query_k100.txt
+Finished at Tue Nov 17 15:59:25 CET 2026

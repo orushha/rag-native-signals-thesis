@@ -1,0 +1,6 @@
+Job 182618 on desktop6.hpc.itu.dk at Tue Nov 17 15:59:58 CET 2026
+Git commit: 2e82cc0
+torch 2.5.1+cu121 | transformers 4.49.0 | sklearn 1.7.2
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2070, 8192 MiB
+Questions: 1399 | device: cuda | model: models/contriever-msmarco
