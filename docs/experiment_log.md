@@ -121,7 +121,8 @@ Analysis output in `results/e3_title.txt` on the HPC.
 - Overlap of fixes: both 93, only MiniLM 28, only BGE 36. Breaks: both 28, only MiniLM 39, only BGE 23.
 - Oracle Hit@1 0.6540; oracle minus best fixed (BGE) +0.0565, 95% CI [+0.0450, +0.0693].
 - Oracle labels: keep 758, MiniLM 121, BGE 36, none 484. Oracle reranker calls 157 (11.2%).
-- BGE vs retriever CI: to copy from `logs/e2c_title_*.out`.
+- BGE vs retriever: +0.0558, 95% CI [+0.0379, +0.0743]. MiniLM vs retriever: +0.0386, CI [+0.0200, +0.0572].
+- The job ran twice (182547, 182560) with identical numbers: the run is deterministic.
 
 By retriever score gap between passage 1 and 2 (gap12), Hit@1:
 
@@ -156,3 +157,61 @@ with the smallest gap12 gives Hit@1 0.5940 vs 0.5976 for always BGE, at about 30
 **Next.** E4: first held-out router experiment on the title + text results
 (fixed train / validation / test split, score-gap rule, logistic regression,
 query-only baseline, all compared against fixed strategies and the oracle).
+
+---
+
+## E4: first held-out router (`src/router_e4.py`, title + text, loose label)
+
+**Goal.** RQ2: can a per-question choice between keep, MiniLM and BGE match or beat the
+best fixed strategy with fewer reranker calls, using only information available before
+any reranker runs?
+
+**Setup.** 60/20/20 train/validation/test split, stratified by oracle label, seeds 0 to 4.
+Methods, all tuned on train/validation only and scored once on test:
+
+- gap rule: gap12 >= t_hi keep, t_lo <= gap12 < t_hi MiniLM, below t_lo BGE (grid of percentiles).
+- lr_score: one logistic regression per strategy predicting P(rank 1) from s1, gap12, gap15, score_std;
+  choose argmax P_s - lambda * cost_s.
+- lr_query: same, from the question text only (TF-IDF words and character n-grams). Query-only baseline.
+- Operating points: "max" = best validation Hit@1; "match" = cheapest setting reaching the best fixed
+  strategy's validation Hit@1.
+
+**Command.** `python3 src/router_e4.py results/rerank_per_query_title.csv --tag title`
+(first run in the cloud session with scikit-learn 1.9; to be re-run on the HPC with 0.24 for the record).
+
+**Result (mean over 5 seeds, test sets of 280 questions).**
+
+| Method | Hit@1 | MRR | ms/query |
+|---|---|---|---|
+| keep | 0.539 | 0.603 | 0 |
+| always MiniLM | 0.584 | 0.638 | 18.3 |
+| always BGE | 0.599 | 0.649 | 89.5 |
+| gap rule (max) | 0.581 | 0.637 | 40.5 |
+| lr_score (max) | 0.589 | 0.640 | 43.2 |
+| lr_query (max) | 0.594 | 0.645 | 52.0 |
+| oracle | 0.652 | 0.684 | 6.2 |
+
+Seed 0, paired bootstrap vs always BGE: lr_score/max +0.004 [-0.007, +0.014] at 60 ms;
+lr_query/max -0.025 [-0.050, -0.004]. "match" was not reachable on validation for some seeds.
+
+**Meaning.**
+
+1. No router beats always BGE. The routers save 40 to 55% of the time at a cost of
+   0.5 to 1.9 points of Hit@1 (pilot, test sets are small).
+2. Compared with simply mixing always MiniLM and always BGE in the same proportion
+   (the straight line between them on a cost/quality plot), the routers are within
+   -0.8 to +0.3 points. So, in this setting, the pre-rerank features (retriever scores,
+   question text) carry little information about which reranker a question needs.
+3. The query-only router is not worse than the score-feature router here, so the
+   claim "retrieval-native signals beat query-only routing" is not supported yet.
+4. The oracle is still about 5 points above always BGE: the room exists, but the
+   features used so far do not find it.
+
+This is consistent with what Singh, Reddy and Chopra (2026) report for routers versus
+the best fixed strategy, based on the literature reviewed so far.
+
+**Next.** E4b cascade: always run MiniLM (18 ms), then decide whether BGE is worth
+90 ms from what MiniLM did (does its top-1 agree with the retriever's, its score margin).
+`rerank_eval.py` now also writes `top1pos_<model>`, `margin_<model>` and a
+`*_scores.jsonl` file with per-passage scores and relevance flags (also needed for RQ1
+manual inspection of demotions).

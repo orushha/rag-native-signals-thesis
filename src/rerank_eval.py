@@ -26,7 +26,7 @@ Relevance label: an answer string appears in the passage text (case-insensitive)
       "focus"); the script reports how many queries have an answer of 2
       characters or fewer.
   word: the answer must appear as a whole word, i.e. not preceded or followed
-      by a letter, digit or underscore (regex (?<!\w)answer(?!\w), lowercase).
+      by a letter, digit or underscore (regex (?<!\\w)answer(?!\\w), lowercase).
 The chosen mode is printed at the start of the run.
 Reranker input: by default the reranker sees only the passage text. With
 --with-title it sees "<title>. <text>" (just the text if the title is empty).
@@ -214,6 +214,7 @@ def main():
         texts = [passage_text(c) for c in ctxs]  # used for answer matching only
         q = {"id": r.get("id", len(queries)), "question": str(r["question"]),
              "answers": answers, "texts": texts,
+             "rscores": [c.get("score") if isinstance(c, dict) else None for c in ctxs],
              "inputs": [reranker_input(c, args.with_title) for c in ctxs],
              "init_rank": first_hit_rank(texts, answers, args.match)}
         q.update(score_features(ctxs))
@@ -232,6 +233,10 @@ def main():
             q["lat_" + name] = (time.time() - t0) * 1000.0
             order = np.argsort(-scores, kind="stable")
             q["rank_" + name] = first_hit_rank([q["texts"][i] for i in order], q["answers"], args.match)
+            q["scores_" + name] = [float(x) for x in scores]
+            q["top1pos_" + name] = int(order[0]) + 1  # retriever position of the reranker's top passage
+            ss = np.sort(scores)[::-1]
+            q["margin_" + name] = float(ss[0] - ss[1]) if len(ss) > 1 else 0.0
         del model
         if device.type == "cuda":
             torch.cuda.empty_cache()
@@ -240,7 +245,8 @@ def main():
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
     fields = (["id", "question", "n_ctx", "init_rank"] + ["rank_" + n for n in names]
-              + ["lat_" + n for n in names] + FEATS)
+              + ["lat_" + n for n in names] + FEATS
+              + ["top1pos_" + n for n in names] + ["margin_" + n for n in names])
     with open(args.out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(fields)
@@ -248,8 +254,23 @@ def main():
             w.writerow([q["id"], q["question"], len(q["texts"]), q["init_rank"]]
                        + [q["rank_" + n] for n in names]
                        + ["%.2f" % q["lat_" + n] for n in names]
-                       + [q[k] for k in FEATS])
+                       + [q[k] for k in FEATS]
+                       + [q["top1pos_" + n] for n in names]
+                       + ["%.6f" % q["margin_" + n] for n in names])
     print("Per-query results written to", args.out)
+
+    # Per-passage scores and relevance flags, for cascades and manual inspection (RQ1).
+    scores_path = os.path.splitext(args.out)[0] + "_scores.jsonl"
+    with open(scores_path, "w", encoding="utf-8") as f:
+        for q in queries:
+            contains = answer_matcher(q["answers"], args.match)
+            rec = {"id": q["id"], "question": q["question"], "answers": q["answers"],
+                   "retriever_scores": q["rscores"],
+                   "relevant": [1 if contains(t.lower()) else 0 for t in q["texts"]]}
+            for n in names:
+                rec["scores_" + n] = [round(x, 5) for x in q["scores_" + n]]
+            f.write(json.dumps(rec) + "\n")
+    print("Per-passage scores written to", scores_path)
 
     base = [q["init_rank"] for q in queries]
     print()
