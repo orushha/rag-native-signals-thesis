@@ -9,3 +9,4 @@ data/selfrag/
 data/*.tsv
 env310/
 data/beir/
+data/emb/
