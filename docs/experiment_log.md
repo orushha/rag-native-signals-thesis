@@ -379,3 +379,26 @@ lists: BGE fixes 8, breaks 7), but adding them to the logistic regression does n
 quality beyond the seed-to-seed spread (sd about 0.01 to 0.02). With 839 training questions
 the linear models cannot use them; worth retrying with more training data (TriviaQA) or a
 non-linear model. Reported as a negative result for now.
+
+---
+
+## E2e (part 1): candidate depth k = 1, 3, 5, 10 (`src/depth_analysis.py`, title + text, loose)
+
+**Why.** Check whether reranking fewer or more than 10 passages changes the picture. A
+cross-encoder scores every (question, passage) pair independently, so the top-k result for
+any k up to the scored depth follows from one run. Part 1 uses the existing k = 10 scores;
+part 2 (job `slurm/rerank_e2e_k20.sh`) scores all 20 Self-RAG passages.
+
+**Result** (`results/e2e_depth_rerank_per_query_title.txt`; ms are estimates: time at k = 10 times k/10).
+
+| k | keep | MiniLM | BGE | cascade (agree) | oracle | answer in top-k | ms MiniLM / BGE / cascade |
+|---|---|---|---|---|---|---|---|
+| 5 | 0.542 | 0.587 | 0.597 | 0.595 | 0.650 | 0.686 | 9 / 45 / 27 |
+| 10 | 0.542 | 0.580 | 0.598 | 0.600 | 0.654 | 0.731 | 18 / 89 / 58 |
+
+(Hit@1. The k = 10 row reproduces E2c exactly, which checks the script.)
+
+**Meaning (preliminary).** Going from 5 to 10 candidates raises the share of questions with an
+answer in the pool (0.686 to 0.731) but barely changes Hit@1 after reranking (BGE 0.597 to 0.598),
+at twice the cost. The extra relevant passages at ranks 6 to 10 are rarely moved to rank 1.
+Depth is a cost lever of its own; k = 20 will show whether this continues.

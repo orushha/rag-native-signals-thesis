@@ -1,0 +1,32 @@
+E2e depth | results/rerank_per_query_title.csv | questions 1399 | max passages 10
+cheap = ms-marco-MiniLM-L-6-v2, expensive = bge-reranker-base. ms/query at k is estimated as time at k=10 x k/10.
+
+  k strategy     Hit@1   Hit@5     MRR  ms (est)
+  1 keep        0.5418  0.5418  0.5418       0.0
+  1 cheap       0.5418  0.5418  0.5418       1.8
+  1 exp         0.5418  0.5418  0.5418       8.9
+  1 cascade     0.5418  0.5418  0.5418       1.8
+  1 oracle      0.5418  0.5418  0.5418       nan
+  1            answer anywhere in top-k: 0.5418 | cascade calls expensive on 0.0%
+
+  3 keep        0.5418  0.6469  0.5893       0.0
+  3 cheap       0.5804  0.6469  0.6119       5.4
+  3 exp         0.5940  0.6469  0.6185      26.8
+  3 cascade     0.5890  0.6469  0.6164      14.8
+  3 oracle      0.6254  0.6469  0.6359       nan
+  3            answer anywhere in top-k: 0.6469 | cascade calls expensive on 34.7%
+
+  5 keep        0.5418  0.6862  0.5982       0.0
+  5 cheap       0.5868  0.6862  0.6289       9.1
+  5 exp         0.5969  0.6862  0.6338      44.7
+  5 cascade     0.5954  0.6862  0.6331      27.4
+  5 oracle      0.6497  0.6862  0.6660       nan
+  5            answer anywhere in top-k: 0.6862 | cascade calls expensive on 41.0%
+
+ 10 keep        0.5418  0.6862  0.6042       0.0
+ 10 cheap       0.5804  0.7127  0.6374      18.1
+ 10 exp         0.5976  0.7134  0.6461      89.3
+ 10 cascade     0.6004  0.7134  0.6482      58.2
+ 10 oracle      0.6540  0.7248  0.6853       nan
+ 10            answer anywhere in top-k: 0.7305 | cascade calls expensive on 44.8%
+
