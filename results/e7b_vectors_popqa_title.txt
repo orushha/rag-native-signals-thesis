@@ -1,0 +1,11 @@
+E7b vectors | results/rerank_per_query_title.csv | data/emb/emb_popqa.npz | seeds [0, 1, 2, 3, 4]
+Operating point: best validation Hit@1 ('max').
+
+method                        Hit@1              MRR         ms/query
+always_cheap         0.5836 (0.0133)   0.6376 (0.0081)     18.3 (  0.2)
+always_exp           0.5993 (0.0152)   0.6485 (0.0102)     89.7 (  0.7)
+agree_rule           0.6036 (0.0124)   0.6503 (0.0078)     57.8 (  2.3)
+router_vec_lr        0.5871 (0.0183)   0.6391 (0.0115)     34.7 (  9.5)
+router_vec_mlp       0.5829 (0.0218)   0.6326 (0.0160)     28.0 ( 16.7)
+cascade_vec_lr       0.5929 (0.0148)   0.6434 (0.0088)     50.4 (  9.3)
+cascade_vec_mlp      0.5914 (0.0164)   0.6443 (0.0104)     41.5 ( 21.5)

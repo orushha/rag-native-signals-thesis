@@ -1,0 +1,11 @@
+E7b vectors | results/scifact_msmarco_rerank_per_query_k10.csv | data/emb/emb_scifact.npz | seeds [0, 1, 2, 3, 4]
+Operating point: best validation Hit@1 ('max').
+
+method                        Hit@1              MRR         ms/query
+always_cheap         0.5800 (0.0245)   0.6607 (0.0255)     53.3 (  0.2)
+always_exp           0.5800 (0.0427)   0.6652 (0.0336)    231.9 (  0.4)
+agree_rule           0.5900 (0.0271)   0.6610 (0.0230)    130.5 ( 10.6)
+router_vec_lr        0.5767 (0.0403)   0.6533 (0.0382)     16.3 ( 15.8)
+router_vec_mlp       0.5867 (0.0287)   0.6634 (0.0315)     53.5 ( 39.3)
+cascade_vec_lr       0.5967 (0.0427)   0.6717 (0.0321)    129.8 ( 58.3)
+cascade_vec_mlp      0.5767 (0.0291)   0.6562 (0.0274)    117.5 ( 47.3)
