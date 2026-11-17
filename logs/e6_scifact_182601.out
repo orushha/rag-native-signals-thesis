@@ -1,0 +1,8 @@
+Job 182601 on desktop6.hpc.itu.dk at Tue Nov 17 15:18:53 CET 2026
+Git commit: 2f79abb
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2070, 8192 MiB
+Device: cuda
+Corpus: 5183 docs | test queries with qrels: 300
+Retriever: models/contriever | models/contriever
+  encoded 64 / 5183
