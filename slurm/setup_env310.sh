@@ -3,8 +3,9 @@
 # Run on the LOGIN node (needs internet), not with sbatch:  bash slurm/setup_env310.sh
 set -euo pipefail
 cd ~/rag-native-signals-thesis
+deactivate 2>/dev/null || true
 module load Miniconda3
-conda create -y -p ./env310 python=3.10
+conda create -y -p ./env310 --override-channels -c conda-forge python=3.10
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate ./env310
 pip install --upgrade pip
