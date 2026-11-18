@@ -13,6 +13,48 @@ Shared setup unless stated otherwise:
 - Hardware: ITU HPC, one NVIDIA RTX 2070 (8 GB), `scavenge` partition.
 - Fixes / breaks: question moves from "correct passage not at rank 1" to "at rank 1" (fix) or the reverse (break), relative to retriever order.
 
+## Compute and models (reference for the methods chapter, 18 Nov 2026)
+
+**Why the HPC.** The rerankers and the generator need a GPU; Qwen2.5-7B alone needs about 15 GB
+of GPU memory in bfloat16. The project rules also say no models run on my laptop. ITU's HPC gives
+students GPU time through SLURM, and every run gets a job id, which makes runs traceable.
+
+**Hardware.**
+
+| Use | GPU | Partition | How it ran |
+|---|---|---|---|
+| Reranking runs (E1 onward), reranker timings | NVIDIA RTX 2070, 8 GB (as logged for E1) | `scavenge` | one question at a time, batch of passages per question |
+| RQ3 generation | NVIDIA H100 | `scavenge`, `--gres=gpu:h100:1` given at submit time | batches of 16 questions |
+| Routers, MLPs, analysis, figures | CPU | n/a | scikit-learn, seconds to minutes |
+
+Not used: `dgx1` (needs the `-A students` account flag) and `acltr` (queue of several days; the
+default in `slurm/rq3_generate.sh` but overridden at submit time).
+
+TO VERIFY before writing the thesis: most job files request "any 1 GPU" (`--gpus=1`), so later
+reranking jobs may have landed on another GPU type. Check per job on the HPC with
+`sacct -j <jobid> -o JobID,JobName,NodeList,AllocTRES%60` (and the `nvidia-smi` line in each log
+where it exists). Reranker latencies are only comparable if measured on the same GPU type.
+
+**Models.** Parameter counts are the commonly reported sizes; confirm on each model card before citing.
+
+| Role | Model (local path under `models/`) | Size | Notes |
+|---|---|---|---|
+| Retriever (PopQA, TriviaQA passages) | Contriever-MS MARCO, via the Self-RAG eval files | about 110M (BERT-base) | passages come precomputed in the Self-RAG files |
+| Retriever (SciFact) | `facebook/contriever-msmarco` (main), `facebook/contriever` (unsupervised, E6) | about 110M | `src/beir_retrieve.py` |
+| Cheap reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` | about 22M | cross-encoder, max_length 512, input "title. text" |
+| Expensive reranker | `BAAI/bge-reranker-base` | about 278M | cross-encoder, same input |
+| Generator (RQ3) | `Qwen/Qwen2.5-7B-Instruct` | about 7.6B | bfloat16, greedy decoding, max 32 new tokens, top 5 passages |
+| Routers | scikit-learn LogisticRegression, MLPClassifier (32, 16) and (64, 32) | tiny | CPU |
+| Planned (E8) | `BAAI/bge-reranker-v2-m3` | about 568M | stronger expensive reranker, not run yet |
+
+**Software.** `env/` (Python 3.6) for reranking; `env310/` (Python 3.10, torch 2.5.1 + CUDA 12.1,
+transformers 4.49, scikit-learn 1.7) for vectors, MLPs and the generator. All jobs run with
+`TRANSFORMERS_OFFLINE=1` and `HF_HUB_OFFLINE=1` (models are downloaded once on the login node).
+
+**AI assistance.** Analysis scripts, SLURM job files, figures and drafts of this log were written
+with Claude (Anthropic) as a coding assistant; I designed the experiments, ran all jobs and checked
+the results. To be declared in the thesis as the ITU generative AI guidelines require.
+
 ---
 
 ## E0: data check (17 Nov 2026)
