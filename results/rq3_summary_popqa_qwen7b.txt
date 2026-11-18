@@ -1,0 +1,20 @@
+RQ3 | results/rq3_popqa_qwen7b.jsonl | 1399 questions | generator top-5 passages from the top-10 candidates
+Cascade calls BGE on 44.8% of questions
+
+strategy                acc   strict  acc - always BGE [CI] rerank ms    gen ms rerank %
+keep order           0.5497   0.5447  -0.0021 [-0.0164, +0.0114]       0.0      59.7     0.0%
+always MiniLM        0.5447   0.5404  -0.0071 [-0.0200, +0.0064]      18.1      59.5    23.4%
+always BGE           0.5518   0.5468  +0.0000 [+0.0000, +0.0000]      89.3      59.7    59.9%
+agreement cascade    0.5504   0.5461  -0.0014 [-0.0093, +0.0071]      57.9      59.5    49.3%
+oracle               0.6019   (some strategy's passages lead to a correct answer)
+always BGE minus keep order: +0.0021 [-0.0114, +0.0164]
+
+Answer accuracy by ranking quality of the passages the generator read:
+strategy             top-1 relevant   top-5 relevant    none in top-5
+keep order            0.855 (n=758)    0.535 (n=202)    0.030 (n=439)
+always MiniLM         0.862 (n=812)    0.270 (n=185)    0.030 (n=402)
+always BGE            0.849 (n=836)    0.296 (n=162)    0.035 (n=401)
+agreement cascade     0.858 (n=840)    0.228 (n=158)    0.032 (n=401)
+
+Cascade vs always BGE: different passages on 764 questions (54.6%); cascade right and BGE wrong 17, BGE right and cascade wrong 19
+Always BGE vs keep order: BGE fixes the answer on 51, breaks it on 48

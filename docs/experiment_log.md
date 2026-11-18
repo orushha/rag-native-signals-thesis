@@ -660,3 +660,54 @@ agree_rule +0.2.
 3. So, based on these three datasets: learned decisions, including small neural networks on rich
    inputs, add little over a training-free agreement rule; they may help when thousands of
    labelled questions are available.
+
+---
+
+## RQ3: answer accuracy with a generator (jobs 182647 PopQA, 182648 TriviaQA; `src/generate_rq3.py`, `src/rq3_analysis.py`)
+
+**Setup.** Generator `Qwen/Qwen2.5-7B-Instruct` (bfloat16, greedy, at most 32 new tokens) on one
+H100 (`scavenge`), in batches of 16. For each question and strategy (keep order, always MiniLM,
+always BGE, agreement cascade) the top 5 of the 10 candidates are given as "[i] title: text" with
+a short instruction to answer in a few words. Accuracy = an answer alias appears in the output
+(PopQA / Self-RAG convention); strict = whole word. Identical passage lists share one generation
+(4,176 of 5,596 PopQA slots; 33,781 of 45,252 TriviaQA slots). Title + text rankings, loose label.
+Summaries: `results/rq3_summary_popqa_qwen7b.txt`, `results/rq3_summary_trivia_qwen7b.txt`.
+
+**Result.**
+
+| Strategy | PopQA acc | vs always BGE [95% CI] | TriviaQA acc | vs always BGE [95% CI] | Reranker ms (PopQA / TriviaQA) |
+|---|---|---|---|---|---|
+| keep order | 0.550 | -0.002 [-0.016, +0.011] | 0.663 | -0.019 [-0.025, -0.014] | 0 / 0 |
+| always MiniLM | 0.545 | -0.007 [-0.020, +0.006] | 0.675 | -0.007 [-0.012, -0.003] | 18 / 16 |
+| always BGE | 0.552 | | 0.682 | | 89 / 84 |
+| agreement cascade | 0.550 | -0.001 [-0.009, +0.007] | 0.680 | -0.002 [-0.005, +0.000] | 58 / 68 |
+| any strategy correct (upper bound) | 0.602 | | 0.725 | | |
+
+Strict accuracy is 0.4 to 0.5 points lower for every strategy; the comparison does not change.
+The cascade called BGE on 44.8% (PopQA) and 61.9% (TriviaQA) of questions.
+
+**Accuracy by what the generator read** (always BGE; the other strategies are similar):
+relevant passage at rank 1: PopQA 0.849, TriviaQA 0.910; relevant only at ranks 2 to 5: 0.296 / 0.682;
+none in the top 5: 0.035 / 0.116. With keep order, a relevant passage at ranks 2 to 5 still gives
+0.535 on PopQA, against 0.27 to 0.30 after reranking.
+
+**Meaning.**
+
+1. RQ3 answer (pilot, two datasets, one generator): the agreement cascade keeps answer accuracy at
+   the always-BGE level (difference -0.1 and -0.2 points, CIs include or touch 0) while using 35%
+   (PopQA) and 19% (TriviaQA) less reranker time.
+2. On PopQA, reranking does not change answer accuracy at all (BGE vs keep +0.2 points, CI includes
+   0), although it raised Hit@1 by 5.6 points. The generator reads 5 passages, and the answer
+   passage is usually already among them. On TriviaQA, BGE adds +1.9 points [+1.4, +2.5].
+3. Where a reranker pushes the relevant passage below rank 1, the passage it puts first tends to be
+   a convincing distractor (often the same-name entity from RQ1), and the generator follows it
+   (PopQA 0.30 vs 0.54 for keep order in that situation). Example: "What is Henry Feilden's
+   occupation?" keep order "Conservative Party politician" (correct); MiniLM and BGE
+   "Arctic explorer" (the other Henry Feilden).
+4. So rank-1 gains overstate the end-to-end gain from reranking when the generator reads several
+   passages; Hit@5 and distractor quality matter more for RAG.
+
+**Caveat on time.** Reranker times were measured on an RTX 2070 one question at a time; generator
+times on an H100 in batches of 16 (about 55 to 60 ms per question as throughput). They are not
+comparable, so I do not report a reranker share of total time. An end-to-end latency comparison
+needs both measured on the same GPU per request.
