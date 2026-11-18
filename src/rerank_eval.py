@@ -195,11 +195,14 @@ def main():
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--out", default="results/rerank_per_query.csv")
+    ap.add_argument("--batch", type=int, default=32, help="pairs per forward pass (lower for large rerankers)")
     ap.add_argument("--match", choices=MATCH_MODES, default="substring",
                     help="substring or word: answer string in the passage; qrels: passage id in the row's gold_ids (BEIR).")
     ap.add_argument("--with-title", action="store_true",
                     help="Give the reranker '<title>. <text>' instead of the text only. Labels still use the text only.")
     args = ap.parse_args()
+    global BATCH
+    BATCH = args.batch
 
     print("Answer matching:", args.match)
     print("Reranker input:", "title+text" if args.with_title else "text")
