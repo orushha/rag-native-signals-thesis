@@ -1,0 +1,127 @@
+Job 182648 on cn11.hpc.itu.dk at Tue Nov 17 19:36:56 CET 2026
+Git commit: 9eb01ef
+name, memory.total [MiB]
+NVIDIA H100 NVL, 95830 MiB
+Questions: 11313
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.38it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.53it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.59it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.57it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.55it/s]
+Generator: models/Qwen2.5-7B-Instruct | device: cuda
+Unique generations: 33781 for 45252 strategy slots
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+  generated 16 / 33781
+  generated 336 / 33781
+  generated 656 / 33781
+  generated 976 / 33781
+  generated 1296 / 33781
+  generated 1616 / 33781
+  generated 1936 / 33781
+  generated 2256 / 33781
+  generated 2576 / 33781
+  generated 2896 / 33781
+  generated 3216 / 33781
+  generated 3536 / 33781
+  generated 3856 / 33781
+  generated 4176 / 33781
+  generated 4496 / 33781
+  generated 4816 / 33781
+  generated 5136 / 33781
+  generated 5456 / 33781
+  generated 5776 / 33781
+  generated 6096 / 33781
+  generated 6416 / 33781
+  generated 6736 / 33781
+  generated 7056 / 33781
+  generated 7376 / 33781
+  generated 7696 / 33781
+  generated 8016 / 33781
+  generated 8336 / 33781
+  generated 8656 / 33781
+  generated 8976 / 33781
+  generated 9296 / 33781
+  generated 9616 / 33781
+  generated 9936 / 33781
+  generated 10256 / 33781
+  generated 10576 / 33781
+  generated 10896 / 33781
+  generated 11216 / 33781
+  generated 11536 / 33781
+  generated 11856 / 33781
+  generated 12176 / 33781
+  generated 12496 / 33781
+  generated 12816 / 33781
+  generated 13136 / 33781
+  generated 13456 / 33781
+  generated 13776 / 33781
+  generated 14096 / 33781
+  generated 14416 / 33781
+  generated 14736 / 33781
+  generated 15056 / 33781
+  generated 15376 / 33781
+  generated 15696 / 33781
+  generated 16016 / 33781
+  generated 16336 / 33781
+  generated 16656 / 33781
+  generated 16976 / 33781
+  generated 17296 / 33781
+  generated 17616 / 33781
+  generated 17936 / 33781
+  generated 18256 / 33781
+  generated 18576 / 33781
+  generated 18896 / 33781
+  generated 19216 / 33781
+  generated 19536 / 33781
+  generated 19856 / 33781
+  generated 20176 / 33781
+  generated 20496 / 33781
+  generated 20816 / 33781
+  generated 21136 / 33781
+  generated 21456 / 33781
+  generated 21776 / 33781
+  generated 22096 / 33781
+  generated 22416 / 33781
+  generated 22736 / 33781
+  generated 23056 / 33781
+  generated 23376 / 33781
+  generated 23696 / 33781
+  generated 24016 / 33781
+  generated 24336 / 33781
+  generated 24656 / 33781
+  generated 24976 / 33781
+  generated 25296 / 33781
+  generated 25616 / 33781
+  generated 25936 / 33781
+  generated 26256 / 33781
+  generated 26576 / 33781
+  generated 26896 / 33781
+  generated 27216 / 33781
+  generated 27536 / 33781
+  generated 27856 / 33781
+  generated 28176 / 33781
+  generated 28496 / 33781
+  generated 28816 / 33781
+  generated 29136 / 33781
+  generated 29456 / 33781
+  generated 29776 / 33781
+  generated 30096 / 33781
+  generated 30416 / 33781
+  generated 30736 / 33781
+  generated 31056 / 33781
+  generated 31376 / 33781
+  generated 31696 / 33781
+  generated 32016 / 33781
+  generated 32336 / 33781
+  generated 32656 / 33781
+  generated 32976 / 33781
+  generated 33296 / 33781
+  generated 33616 / 33781
+keep     accuracy 0.6630
+cheap    accuracy 0.6754
+exp      accuracy 0.6824
+cascade  accuracy 0.6803
+Wrote results/rq3_trivia_qwen7b.jsonl
+Finished at Tue Nov 17 20:07:36 CET 2026

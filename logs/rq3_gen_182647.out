@@ -1,0 +1,35 @@
+Job 182647 on cn11.hpc.itu.dk at Tue Nov 17 19:32:27 CET 2026
+Git commit: 9eb01ef
+name, memory.total [MiB]
+NVIDIA H100 NVL, 95830 MiB
+Questions: 1399
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.00it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.19s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.11s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.02s/it]
+Generator: models/Qwen2.5-7B-Instruct | device: cuda
+Unique generations: 4176 for 5596 strategy slots
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+  generated 16 / 4176
+  generated 336 / 4176
+  generated 656 / 4176
+  generated 976 / 4176
+  generated 1296 / 4176
+  generated 1616 / 4176
+  generated 1936 / 4176
+  generated 2256 / 4176
+  generated 2576 / 4176
+  generated 2896 / 4176
+  generated 3216 / 4176
+  generated 3536 / 4176
+  generated 3856 / 4176
+  generated 4176 / 4176
+keep     accuracy 0.5497
+cheap    accuracy 0.5447
+exp      accuracy 0.5518
+cascade  accuracy 0.5504
+Wrote results/rq3_popqa_qwen7b.jsonl
+Finished at Tue Nov 17 19:40:07 CET 2026
