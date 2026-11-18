@@ -603,7 +603,7 @@ E6 stays as a retriever ablation. Files: `results/scifact_msmarco_*`.
 | Retriever order | 0.517 | 0.557 |
 | MiniLM | 0.577 | 0.583 |
 | BGE | 0.603 | 0.607 |
-| BGE minus retriever | +0.087 | +0.047, CI [+0.000, +0.093] |
+| BGE minus retriever | +0.087 | +0.050 (at k = 100: +0.047, CI [+0.000, +0.093]) |
 | Agreement cascade | 0.610, BGE on 42% | 0.607, BGE on 34% |
 | Cascade ms (BGE ms) | 149 (229) | 133 (232) |
 
@@ -618,7 +618,7 @@ agree_rule 0.590 (131 ms, BGE on 33%); lr_cascade/max 0.590 (89 ms); lr_score ro
 
 1. A better retriever lifts the starting point (+4 points at rank 1) but the rerankers end at the
    same place (BGE 0.603 vs 0.607). So the gain from reranking shrinks as the retriever improves
-   (+8.7 to +4.7 points), and the reranker's value depends on how good the retriever already is.
+   (+8.7 to +5.0 points at k = 10), and the reranker's value depends on how good the retriever already is.
 2. With the better retriever MiniLM agrees with it more often, so the cascade calls BGE less
    (34% instead of 42%) and saves more time (43% instead of 35%) at the same quality.
 3. The depth finding holds with both retrievers: rank 1 does not improve beyond k = 10.
