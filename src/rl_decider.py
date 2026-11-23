@@ -97,7 +97,7 @@ def load(data_path, csv_path, k):
         mini = list(np.argsort(-ms, kind="stable"))
         bge = list(np.argsort(-bs, kind="stable"))
         lm, lb = lat[str(r["id"])]
-        q = {"id": r["id"], "rel": rel, "rs": rs, "ms": ms, "lat_m": lm, "lat_b": lb,
+        q = {"id": r["id"], "rel": rel, "rs": rs, "ms": ms, "bs": bs, "lat_m": lm, "lat_b": lb,
              "orders": {"keep": keep, "minilm": mini, "bge": bge}}
         q["met"] = {s: metrics(o, rel) for s, o in q["orders"].items()}
         q["wl"] = "WL2" if q["met"]["keep"]["MRR@10"] == 1.0 else "WL1"
@@ -249,6 +249,102 @@ class Decider(object):
         return self.a1.n_params() + self.a2.n_params()
 
 
+
+def feat_gate3(q):
+    """Gate-2 state plus what BGE says (available only after BGE has run)."""
+    bs = q["bs"]
+    bge, mini = q["orders"]["bge"], q["orders"]["minilm"]
+    srt = np.sort(bs)[::-1]
+    a = np.argsort(np.argsort(-q["rs"][:10]))
+    b = np.argsort(np.argsort(-bs[:10]))
+    rho = 1.0 - 6.0 * float(np.sum((a - b) ** 2)) / (10 * (10 ** 2 - 1))
+    return feat_gate2(q) + [srt[0], srt[0] - srt[1], 1.0 if bge[0] == 0 else 0.0,
+                            1.0 if bge[0] == mini[0] else 0.0, math.log1p(bge.index(0)),
+                            rho, srt[0] - bs[0]]
+
+
+class FallbackDecider(object):
+    """Decider with fallback ("protect the top passage", supervisor's idea).
+
+    Gate 1: run MiniLM or stop with the retriever order (as before).
+    Gate 2, after MiniLM: use MiniLM's order, FALL BACK to the retriever's order, or run BGE.
+    Gate 3, after BGE: use BGE's order, or fall back to MiniLM's or the retriever's order.
+    Falling back costs nothing extra: those orders already exist. Each gate learns the advantage
+    of each option over the newest order; options whose quality is already computable on that
+    path are fully observed, BGE's gain only when BGE was called (bandit feedback).
+    """
+
+    def __init__(self, train, lam, metric, seed, hidden=8, epochs=40, batch=32):
+        self.lam, self.metric = lam, metric
+        self.rng = np.random.RandomState(seed)
+        X = [np.array([f(q) for q in train]) for f in (feat_gate1, feat_gate2, feat_gate3)]
+        self.mu = [x.mean(0) for x in X]
+        self.sd = [x.std(0) + 1e-6 for x in X]
+        Xn = [(x - m) / s for x, m, s in zip(X, self.mu, self.sd)]
+        self.unit = float(np.mean([q["lat_b"] for q in train]))
+        self.g1 = MLP(X[0].shape[1], hidden, 1, self.rng)  # run MiniLM vs keep
+        self.g2 = MLP(X[1].shape[1], hidden, 2, self.rng)  # [fallback to keep, run BGE] vs MiniLM order
+        self.g3 = MLP(X[2].shape[1], hidden, 2, self.rng)  # [fallback to keep, to MiniLM] vs BGE order
+        self._train(train, Xn, epochs, batch)
+
+    def _q(self, q, s):
+        return quality(q, s, self.metric)
+
+    def _train(self, train, Xn, epochs, batch):
+        n = len(train)
+        steps = epochs * max(1, n // batch)
+        for step in range(steps):
+            eps = max(0.05, 1.0 - step / (0.6 * steps))
+            idx = self.rng.randint(0, n, batch)
+            cont = self.g1.forward(Xn[0][idx])[0][:, 0] > 0
+            ex = self.rng.rand(batch) < eps
+            cont[ex] = self.rng.rand(ex.sum()) < 0.5
+            c = idx[cont]
+            if not len(c):
+                continue
+            # gate 2: fallback-to-keep advantage is always observed once MiniLM ran
+            self.g2.update(Xn[1][c], np.zeros(len(c), int),
+                           np.array([self._q(train[i], "keep") - self._q(train[i], "minilm") for i in c]))
+            a2 = self.g2.forward(Xn[1][c])[0]
+            call = a2[:, 1] > np.maximum(0.0, a2[:, 0])
+            ex2 = self.rng.rand(len(c)) < eps
+            call[ex2] = self.rng.rand(ex2.sum()) < 0.5
+            b = c[call]
+            if len(b):
+                # gate 3: both fallbacks fully observed after BGE ran
+                X3 = Xn[2][b]
+                self.g3.update(X3, np.zeros(len(b), int),
+                               np.array([self._q(train[i], "keep") - self._q(train[i], "bge") for i in b]))
+                self.g3.update(X3, np.ones(len(b), int),
+                               np.array([self._q(train[i], "minilm") - self._q(train[i], "bge") for i in b]))
+                best3 = np.maximum(0.0, self.g3.forward(X3)[0].max(1))
+                t = np.array([self._q(train[i], "bge") - self._q(train[i], "minilm")
+                              - self.lam * train[i]["lat_b"] / self.unit for i in b]) + best3
+                self.g2.update(Xn[1][b], np.ones(len(b), int), t)
+            # gate 1 target: MiniLM's gain plus the best that gate 2 can still add
+            best2 = np.maximum(0.0, self.g2.forward(Xn[1][c])[0].max(1))
+            t1 = np.array([self._q(train[i], "minilm") - self._q(train[i], "keep")
+                           - self.lam * train[i]["lat_m"] / self.unit for i in c]) + best2
+            self.g1.update(Xn[0][c], np.zeros(len(c), int), t1)
+
+    def _x(self, f, q, j):
+        return ((np.array(f(q)) - self.mu[j]) / self.sd[j])[None]
+
+    def decide(self, q):
+        if self.g1.forward(self._x(feat_gate1, q, 0))[0][0, 0] <= 0:
+            return ("keep", "none")
+        a2 = self.g2.forward(self._x(feat_gate2, q, 1))[0][0]
+        if a2[1] > max(0.0, a2[0]):
+            a3 = self.g3.forward(self._x(feat_gate3, q, 2))[0][0]
+            if max(a3) <= 0:
+                return ("bge", "both")
+            return ("keep" if a3[0] >= a3[1] else "minilm", "both")
+        return ("keep" if a2[0] > 0 else "minilm", "minilm")
+
+    def n_params(self):
+        return self.g1.n_params() + self.g2.n_params() + self.g3.n_params()
+
+
 # ------------------------------------------------------------------ evaluation
 def evaluate(qs, choose, cost_mode):
     """choose(q) -> path; cost_mode 'cascade' charges MiniLM before BGE, 'fixed' does not."""
@@ -257,7 +353,14 @@ def evaluate(qs, choose, cost_mode):
         out[g].update({"n": 0, "ms": 0.0, "minilm_calls": 0, "bge_calls": 0})
     for q in qs:
         path = choose(q)
-        if path == "keep":
+        ran = None
+        if isinstance(path, tuple):  # (final order, rerankers that ran): fallback decider
+            path, ran = path
+        if ran is not None:
+            cm = 1 if ran in ("minilm", "both") else 0
+            cb = 1 if ran == "both" else 0
+            ms = cm * q["lat_m"] + cb * q["lat_b"]
+        elif path == "keep":
             ms, cm, cb = 0.0, 0, 0
         elif path == "minilm":
             ms, cm, cb = q["lat_m"], 1, 0
@@ -333,7 +436,8 @@ def run(args):
         val_ref = evaluate(val, lambda q: "bge", "fixed")["ALL"][args.metric]
         best_by_lam = {}
         for lam in LAMBDAS:
-            dec = Decider(train, lam, args.metric, seed, hidden=args.hidden, epochs=args.epochs)
+            cls = FallbackDecider if args.fallback else Decider
+            dec = cls(train, lam, args.metric, seed, hidden=args.hidden, epochs=args.epochs)
             v = evaluate(val, dec.decide, "cascade")
             t = evaluate(test, dec.decide, "cascade")
             best_by_lam[lam] = (dec, v, t)
@@ -344,10 +448,12 @@ def run(args):
         lam_match = max(ok) if ok else lam_max
         for name, (fn, mode) in fixed.items():
             rows.append((seed, name, evaluate(test, fn, mode)))
-        rows.append((seed, "RL decider (max, lambda=%g)" % lam_max, best_by_lam[lam_max][2]))
-        rows.append((seed, "RL decider (match, lambda=%g)" % lam_match, best_by_lam[lam_match][2]))
+        tag = "RL decider + fallback" if args.fallback else "RL decider"
+        rows.append((seed, tag + " (max, lambda=%g)" % lam_max, best_by_lam[lam_max][2]))
+        rows.append((seed, tag + " (match, lambda=%g)" % lam_match, best_by_lam[lam_match][2]))
         dec = best_by_lam[lam_match][0]
         timing.append((dec.n_params(), time_decider(dec, test)))
+        name = "RL decider + fallback" if args.fallback else "RL decider"
     report(args, rows, curve, timing, n, Q)
 
 
@@ -420,6 +526,7 @@ def main():
     ap.add_argument("--train-data", default="", help="transfer: learn on this dataset's training split")
     ap.add_argument("--train-csv", default="")
     ap.add_argument("--train-k", type=int, default=0)
+    ap.add_argument("--fallback", action="store_true", help="allow falling back to an earlier order (protect the top passage)")
     ap.add_argument("--tag", default="")
     run(ap.parse_args())
 

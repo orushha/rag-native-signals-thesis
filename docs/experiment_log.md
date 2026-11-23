@@ -845,3 +845,30 @@ seed); lambda chosen on the PopQA validation split; tested on the same PopQA tes
 problem; the signal it learns from is weak (see E10).
 
 **Next.** Step 1b: a "protect the top passage" option aimed at WL2, then decide the final version.
+
+## E10c and E10d: fallback option, and the ceiling of score-based deciders (23 Nov 2026)
+
+**Goal.** E10c: add the supervisor's "protect the top passage" idea as a fallback: after MiniLM
+(or BGE) has run, the decider may still return the retriever's (or MiniLM's) order, at no extra
+cost. E10d: test how much any decider can learn from the score signals at all.
+
+**Setup.** E10c: `python src/rl_decider.py ... --fallback` (PopQA k = 20, seeds 0 to 2).
+E10d: `cd src && python ceiling_check.py ../results/rerank_per_query_title_k20_scores.jsonl ../results/rerank_per_query_title_k20.csv`
+(TriviaQA: first 5,000 questions). Gradient boosting, 5-fold CV, sees all signals after both
+rerankers ran, no cost.
+
+**Result.** Always protecting the top passage is the same as keep order for MRR@10 (no new
+headroom). E10c (PopQA test, 3 seeds): RL decider + fallback MRR@10 0.634 (WL1 0.253, WL2 0.957)
+at 95 ms; agreement cascade 0.653 (0.283, 0.967) at 132 ms. E10d (MRR@10):
+
+| Dataset | Full-information model | Agreement rule | Always BGE | Oracle |
+|---|---|---|---|---|
+| PopQA (1,399) | 0.646 | 0.654 | 0.650 | 0.703 |
+| TriviaQA (5,000) | 0.673 | 0.679 | 0.677 | 0.747 |
+
+**What it means.** Even a model that sees everything for free cannot beat the agreement rule. The
+retriever, MiniLM and BGE scores do not contain the information needed to tell which ordering is
+right for a question; the hand-made rule already extracts what is there. So no decider (RL or
+supervised) built only on these score signals can beat it. A better decider needs new
+information, e.g. about the text (same-name entities, the main RQ1 failure), or the RL decider's
+value is the cost knob rather than higher quality. Decision to take with the supervisor.
