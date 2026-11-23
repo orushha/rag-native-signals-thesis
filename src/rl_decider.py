@@ -309,6 +309,7 @@ def run(args):
     Q = load(args.data, args.csv, args.k)
     n = len(Q)
     strat = np.array([1 if q["wl"] == "WL2" else 0 for q in Q])
+    T, tstrat = load_transfer(args)
     rows = []          # one row per seed x method (test split)
     curve = []         # validation and test per lambda
     timing = []
@@ -319,6 +320,9 @@ def run(args):
         train = [Q[i] for i in tr]
         val = [Q[i] for i in va]
         test = [Q[i] for i in te]
+        if T is not None:  # transfer: learn on another dataset's training split
+            ttr, _ = train_test_split(np.arange(len(T)), test_size=0.4, random_state=seed, stratify=tstrat)
+            train = [T[i] for i in ttr]
         fixed = {
             "keep order": (lambda q: "keep", "fixed"),
             "always MiniLM": (lambda q: "minilm", "fixed"),
@@ -347,6 +351,13 @@ def run(args):
     report(args, rows, curve, timing, n, Q)
 
 
+def load_transfer(args):
+    if not args.train_data:
+        return None, None
+    T = load(args.train_data, args.train_csv, args.train_k)
+    return T, np.array([1 if q["wl"] == "WL2" else 0 for q in T])
+
+
 def strip_lambda(name):
     return name.split(" (")[0] + (" (" + name.split(" (")[1].split(",")[0] + ")" if " (" in name and "RL" in name else "")
 
@@ -356,6 +367,8 @@ def report(args, rows, curve, timing, n, Q):
     p = lines.append
     nwl1 = sum(1 for q in Q if q["wl"] == "WL1")
     p("E10 RL decider | data %s | k=%s | reward metric %s | seeds %s" % (args.data, args.k or "all", args.metric, args.seeds))
+    if args.train_data:
+        p("TRANSFER: decider trained on the training split of %s; lambda chosen on the target validation split" % args.train_data)
     p("questions %d (WL1 %d, WL2 %d); test = 20%% per seed; mean over seeds; ms = reranker time per question" % (n, nwl1, n - nwl1))
     names = []
     for _, name, _ in rows:
@@ -404,6 +417,9 @@ def main():
     ap.add_argument("--hidden", type=int, default=8)
     ap.add_argument("--epochs", type=int, default=40)
     ap.add_argument("--tol", type=float, default=0.005, help="match point: val metric within tol of always BGE")
+    ap.add_argument("--train-data", default="", help="transfer: learn on this dataset's training split")
+    ap.add_argument("--train-csv", default="")
+    ap.add_argument("--train-k", type=int, default=0)
     ap.add_argument("--tag", default="")
     run(ap.parse_args())
 

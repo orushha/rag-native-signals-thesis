@@ -827,3 +827,21 @@ only about +0.02 MRR@10 on average. Pilot result, first version.
 **Next.** Improve the decider before comparing with other methods: more training signal (train on
 TriviaQA, test on PopQA), a "protect the top passage" action, and checking whether a linear policy
 is as good. Then add the comparison rows (other methods' decision steps).
+
+## E10b: RL decider trained on TriviaQA, tested on PopQA (23 Nov 2026)
+
+**Goal.** Test whether the RL decider fell short on PopQA because 840 training questions are too few.
+
+**Setup.** Same as E10, but the decider learns on the TriviaQA training split (6,787 questions per
+seed); lambda chosen on the PopQA validation split; tested on the same PopQA test splits.
+`python src/rl_decider.py --data results/rerank_per_query_title_k20_scores.jsonl --csv results/rerank_per_query_title_k20.csv --train-data results/trivia_rerank_per_query_title_k20_scores.jsonl --train-csv results/trivia_rerank_per_query_title_k20.csv --epochs 20 --tag popqa_from_trivia_k20`
+
+**Result (PopQA test, mean of 5 seeds).** RL decider: MRR@10 ALL 0.641, WL1 0.281, WL2 0.947,
+60 ms, MiniLM 88%, BGE 12%. Always MiniLM: 0.640 / 0.282 / 0.944 at 40 ms. Agreement cascade:
+0.660 / 0.294 / 0.972 at 133 ms.
+
+**What it means.** More training data does not close the gap: the decider learns little beyond
+"usually run MiniLM, rarely BGE", so it lands at always-MiniLM quality. Data size is not the main
+problem; the signal it learns from is weak (see E10).
+
+**Next.** Step 1b: a "protect the top passage" option aimed at WL2, then decide the final version.
