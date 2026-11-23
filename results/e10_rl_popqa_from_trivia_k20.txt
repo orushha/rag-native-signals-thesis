@@ -1,4 +1,5 @@
 E10 RL decider | data results/rerank_per_query_title_k20_scores.jsonl | k=all | reward metric MRR@10 | seeds [0, 1, 2, 3, 4]
+TRANSFER: decider trained on the training split of results/trivia_rerank_per_query_title_k20_scores.jsonl; lambda chosen on the target validation split
 questions 1399 (WL1 641, WL2 758); test = 20% per seed; mean over seeds; ms = reranker time per question
 
 == ALL
