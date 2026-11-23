@@ -1,0 +1,47 @@
+E10 RL decider | data results/trivia_rerank_per_query_title_k20_scores.jsonl | k=all | reward metric MRR@10 | seeds [0, 1, 2, 3, 4]
+questions 11313 (WL1 5475, WL2 5838); test = 20% per seed; mean over seeds; ms = reranker time per question
+
+== ALL
+method                       Recall@10  Hit@10  MRR@10  nDCG@10   Hit@1       ms  MiniLM     BGE
+keep order                       0.522   0.779   0.606    0.516   0.516      0.0      0%      0%
+always MiniLM                    0.594   0.793   0.673    0.597   0.605     32.8    100%      0%
+always BGE                       0.601   0.795   0.677    0.605   0.613    165.5      0%    100%
+agreement cascade                0.597   0.793   0.677    0.603   0.613    139.5    100%     64%
+oracle                           0.578   0.810   0.745    0.603   0.709     18.8     18%      8%
+RL decider (max)                 0.591   0.793   0.674    0.596   0.608     62.8     95%     19%
+RL decider (match)               0.590   0.792   0.673    0.595   0.605     49.9     94%     11%
+
+== WL1
+method                       Recall@10  Hit@10  MRR@10  nDCG@10   Hit@1       ms  MiniLM     BGE
+keep order                       0.363   0.544   0.187    0.233   0.000      0.0      0%      0%
+always MiniLM                    0.445   0.575   0.388    0.362   0.292     33.0    100%      0%
+always BGE                       0.455   0.579   0.407    0.380   0.323    166.2      0%    100%
+agreement cascade                0.450   0.576   0.382    0.368   0.279    161.3    100%     77%
+oracle                           0.479   0.607   0.474    0.414   0.398     39.0     37%     16%
+RL decider (max)                 0.443   0.574   0.386    0.362   0.290     66.2     96%     21%
+RL decider (match)               0.443   0.573   0.384    0.360   0.285     57.3     96%     15%
+
+== WL2
+method                       Recall@10  Hit@10  MRR@10  nDCG@10   Hit@1       ms  MiniLM     BGE
+keep order                       0.671   1.000   1.000    0.780   1.000      0.0      0%      0%
+always MiniLM                    0.733   0.998   0.940    0.816   0.897     32.7    100%      0%
+always BGE                       0.738   0.997   0.929    0.816   0.884    164.8      0%    100%
+agreement cascade                0.735   0.997   0.954    0.823   0.926    119.1    100%     52%
+oracle                           0.671   1.000   1.000    0.780   1.000      0.0      0%      0%
+RL decider (max)                 0.729   0.998   0.945    0.815   0.907     59.5     94%     17%
+RL decider (match)               0.728   0.998   0.944    0.814   0.905     43.0     92%      8%
+
+lambda chosen per seed: RL decider (match, lambda=0); RL decider (match, lambda=0.02); RL decider (match, lambda=0.05); RL decider (max, lambda=0); RL decider (max, lambda=0.02)
+
+Decision step cost (RL decider, match point): 202 parameters = 0.8 KB as float32; 70 microseconds per question on this CPU
+Agreement cascade decision: 0 parameters, one comparison.
+
+== lambda curve (mean over seeds): validation MRR@10 / test ALL MRR@10 / test ms / test WL2 MRR@10
+lambda 0     val 0.674 | test 0.675 |   58.9 ms | WL2 0.942 | BGE  16%
+lambda 0.02  val 0.672 | test 0.672 |   49.8 ms | WL2 0.946 | BGE  12%
+lambda 0.05  val 0.670 | test 0.668 |   31.4 ms | WL2 0.944 | BGE   1%
+lambda 0.1   val 0.663 | test 0.664 |   27.8 ms | WL2 0.949 | BGE   2%
+lambda 0.2   val 0.650 | test 0.652 |   18.5 ms | WL2 0.962 | BGE   0%
+lambda 0.3   val 0.631 | test 0.635 |    8.9 ms | WL2 0.983 | BGE   0%
+lambda 0.5   val 0.614 | test 0.614 |    2.4 ms | WL2 0.996 | BGE   0%
+lambda 1     val 0.612 | test 0.611 |    1.2 ms | WL2 0.998 | BGE   0%

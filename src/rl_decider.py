@@ -1,0 +1,412 @@
+"""E10: a small reinforcement-learning decision model for rerank-or-proceed.
+
+Plain words
+-----------
+The decider stands at two gates in the pipeline and learns by trial and error:
+
+  gate 1 (after the retriever): stop with the retriever's order, or run MiniLM?
+  gate 2 (after MiniLM):        stop with MiniLM's order, or run BGE?
+
+At each gate it only sees what has been computed so far. After the last step it gets a
+reward = ranking quality (MRR@10 by default) minus lambda * reranker time. It only ever
+sees the reward of the path it actually took (bandit feedback), as it would in a live
+system. Lambda is the knob between "best quality" and "cheapest".
+
+Technically
+-----------
+Two small Q-networks (numpy MLP, one hidden layer), trained with epsilon-greedy
+exploration on minibatches of training questions:
+  Q2(s2, a2) is regressed on the observed final reward;
+  Q1(s1, stop) on the observed reward of stopping, Q1(s1, continue) on max_a Q2(s2, a)
+  (a Q-learning target, so gate 1 learns what gate 2 will make of the question).
+The environment is a replay of saved scores: both rerankers already scored every
+question once (rerank_eval.py), so any path can be looked up without a GPU. A path
+gives exactly the ranking a live run would give, because a cross-encoder scores each
+(question, passage) pair independently.
+
+Evaluation follows the supervisor's two workloads on the held-out test split:
+  WL1 = questions where the retriever order has MRR@10 < 1 (room to improve),
+  WL2 = questions where the retriever order has MRR@10 = 1 (can only get worse).
+Also reported: Recall@10 and nDCG@10 (pool-based), Hit@1, Hit@10, reranker ms, how
+often MiniLM and BGE are called, and the decision step's own time and memory.
+
+Usage
+-----
+python src/rl_decider.py --data results/rerank_per_query_title_k20_scores.jsonl \
+    --csv results/rerank_per_query_title_k20.csv --tag popqa_k20
+python src/rl_decider.py --data results/scifact_msmarco_rerank_per_query_k100_scores.jsonl \
+    --csv results/scifact_msmarco_rerank_per_query_k100.csv --k 20 --tag scifact_k20
+
+Python 3.6 compatible; needs numpy and scikit-learn only. Runs on a CPU in minutes.
+"""
+import argparse
+import csv
+import json
+import math
+import time
+
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+M = "ms-marco-MiniLM-L-6-v2"
+B = "bge-reranker-base"
+EVAL_K = 10
+LAMBDAS = [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]
+
+
+# ------------------------------------------------------------------ metrics
+def metrics(order, rel, k=EVAL_K):
+    top = [rel[i] for i in order[:k]]
+    total = sum(rel)
+    mrr = 0.0
+    for r, x in enumerate(top):
+        if x:
+            mrr = 1.0 / (r + 1)
+            break
+    dcg = sum(x / math.log2(r + 2) for r, x in enumerate(top))
+    idcg = sum(1.0 / math.log2(r + 2) for r in range(min(total, k)))
+    return {
+        "MRR@10": mrr,
+        "Hit@1": float(top[0]) if top else 0.0,
+        "Hit@10": 1.0 if any(top) else 0.0,
+        "Recall@10": float(sum(top)) / total if total else 0.0,
+        "nDCG@10": dcg / idcg if idcg else 0.0,
+    }
+
+
+METRIC_NAMES = ["Recall@10", "Hit@10", "MRR@10", "nDCG@10", "Hit@1"]
+
+
+# ------------------------------------------------------------------ data
+def load(data_path, csv_path, k):
+    lat = {}
+    with open(csv_path) as f:
+        for row in csv.DictReader(f):
+            n_ctx = int(row["n_ctx"])
+            scale = float(k) / n_ctx if k and k < n_ctx else 1.0
+            lat[str(row["id"])] = (float(row["lat_" + M]) * scale, float(row["lat_" + B]) * scale)
+    Q = []
+    for line in open(data_path):
+        r = json.loads(line)
+        n = len(r["relevant"]) if not k else min(k, len(r["relevant"]))
+        rel = [int(x) for x in r["relevant"][:n]]
+        rs = np.array([float(x) for x in r["retriever_scores"][:n]])
+        ms = np.array([float(x) for x in r["scores_" + M][:n]])
+        bs = np.array([float(x) for x in r["scores_" + B][:n]])
+        keep = list(range(n))
+        mini = list(np.argsort(-ms, kind="stable"))
+        bge = list(np.argsort(-bs, kind="stable"))
+        lm, lb = lat[str(r["id"])]
+        q = {"id": r["id"], "rel": rel, "rs": rs, "ms": ms, "lat_m": lm, "lat_b": lb,
+             "orders": {"keep": keep, "minilm": mini, "bge": bge}}
+        q["met"] = {s: metrics(o, rel) for s, o in q["orders"].items()}
+        q["wl"] = "WL2" if q["met"]["keep"]["MRR@10"] == 1.0 else "WL1"
+        Q.append(q)
+    return Q
+
+
+# ------------------------------------------------------------------ features (the state)
+def feat_gate1(q):
+    s = q["rs"]
+    top = s[:10]
+    return [s[0], s[0] - s[1], s[0] - s[min(4, len(s) - 1)], s[0] - top[-1],
+            float(np.std(top)), float(np.mean(top))]
+
+
+def feat_gate2(q):
+    rs, ms = q["rs"], q["ms"]
+    mini = q["orders"]["minilm"]
+    srt = np.sort(ms)[::-1]
+    pos = mini.index(0)  # where the retriever's top passage lands in MiniLM's order
+    agree = 1.0 if mini[0] == 0 else 0.0
+    overlap3 = len(set(mini[:3]) & {0, 1, 2}) / 3.0
+    a = np.argsort(np.argsort(-rs[:10]))
+    b = np.argsort(np.argsort(-ms[:10]))
+    rho = 1.0 - 6.0 * float(np.sum((a - b) ** 2)) / (10 * (10 ** 2 - 1))  # Spearman, top 10
+    return feat_gate1(q) + [srt[0], srt[0] - srt[1], float(np.std(ms[:10])), agree,
+                            math.log1p(pos), math.log1p(mini[0]), overlap3, rho,
+                            srt[0] - ms[0]]
+
+
+# ------------------------------------------------------------------ small Q-network
+class MLP(object):
+    """Q-network: input -> tanh hidden -> one value per action. Adam updates."""
+
+    def __init__(self, d_in, d_hidden, n_out, rng, lr=3e-3):
+        self.W1 = rng.normal(0, 1.0 / math.sqrt(d_in), (d_in, d_hidden))
+        self.b1 = np.zeros(d_hidden)
+        self.W2 = rng.normal(0, 1.0 / math.sqrt(d_hidden), (d_hidden, n_out))
+        self.b2 = np.zeros(n_out)
+        self.params = [self.W1, self.b1, self.W2, self.b2]
+        self.m = [np.zeros_like(p) for p in self.params]
+        self.v = [np.zeros_like(p) for p in self.params]
+        self.t = 0
+        self.lr = lr
+
+    def forward(self, X):
+        H = np.tanh(X.dot(self.W1) + self.b1)
+        return H.dot(self.W2) + self.b2, H
+
+    def update(self, X, actions, targets):
+        """Squared error on the chosen action's value only (bandit feedback)."""
+        Qv, H = self.forward(X)
+        n = len(X)
+        dQ = np.zeros_like(Qv)
+        dQ[np.arange(n), actions] = (Qv[np.arange(n), actions] - targets) / n
+        gW2 = H.T.dot(dQ)
+        gb2 = dQ.sum(0)
+        dH = dQ.dot(self.W2.T) * (1 - H ** 2)
+        gW1 = X.T.dot(dH)
+        gb1 = dH.sum(0)
+        self.t += 1
+        for i, g in enumerate([gW1, gb1, gW2, gb2]):
+            self.m[i] = 0.9 * self.m[i] + 0.1 * g
+            self.v[i] = 0.999 * self.v[i] + 0.001 * g * g
+            mh = self.m[i] / (1 - 0.9 ** self.t)
+            vh = self.v[i] / (1 - 0.999 ** self.t)
+            self.params[i] -= self.lr * mh / (np.sqrt(vh) + 1e-8)
+
+    def n_params(self):
+        return int(sum(p.size for p in self.params))
+
+
+# ------------------------------------------------------------------ environment
+def path_cost(q, path, unit):
+    if path == "keep":
+        return 0.0
+    if path == "minilm":
+        return q["lat_m"] / unit
+    return (q["lat_m"] + q["lat_b"]) / unit  # bge reached through gate 2: MiniLM ran first
+
+
+def quality(q, path, metric):
+    return q["met"][path][metric]
+
+
+class Decider(object):
+    """Advantage form: each gate learns how much better "continue" is than "stop".
+
+    Gate 1 stop = keep the retriever's order, value 0 by definition.
+    Gate 1 continue: target = (quality of MiniLM's order - quality of the retriever's order
+        - lambda * MiniLM cost) + max(0, A2(s2)), i.e. what gate 2 will make of it (Q-learning).
+    Gate 2 stop = keep MiniLM's order, value 0 by definition.
+    Gate 2 continue: target = quality of BGE's order - quality of MiniLM's order - lambda * BGE cost,
+        observed only when BGE was actually called (bandit feedback).
+    Every quality used in a target belongs to an order that was actually computed on that path,
+    so training uses only information the live pipeline would have (plus the training labels).
+    Measuring each step against the order that already exists removes most of the noise between
+    easy and hard questions without changing which policy is best.
+    """
+
+    def __init__(self, train, lam, metric, seed, hidden=8, epochs=40, batch=32):
+        self.lam, self.metric = lam, metric
+        self.rng = np.random.RandomState(seed)
+        X1 = np.array([feat_gate1(q) for q in train])
+        X2 = np.array([feat_gate2(q) for q in train])
+        self.mu1, self.sd1 = X1.mean(0), X1.std(0) + 1e-6
+        self.mu2, self.sd2 = X2.mean(0), X2.std(0) + 1e-6
+        self.unit = float(np.mean([q["lat_b"] for q in train]))  # cost unit = mean BGE time
+        self.a1 = MLP(X1.shape[1], hidden, 1, self.rng)  # value of running MiniLM vs stopping
+        self.a2 = MLP(X2.shape[1], hidden, 1, self.rng)  # value of running BGE vs stopping
+        self._train(train, (X1 - self.mu1) / self.sd1, (X2 - self.mu2) / self.sd2, epochs, batch)
+
+    def _train(self, train, X1, X2, epochs, batch):
+        n = len(train)
+        steps = epochs * max(1, n // batch)
+        zeros = lambda m: np.zeros(m, int)
+        for step in range(steps):
+            eps = max(0.05, 1.0 - step / (0.6 * steps))
+            idx = self.rng.randint(0, n, batch)
+            cont1 = self.a1.forward(X1[idx])[0][:, 0] > 0
+            ex = self.rng.rand(batch) < eps
+            cont1[ex] = self.rng.rand(ex.sum()) < 0.5
+            cont = idx[cont1]
+            if not len(cont):
+                continue
+            # gate 2 on the questions that went on
+            call = self.a2.forward(X2[cont])[0][:, 0] > 0
+            ex2 = self.rng.rand(len(cont)) < eps
+            call[ex2] = self.rng.rand(ex2.sum()) < 0.5
+            called = cont[call]
+            if len(called):
+                t2 = np.array([quality(train[i], "bge", self.metric) - quality(train[i], "minilm", self.metric)
+                               - self.lam * train[i]["lat_b"] / self.unit for i in called])
+                self.a2.update(X2[called], zeros(len(called)), t2)
+            # gate 1 target: observed MiniLM gain plus what gate 2 can still add
+            a2v = np.maximum(0.0, self.a2.forward(X2[cont])[0][:, 0])
+            t1 = np.array([quality(train[i], "minilm", self.metric) - quality(train[i], "keep", self.metric)
+                           - self.lam * train[i]["lat_m"] / self.unit for i in cont]) + a2v
+            self.a1.update(X1[cont], zeros(len(cont)), t1)
+
+    def decide(self, q):
+        x1 = (np.array(feat_gate1(q)) - self.mu1) / self.sd1
+        if self.a1.forward(x1[None])[0][0, 0] <= 0:
+            return "keep"
+        x2 = (np.array(feat_gate2(q)) - self.mu2) / self.sd2
+        return "bge" if self.a2.forward(x2[None])[0][0, 0] > 0 else "minilm"
+
+    def n_params(self):
+        return self.a1.n_params() + self.a2.n_params()
+
+
+# ------------------------------------------------------------------ evaluation
+def evaluate(qs, choose, cost_mode):
+    """choose(q) -> path; cost_mode 'cascade' charges MiniLM before BGE, 'fixed' does not."""
+    out = {g: {m: 0.0 for m in METRIC_NAMES} for g in ("ALL", "WL1", "WL2")}
+    for g in out:
+        out[g].update({"n": 0, "ms": 0.0, "minilm_calls": 0, "bge_calls": 0})
+    for q in qs:
+        path = choose(q)
+        if path == "keep":
+            ms, cm, cb = 0.0, 0, 0
+        elif path == "minilm":
+            ms, cm, cb = q["lat_m"], 1, 0
+        else:
+            if cost_mode == "fixed":
+                ms, cm, cb = q["lat_b"], 0, 1
+            else:
+                ms, cm, cb = q["lat_m"] + q["lat_b"], 1, 1
+        for g in ("ALL", q["wl"]):
+            d = out[g]
+            d["n"] += 1
+            for m in METRIC_NAMES:
+                d[m] += q["met"][path][m]
+            d["ms"] += ms
+            d["minilm_calls"] += cm
+            d["bge_calls"] += cb
+    for g, d in out.items():
+        n = max(1, d["n"])
+        for m in METRIC_NAMES + ["ms"]:
+            d[m] /= n
+        d["minilm_calls"] = d["minilm_calls"] / float(n)
+        d["bge_calls"] = d["bge_calls"] / float(n)
+    return out
+
+
+def agreement(q):
+    return "minilm" if q["orders"]["minilm"][0] == 0 else "bge"
+
+
+def oracle_fn(metric):
+    def f(q):
+        best = max(q["met"][p][metric] for p in ("keep", "minilm", "bge"))
+        for p in ("keep", "minilm", "bge"):  # ties go to the cheapest
+            if q["met"][p][metric] == best:
+                return p
+    return f
+
+
+def time_decider(dec, qs, reps=3):
+    t0 = time.perf_counter()
+    for _ in range(reps):
+        for q in qs:
+            dec.decide(q)
+    return (time.perf_counter() - t0) / (reps * len(qs)) * 1e6  # microseconds per question
+
+
+# ------------------------------------------------------------------ main
+def run(args):
+    Q = load(args.data, args.csv, args.k)
+    n = len(Q)
+    strat = np.array([1 if q["wl"] == "WL2" else 0 for q in Q])
+    rows = []          # one row per seed x method (test split)
+    curve = []         # validation and test per lambda
+    timing = []
+    for seed in args.seeds:
+        idx = np.arange(n)
+        tr, rest = train_test_split(idx, test_size=0.4, random_state=seed, stratify=strat)
+        va, te = train_test_split(rest, test_size=0.5, random_state=seed, stratify=strat[rest])
+        train = [Q[i] for i in tr]
+        val = [Q[i] for i in va]
+        test = [Q[i] for i in te]
+        fixed = {
+            "keep order": (lambda q: "keep", "fixed"),
+            "always MiniLM": (lambda q: "minilm", "fixed"),
+            "always BGE": (lambda q: "bge", "fixed"),
+            "agreement cascade": (agreement, "cascade"),
+            "oracle": (oracle_fn(args.metric), "fixed"),
+        }
+        val_ref = evaluate(val, lambda q: "bge", "fixed")["ALL"][args.metric]
+        best_by_lam = {}
+        for lam in LAMBDAS:
+            dec = Decider(train, lam, args.metric, seed, hidden=args.hidden, epochs=args.epochs)
+            v = evaluate(val, dec.decide, "cascade")
+            t = evaluate(test, dec.decide, "cascade")
+            best_by_lam[lam] = (dec, v, t)
+            curve.append((seed, lam, v["ALL"][args.metric], v["ALL"]["ms"], t))
+        # operating points chosen on VALIDATION only
+        lam_max = max(LAMBDAS, key=lambda l: (round(best_by_lam[l][1]["ALL"][args.metric], 4), -l))
+        ok = [l for l in LAMBDAS if best_by_lam[l][1]["ALL"][args.metric] >= val_ref - args.tol]
+        lam_match = max(ok) if ok else lam_max
+        for name, (fn, mode) in fixed.items():
+            rows.append((seed, name, evaluate(test, fn, mode)))
+        rows.append((seed, "RL decider (max, lambda=%g)" % lam_max, best_by_lam[lam_max][2]))
+        rows.append((seed, "RL decider (match, lambda=%g)" % lam_match, best_by_lam[lam_match][2]))
+        dec = best_by_lam[lam_match][0]
+        timing.append((dec.n_params(), time_decider(dec, test)))
+    report(args, rows, curve, timing, n, Q)
+
+
+def strip_lambda(name):
+    return name.split(" (")[0] + (" (" + name.split(" (")[1].split(",")[0] + ")" if " (" in name and "RL" in name else "")
+
+
+def report(args, rows, curve, timing, n, Q):
+    lines = []
+    p = lines.append
+    nwl1 = sum(1 for q in Q if q["wl"] == "WL1")
+    p("E10 RL decider | data %s | k=%s | reward metric %s | seeds %s" % (args.data, args.k or "all", args.metric, args.seeds))
+    p("questions %d (WL1 %d, WL2 %d); test = 20%% per seed; mean over seeds; ms = reranker time per question" % (n, nwl1, n - nwl1))
+    names = []
+    for _, name, _ in rows:
+        key = strip_lambda(name)
+        if key not in names:
+            names.append(key)
+    for g in ("ALL", "WL1", "WL2"):
+        p("")
+        p("== %s" % g)
+        p("%-28s %9s %7s %7s %8s %7s %8s %7s %7s" % ("method", "Recall@10", "Hit@10", "MRR@10", "nDCG@10", "Hit@1", "ms", "MiniLM", "BGE"))
+        for key in names:
+            sel = [r[2][g] for r in rows if strip_lambda(r[1]) == key]
+            avg = lambda m: float(np.mean([s[m] for s in sel]))
+            p("%-28s %9.3f %7.3f %7.3f %8.3f %7.3f %8.1f %6.0f%% %6.0f%%" % (
+                key, avg("Recall@10"), avg("Hit@10"), avg("MRR@10"), avg("nDCG@10"), avg("Hit@1"),
+                avg("ms"), 100 * avg("minilm_calls"), 100 * avg("bge_calls")))
+    lams = sorted(set(r[1] for r in rows if "RL" in r[1]))
+    p("")
+    p("lambda chosen per seed: " + "; ".join(lams))
+    p("")
+    p("Decision step cost (RL decider, match point): %d parameters = %.1f KB as float32; %.0f microseconds per question on this CPU" % (
+        timing[0][0], timing[0][0] * 4 / 1024.0, float(np.mean([t[1] for t in timing]))))
+    p("Agreement cascade decision: 0 parameters, one comparison.")
+    p("")
+    p("== lambda curve (mean over seeds): validation %s / test ALL %s / test ms / test WL2 MRR@10" % (args.metric, args.metric))
+    for lam in LAMBDAS:
+        sel = [c for c in curve if c[1] == lam]
+        p("lambda %-5g val %.3f | test %.3f | %6.1f ms | WL2 %.3f | BGE %3.0f%%" % (
+            lam, np.mean([c[2] for c in sel]), np.mean([c[4]["ALL"][args.metric] for c in sel]),
+            np.mean([c[4]["ALL"]["ms"] for c in sel]), np.mean([c[4]["WL2"]["MRR@10"] for c in sel]),
+            100 * np.mean([c[4]["ALL"]["bge_calls"] for c in sel])))
+    text = "\n".join(lines)
+    print(text)
+    if args.tag:
+        with open("results/e10_rl_%s.txt" % args.tag, "w") as f:
+            f.write(text + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", required=True, help="*_scores.jsonl from rerank_eval.py")
+    ap.add_argument("--csv", required=True, help="matching per-query CSV (for latencies)")
+    ap.add_argument("--k", type=int, default=0, help="use only the first k candidates (0 = all)")
+    ap.add_argument("--metric", default="MRR@10", choices=METRIC_NAMES)
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--hidden", type=int, default=8)
+    ap.add_argument("--epochs", type=int, default=40)
+    ap.add_argument("--tol", type=float, default=0.005, help="match point: val metric within tol of always BGE")
+    ap.add_argument("--tag", default="")
+    run(ap.parse_args())
+
+
+if __name__ == "__main__":
+    main()

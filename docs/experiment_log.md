@@ -787,3 +787,43 @@ top 10 (MRR 0), so no reranker can help them at k = 10. PopQA k = 20 and TriviaQ
 WL1 queries. A learned decider has two clear targets: skip reranking on WL2, and call BGE on WL1.
 
 **Next.** Use WL1 / WL2 as the reporting split for the RL decision model; add Recall@10 with k >= 20.
+
+## E10: RL decision model, version 1 (23 Nov 2026)
+
+**Goal.** Replace the hand-made agreement rule with a small reinforcement-learning decider that
+decides at two gates (run MiniLM? then run BGE?), as suggested by the supervisor. Method
+description: `docs/decision_model.md`.
+
+**Setup.** `src/rl_decider.py`, CPU only, replay of saved scores. k = 20 candidates reranked,
+metrics at 10. Reward MRR@10 minus lambda times reranker time. 5 seeds, 60/20/20 split
+stratified by WL1/WL2. Commands:
+`python src/rl_decider.py --data results/rerank_per_query_title_k20_scores.jsonl --csv results/rerank_per_query_title_k20.csv --tag popqa_k20`
+`python src/rl_decider.py --data results/trivia_rerank_per_query_title_k20_scores.jsonl --csv results/trivia_rerank_per_query_title_k20.csv --epochs 20 --tag trivia_k20`
+`python src/rl_decider.py --data results/scifact_msmarco_rerank_per_query_k100_scores.jsonl --csv results/scifact_msmarco_rerank_per_query_k100.csv --k 20 --tag scifact_k20`
+Full tables: `results/e10_rl_<tag>.txt`.
+
+**Result (test, mean of 5 seeds, MRR@10 and reranker ms per question).**
+
+| Dataset | Method | ALL MRR@10 | WL1 MRR@10 | WL2 MRR@10 | ms |
+|---|---|---|---|---|---|
+| PopQA | always BGE | 0.652 | 0.304 | 0.949 | 197 |
+| PopQA | agreement cascade | 0.660 | 0.294 | 0.972 | 133 |
+| PopQA | RL decider | 0.639 | 0.265 | 0.957 | 66 |
+| TriviaQA | always BGE | 0.677 | 0.407 | 0.929 | 166 |
+| TriviaQA | agreement cascade | 0.677 | 0.382 | 0.954 | 140 |
+| TriviaQA | RL decider (max) | 0.674 | 0.386 | 0.945 | 63 |
+| SciFact | always BGE | 0.678 | 0.354 | 0.940 | 464 |
+| SciFact | agreement cascade | 0.663 | 0.306 | 0.950 | 278 |
+| SciFact | RL decider (match) | 0.642 | 0.243 | 0.962 | 57 |
+
+Decision step: 202 parameters (0.8 KB), about 30 to 70 microseconds per decision on a CPU.
+
+**What it means.** Version 1 is much cheaper than the agreement cascade (about half or less of the
+reranker time) but does not reach its quality on PopQA; on TriviaQA (more training data) it is
+close (0.674 vs 0.677). On SciFact it protects good rankings best (WL2 0.962) but gives up WL1
+gains. The learning signal is small: when MiniLM and the retriever disagree, BGE beats MiniLM by
+only about +0.02 MRR@10 on average. Pilot result, first version.
+
+**Next.** Improve the decider before comparing with other methods: more training signal (train on
+TriviaQA, test on PopQA), a "protect the top passage" action, and checking whether a linear policy
+is as good. Then add the comparison rows (other methods' decision steps).
