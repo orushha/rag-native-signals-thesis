@@ -4,7 +4,8 @@ A full-information model (gradient boosting, 5-fold cross-validation) sees every
 after both MiniLM and BGE have run, with no cost, and picks keep / MiniLM / BGE per question.
 If even this cannot beat the agreement rule, no decider built on these signals can.
 
-Usage: python src/ceiling_check.py <scores.jsonl> <per-query.csv> [max_questions]
+Usage: python src/ceiling_check.py <scores.jsonl> <per-query.csv> [max_questions] [titles.jsonl]
+(with a titles file, the title signals of E11 are added to the inputs)
 """
 import sys
 
@@ -15,8 +16,9 @@ from sklearn.model_selection import KFold
 import rl_decider as R
 
 
-def main(data, csv_path, limit=0):
-    Q = R.load(data, csv_path, 0)
+def main(data, csv_path, limit=0, titles=""):
+    R.USE_TITLES = bool(titles)
+    Q = R.load(data, csv_path, 0, titles)
     if limit:
         Q = Q[:limit]
     X = np.array([R.feat_gate3(q) for q in Q])
@@ -35,4 +37,5 @@ def main(data, csv_path, limit=0):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0)
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0,
+         sys.argv[4] if len(sys.argv) > 4 else "")

@@ -43,6 +43,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import time
 
 import numpy as np
@@ -78,7 +79,16 @@ METRIC_NAMES = ["Recall@10", "Hit@10", "MRR@10", "nDCG@10", "Hit@1"]
 
 
 # ------------------------------------------------------------------ data
-def load(data_path, csv_path, k):
+def load_titles(path):
+    out = {}
+    for line in open(path):
+        r = json.loads(line)
+        out[str(r["id"])] = (r["titles"], r.get("question", ""))
+    return out
+
+
+def load(data_path, csv_path, k, titles_path=""):
+    titles = load_titles(titles_path) if titles_path else None
     lat = {}
     with open(csv_path) as f:
         for row in csv.DictReader(f):
@@ -99,6 +109,12 @@ def load(data_path, csv_path, k):
         lm, lb = lat[str(r["id"])]
         q = {"id": r["id"], "rel": rel, "rs": rs, "ms": ms, "bs": bs, "lat_m": lm, "lat_b": lb,
              "orders": {"keep": keep, "minilm": mini, "bge": bge}}
+        if titles is not None:
+            t, question = titles[str(r["id"])]
+            if question and question != r.get("question"):
+                raise SystemExit("title file does not match the scores file at id %s" % r["id"])
+            q["titles"] = t[:n]
+            q["qnorm"] = _norm(r.get("question", ""))
         q["met"] = {s: metrics(o, rel) for s, o in q["orders"].items()}
         q["wl"] = "WL2" if q["met"]["keep"]["MRR@10"] == 1.0 else "WL1"
         Q.append(q)
@@ -109,8 +125,9 @@ def load(data_path, csv_path, k):
 def feat_gate1(q):
     s = q["rs"]
     top = s[:10]
-    return [s[0], s[0] - s[1], s[0] - s[min(4, len(s) - 1)], s[0] - top[-1],
-            float(np.std(top)), float(np.mean(top))]
+    f = [s[0], s[0] - s[1], s[0] - s[min(4, len(s) - 1)], s[0] - top[-1],
+         float(np.std(top)), float(np.mean(top))]
+    return f + title_gate1(q) if USE_TITLES else f
 
 
 def feat_gate2(q):
@@ -123,10 +140,56 @@ def feat_gate2(q):
     a = np.argsort(np.argsort(-rs[:10]))
     b = np.argsort(np.argsort(-ms[:10]))
     rho = 1.0 - 6.0 * float(np.sum((a - b) ** 2)) / (10 * (10 ** 2 - 1))  # Spearman, top 10
-    return feat_gate1(q) + [srt[0], srt[0] - srt[1], float(np.std(ms[:10])), agree,
-                            math.log1p(pos), math.log1p(mini[0]), overlap3, rho,
-                            srt[0] - ms[0]]
+    f = feat_gate1(q) + [srt[0], srt[0] - srt[1], float(np.std(ms[:10])), agree,
+                         math.log1p(pos), math.log1p(mini[0]), overlap3, rho,
+                         srt[0] - ms[0]]
+    return f + _top_title_feats(q, mini) if USE_TITLES else f
 
+
+
+# ------------------------------------------------------------------ title signals (E11)
+# RQ1: most real demotions are same-name entities ("Henry Feilden" the politician vs the
+# explorer). These signals describe that from the passage titles and the question text only;
+# no labels are used. They are added to the state when --titles is given.
+USE_TITLES = False
+
+
+def _norm(text):
+    return " " + re.sub(r"[^a-z0-9 ]", " ", str(text).lower()) + " "
+
+
+def _base(title):
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", str(title)).strip()
+    return t.split(", ")[0]
+
+
+def _in_question(title, qnorm):
+    b = _norm(_base(title)).strip()
+    return 1.0 if b and (" " + b + " ") in re.sub(r"\s+", " ", qnorm) else 0.0
+
+
+def _top_title_feats(q, order, prefix_top1=True):
+    """Signals for the passage an order puts first, relative to the retriever's first passage."""
+    t = q["titles"]
+    top, ret = t[order[0]], t[0]
+    return [1.0 if top == ret else 0.0,                       # same Wikipedia page as retriever top
+            1.0 if _base(top).lower() == _base(ret).lower() else 0.0,  # same name, maybe other page
+            _in_question(top, q["qnorm"]),                     # its name appears in the question
+            1.0 if "(" in top else 0.0]                        # qualified title, e.g. "(novel)"
+
+
+def title_gate1(q):
+    t = q["titles"][:10]
+    bases = [_base(x).lower() for x in t]
+    top_b = bases[0]
+    distinct = set(t)
+    same_base_other = len(set(x for x in distinct if _base(x).lower() == top_b and x != t[0]))
+    return [_in_question(t[0], q["qnorm"]),
+            float(np.mean([_in_question(x, q["qnorm"]) for x in t])),
+            float(len(set(bases))),
+            float(same_base_other),
+            1.0 if "(" in t[0] else 0.0,
+            float(sum(1 for x in t if x == t[0])) / len(t)]
 
 # ------------------------------------------------------------------ small Q-network
 class MLP(object):
@@ -258,9 +321,10 @@ def feat_gate3(q):
     a = np.argsort(np.argsort(-q["rs"][:10]))
     b = np.argsort(np.argsort(-bs[:10]))
     rho = 1.0 - 6.0 * float(np.sum((a - b) ** 2)) / (10 * (10 ** 2 - 1))
-    return feat_gate2(q) + [srt[0], srt[0] - srt[1], 1.0 if bge[0] == 0 else 0.0,
-                            1.0 if bge[0] == mini[0] else 0.0, math.log1p(bge.index(0)),
-                            rho, srt[0] - bs[0]]
+    f = feat_gate2(q) + [srt[0], srt[0] - srt[1], 1.0 if bge[0] == 0 else 0.0,
+                         1.0 if bge[0] == mini[0] else 0.0, math.log1p(bge.index(0)),
+                         rho, srt[0] - bs[0]]
+    return f + _top_title_feats(q, bge) if USE_TITLES else f
 
 
 class FallbackDecider(object):
@@ -409,7 +473,9 @@ def time_decider(dec, qs, reps=3):
 
 # ------------------------------------------------------------------ main
 def run(args):
-    Q = load(args.data, args.csv, args.k)
+    global USE_TITLES
+    USE_TITLES = bool(args.titles)
+    Q = load(args.data, args.csv, args.k, args.titles)
     n = len(Q)
     strat = np.array([1 if q["wl"] == "WL2" else 0 for q in Q])
     T, tstrat = load_transfer(args)
@@ -460,7 +526,7 @@ def run(args):
 def load_transfer(args):
     if not args.train_data:
         return None, None
-    T = load(args.train_data, args.train_csv, args.train_k)
+    T = load(args.train_data, args.train_csv, args.train_k, args.train_titles)
     return T, np.array([1 if q["wl"] == "WL2" else 0 for q in T])
 
 
@@ -527,6 +593,8 @@ def main():
     ap.add_argument("--train-csv", default="")
     ap.add_argument("--train-k", type=int, default=0)
     ap.add_argument("--fallback", action="store_true", help="allow falling back to an earlier order (protect the top passage)")
+    ap.add_argument("--titles", default="", help="titles file from export_titles.py: adds title signals")
+    ap.add_argument("--train-titles", default="")
     ap.add_argument("--tag", default="")
     run(ap.parse_args())
 
