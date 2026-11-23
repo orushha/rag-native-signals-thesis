@@ -7,18 +7,20 @@
 #SBATCH --output=logs/%x_%j.out
 # E13: other methods' decision steps on my data.
 # One-time setup on the login node (internet), see docs/experiment_log.md E13:
-#   source env310/bin/activate
-#   pip install sentencepiece gdown
+#   module load Miniconda3 && source "$(conda info --base)/etc/profile.d/conda.sh" && conda activate ./env310
+#   pip install gdown   (sentencepiece is already in env310)
 #   gdown --folder "https://drive.google.com/drive/folders/1CRFGsyNguXJwKSvFvJm_82GOOlkWSkW7" -O models/crag_evaluator
-#   huggingface-cli download selfrag/selfrag_llama2_7b --local-dir models/selfrag_llama2_7b
-#   huggingface-cli download bert-base-uncased --local-dir models/bert-base-uncased
+#   python -c "from huggingface_hub import snapshot_download; snapshot_download('selfrag/selfrag_llama2_7b', local_dir='models/selfrag_llama2_7b')"
+#   python -c "from huggingface_hub import snapshot_download; snapshot_download('bert-base-uncased', local_dir='models/bert-base-uncased')"
 # Submit:
 #   sbatch --export=ALL,MODE=crag slurm/baseline_deciders.sh
 #   sbatch --export=ALL,MODE=selfrag slurm/baseline_deciders.sh
 #   sbatch --export=ALL,MODE=genc slurm/baseline_deciders.sh
 set -euo pipefail
 cd ~/rag-native-signals-thesis
-source env310/bin/activate
+module load Miniconda3
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate ./env310
 export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1
 MODE=${MODE:-crag}
 DATA=${DATA:-data/selfrag/popqa_longtail.jsonl}
