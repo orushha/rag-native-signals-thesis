@@ -107,7 +107,7 @@ def load(data_path, csv_path, k, titles_path=""):
         mini = list(np.argsort(-ms, kind="stable"))
         bge = list(np.argsort(-bs, kind="stable"))
         lm, lb = lat[str(r["id"])]
-        q = {"id": r["id"], "rel": rel, "rs": rs, "ms": ms, "bs": bs, "lat_m": lm, "lat_b": lb,
+        q = {"id": r["id"], "question": r.get("question", ""), "rel": rel, "rs": rs, "ms": ms, "bs": bs, "lat_m": lm, "lat_b": lb,
              "orders": {"keep": keep, "minilm": mini, "bge": bge}}
         if titles is not None:
             t, question = titles[str(r["id"])]

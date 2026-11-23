@@ -945,3 +945,30 @@ are included.
 
 **Next.** Fix "Ours" (warm online decider with titles and fallback), write it up in
 `docs/decision_model.md`, then the comparison rows for other methods.
+
+## E13: other methods' decision steps on my data (started 23 Nov 2026)
+
+**Goal.** Fill the supervisor's comparison tables (WL1 / WL2: Recall@10, Hit@10, MRR@10, latency,
+decision-step size) with the decision steps of the compared papers, run on the same PopQA
+questions and passages.
+
+**What each row is (checked against the papers and their code).**
+- Jacob et al. (ReNeuIR 2025): no decision step, always rerank: the "always BGE" row.
+- Genc et al. (ICTIR 2026): bert-base-uncased, 3 classes, question text only, utility labels
+  (mean of nDCG@10 and MRR@10 minus 0.05 x latency), classes down-sampled, AdamW 3e-5, 20 epochs
+  (arXiv 2606.25249). Their router was trained for BM25 top 50 on BEIR, so I re-train the same
+  recipe on my labels (`src/genc_router.py`), on PopQA and, as a variant, on TriviaQA.
+- CRAG: released retrieval evaluator, T5-large (0.77B), fine-tuned by the authors on PopQA
+  questions outside the 1,399 long-tail set, on the same Self-RAG Contriever passages; input
+  "question [SEP] passage", PopQA thresholds (0.59, -0.99) (arXiv 2401.15884, github HuskyInSalt/CRAG).
+  Adapted as a gate: "Correct" (a top-10 score >= 0.59) keeps the retriever order, else rerank with BGE.
+  This is the fine-tuned reference the supervisor asked for.
+- Self-RAG: released 7B model (selfrag/selfrag_llama2_7b); critic score P([Relevant]) for the
+  retriever's top passage with the prompt of Self-RAG's run_short_form.py. Gate: >= 0.5 keeps the
+  retriever order, else rerank with BGE.
+- Ours: RL decider with titles and fallback (offline-trained per seed).
+
+**Setup.** GPU part (HPC): `src/baseline_deciders.py` (CRAG, Self-RAG), `src/genc_router.py`,
+job `slurm/baseline_deciders.sh` (MODE=crag | selfrag | genc). CPU part: `src/compare_deciders.py`.
+
+**Status.** Code ready; CPU table runs with the rows available so far. Waiting for the HPC runs.
