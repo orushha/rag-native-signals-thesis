@@ -753,3 +753,37 @@ none in the top 5: 0.035 / 0.116. With keep order, a relevant passage at ranks 2
 times on an H100 in batches of 16 (about 55 to 60 ms per question as throughput). They are not
 comparable, so I do not report a reranker share of total time. An end-to-end latency comparison
 needs both measured on the same GPU per request.
+
+## E9: WL1 / WL2 split (supervisor's suggestion, 20 Nov 2026)
+
+**Goal.** Omar's whiteboard: split queries by the retriever's own result. WL1 = keep order MRR@10 < 1
+(relevant passage not at rank 1), WL2 = keep order MRR@10 = 1. Report Recall@10, MRR@10 (and nDCG@10)
+per strategy on each group. Rerankers can only help on WL1 and can only hurt on WL2.
+
+**Setup.** No new GPU runs; computed from saved scores. `python src/wl_split.py <scores.jsonl>`.
+Loose (answer-string) label, title + text. Recall@10 and nDCG@10 use the candidate pool as the known
+relevant set (pool recall). With a pool of 10, reranking cannot change Recall@10, so the k = 20 runs
+(rerank top 20, evaluate top 10) are the ones where Recall@10 moves.
+
+**Result (PopQA, k = 10: 641 WL1, 758 WL2).**
+
+| Group | Strategy | MRR@10 | Hit@1 | nDCG@10 |
+|---|---|---|---|---|
+| WL1 | keep | 0.136 | 0.000 | 0.214 |
+| WL1 | MiniLM | 0.266 | 0.189 | 0.299 |
+| WL1 | BGE | 0.275 | 0.201 | 0.304 |
+| WL1 | cascade | 0.262 | 0.178 | 0.297 |
+| WL2 | keep | 1.000 | 1.000 | 0.942 |
+| WL2 | MiniLM | 0.952 | 0.912 | 0.926 |
+| WL2 | BGE | 0.960 | 0.933 | 0.928 |
+| WL2 | cascade | 0.974 | 0.958 | 0.937 |
+
+Cascade BGE calls: 466 on WL1, 161 on WL2. 377 of the 641 WL1 queries have no relevant passage in the
+top 10 (MRR 0), so no reranker can help them at k = 10. PopQA k = 20 and TriviaQA k = 20: same pattern
+(full numbers from the script).
+
+**What it means.** The cascade's advantage comes from WL2: it breaks fewer already-correct queries
+(Hit@1 0.958 vs 0.933 for BGE). On WL1 it is slightly below always BGE because it skips BGE on 175
+WL1 queries. A learned decider has two clear targets: skip reranking on WL2, and call BGE on WL1.
+
+**Next.** Use WL1 / WL2 as the reporting split for the RL decision model; add Recall@10 with k >= 20.
