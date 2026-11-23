@@ -910,3 +910,38 @@ gains less on WL1. On TriviaQA the titles add almost nothing. Pilot result.
 
 **Next.** Decide the final form of "Ours" with the supervisor's points in mind (WL2 safety, cost),
 then online learning (the decider keeps learning while it runs) and the comparison rows.
+
+## E12: the decider as an active, online learner (23 Nov 2026)
+
+**Goal.** The supervisor asked for an active, quick-learning decider. Here it keeps learning while
+it works: PopQA questions arrive one by one in random order; for each, the decider acts, sees the
+outcome, and updates at once. Question: how fast does it adapt to a new dataset, and what do its
+mistakes cost on the way?
+
+**Setup.** `python src/online_decider.py --tag popqa_from_trivia` (defaults: stream PopQA k = 20
+with titles; source TriviaQA k = 20 with titles; lambda 0.02; exploration 0.05, counted in the
+results; experience replay, one Adam step per question on up to 32 stored questions; 5 seeds =
+5 stream orders). Learners: frozen (trained on TriviaQA, never updated), online cold (starts
+untrained), online warm (starts from the TriviaQA decider, keeps learning). Only outcomes of orders
+computed on that question's path are used for learning. Full table:
+`results/e12_online_popqa_from_trivia.txt`.
+
+**Result (MRR@10 and reranker ms, mean of 5 stream orders).**
+
+| Method | Whole stream | WL1 | WL2 | ms | Last 200 questions |
+|---|---|---|---|---|---|
+| always BGE | 0.650 | 0.296 | 0.950 | 197 | 0.638 (197 ms) |
+| agreement rule | 0.654 | 0.283 | 0.968 | 131 | 0.650 (132 ms) |
+| frozen (TriviaQA) | 0.641 | 0.267 | 0.958 | 43 | 0.631 (45 ms) |
+| online, cold | 0.637 | 0.229 | 0.982 | 64 | 0.640 (83 ms) |
+| online, warm (TriviaQA) | 0.644 | 0.248 | 0.980 | 80 | 0.647 (105 ms) |
+
+**What it means.** The online learners improve as the stream goes on: the warm learner moves from
+below always MiniLM (0.629 in the first 200 questions) to always-BGE quality and close to the
+agreement rule (0.647 vs 0.650 in the last 200) at about 80% of the rule's reranker time. Both
+online learners are the safest on WL2 (0.98, best of all methods), at the price of weaker WL1
+gains. Starting from another dataset helps (warm beats cold). Pilot result; exploration costs
+are included.
+
+**Next.** Fix "Ours" (warm online decider with titles and fallback), write it up in
+`docs/decision_model.md`, then the comparison rows for other methods.
