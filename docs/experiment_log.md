@@ -872,3 +872,41 @@ right for a question; the hand-made rule already extracts what is there. So no d
 supervised) built only on these score signals can beat it. A better decider needs new
 information, e.g. about the text (same-name entities, the main RQ1 failure), or the RL decider's
 value is the cost knob rather than higher quality. Decision to take with the supervisor.
+
+## E11: RL decider with title signals (23 Nov 2026)
+
+**Goal.** Give the active RL decider information the scores lack (E10d): title signals for the
+same-name entity problem found in RQ1.
+
+**Setup.** Titles of the top 20 passages exported on the HPC with `src/export_titles.py`
+(`results/titles_popqa_k20.jsonl`, `results/titles_trivia_k20.jsonl`). Signals (no labels used):
+gate 1: is the top passage's name in the question, share of top-10 names in the question, number
+of distinct names, other pages with the same name as the top passage, qualified title "(...)",
+share of top 10 from the top page; gates 2 and 3: is the reranker's new top passage from the same
+page as the retriever's top, or only the same name, is its name in the question, is it qualified.
+Decider with fallback (E10c), 5 seeds, k = 20.
+`python src/rl_decider.py --data results/rerank_per_query_title_k20_scores.jsonl --csv results/rerank_per_query_title_k20.csv --titles results/titles_popqa_k20.jsonl --fallback --tag popqa_k20_titles_fb`
+(TriviaQA: same with the trivia files and `--epochs 20 --tag trivia_k20_titles_fb`.)
+Ceiling check with titles: `cd src && python ceiling_check.py <scores> <csv> 0 <titles>`.
+
+**Result (test, mean of 5 seeds, MRR@10, reranker ms).**
+
+| Dataset | Method | ALL | WL1 | WL2 | ms |
+|---|---|---|---|---|---|
+| PopQA | always BGE | 0.652 | 0.304 | 0.949 | 197 |
+| PopQA | agreement cascade | 0.660 | 0.294 | 0.972 | 133 |
+| PopQA | RL decider, scores only (E10) | 0.639 | 0.265 | 0.957 | 66 |
+| PopQA | RL decider + titles + fallback (max) | 0.651 | 0.269 | 0.977 | 87 |
+| TriviaQA | agreement cascade | 0.677 | 0.382 | 0.954 | 140 |
+| TriviaQA | RL decider + titles + fallback (max) | 0.671 | 0.376 | 0.948 | 77 |
+
+Ceiling check (full-information model, MRR@10): PopQA 0.646 without titles, 0.653 with titles
+(agreement rule 0.654); TriviaQA (5,000) 0.673 and 0.674 (rule 0.679).
+
+**What it means.** On PopQA, whose questions name one entity, the title signals help: the decider
+reaches always-BGE quality with 44% of its reranker time, and it is the best method on WL2 (0.977:
+it damages already-correct rankings least). It still trails the agreement rule overall because it
+gains less on WL1. On TriviaQA the titles add almost nothing. Pilot result.
+
+**Next.** Decide the final form of "Ours" with the supervisor's points in mind (WL2 safety, cost),
+then online learning (the decider keeps learning while it runs) and the comparison rows.
