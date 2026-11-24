@@ -107,3 +107,25 @@
   gain from reranking shrinks from +8.7 to +5.0 points.}
   \label{fig:retriever-quality}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f11_online_learning.pdf}
+  \caption{The decision model learns while it works. PopQA questions arrive in random order
+  (5 orders, means over 7 windows of 200 questions). Top: MRR@10 relative to always BGE; bottom:
+  reranker time per question. The warm decider starts from a TriviaQA-trained policy and keeps
+  learning; the cold one starts untrained; the frozen one is the TriviaQA policy without updates.
+  Exploration costs are included. Pilot results.}
+  \label{fig:online-learning}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f12_workloads.pdf}
+  \caption{Fixing and protecting rankings. MRR@10 on WL1 (the retriever's first passage is not
+  relevant, MRR@10 $<$ 1) and WL2 (it is, MRR@10 $=$ 1), $k = 20$ passages reranked. Keep: no
+  reranking; MiniLM and BGE: always that reranker; Agreement: BGE only when MiniLM's top passage
+  differs from the retriever's; Ours: online RL decider (whole stream, warm start from the other
+  dataset). Each panel has its own vertical scale. PopQA: 5 stream orders; TriviaQA: 3. Pilot results.}
+  \label{fig:workloads}
+\end{figure}
