@@ -972,3 +972,32 @@ questions and passages.
 job `slurm/baseline_deciders.sh` (MODE=crag | selfrag | genc). CPU part: `src/compare_deciders.py`.
 
 **Status.** Code ready; CPU table runs with the rows available so far. Waiting for the HPC runs.
+
+## E12b: online decider, other direction (PopQA to TriviaQA) (24 Nov 2026)
+
+**Goal.** Check whether the online learning result of E12 holds in the other direction: start
+from a decider trained on PopQA and keep learning on a TriviaQA stream (11,313 questions).
+
+**Setup.**
+`python src/online_decider.py --data results/trivia_rerank_per_query_title_k20_scores.jsonl --csv results/trivia_rerank_per_query_title_k20.csv --titles results/titles_trivia_k20.jsonl --src-data results/rerank_per_query_title_k20_scores.jsonl --src-csv results/rerank_per_query_title_k20.csv --src-titles results/titles_popqa_k20.jsonl --src-epochs 40 --seeds 0 1 2 --tag trivia_from_popqa`
+Same settings as E12 (lambda 0.02, exploration 0.05); 3 stream orders. Full table:
+`results/e12_online_trivia_from_popqa.txt`. (Script fix: the warm and frozen rows are now named
+after the source dataset.)
+
+**Result (TriviaQA stream, MRR@10, reranker ms).**
+
+| Method | ALL | WL1 | WL2 | ms | ALL, 2nd half |
+|---|---|---|---|---|---|
+| always MiniLM | 0.671 | 0.391 | 0.934 | 33 | 0.671 |
+| always BGE | 0.676 | 0.414 | 0.922 | 165 | 0.676 |
+| agreement rule | 0.678 | 0.388 | 0.949 | 140 | 0.678 |
+| frozen (PopQA) | 0.658 | 0.335 | 0.961 | 76 | 0.660 |
+| online, cold | 0.664 | 0.358 | 0.951 | 87 | 0.671 |
+| online, warm (PopQA) | 0.668 | 0.368 | 0.948 | 100 | 0.671 |
+
+**What it means.** The online learners again improve over the stream (warm: 0.668 overall, 0.671
+in the second half), but on TriviaQA they only reach always-MiniLM quality, at about three times
+MiniLM's reranker time, and stay below the agreement rule. The safety pattern holds: the frozen
+PopQA decider damages already-correct rankings least (WL2 0.961). On TriviaQA, MiniLM alone is
+already close to BGE (0.671 vs 0.676), so there is little for a decider to win. The benefit of
+Ours is dataset-dependent: clearer on PopQA (entity questions) than on TriviaQA. Pilot result.

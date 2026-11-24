@@ -146,6 +146,7 @@ def main():
     Q = R.load(args.data, args.csv, 0, args.titles)
     S = R.load(args.src_data, args.src_csv, 0, args.src_titles)
     sstrat = np.array([1 if q["wl"] == "WL2" else 0 for q in S])
+    src_name = "TriviaQA" if "trivia" in args.src_data else ("PopQA" if "popqa" in args.src_data or "rerank_per_query" in args.src_data else "source")
     runs = {}
     for seed in args.seeds:
         order = np.random.RandomState(seed).permutation(len(Q))
@@ -158,9 +159,9 @@ def main():
             "always MiniLM": fixed_stream(qs, lambda q: "minilm", args.metric),
             "always BGE": fixed_stream(qs, lambda q: "bge", args.metric),
             "agreement rule": fixed_stream(qs, R.agreement, args.metric),
-            "frozen (TriviaQA)": stream(frozen, qs, 0.0, False, seed),
+            "frozen (%s)" % src_name: stream(frozen, qs, 0.0, False, seed),
             "online, cold": stream(cold_decider(qs, args.lam, args.metric, seed, args.hidden), qs, args.eps, True, seed),
-            "online, warm (TriviaQA)": stream(warm, qs, args.eps, True, seed),
+            "online, warm (%s)" % src_name: stream(warm, qs, args.eps, True, seed),
         }
         for k, v in res.items():
             runs.setdefault(k, []).append(v)
