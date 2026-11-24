@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=e13_deciders
 #SBATCH --partition=scavenge
-#SBATCH --gres=gpu:h100:1
+#SBATCH --gres=gpu:1
 #SBATCH --mem=48G
 #SBATCH --time=03:00:00
 #SBATCH --output=logs/%x_%j.out
@@ -21,15 +21,20 @@ cd ~/rag-native-signals-thesis
 module load Miniconda3
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate ./env310
+# Call env310's own Python explicitly: when the job is submitted from a shell where env310 is
+# already active, "conda activate" can be a no-op after "module load" and "python" would then
+# be Miniconda's base Python (no torch, no numpy).
+PY=~/rag-native-signals-thesis/env310/bin/python
+$PY -c "import torch, numpy, transformers; print('python ok: torch', torch.__version__, 'transformers', transformers.__version__)"
 export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1
 MODE=${MODE:-crag}
 DATA=${DATA:-data/selfrag/popqa_longtail.jsonl}
 TAG=${TAG:-popqa}
 nvidia-smi --query-gpu=name,memory.total --format=csv
 if [ "$MODE" = "genc" ]; then
-  python src/genc_router.py --data results/rerank_per_query_title_k20_scores.jsonl \
+  $PY src/genc_router.py --data results/rerank_per_query_title_k20_scores.jsonl \
     --csv results/rerank_per_query_title_k20.csv --out results/genc_router_popqa.jsonl
-  python src/genc_router.py --data results/rerank_per_query_title_k20_scores.jsonl \
+  $PY src/genc_router.py --data results/rerank_per_query_title_k20_scores.jsonl \
     --csv results/rerank_per_query_title_k20.csv \
     --train-data results/trivia_rerank_per_query_title_k20_scores.jsonl \
     --train-csv results/trivia_rerank_per_query_title_k20.csv --out results/genc_router_popqa_from_trivia.jsonl
@@ -42,4 +47,4 @@ else
   MODEL=${MODEL:-models/selfrag_llama2_7b}
   OUT=results/selfrag_isrel_${TAG}.jsonl
 fi
-python src/baseline_deciders.py "$MODE" --data "$DATA" --model "$MODEL" --out "$OUT" --k 10
+$PY src/baseline_deciders.py "$MODE" --data "$DATA" --model "$MODEL" --out "$OUT" --k 10
