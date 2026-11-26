@@ -1,8 +1,17 @@
 #!/bin/bash
+#SBATCH --job-name=setup_env310
+#SBATCH --partition=scavenge
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=16G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x_%j.out
 # One-time setup of a Python 3.10 environment for the MLP routers and the RQ3 generator.
-# Run on the LOGIN node (needs internet), not with sbatch:  bash slurm/setup_env310.sh
+# HPC rule (admin, Nov 2026): installs must run as a JOB, never on the login node:  sbatch slurm/setup_env310.sh
+# (The existing env310 was created on the login node before this rule was known; rebuild it this way if needed.)
 set -euo pipefail
 cd ~/rag-native-signals-thesis
+mkdir -p /home/orth/tmp logs
+export TMPDIR=/home/orth/tmp TMP_DIR=/home/orth/tmp TMP=/home/orth/tmp TEMP=/home/orth/tmp
 deactivate 2>/dev/null || true
 module load Miniconda3
 conda create -y -p ./env310 --override-channels -c conda-forge python=3.10
