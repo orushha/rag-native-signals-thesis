@@ -1,0 +1,31 @@
+\chapter{Introduction}
+\label{ch:intro}
+% Write near the end, when the results are fixed. Plain words first, then technical.
+
+\section{Motivation}
+% RAG: a language model answers from retrieved passages. Retrieval is fast but rough;
+% cross-encoder rerankers improve the order but cost time, and sometimes make it worse.
+% Running the expensive reranker on every query wastes compute. Business angle: cost per query.
+\todo{motivation}
+
+\section{Problem statement}
+% Per query, after the retriever returns its candidates: keep the order, rerank cheaply, or
+% rerank expensively? Decide so that quality stays high and reranking cost drops.
+\todo{problem statement}
+
+\section{Research questions}
+% Final wording to be agreed with the supervisor. Current working versions:
+% RQ1: How do cross-encoder rerankers move the answer-bearing passage, and why are correct
+%      passages demoted?
+% RQ2: Can a small, online, reinforcement-learning decision model decide per query when to
+%      rerank, so that ranking quality is kept on queries the retriever already ranks well (WL2)
+%      and improved on the others (WL1), at lower cost than fixed strategies and other methods?
+% RQ3: Does this carry over to the final answers of a RAG system?
+\todo{research questions, final wording}
+
+\section{Contributions}
+% Hedge: "based on the literature reviewed so far".
+\todo{contributions}
+
+\section{Thesis outline}
+\todo{one sentence per chapter}

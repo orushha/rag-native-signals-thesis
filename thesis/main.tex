@@ -1,0 +1,67 @@
+% Master thesis, Orusha Thapa Magar, IT University of Copenhagen
+% Build with pdfLaTeX + BibTeX (Overleaf default). Upload the whole thesis/ folder.
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\graphicspath{{figures/}}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+% Marks text that still needs work; remove before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- front page
+% TODO: check the front-page rules and the course code in ITU's thesis requirements.
+\begin{titlepage}
+  \centering
+  {\large Department of Computer Science\par}
+  {\large \todo{course code, e.g. KISPECI1SE} -- Master Thesis\par}
+  \vspace{3cm}
+  {\LARGE\bfseries Rerank or Proceed: A Small Online Decision Model for Cost-Aware Reranking in Retrieval-Augmented Generation\par}
+  \vspace{0.5cm}
+  {\small\todo{working title, confirm with supervisor}\par}
+  \vspace{3cm}
+  {\large Prepared by: Orusha Thapa Magar (\todo{ITU email})\par}
+  {\large Supervised by: Omar Shahbaz Khan (\todo{email})\par}
+  \vfill
+  {\large Submitted: \todo{date}, December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{chapters/00_abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_related_work}
+\input{chapters/04_data_setup}
+\input{chapters/05_method}
+\input{chapters/06_results}
+\input{chapters/07_discussion}
+\input{chapters/08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{chapters/A_ai_statement}
+
+\end{document}

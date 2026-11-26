@@ -1,0 +1,27 @@
+\chapter{Data and experimental setup}
+\label{ch:setup}
+% Sources: docs/experiment_log.md (E0, E2, E5, E6), the "Compute and models" section of the log.
+
+\section{Datasets}
+% PopQA long tail \citep{mallen2023popqa}, 1,399 questions, Self-RAG evaluation files
+% \citep{asai2024selfrag}; TriviaQA \citep{joshi2017triviaqa}, 11,313; SciFact
+% \citep{wadden2020scifact} from BEIR \citep{thakur2021beir}, 300 claims. How passages were
+% retrieved for each. Table: dataset, items, passages, label type.
+\todo{datasets table}
+
+\section{Relevance labels}
+% Answer-string label (loose and strict), gold-page label, qrels for SciFact. Their weaknesses
+% (label artefacts, RQ1).
+\todo{labels}
+
+\section{Models}
+% Contriever, MiniLM-L6, bge-reranker-base, Qwen2.5-7B-Instruct \citep{qwen2025}; sizes.
+\todo{models table}
+
+\section{Computing environment}
+% ITU HPC, SLURM, GPUs used, Python environments, offline models. Timing caveats.
+\todo{compute}
+
+\section{Evaluation protocol}
+% k = 20 reranked, metrics at 10; WL1 / WL2 split; 60/20/20 splits, seeds; online streams.
+\todo{protocol}

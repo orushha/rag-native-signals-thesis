@@ -1,0 +1,39 @@
+\chapter{Results}
+\label{ch:results}
+% Every number from docs/experiment_log.md or results/; label pilot results as pilot.
+% Figure captions are in figures/figures.tex in the repo; copy them here.
+
+\section{RQ1: What rerankers do to the answer passage}
+% f1 fixed strategies, f2 transitions, f3 title ablation, f4 demotion types, f7 depth.
+\todo{RQ1 results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f1_fixed_strategies.pdf}
+  \caption{\todo{caption from figures.tex}}
+  \label{fig:fixed-strategies}
+\end{figure}
+
+\section{RQ2: Deciding when to rerank}
+\subsection{Fixed strategies and the agreement rule}
+\todo{f6 cost-quality}
+\subsection{Learned deciders and the limit of score signals}
+\todo{E10, E10d ceiling check}
+\subsection{The online decision model}
+\todo{f11 online learning, E12, E12b}
+\subsection{Workloads WL1 and WL2}
+\todo{f12 workloads}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f12_workloads.pdf}
+  \caption{\todo{caption from figures.tex}}
+  \label{fig:workloads}
+\end{figure}
+
+\subsection{Comparison with other methods' decision steps}
+\todo{E13 table: Recall@10, Hit@10, MRR@10, latency, decision memory}
+
+\section{RQ3: Effect on the final answers}
+% f8, f9; Henry Feilden example.
+\todo{RQ3 results}

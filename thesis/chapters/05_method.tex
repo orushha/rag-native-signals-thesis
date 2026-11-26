@@ -1,0 +1,29 @@
+\chapter{Method}
+\label{ch:method}
+% Source: docs/decision_model.md (written to be moved here almost as is).
+
+\section{Pipeline and decision points}
+% Figure: retriever, gate 1, MiniLM, gate 2, BGE, gate 3, generator.
+\todo{pipeline figure and text}
+
+\section{Baseline strategies}
+% Keep order, always MiniLM, always BGE, agreement rule, oracle.
+\todo{baselines}
+
+\section{The decision model}
+\subsection{State}
+\todo{score and title signals per gate}
+\subsection{Actions and reward}
+\todo{actions incl. fallback; reward = quality minus lambda times cost}
+\subsection{Learning}
+\todo{advantage form, bandit feedback, Q-learning targets, small MLPs}
+\subsection{Online learning}
+\todo{exploration, replay buffer, warm and cold start}
+
+\section{Replaying saved scores}
+% Why the replay gives exactly the live result (independent pair scores).
+\todo{replay}
+
+\section{Decision steps of compared methods}
+% How CRAG, Self-RAG and Genc et al. are run as gates in this pipeline (E13).
+\todo{compared methods}
