@@ -1001,3 +1001,34 @@ MiniLM's reranker time, and stay below the agreement rule. The safety pattern ho
 PopQA decider damages already-correct rankings least (WL2 0.961). On TriviaQA, MiniLM alone is
 already close to BGE (0.671 vs 0.676), so there is little for a decider to win. The benefit of
 Ours is dataset-dependent: clearer on PopQA (entity questions) than on TriviaQA. Pilot result.
+
+## E13 results, part 1: CRAG and Genc et al. rows (27 Nov 2026)
+
+**Runs.** HPC jobs 199084 (CRAG evaluator, Tesla V100 32 GB, 22 min) and 199085 (Genc et al.
+router, 5 seeds, PopQA-trained and TriviaQA-trained, 24 min), both COMPLETED. Self-RAG (199086)
+failed: the Llama tokenizer needs `protobuf`, which env310 lacked; installed with
+`slurm/install_protobuf.sh` (a job, following the HPC rules) and resubmitted on `acltr` with an A30.
+Table: `python src/compare_deciders.py --tag popqa` -> `results/e13_compare_popqa.txt`.
+
+**Result (PopQA, k = 20, test splits, mean of 5 seeds; MRR@10; reranker ms; decision step).**
+
+| Method | ALL | WL1 | WL2 | rerank ms | decision step |
+|---|---|---|---|---|---|
+| keep order | 0.600 | 0.131 | 1.000 | 0 | none |
+| always MiniLM | 0.640 | 0.282 | 0.944 | 40 | none |
+| always BGE (Jacob et al. setting) | 0.652 | 0.304 | 0.949 | 197 | none |
+| agreement rule | 0.660 | 0.294 | 0.972 | 133 | 0 parameters |
+| CRAG evaluator gate | 0.628 | 0.228 | 0.969 | 110 | 0.77 B, 923 ms (V100) |
+| Genc et al. router (PopQA-trained) | 0.612 | 0.193 | 0.969 | 29 | 110 M, 8 ms |
+| Genc et al. router (TriviaQA-trained) | 0.626 | 0.223 | 0.969 | 66 | 110 M, 8 ms |
+| Ours (RL decider, offline) | 0.651 | 0.269 | 0.977 | 87 | 653 parameters, 0.2 ms (CPU) |
+
+Recall@10, Hit@10 and nDCG@10 per row are in the result file.
+
+**What it means.** Ours beats both compared decision steps on all three groups (ALL, WL1, WL2),
+including CRAG's evaluator, which was fine-tuned on PopQA by its authors, while its decision step is
+about 170,000 times smaller than Genc's router and over a million times smaller than CRAG's, and
+much faster. On WL2 Ours keeps already-correct rankings best of all reranking methods (0.977). The
+hand-made agreement rule stays best overall (0.660). The CRAG and Self-RAG gates are my adaptation
+of their decision steps to a reranking decision (keep the retriever order if judged good, else BGE).
+Pilot results.

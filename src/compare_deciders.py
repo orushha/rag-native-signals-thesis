@@ -107,7 +107,8 @@ def main():
     p = L.append
     p("E13 decision steps compared | PopQA, k = 20 reranked, metrics at 10 | test splits, mean of seeds %s" % args.seeds)
     p("rerank ms = reranker time per question (RTX 2070 runs); decision ms = the decision step's own time")
-    p("(CRAG, Self-RAG, Genc: GPU H100 in the HPC job; Ours: laptop-class CPU here); params = decision step size")
+    p("(measured on the hardware each job got: CRAG Tesla V100 32 GB; Genc and Self-RAG: see their logs;")
+    p(" Ours: a CPU in the analysis environment); params = decision step size; Self-RAG time = 1 of the 10 passages timed")
     for g in ("WL1", "WL2", "ALL"):
         p("")
         p("== %s" % g)
