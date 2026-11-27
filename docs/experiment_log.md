@@ -1032,3 +1032,37 @@ much faster. On WL2 Ours keeps already-correct rankings best of all reranking me
 hand-made agreement rule stays best overall (0.660). The CRAG and Self-RAG gates are my adaptation
 of their decision steps to a reranking decision (keep the retriever order if judged good, else BGE).
 Pilot results.
+
+## E13c: metrics at cutoff 20 (27 Nov 2026)
+
+**Goal.** Check what we miss by measuring only at 10, using the same saved scores (no HPC).
+
+**Setup.** `rl_decider.metrics` now also gives Recall@20, Hit@20, MRR@20 and nDCG@20;
+`compare_deciders.py` prints an extra "@20" table. The @10 numbers are unchanged (checked with a
+diff against the earlier result file). Command: `python src/compare_deciders.py --tag popqa`
+-> `results/e13_compare_popqa.txt`.
+
+**Result (PopQA, test splits, mean of 5 seeds, ALL).**
+
+| Method | Hit@10 | Hit@20 | MRR@10 | MRR@20 | nDCG@20 |
+|---|---|---|---|---|---|
+| keep order | 0.722 | 0.772 | 0.600 | 0.604 | 0.605 |
+| always MiniLM | 0.744 | 0.772 | 0.640 | 0.642 | 0.641 |
+| always BGE | 0.754 | 0.772 | 0.652 | 0.654 | 0.646 |
+| agreement rule | 0.754 | 0.772 | 0.660 | 0.662 | 0.652 |
+| CRAG evaluator gate | 0.745 | 0.772 | 0.628 | 0.630 | 0.626 |
+| Genc et al. router (TriviaQA-trained) | 0.739 | 0.772 | 0.626 | 0.628 | 0.626 |
+| Ours (RL decider, offline) | 0.741 | 0.772 | 0.651 | 0.653 | 0.642 |
+
+Whole data set (1,399 questions): 320 (22.9%) have no answer-bearing passage anywhere in the 20;
+57 (4.1%) have one only at retriever ranks 11 to 20.
+
+**What it means.** The pool holds 20 passages, so at cutoff 20 Recall and Hit are the same for
+every method (0.772): reordering cannot add passages. This is the ceiling for any reranking
+decision. MRR@20 is only about 0.002 above MRR@10 for every method, so the ranking order of
+methods does not change. The bigger limit is the pool itself: almost a quarter of the questions
+have no answer passage in the top 20, which no reranker can fix. Hit@10 of the best methods
+(0.754) is 0.018 below the ceiling. Pilot results.
+
+**Next step.** Depth experiments (planned 28 Nov): SciFact at k = 20, 50, 100 with ReTriage, and
+ask Omar whether a deeper PopQA retrieval (own Contriever index over Wikipedia) is needed.

@@ -56,7 +56,8 @@ LAMBDAS = [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]
 
 
 # ------------------------------------------------------------------ metrics
-def metrics(order, rel, k=EVAL_K):
+def _at(order, rel, k):
+    """Recall, Hit, MRR and nDCG at cutoff k. Recall is pool-based (relevant passages in the pool)."""
     top = [rel[i] for i in order[:k]]
     total = sum(rel)
     mrr = 0.0
@@ -67,15 +68,26 @@ def metrics(order, rel, k=EVAL_K):
     dcg = sum(x / math.log2(r + 2) for r, x in enumerate(top))
     idcg = sum(1.0 / math.log2(r + 2) for r in range(min(total, k)))
     return {
-        "MRR@10": mrr,
-        "Hit@1": float(top[0]) if top else 0.0,
-        "Hit@10": 1.0 if any(top) else 0.0,
-        "Recall@10": float(sum(top)) / total if total else 0.0,
-        "nDCG@10": dcg / idcg if idcg else 0.0,
+        "MRR@%d" % k: mrr,
+        "Hit@%d" % k: 1.0 if any(top) else 0.0,
+        "Recall@%d" % k: float(sum(top)) / total if total else 0.0,
+        "nDCG@%d" % k: dcg / idcg if idcg else 0.0,
     }
 
 
+def metrics(order, rel, k=EVAL_K):
+    out = _at(order, rel, k)
+    out.update(_at(order, rel, 20))
+    out["Hit@1"] = float(rel[order[0]]) if order else 0.0
+    return out
+
+
 METRIC_NAMES = ["Recall@10", "Hit@10", "MRR@10", "nDCG@10", "Hit@1"]
+# Cutoff 20 = the whole pool when k = 20. Then Recall@20 and Hit@20 are the same for every
+# method (reordering a pool cannot add or remove passages): they show the pool's ceiling.
+# MRR@20 and nDCG@20 still differ between methods.
+METRIC_NAMES_20 = ["Recall@20", "Hit@20", "MRR@20", "nDCG@20"]
+ALL_METRICS = METRIC_NAMES + METRIC_NAMES_20
 
 
 # ------------------------------------------------------------------ data
@@ -412,7 +424,7 @@ class FallbackDecider(object):
 # ------------------------------------------------------------------ evaluation
 def evaluate(qs, choose, cost_mode):
     """choose(q) -> path; cost_mode 'cascade' charges MiniLM before BGE, 'fixed' does not."""
-    out = {g: {m: 0.0 for m in METRIC_NAMES} for g in ("ALL", "WL1", "WL2")}
+    out = {g: {m: 0.0 for m in ALL_METRICS} for g in ("ALL", "WL1", "WL2")}
     for g in out:
         out[g].update({"n": 0, "ms": 0.0, "minilm_calls": 0, "bge_calls": 0})
     for q in qs:
@@ -436,14 +448,14 @@ def evaluate(qs, choose, cost_mode):
         for g in ("ALL", q["wl"]):
             d = out[g]
             d["n"] += 1
-            for m in METRIC_NAMES:
+            for m in ALL_METRICS:
                 d[m] += q["met"][path][m]
             d["ms"] += ms
             d["minilm_calls"] += cm
             d["bge_calls"] += cb
     for g, d in out.items():
         n = max(1, d["n"])
-        for m in METRIC_NAMES + ["ms"]:
+        for m in ALL_METRICS + ["ms"]:
             d[m] /= n
         d["minilm_calls"] = d["minilm_calls"] / float(n)
         d["bge_calls"] = d["bge_calls"] / float(n)

@@ -120,6 +120,17 @@ def main():
             p("%-42s %9.3f %7.3f %7.3f %8.3f %10.1f %11s %12s" % (
                 name, a("Recall@10"), a("Hit@10"), a("MRR@10"), a("nDCG@10"), a("ms"),
                 ("%.2f" % np.mean(dm)) if dm else "-", params.get(name, "-")))
+    # Cutoff 20 = the whole reranked pool (k = 20): Recall@20 and Hit@20 are the same for every
+    # method (the pool's ceiling); MRR@20 and nDCG@20 also count answers found at ranks 11 to 20.
+    p("")
+    p("== Cutoff 20 (the whole pool of 20): Recall@20 and Hit@20 are equal for all methods by construction")
+    for g in ("WL1", "WL2", "ALL"):
+        p("")
+        p("== %s @20" % g)
+        p("%-42s %9s %7s %7s %8s" % ("method", "Recall@20", "Hit@20", "MRR@20", "nDCG@20"))
+        for name, runs in table.items():
+            a = lambda m: float(np.mean([r[g][m] for r in runs]))
+            p("%-42s %9.3f %7.3f %7.3f %8.3f" % (name, a("Recall@20"), a("Hit@20"), a("MRR@20"), a("nDCG@20")))
     text = "\n".join(L)
     print(text)
     if args.tag:
