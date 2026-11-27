@@ -1,36 +1,40 @@
 #!/bin/bash
 #SBATCH --job-name=e13_deciders
-#SBATCH --partition=scavenge
-#SBATCH --gres=gpu:1
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
+#SBATCH --partition=acltr
+#SBATCH --gres=gpu:a30:1
+#SBATCH --cpus-per-task=4
 #SBATCH --mem=48G
 #SBATCH --time=03:00:00
-#SBATCH --output=logs/%x_%j.out
-# E13: other methods' decision steps on my data.
-# One-time setup on the login node (internet), see docs/experiment_log.md E13:
-#   module load Miniconda3 && source "$(conda info --base)/etc/profile.d/conda.sh" && conda activate ./env310
-#   pip install gdown   (sentencepiece is already in env310)
-#   gdown --folder "https://drive.google.com/drive/folders/1CRFGsyNguXJwKSvFvJm_82GOOlkWSkW7" -O models/crag_evaluator
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('selfrag/selfrag_llama2_7b', local_dir='models/selfrag_llama2_7b')"
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('bert-base-uncased', local_dir='models/bert-base-uncased')"
-# Submit:
-#   sbatch --export=ALL,MODE=crag slurm/baseline_deciders.sh
+# E13: other methods' decision steps on my data (CRAG, Self-RAG, Genc et al. router).
+# Partition acltr: normal-priority GPU queue (HPC intro: use it instead of scavenge when in a hurry).
+# GPU A30 (24 GB, on cn7 and cn18): enough for Self-RAG 7B and supports bfloat16. A GPU must be
+# requested with --gres; a node name alone gives none. Check GPU names with: sinfo -o "%N %G"
+# Models must already be in models/ (downloads are done as jobs, not on the login node).
+# Submit from the project folder:
 #   sbatch --export=ALL,MODE=selfrag slurm/baseline_deciders.sh
-#   sbatch --export=ALL,MODE=genc slurm/baseline_deciders.sh
-set -euo pipefail
+#   (MODE=crag or MODE=genc for the other two)
+set -e   # stop at the first error
+set -x   # print every command in the log
+echo "START: $(date) on $(hostname)"
 cd ~/rag-native-signals-thesis
-module load Miniconda3
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate ./env310
-# Call env310's own Python explicitly: when the job is submitted from a shell where env310 is
-# already active, "conda activate" can be a no-op after "module load" and "python" would then
-# be Miniconda's base Python (no torch, no numpy).
-PY=~/rag-native-signals-thesis/env310/bin/python
+
+# My own temp folders (HPC intro), so nothing goes to the shared /tmp
+mkdir -p /home/orth/tmp logs
+export TMPDIR=/home/orth/tmp
+export TMP_DIR=/home/orth/tmp
+export TMP=/home/orth/tmp
+export TEMP=/home/orth/tmp
+
+# Use env310's own Python directly, whatever environment is active in the submitting shell
+PY=/home/orth/rag-native-signals-thesis/env310/bin/python
 $PY -c "import torch, numpy, transformers; print('python ok: torch', torch.__version__, 'transformers', transformers.__version__)"
 export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1
+nvidia-smi --query-gpu=name,memory.total --format=csv
 MODE=${MODE:-crag}
 DATA=${DATA:-data/selfrag/popqa_longtail.jsonl}
 TAG=${TAG:-popqa}
-nvidia-smi --query-gpu=name,memory.total --format=csv
 if [ "$MODE" = "genc" ]; then
   $PY src/genc_router.py --data results/rerank_per_query_title_k20_scores.jsonl \
     --csv results/rerank_per_query_title_k20.csv --out results/genc_router_popqa.jsonl
