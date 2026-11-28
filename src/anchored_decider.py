@@ -158,8 +158,10 @@ def main():
     ap.add_argument("--train-data", default="", help="transfer: train the gates on this whole dataset")
     ap.add_argument("--train-csv", default="")
     ap.add_argument("--train-titles", default="")
+    ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
+    R.SCALE_FREE = args.scale_free
     R.USE_TITLES = bool(args.titles)
     Q = R.load(args.data, args.csv, args.k, args.titles)
     T = R.load(args.train_data, args.train_csv, args.k, args.train_titles) if args.train_data else None

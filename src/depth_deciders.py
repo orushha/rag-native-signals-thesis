@@ -60,8 +60,10 @@ def main():
     ap.add_argument("--csv", required=True)
     ap.add_argument("--ks", type=int, nargs="+", default=[20, 50, 100])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
+    R.SCALE_FREE = args.scale_free
     R.USE_TITLES = False
     L = []
     p = L.append

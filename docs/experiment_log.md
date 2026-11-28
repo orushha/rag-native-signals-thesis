@@ -1225,3 +1225,42 @@ The titles stream gives the same picture (rule 0.673 / 0.654 / 0.678; online war
 **Next step.** Make ReTriage's state scale-free (ranks, agreement and overlap signals, scores
 normalised per question), the property that seems to make the rule robust, and repeat E13 and E16.
 Also run E16 at several lambdas to draw the cost-quality curve.
+
+## E17: scale-free state for ReTriage (28 Nov 2026)
+
+**Goal.** Test the explanation from E16: the agreement rule transfers because it only compares
+rankings, while ReTriage reads raw score values whose scale differs between datasets. If that is
+the reason, a state without raw score values should make ReTriage transfer and adapt better.
+
+**Setup.** `rl_decider.SCALE_FREE` (flag `--scale-free` in `compare_deciders.py`,
+`shift_stream.py`, `depth_deciders.py`, `anchored_decider.py`). State = score gaps divided by
+that question's score spread, z-scores within the question, ranks, agreement and top-3 overlap
+between rankings, rank correlations, plus the title signals (already scale-free). Everything else
+as in E13, E14 and E16. Commands: the E13, E14 and E16 commands with `--scale-free` and tags
+`popqa_sf`, `scifact_msmarco_sf`, `mixed_sf`, `titles_sf`.
+
+**Result (MRR@10 / reranker ms; raw-score state from E13, E14, E16 in brackets).**
+
+| Setting | Agreement rule | ReTriage, scale-free | (ReTriage, raw scores) |
+|---|---|---|---|
+| PopQA test, offline (E13 setting) | 0.660 / 133 | 0.643 / 70 | (0.651 / 87) |
+| SciFact k = 20, offline (E14) | 0.663 / 278 | 0.676 / 177 | (0.665 / 172) |
+| SciFact k = 100, offline (E14) | 0.677 / 1475 | 0.660 / 1094 | (0.657 / 993) |
+| Mixed shift stream, frozen, whole (E16) | 0.669 / 146 | 0.661 / 69 | (0.659 / 55) |
+| Mixed shift stream, frozen, SciFact segment | 0.679 / 276 | 0.669 / 167 | (0.679 / 119) |
+| Mixed shift stream, online warm, whole | 0.669 / 146 | 0.658 / 116 | (0.659 / 108) |
+| Titles shift stream, frozen, whole | 0.669 / 137 | 0.659 / 67 | (0.657 / 60) |
+
+**What it means.** The explanation is not supported: removing raw score values does not make
+ReTriage transfer better. Results move by about 0.01 in both directions and the agreement rule
+stays ahead on every stream. The one gain is SciFact k = 20 (0.676, above the rule at 64% of its
+time, below always BGE 0.678), on about 60 test claims per seed, so it may be noise. So score scale
+is not what holds the learned deciders back. Together with E10d (ceiling check) and E15
+(rule-anchored), the evidence is consistent: the signals available before and during reranking
+predict too little about which path is best for a question to improve on the agreement rule,
+even though the oracle shows large per-question headroom (PopQA 0.701). Pilot results.
+
+**Next step.** Stop adding decider variants for now. Write up the three-part finding (ReTriage
+gives the cheapest good trade-off; the rule is a strong, robust baseline; why learners do not
+beat it), add confidence intervals, and discuss with the supervisor which direction to take
+(for example new signals such as a cheap answer-presence check, or a cost-budget framing).

@@ -47,8 +47,10 @@ def main():
     ap.add_argument("--genc", default="results/genc_router_popqa.jsonl")
     ap.add_argument("--genc-transfer", default="results/genc_router_popqa_from_trivia.jsonl")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
+    R.SCALE_FREE = args.scale_free
     R.USE_TITLES = True
     Q = R.load(args.data, args.csv, 0, args.titles)
     byid = {str(q["id"]): q for q in Q}

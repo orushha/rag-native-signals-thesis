@@ -134,7 +134,71 @@ def load(data_path, csv_path, k, titles_path=""):
 
 
 # ------------------------------------------------------------------ features (the state)
+# ------------------------------------------------------------------ scale-free state (E17)
+# E16: the agreement rule transfers across datasets, the learned deciders do not. The rule only
+# compares rankings; the deciders read raw score values, whose scale differs per dataset and per
+# model. With SCALE_FREE the state holds only signals that do not change if a model's scores are
+# shifted or stretched: score gaps divided by that question's score spread, z-scores within the
+# question, ranks, agreement and overlap between rankings. Title signals are counts and flags,
+# already scale-free.
+SCALE_FREE = False
+
+
+def _z(x, v):
+    """Where value v sits among the scores x of this question, in standard deviations."""
+    return float((v - np.mean(x)) / (np.std(x) + 1e-9))
+
+
+def _gaps(x):
+    """Top-score gaps of one model on one question, divided by that question's score spread."""
+    srt = np.sort(x)[::-1]
+    sd = float(np.std(x)) + 1e-9
+    j = min(4, len(srt) - 1)
+    return [(srt[0] - srt[1]) / sd, (srt[0] - srt[j]) / sd, _z(x, srt[0])]
+
+
+def _rank_sim(a_scores, b_scores, n=10):
+    a = np.argsort(np.argsort(-a_scores[:n]))
+    b = np.argsort(np.argsort(-b_scores[:n]))
+    return 1.0 - 6.0 * float(np.sum((a - b) ** 2)) / (n * (n ** 2 - 1))
+
+
+def sf_gate1(q):
+    s = q["rs"]
+    top = s[:10]
+    f = _gaps(s) + [float(np.std(top)) / (float(np.std(s)) + 1e-9), _z(s, float(np.mean(top)))]
+    return f + title_gate1(q) if USE_TITLES else f
+
+
+def _sf_order_feats(q, sc, order, mini=None):
+    """One reranker's view, relative to the retriever (and to MiniLM, for BGE)."""
+    f = _gaps(sc) + [1.0 if order[0] == 0 else 0.0,              # keeps the retriever's top passage
+                     math.log1p(order.index(0)),                  # where the retriever's top lands
+                     math.log1p(order[0]),                        # retriever rank of its new top
+                     len(set(order[:3]) & {0, 1, 2}) / 3.0,       # top-3 overlap with the retriever
+                     _rank_sim(q["rs"], sc),                       # rank correlation, top 10
+                     _z(sc, float(sc[order[0]])) - _z(sc, float(sc[0]))]  # its top vs the retriever's top
+    if mini is not None:
+        f += [1.0 if order[0] == mini[0] else 0.0, len(set(order[:3]) & set(mini[:3])) / 3.0,
+              _rank_sim(q["ms"], sc)]
+    return f
+
+
+def sf_gate2(q):
+    mini = q["orders"]["minilm"]
+    f = sf_gate1(q) + _sf_order_feats(q, q["ms"], mini)
+    return f + _top_title_feats(q, mini) if USE_TITLES else f
+
+
+def sf_gate3(q):
+    bge, mini = q["orders"]["bge"], q["orders"]["minilm"]
+    f = sf_gate2(q) + _sf_order_feats(q, q["bs"], bge, mini)
+    return f + _top_title_feats(q, bge) if USE_TITLES else f
+
+
 def feat_gate1(q):
+    if SCALE_FREE:
+        return sf_gate1(q)
     s = q["rs"]
     top = s[:10]
     f = [s[0], s[0] - s[1], s[0] - s[min(4, len(s) - 1)], s[0] - top[-1],
@@ -143,6 +207,8 @@ def feat_gate1(q):
 
 
 def feat_gate2(q):
+    if SCALE_FREE:
+        return sf_gate2(q)
     rs, ms = q["rs"], q["ms"]
     mini = q["orders"]["minilm"]
     srt = np.sort(ms)[::-1]
@@ -327,6 +393,8 @@ class Decider(object):
 
 def feat_gate3(q):
     """Gate-2 state plus what BGE says (available only after BGE has run)."""
+    if SCALE_FREE:
+        return sf_gate3(q)
     bs = q["bs"]
     bge, mini = q["orders"]["bge"], q["orders"]["minilm"]
     srt = np.sort(bs)[::-1]

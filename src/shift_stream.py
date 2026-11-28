@@ -67,8 +67,10 @@ def main():
     ap.add_argument("--hidden", type=int, default=8)
     ap.add_argument("--src-epochs", type=int, default=10)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
+    R.SCALE_FREE = args.scale_free
     R.USE_TITLES = args.stream == "titles"
     plan = ["trivia", "popqa", "trivia"] if args.stream == "titles" else ["trivia", "popqa", "scifact", "trivia"]
     D = load_all(R.USE_TITLES, set(plan))
