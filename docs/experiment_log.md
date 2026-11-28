@@ -1332,6 +1332,6 @@ x-axis labels shortened to Keep / MiniLM / BGE / Rule / ReTriage so they do not 
 decision steps). No new runs. Reading: on PopQA the ReTriage curve lies above always MiniLM and
 above the CRAG, Self-RAG and Genc decision steps at the same reranker time (for example
 lambda = 0.1: 0.642 at 31 ms vs MiniLM 0.640 at 40 ms); the agreement rule lies above the curve
-(0.660 at 133 ms). On TriviaQA the curve reaches always-MiniLM quality but not above it.
+(0.660 at 133 ms). On TriviaQA the curve stays below always MiniLM (best point 0.671 at 82 ms vs MiniLM 0.673 at 33 ms).
 Each point uses a fixed lambda on the test splits (not chosen on validation), so it shows the
 trade-off, not a tuned result.
