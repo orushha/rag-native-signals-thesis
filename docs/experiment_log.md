@@ -1178,3 +1178,50 @@ new information, not a better learner. Pilot results.
 
 **Next step.** Test where a learner should matter: a stream whose question type changes
 (distribution shift), where a fixed rule cannot adapt.
+
+## E16: distribution shift, the question type changes during the stream (28 Nov 2026)
+
+**Goal.** Test where an active learner should beat a fixed rule: a stream whose questions change
+from one dataset to another, so that a decider tuned on one kind of question meets another.
+
+**Setup.** `src/shift_stream.py` (new), CPU, replay of saved scores, k = 20 everywhere. Same
+online learner as E12 (lambda 0.02, epsilon 0.05 counted, experience replay, one update per
+question). Frozen and warm deciders are trained on 4,000 TriviaQA questions that are not in the
+stream. Two streams, 5 seeds (random order and split per seed):
+- mixed, no title signals: TriviaQA (1,500) -> PopQA (1,399) -> SciFact (300) -> TriviaQA (1,500)
+- titles: TriviaQA (1,500) -> PopQA (1,399) -> TriviaQA (1,500)
+"Best fixed, hindsight" = per segment, the best of keep / MiniLM / BGE / agreement rule on that
+segment, chosen after seeing it. Utility = MRR@10 minus lambda times ms / mean BGE ms.
+Commands: `python src/shift_stream.py --stream mixed --tag mixed`,
+`python src/shift_stream.py --stream titles --tag titles` -> `results/e16_shift_<tag>.txt`
+
+**Result, mixed stream (MRR@10 / reranker ms per segment, mean of 5 seeds).**
+
+| Method | TriviaQA | PopQA | SciFact | TriviaQA again |
+|---|---|---|---|---|
+| always BGE | 0.672 / 165 | 0.650 / 197 | 0.688 / 464 | 0.677 / 165 |
+| agreement rule | 0.673 / 139 | 0.654 / 131 | 0.679 / 276 | 0.678 / 141 |
+| frozen ReTriage | 0.664 / 53 | 0.639 / 42 | 0.679 / 119 | 0.668 / 55 |
+| online ReTriage, cold | 0.653 / 76 | 0.642 / 109 | 0.672 / 204 | 0.667 / 98 |
+| online ReTriage, warm | 0.663 / 93 | 0.643 / 110 | 0.674 / 219 | 0.667 / 99 |
+
+The titles stream gives the same picture (rule 0.673 / 0.654 / 0.678; online warm 0.657 /
+0.645 / 0.671; frozen 0.665 / 0.638 / 0.666 at about 60 ms).
+
+**What it means.**
+1. The hypothesis is not supported: online learning does not beat the agreement rule after a
+   shift, and here it is not better than the frozen decider either. It spends more reranker time
+   (warm: 93 to 219 ms) without gaining quality. Pilot result with one lambda (0.02).
+2. The agreement rule is robust to the shift: it is the best fixed choice on every segment except
+   SciFact (where always BGE is). A likely reason: the rule only compares two rankings (does
+   MiniLM keep the retriever's top passage?), which does not depend on how large the scores are.
+   The learned deciders use raw score values, and score scales differ between datasets.
+3. The frozen ReTriage is the cheapest reasonable decider everywhere: on SciFact it equals the
+   rule's quality (0.679) at 43% of its time (119 vs 276 ms), and overall it uses about 40% of the
+   rule's time for about 0.01 less MRR@10.
+4. Under the cost-aware utility with lambda 0.02, always MiniLM is best on most segments: at this
+   price of BGE time, the small extra quality from BGE is not worth it.
+
+**Next step.** Make ReTriage's state scale-free (ranks, agreement and overlap signals, scores
+normalised per question), the property that seems to make the rule robust, and repeat E13 and E16.
+Also run E16 at several lambdas to draw the cost-quality curve.
