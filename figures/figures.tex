@@ -129,3 +129,15 @@
   dataset). Each panel has its own vertical scale. PopQA: 5 stream orders; TriviaQA: 3. Pilot results.}
   \label{fig:workloads}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f13_tradeoff.pdf}
+  \caption{Quality against reranker time. ReTriage (offline, title signals and fallback) trained
+  with cost weights $\lambda = 0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1$; each cross is one $\lambda$, from
+  $\lambda = 0$ (top right) to $\lambda = 1$ (bottom left). Keep, MiniLM and BGE: fixed strategies;
+  Rule: the agreement rule. On PopQA, open markers are the decision steps of CRAG, Self-RAG and Genc
+  et al.\ adapted to this task; only their reranker time is shown, not their own decision time.
+  $k = 20$ passages reranked, MRR@10 on test splits, mean of five seeds. Pilot results.}
+  \label{fig:tradeoff}
+\end{figure}

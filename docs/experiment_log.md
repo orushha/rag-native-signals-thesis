@@ -1324,3 +1324,14 @@ whole stream, but on the PopQA segment of the titles stream online warm is bette
 **Also done.** "Ours" renamed to "ReTriage" in the scripts, result files, figures (f11, f12;
 x-axis labels shortened to Keep / MiniLM / BGE / Rule / ReTriage so they do not overlap) and
 `docs/decision_model.md`. Copies in `thesis/figures/` updated (upload them to Overleaf again).
+
+## F13: cost-quality figure (28 Nov 2026)
+
+`src/make_tradeoff_figure.py` (new) draws `figures/f13_tradeoff.pdf` from existing result files
+(E10/E11 lambda curves, `results/e10_rl_<data>_k20_titles_fb.txt`; E13 for the other papers'
+decision steps). No new runs. Reading: on PopQA the ReTriage curve lies above always MiniLM and
+above the CRAG, Self-RAG and Genc decision steps at the same reranker time (for example
+lambda = 0.1: 0.642 at 31 ms vs MiniLM 0.640 at 40 ms); the agreement rule lies above the curve
+(0.660 at 133 ms). On TriviaQA the curve reaches always-MiniLM quality but not above it.
+Each point uses a fixed lambda on the test splits (not chosen on validation), so it shows the
+trade-off, not a tuned result.
