@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:a30:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=48G
-#SBATCH --time=03:00:00
+#SBATCH --time=08:00:00
 # E13: other methods' decision steps on my data (CRAG, Self-RAG, Genc et al. router).
 # Partition acltr: normal-priority GPU queue (HPC intro: use it instead of scavenge when in a hurry).
 # GPU A30 (24 GB, on cn7 and cn18): enough for Self-RAG 7B and supports bfloat16. A GPU must be
@@ -15,9 +15,13 @@
 # Submit from the project folder:
 #   sbatch --export=ALL,MODE=selfrag slurm/baseline_deciders.sh
 #   (MODE=crag or MODE=genc for the other two)
+# TriviaQA (11,313 questions, about 8 times PopQA; PopQA took 16 to 24 min, so a few hours):
+#   sbatch --export=ALL,MODE=crag,DATA=data/selfrag/triviaqa_test.jsonl,TAG=trivia slurm/baseline_deciders.sh
+#   sbatch --export=ALL,MODE=selfrag,DATA=data/selfrag/triviaqa_test.jsonl,TAG=trivia slurm/baseline_deciders.sh
+#   sbatch --export=ALL,MODE=genc_trivia slurm/baseline_deciders.sh
 set -e   # stop at the first error
 set -x   # print every command in the log
-echo "START: $(date) on $(hostname)"
+echo "START: $(date) on $(hostname), git commit $(git -C ~/rag-native-signals-thesis rev-parse --short HEAD)"
 cd ~/rag-native-signals-thesis
 
 # My own temp folders (HPC intro), so nothing goes to the shared /tmp
@@ -42,6 +46,16 @@ if [ "$MODE" = "genc" ]; then
     --csv results/rerank_per_query_title_k20.csv \
     --train-data results/trivia_rerank_per_query_title_k20_scores.jsonl \
     --train-csv results/trivia_rerank_per_query_title_k20.csv --out results/genc_router_popqa_from_trivia.jsonl
+  exit 0
+fi
+if [ "$MODE" = "genc_trivia" ]; then
+  # Genc et al. router with TriviaQA as the test set: trained on TriviaQA, and trained on PopQA (transfer)
+  $PY src/genc_router.py --data results/trivia_rerank_per_query_title_k20_scores.jsonl \
+    --csv results/trivia_rerank_per_query_title_k20.csv --out results/genc_router_trivia.jsonl
+  $PY src/genc_router.py --data results/trivia_rerank_per_query_title_k20_scores.jsonl \
+    --csv results/trivia_rerank_per_query_title_k20.csv \
+    --train-data results/rerank_per_query_title_k20_scores.jsonl \
+    --train-csv results/rerank_per_query_title_k20.csv --out results/genc_router_trivia_from_popqa.jsonl
   exit 0
 fi
 if [ "$MODE" = "crag" ]; then
