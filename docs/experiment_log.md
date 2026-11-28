@@ -1089,3 +1089,51 @@ better on ALL and WL1; Self-RAG is better on WL2, by not reranking. With this ro
 beats every compared decision step on ALL and WL1, but not on WL2. Self-RAG's critic is a
 generation-time relevance judge, not built for this decision, and my gate is an adaptation of it.
 Pilot results.
+
+## E14: decision steps by reranking depth k = 20, 50, 100 (SciFact, 28 Nov 2026)
+
+**Goal.** Check whether reranking more candidates changes the picture: does quality at the top
+improve, how fast does reranker time grow, and does ReTriage still save time at larger depth?
+
+**Setup.** `src/depth_deciders.py` (new), CPU, replay of the saved SciFact scores (300 claims, 100
+candidates each, qrels labels, no title signals). For each k the first k candidates are reranked.
+Same 60/20/20 WL-stratified splits, seeds 0 to 4 (about 60 test claims per seed, so noisy).
+ReTriage = FallbackDecider, lambda chosen on validation. Reranker time measured at k = 100 and
+scaled linearly to k. Pool ceiling = share of claims with a relevant abstract anywhere in the k.
+Commands:
+`python src/depth_deciders.py --data results/scifact_msmarco_rerank_per_query_k100_scores.jsonl --csv results/scifact_msmarco_rerank_per_query_k100.csv --tag scifact_msmarco`
+`python src/depth_deciders.py --data results/scifact_rerank_per_query_k100_scores.jsonl --csv results/scifact_rerank_per_query_k100.csv --tag scifact_unsup`
+-> `results/e14_depth_<tag>.txt`
+
+**Result (Contriever-MS MARCO, main SciFact setting; ALL; MRR@10 / Hit@10 / reranker ms).**
+
+| Method | k = 20 | k = 50 | k = 100 |
+|---|---|---|---|
+| pool ceiling | 0.873 | 0.917 | 0.950 |
+| keep order | 0.632 / 0.810 / 0 | 0.632 / 0.810 / 0 | 0.632 / 0.810 / 0 |
+| always MiniLM | 0.651 / 0.827 / 107 | 0.640 / 0.803 / 267 | 0.632 / 0.777 / 533 |
+| always BGE | 0.678 / 0.850 / 464 | 0.669 / 0.863 / 1159 | 0.678 / 0.853 / 2318 |
+| agreement rule | 0.663 / 0.847 / 278 | 0.673 / 0.857 / 730 | 0.677 / 0.833 / 1475 |
+| ReTriage (offline) | 0.665 / 0.827 / 172 | 0.652 / 0.800 / 250 | 0.657 / 0.813 / 993 |
+| oracle | 0.745 / 0.863 / 62 | 0.747 / 0.890 / 179 | 0.758 / 0.897 / 349 |
+
+WL2 MRR@10 (k = 20 / 50 / 100): always BGE 0.940 / 0.930 / 0.929, agreement 0.950 / 0.950 / 0.944,
+ReTriage 0.955 / 0.969 / 0.954. Unsupervised Contriever (E6 setting) shows the same pattern:
+always BGE MRR@10 0.694 / 0.704 / 0.696, pool ceiling 0.840 / 0.907 / 0.930.
+
+**What it means.**
+1. Depth adds answers to the pool (ceiling 0.873 to 0.950) but hardly any to the top 10: always
+   BGE stays at MRR@10 about 0.67 to 0.68 and Hit@10 about 0.85 to 0.86, while its time grows
+   five times (464 to 2,318 ms). Reranking deeper costs a lot and gives almost nothing here.
+2. The cheap reranker gets worse with depth (MiniLM Hit@10 0.827 to 0.777, below keep order at
+   k = 100): with more candidates, more wrong abstracts can be pushed above the right one. This
+   agrees with what Jacob et al. (ReNeuIR 2025) report for scaling reranker depth.
+3. ReTriage at k = 20 is level with the agreement rule (0.665 vs 0.663) at 62% of its time
+   (172 vs 278 ms), and best at protecting good rankings (WL2) at every depth. At k = 50 and 100
+   it falls below the rule on ALL and WL1: with 180 training claims it learns to rerank less.
+4. The oracle stays far above every method (about 0.75), so the per-claim headroom is there;
+   the signals are what limits the deciders.
+Pilot results: small test sets (about 60 claims per seed), no confidence intervals yet.
+
+**Next step.** Ask Omar whether a deeper PopQA pool (own Contriever index over Wikipedia) is
+needed; the SciFact result suggests depth mainly adds cost. Confidence intervals for E13 and E14.
