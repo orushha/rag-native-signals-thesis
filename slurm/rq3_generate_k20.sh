@@ -10,9 +10,10 @@
 # RQ3 at depth k = 20: Qwen2.5-7B answers from the top-5 passages of keep order, MiniLM and BGE,
 # where the rerankers saw 20 candidates (the setting of the decision steps in E10 to E14).
 # The earlier RQ3 run (rq3_generate.sh) used k = 10, which does not match ReTriage's orders.
-# ReTriage and the agreement rule always pick one of these three orders, so their answers are
-# looked up from this file afterwards on a CPU (no new generation needed per decider).
+# ReTriage and the agreement rule always pick one of these orders, so their answers are looked
+# up from this file afterwards on a CPU (no new generation per decider).
 # GPU A30 (24 GB): fits Qwen 7B in bfloat16. A GPU must be requested with --gres.
+# No node is named: SLURM picks a free one with the requested GPU.
 # The model must already be in models/Qwen2.5-7B-Instruct (it is, from the first RQ3 run).
 # Submit from the project folder:
 #   sbatch slurm/rq3_generate_k20.sh                    (PopQA, then TriviaQA)
@@ -21,29 +22,65 @@ set -e   # stop at the first error
 set -x   # print every command in the log
 echo "START: $(date) on $(hostname), git commit $(git -C ~/rag-native-signals-thesis rev-parse --short HEAD)"
 cd ~/rag-native-signals-thesis
+mkdir -p logs
 
 # My own temp folders (HPC intro), so nothing goes to the shared /tmp
-mkdir -p /home/orth/tmp logs results
+mkdir -p /home/orth/tmp
 export TMPDIR=/home/orth/tmp
 export TMP_DIR=/home/orth/tmp
 export TMP=/home/orth/tmp
 export TEMP=/home/orth/tmp
+
+# Fast local disk on the node (HPC intro: /scratch on the cn and dgx nodes, /temp on asus1-2).
+# The model is copied there so it is read from local disk, not over the network from home.
+# Results are written there too and copied back to results/ when the job ends, also if it fails.
+# Everything in it is deleted at the end (clean up after yourself). If there is no such disk,
+# the job works from the home folder instead, as the earlier jobs did.
+LOCAL=""
+for d in /scratch /temp; do
+  if [ -d "$d" ] && [ -w "$d" ]; then LOCAL="$d/orth_${SLURM_JOB_ID}"; break; fi
+done
+HOME_RESULTS=/home/orth/rag-native-signals-thesis/results
+if [ -n "$LOCAL" ]; then
+  mkdir -p "$LOCAL/tmp" "$LOCAL/results"
+  export TMPDIR="$LOCAL/tmp" TMP_DIR="$LOCAL/tmp" TMP="$LOCAL/tmp" TEMP="$LOCAL/tmp"
+  cleanup() {
+    cp -v "$LOCAL"/results/* "$HOME_RESULTS"/ 2>/dev/null || true
+    rm -rf "$LOCAL"
+    echo "cleaned up $LOCAL"
+  }
+  trap cleanup EXIT
+  trap "cleanup; exit 1" INT TERM   # cancelled or out of time: still copy back and clean up
+  OUTDIR="$LOCAL/results"
+  echo "working on local disk $LOCAL"
+  df -h "$LOCAL"
+else
+  OUTDIR="$HOME_RESULTS"
+  echo "no local disk found, working from the home folder"
+fi
+stage_model() {   # copy a model folder to the local disk and print its new path
+  if [ -n "$LOCAL" ]; then
+    cp -r "$1" "$LOCAL/model" && echo "$LOCAL/model"
+  else
+    echo "$1"
+  fi
+}
 
 # Use env310's own Python directly, whatever environment is active in the submitting shell
 PY=/home/orth/rag-native-signals-thesis/env310/bin/python
 export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
-GEN=${GEN:-models/Qwen2.5-7B-Instruct}
+GEN=$(stage_model "${GEN:-models/Qwen2.5-7B-Instruct}")
 ONLY=${ONLY:-both}   # popqa, trivia or both
 if [ "$ONLY" != "trivia" ]; then
   $PY src/generate_rq3.py --data data/selfrag/popqa_longtail.jsonl \
     --scores results/rerank_per_query_title_k20_scores.jsonl \
-    --model "$GEN" --dtype bfloat16 --n 5 --k 20 --out results/rq3_popqa_qwen7b_k20.jsonl
+    --model "$GEN" --dtype bfloat16 --n 5 --k 20 --out "$OUTDIR/rq3_popqa_qwen7b_k20.jsonl"
 fi
 if [ "$ONLY" != "popqa" ]; then
   $PY src/generate_rq3.py --data data/selfrag/triviaqa_test.jsonl \
     --scores results/trivia_rerank_per_query_title_k20_scores.jsonl \
-    --model "$GEN" --dtype bfloat16 --n 5 --k 20 --out results/rq3_trivia_qwen7b_k20.jsonl
+    --model "$GEN" --dtype bfloat16 --n 5 --k 20 --out "$OUTDIR/rq3_trivia_qwen7b_k20.jsonl"
 fi
 echo "FINISH: $(date)"
