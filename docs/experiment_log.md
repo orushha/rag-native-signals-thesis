@@ -1066,3 +1066,26 @@ have no answer passage in the top 20, which no reranker can fix. Hit@10 of the b
 
 **Next step.** Depth experiments (planned 28 Nov): SciFact at k = 20, 50, 100 with ReTriage, and
 ask Omar whether a deeper PopQA retrieval (own Contriever index over Wikipedia) is needed.
+
+## E13 results, part 2: Self-RAG critic row (28 Nov 2026)
+
+**Run.** HPC job 201609 (Self-RAG Llama-2 7B critic, `acltr`, NVIDIA A30 on cn18, 16 min,
+COMPLETED). Scores in `results/selfrag_isrel_popqa.jsonl` (1,399 questions, P([Relevant]) for each
+of the top 10 passages). Table: `python src/compare_deciders.py --tag popqa`.
+
+**Result (PopQA, test splits, mean of 5 seeds; MRR@10).**
+
+| Method | ALL | WL1 | WL2 | rerank ms | decision step |
+|---|---|---|---|---|---|
+| Self-RAG critic gate | 0.608 | 0.147 | 1.000 | 9 | 7 B, 46 ms per passage (A30) |
+| Ours (RL decider, offline) | 0.651 | 0.269 | 0.977 | 87 | 653 parameters, 0.2 ms (CPU) |
+
+Other rows as in part 1.
+
+**What it means.** The Self-RAG critic judges the retriever's top passage relevant in 96.3% of
+all questions (mean P([Relevant]) 0.930), so the gate almost never reranks and behaves close to
+keep order: perfect on WL2 (nothing to break) but weak on WL1 (0.147 vs 0.269 for Ours). Ours is
+better on ALL and WL1; Self-RAG is better on WL2, by not reranking. Correction to part 1: Ours now
+beats every compared decision step on ALL and WL1, but not on WL2. Self-RAG's critic is a
+generation-time relevance judge, not built for this decision, and my gate is an adaptation of it.
+Pilot results.
