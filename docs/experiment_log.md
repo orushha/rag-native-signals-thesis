@@ -1137,3 +1137,44 @@ Pilot results: small test sets (about 60 claims per seed), no confidence interva
 
 **Next step.** Ask Omar whether a deeper PopQA pool (own Contriever index over Wikipedia) is
 needed; the SciFact result suggests depth mainly adds cost. Confidence intervals for E13 and E14.
+
+## E15: rule-anchored ReTriage, learn only when to deviate from the agreement rule (28 Nov 2026)
+
+**Goal.** Beat the agreement rule (PopQA MRR@10 0.660), which every learned decider so far
+stayed below. Idea: follow the rule by default and learn, at each point where it acts, whether
+an alternative is better; deviate only if the predicted gain is above a margin tau.
+
+**Setup.** `src/anchored_decider.py` (new), CPU, replay of saved scores, title signals. Four gates
+(879 parameters): skip reranking before MiniLM; when MiniLM agrees, fall back to the retriever
+order or escalate to BGE (bandit feedback, epsilon 0.2); when it disagrees, skip BGE; after BGE,
+fall back. lambda in {0, 0.02, 0.05, 0.1} and tau in {0, 0.01, 0.02, 0.05, 0.1, 0.2, infinity}
+chosen on validation (tau = infinity is the rule itself). Same splits as E13, seeds 0 to 4.
+Commands:
+`python src/anchored_decider.py --tag popqa` (gates trained on PopQA's training split)
+`python src/anchored_decider.py --train-data results/trivia_rerank_per_query_title_k20_scores.jsonl --train-csv results/trivia_rerank_per_query_title_k20.csv --train-titles results/titles_trivia_k20.jsonl --tag popqa_from_trivia`
+-> `results/e15_anchored_<tag>.txt`
+
+**Result (PopQA test, mean of 5 seeds; ALL MRR@10, reranker ms, share of questions where it
+deviates from the rule).**
+
+| Method | MRR@10 | ms | deviates |
+|---|---|---|---|
+| agreement rule | 0.660 | 133 | 0% |
+| anchored, gates trained on PopQA | 0.654 | 113 | 0 to 85% (per seed) |
+| anchored, gates trained on TriviaQA | 0.658 | 129 | 0 to 17% |
+| anchored, tau = 0 (no margin), TriviaQA-trained | 0.629 | 76 | many |
+| oracle | 0.701 | 19 | |
+
+Per-seed difference to the rule (TriviaQA-trained): +0.000, +0.000, -0.005, +0.000, -0.006.
+
+**What it means.** Anchoring to the rule works as a safety net: the decider loses at most 0.006
+and on three of five seeds simply is the rule. But it never beats the rule on test. Deviations that
+help on validation do not carry over to test, even with 11,313 TriviaQA questions to learn from.
+Together with the ceiling check (E10d: a full-information model on the same signals cannot beat
+the rule), this is strong evidence that with these signals (retriever, reranker and title
+features), the agreement rule is close to the best per-question choice available, although the
+oracle (0.701) shows the per-question headroom exists. Beating the rule on a fixed dataset needs
+new information, not a better learner. Pilot results.
+
+**Next step.** Test where a learner should matter: a stream whose question type changes
+(distribution shift), where a fixed rule cannot adapt.
