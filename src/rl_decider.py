@@ -530,6 +530,16 @@ def evaluate(qs, choose, cost_mode):
     return out
 
 
+def per_query(qs, choose, cost_mode):
+    """Per-question MRR@10, Hit@1, Hit@10, nDCG@10 and reranker ms (for paired bootstrap CIs)."""
+    out = []
+    for q in qs:
+        r = evaluate([q], choose, cost_mode)["ALL"]
+        out.append({"id": str(q["id"]), "wl": q["wl"], "ms": r["ms"],
+                    "MRR@10": r["MRR@10"], "Hit@1": r["Hit@1"], "Hit@10": r["Hit@10"], "nDCG@10": r["nDCG@10"]})
+    return out
+
+
 def agreement(q):
     return "minilm" if q["orders"]["minilm"][0] == 0 else "bge"
 

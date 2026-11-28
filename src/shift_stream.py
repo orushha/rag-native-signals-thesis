@@ -32,6 +32,7 @@ python src/shift_stream.py --stream mixed --tag mixed
 CPU, a few minutes.
 """
 import argparse
+import json
 
 import numpy as np
 
@@ -68,6 +69,7 @@ def main():
     ap.add_argument("--src-epochs", type=int, default=10)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
+    ap.add_argument("--per-query", default="", help="also write per-question results here (for bootstrap_ci.py)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     R.SCALE_FREE = args.scale_free
@@ -103,6 +105,13 @@ def main():
         unit = float(np.mean([q["lat_b"] for q in qs[:100]]))
         for k, v in res.items():
             runs.setdefault(k, []).append((v, unit))
+        if args.per_query:
+            seg_of = lambda t: next(n for n, a, b in segs if a <= t < b)
+            with open(args.per_query, "a" if seed != args.seeds[0] else "w") as f:
+                for k, v in res.items():
+                    for t, (qv, ms, wl) in enumerate(v):
+                        f.write(json.dumps({"seed": seed, "method": k, "id": "%s:%s" % (seg_of(t), qs[t]["id"]),
+                                            "pos": t, "segment": seg_of(t), "wl": wl, "MRR@10": qv, "ms": ms}) + "\n")
     report(args, runs, segs)
 
 

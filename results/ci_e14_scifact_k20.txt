@@ -1,0 +1,44 @@
+Paired bootstrap, 10000 draws over unique questions | results/pq_e14_scifact_msmarco.jsonl {'k': '20'}
+difference = A minus B (mean over seeds); 95%% percentile interval; p two-sided; * = interval excludes 0
+
+== MRR@10 | ALL
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         +0.0028   -0.0203 to   +0.0265  0.8308    196
+ReTriage (offline)                       always BGE                             -0.0130   -0.0361 to   +0.0105  0.2706    196
+agreement rule                           always BGE                             -0.0158   -0.0362 to   +0.0016  0.0820    196
+always MiniLM                            keep order                             +0.0190   -0.0236 to   +0.0639  0.3908    196
+
+== MRR@10 | WL1
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         -0.0002   -0.0466 to   +0.0475  0.9688     85
+ReTriage (offline)                       always BGE                             -0.0484   -0.0909 to   -0.0038  0.0322*    85
+agreement rule                           always BGE                             -0.0482   -0.0898 to   -0.0133  0.0010*    85
+always MiniLM                            keep order                             +0.1433   +0.0707 to   +0.2215  0.0000*    85
+
+== MRR@10 | WL2
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         +0.0049   -0.0139 to   +0.0251  0.6288    111
+ReTriage (offline)                       always BGE                             +0.0155   -0.0062 to   +0.0395  0.1726    111
+agreement rule                           always BGE                             +0.0106   +0.0000 to   +0.0240  0.0968    111
+always MiniLM                            keep order                             -0.0813   -0.1258 to   -0.0420  0.0000*   111
+
+== ms | ALL
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                          -105.6    -139.1 to     -71.8  0.0000*   196
+ReTriage (offline)                       always BGE                              -291.3    -315.2 to    -267.2  0.0000*   196
+agreement rule                           always BGE                              -185.7    -220.2 to    -151.1  0.0000*   196
+always MiniLM                            keep order                              +106.6     106.2 to     107.0  0.0000*   196
+
+== ms | WL1
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                          -170.9    -229.9 to    -108.4  0.0000*    85
+ReTriage (offline)                       always BGE                              -227.9    -262.5 to    -193.1  0.0000*    85
+agreement rule                           always BGE                               -57.0    -110.0 to      -7.8  0.0218*    85
+always MiniLM                            keep order                              +106.3     105.7 to     106.8  0.0000*    85
+
+== ms | WL2
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                           -53.0     -83.5 to     -22.6  0.0008*   111
+ReTriage (offline)                       always BGE                              -342.8    -371.6 to    -312.1  0.0000*   111
+agreement rule                           always BGE                              -289.8    -320.6 to    -255.8  0.0000*   111
+always MiniLM                            keep order                              +106.9     106.4 to     107.4  0.0000*   111

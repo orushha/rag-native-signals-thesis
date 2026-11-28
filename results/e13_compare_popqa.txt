@@ -1,7 +1,7 @@
 E13 decision steps compared | PopQA, k = 20 reranked, metrics at 10 | test splits, mean of seeds [0, 1, 2, 3, 4]
 rerank ms = reranker time per question (RTX 2070 runs); decision ms = the decision step's own time
 (measured on the hardware each job got: CRAG Tesla V100 32 GB, Self-RAG NVIDIA A30 24 GB, Genc: see its log;
- Ours: a CPU in the analysis environment); params = decision step size; Self-RAG time = 1 of the 10 passages timed
+ ReTriage: a CPU in the analysis environment); params = decision step size; Self-RAG time = 1 of the 10 passages timed
 
 == WL1
 method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
@@ -13,7 +13,7 @@ CRAG evaluator gate                            0.360   0.446   0.228    0.246   
 Self-RAG critic gate                           0.308   0.402   0.147    0.183       17.2       46.17          7 B
 Genc et al. router                             0.326   0.415   0.193    0.209       22.7        8.28        110 M
 Genc et al. router (trained on TriviaQA)       0.344   0.435   0.223    0.240       81.6        8.28        110 M
-Ours (RL decider)                              0.355   0.436   0.269    0.271      114.7        0.22 653 (2.6 KB)
+ReTriage (offline)                             0.355   0.436   0.269    0.271      114.7        0.20 653 (2.6 KB)
 
 == WL2
 method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
@@ -25,7 +25,7 @@ CRAG evaluator gate                            0.707   1.000   0.969    0.816   
 Self-RAG critic gate                           0.702   1.000   1.000    0.826        1.8       46.17          7 B
 Genc et al. router                             0.718   0.996   0.969    0.831       34.7        8.28        110 M
 Genc et al. router (trained on TriviaQA)       0.707   0.997   0.969    0.820       52.3        8.28        110 M
-Ours (RL decider)                              0.712   1.000   0.977    0.827       62.9        0.22 653 (2.6 KB)
+ReTriage (offline)                             0.712   1.000   0.977    0.827       62.9        0.20 653 (2.6 KB)
 
 == ALL
 method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
@@ -37,7 +37,7 @@ CRAG evaluator gate                            0.547   0.745   0.628    0.553   
 Self-RAG critic gate                           0.520   0.725   0.608    0.530        8.9       46.17          7 B
 Genc et al. router                             0.538   0.729   0.612    0.545       29.2        8.28        110 M
 Genc et al. router (trained on TriviaQA)       0.540   0.739   0.626    0.553       65.8        8.28        110 M
-Ours (RL decider)                              0.548   0.741   0.651    0.571       86.8        0.22 653 (2.6 KB)
+ReTriage (offline)                             0.548   0.741   0.651    0.571       86.8        0.20 653 (2.6 KB)
 
 == Cutoff 20 (the whole pool of 20): Recall@20 and Hit@20 are equal for all methods by construction
 
@@ -51,7 +51,7 @@ CRAG evaluator gate                            0.505   0.505   0.232    0.297
 Self-RAG critic gate                           0.505   0.505   0.154    0.249
 Genc et al. router                             0.505   0.505   0.199    0.268
 Genc et al. router (trained on TriviaQA)       0.505   0.505   0.228    0.296
-Ours (RL decider)                              0.505   0.505   0.273    0.323
+ReTriage (offline)                             0.505   0.505   0.273    0.323
 
 == WL2 @20
 method                                     Recall@20  Hit@20  MRR@20  nDCG@20
@@ -63,7 +63,7 @@ CRAG evaluator gate                            1.000   1.000   0.969    0.907
 Self-RAG critic gate                           1.000   1.000   1.000    0.918
 Genc et al. router                             1.000   1.000   0.969    0.914
 Genc et al. router (trained on TriviaQA)       1.000   1.000   0.970    0.908
-Ours (RL decider)                              1.000   1.000   0.977    0.914
+ReTriage (offline)                             1.000   1.000   0.977    0.914
 
 == ALL @20
 method                                     Recall@20  Hit@20  MRR@20  nDCG@20
@@ -75,4 +75,4 @@ CRAG evaluator gate                            0.772   0.772   0.630    0.626
 Self-RAG critic gate                           0.772   0.772   0.611    0.610
 Genc et al. router                             0.772   0.772   0.615    0.617
 Genc et al. router (trained on TriviaQA)       0.772   0.772   0.628    0.626
-Ours (RL decider)                              0.772   0.772   0.653    0.642
+ReTriage (offline)                             0.772   0.772   0.653    0.642

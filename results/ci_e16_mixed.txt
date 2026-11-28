@@ -1,0 +1,66 @@
+Paired bootstrap, 2000 draws over unique questions | results/pq_e16_mixed.jsonl 
+difference = A minus B (mean over seeds); 95%% percentile interval; p two-sided; * = interval excludes 0
+
+== MRR@10 | ALL
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                         -0.0104   -0.0144 to   -0.0065  0.0000* 10604
+online ReTriage, warm                    agreement rule                         -0.0101   -0.0135 to   -0.0067  0.0000* 10604
+online ReTriage, warm                    frozen ReTriage                        +0.0003   -0.0020 to   +0.0026  0.8160  10604
+online ReTriage, cold                    agreement rule                         -0.0136   -0.0170 to   -0.0101  0.0000* 10604
+agreement rule                           always BGE                             +0.0011   -0.0014 to   +0.0038  0.3730  10604
+
+== MRR@10 | TriviaQA
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                         -0.0090   -0.0132 to   -0.0047  0.0000*  8905
+online ReTriage, warm                    agreement rule                         -0.0102   -0.0141 to   -0.0062  0.0000*  8905
+online ReTriage, warm                    frozen ReTriage                        -0.0011   -0.0042 to   +0.0021  0.4740   8905
+online ReTriage, cold                    agreement rule                         -0.0149   -0.0188 to   -0.0108  0.0000*  8905
+agreement rule                           always BGE                             +0.0007   -0.0024 to   +0.0037  0.6760   8905
+
+== MRR@10 | PopQA
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                         -0.0155   -0.0248 to   -0.0065  0.0000*  1399
+online ReTriage, warm                    agreement rule                         -0.0111   -0.0178 to   -0.0043  0.0000*  1399
+online ReTriage, warm                    frozen ReTriage                        +0.0044   -0.0005 to   +0.0093  0.0780   1399
+online ReTriage, cold                    agreement rule                         -0.0122   -0.0192 to   -0.0054  0.0000*  1399
+agreement rule                           always BGE                             +0.0040   -0.0014 to   +0.0097  0.1430   1399
+
+== MRR@10 | SciFact
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                         -0.0003   -0.0170 to   +0.0167  0.9610    300
+online ReTriage, warm                    agreement rule                         -0.0053   -0.0212 to   +0.0099  0.4700    300
+online ReTriage, warm                    frozen ReTriage                        -0.0050   -0.0136 to   +0.0029  0.2420    300
+online ReTriage, cold                    agreement rule                         -0.0074   -0.0220 to   +0.0072  0.3120    300
+agreement rule                           always BGE                             -0.0085   -0.0242 to   +0.0059  0.2630    300
+
+== ms | ALL
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                           -91.1     -93.4 to     -88.9  0.0000* 10604
+online ReTriage, warm                    agreement rule                           -38.1     -40.7 to     -35.5  0.0000* 10604
+online ReTriage, warm                    frozen ReTriage                          +53.0      51.4 to      54.8  0.0000* 10604
+online ReTriage, cold                    agreement rule                           -44.7     -47.4 to     -42.3  0.0000* 10604
+agreement rule                           always BGE                               -47.8     -50.5 to     -45.1  0.0000* 10604
+
+== ms | TriviaQA
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                           -85.7     -87.5 to     -83.9  0.0000*  8905
+online ReTriage, warm                    agreement rule                           -43.9     -46.1 to     -41.9  0.0000*  8905
+online ReTriage, warm                    frozen ReTriage                          +41.8      40.2 to      43.3  0.0000*  8905
+online ReTriage, cold                    agreement rule                           -52.7     -54.8 to     -50.6  0.0000*  8905
+agreement rule                           always BGE                               -25.4     -27.1 to     -23.6  0.0000*  8905
+
+== ms | PopQA
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                           -88.5     -93.1 to     -83.7  0.0000*  1399
+online ReTriage, warm                    agreement rule                           -21.2     -26.4 to     -16.0  0.0000*  1399
+online ReTriage, warm                    frozen ReTriage                          +67.3      64.7 to      70.0  0.0000*  1399
+online ReTriage, cold                    agreement rule                           -21.6     -26.7 to     -16.6  0.0000*  1399
+agreement rule                           always BGE                               -66.0     -71.2 to     -60.6  0.0000*  1399
+
+== ms | SciFact
+A                                        B                                        A - B          95% interval       p    n q
+frozen ReTriage                          agreement rule                          -157.2    -177.7 to    -137.3  0.0000*   300
+online ReTriage, warm                    agreement rule                           -57.8     -82.8 to     -33.1  0.0000*   300
+online ReTriage, warm                    frozen ReTriage                          +99.4      85.1 to     113.4  0.0000*   300
+online ReTriage, cold                    agreement rule                           -73.0     -95.2 to     -51.3  0.0000*   300
+agreement rule                           always BGE                              -187.3    -212.1 to    -162.8  0.0000*   300

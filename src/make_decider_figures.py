@@ -63,9 +63,9 @@ def f11(runs):
     n_win = 7
     base, edges = windows(runs, "bge", n_win, 0)
     x = (edges[:-1] + edges[1:]) / 2.0
-    lines = [("warm", "Ours, online warm (from TriviaQA)", OURS, "-", "o"),
-             ("cold", "Ours, online cold", OURS, "--", "v"),
-             ("frozen", "Ours, frozen (TriviaQA)", OURS, ":", "x"),
+    lines = [("warm", "ReTriage, online warm (from TriviaQA)", OURS, "-", "o"),
+             ("cold", "ReTriage, online cold", OURS, "--", "v"),
+             ("frozen", "ReTriage, frozen (TriviaQA)", OURS, ":", "x"),
              ("cascade", "Agreement rule", COL["cascade"], "-", "^"),
              ("minilm", "Always MiniLM", COL["minilm"], "-", "s")]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(F.TEXTW, 4.4), sharex=True,
@@ -98,7 +98,7 @@ def wl(runs, key, w):
 
 def f12(pop, tri):
     keys = [("keep", "Keep"), ("minilm", "MiniLM"), ("bge", "BGE"),
-            ("cascade", "Agreement"), ("warm", "Ours")]
+            ("cascade", "Rule"), ("warm", "ReTriage")]
     marker = dict(F.MK, warm="P")
     fig, axes = plt.subplots(2, 2, figsize=(F.TEXTW, 4.3))
     out = [["dataset", "workload"] + [k for k, _ in keys]]

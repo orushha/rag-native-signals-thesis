@@ -1264,3 +1264,63 @@ even though the oracle shows large per-question headroom (PopQA 0.701). Pilot re
 gives the cheapest good trade-off; the rule is a strong, robust baseline; why learners do not
 beat it), add confidence intervals, and discuss with the supervisor which direction to take
 (for example new signals such as a cheap answer-presence check, or a cost-budget framing).
+
+## CI1: paired bootstrap confidence intervals for E13, E14 and E16 (28 Nov 2026)
+
+**Goal.** Check which differences in the tables are larger than the luck of which questions are
+in the test set.
+
+**Setup.** `src/bootstrap_ci.py` (new). The experiment scripts now write per-question results
+with `--per-query` (`compare_deciders.py`, `depth_deciders.py`, `shift_stream.py`). Paired
+bootstrap over unique questions (the seeds' test splits overlap, so seeds are not independent):
+each draw resamples question ids with replacement, each seed's difference is weighted by how often
+its test questions were drawn, the statistic is the mean over seeds. 10,000 draws (E16: 2,000),
+95% percentile interval, two-sided p. Commands:
+`python src/compare_deciders.py --tag popqa --per-query results/pq_e13_popqa.jsonl`
+`python src/bootstrap_ci.py results/pq_e13_popqa.jsonl --preset e13 --tag e13_popqa`
+`python src/depth_deciders.py ... --per-query results/pq_e14_scifact_msmarco.jsonl` then
+`python src/bootstrap_ci.py results/pq_e14_scifact_msmarco.jsonl --preset e14 --filter k=20 --metrics MRR@10 ms --tag e14_scifact_k20` (also k = 50, 100)
+`python src/shift_stream.py --stream mixed --tag mixed --per-query results/pq_e16_mixed.jsonl` then
+`python src/bootstrap_ci.py results/pq_e16_mixed.jsonl --preset e16 --group-key segment --groups ALL TriviaQA PopQA SciFact --metrics MRR@10 ms --B 2000 --tag e16_mixed` (also titles)
+-> `results/ci_*.txt`. The E16 per-question files are large and not in git (see `.gitignore`).
+
+**Result (E13, PopQA, MRR@10 difference, 95% interval; * = interval excludes 0; 925 unique test
+questions).**
+
+| ReTriage (offline) minus | ALL | WL1 | WL2 |
+|---|---|---|---|
+| agreement rule | -0.009 [-0.021, +0.002] | -0.026 [-0.047, -0.007]* | +0.005 [-0.007, +0.017] |
+| always BGE | -0.001 [-0.015, +0.012] | -0.035 [-0.058, -0.015]* | +0.028 [+0.013, +0.043]* |
+| always MiniLM | +0.011 [-0.000, +0.024] | -0.014 [-0.032, +0.005] | +0.033 [+0.018, +0.048]* |
+| CRAG evaluator gate | +0.023 [+0.010, +0.036]* | +0.040 [+0.017, +0.065]* | +0.008 [-0.005, +0.021] |
+| Self-RAG critic gate | +0.044 [+0.029, +0.059]* | +0.122 [+0.093, +0.152]* | -0.023 [-0.033, -0.014]* |
+| Genc et al. (TriviaQA-trained) | +0.025 [+0.013, +0.038]* | +0.046 [+0.024, +0.068]* | +0.008 [-0.004, +0.019] |
+
+Agreement rule minus always BGE: +0.008 [+0.001, +0.016]* on ALL. ReTriage's reranker time is
+lower than the rule's by 46 ms [39, 54]* and than always BGE's by 110 ms [104, 116]*.
+
+E14 (SciFact, 196 unique test claims): no MRR@10 difference between ReTriage, the rule and always
+BGE is significant at any depth (for example k = 20: ReTriage minus rule +0.003 [-0.020, +0.027]).
+
+E16 (streams): frozen and online ReTriage are below the rule on the whole stream by about 0.010
+(for example mixed, online warm: -0.010 [-0.014, -0.007]*), and on the TriviaQA and PopQA
+segments; on SciFact (300) nothing is significant. Online warm minus frozen: no difference on the
+whole stream, but on the PopQA segment of the titles stream online warm is better by +0.007
+[+0.003, +0.011]*: there, learning on the stream does help a little.
+
+**What it means.**
+1. ReTriage vs the agreement rule on PopQA is NOT a significant difference overall (-0.009, interval
+   includes 0); ReTriage vs always BGE is not either. So "same quality as always BGE and the rule,
+   at 44% and 65% of their reranker time" is supported on PopQA. On the streams with 10,000+
+   questions the rule's small lead (about 0.01) is significant.
+2. ReTriage is significantly better than the CRAG, Self-RAG and Genc decision steps on ALL and WL1.
+   Self-RAG is significantly better on WL2 (it almost never reranks).
+3. The agreement rule beats always BGE significantly on PopQA (+0.008): reranking everything
+   with the strong model is not the best fixed choice.
+4. On SciFact the test sets are too small to separate the methods.
+5. The online learner helps a little on PopQA after the shift (titles stream), the first
+   significant sign that adapting on the stream pays off.
+
+**Also done.** "Ours" renamed to "ReTriage" in the scripts, result files, figures (f11, f12;
+x-axis labels shortened to Keep / MiniLM / BGE / Rule / ReTriage so they do not overlap) and
+`docs/decision_model.md`. Copies in `thesis/figures/` updated (upload them to Overleaf again).

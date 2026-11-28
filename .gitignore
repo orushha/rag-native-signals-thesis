@@ -19,3 +19,6 @@ thesis/*.lot
 thesis/*.out
 thesis/*.toc
 thesis/main.pdf
+
+# large per-question files, regenerate with shift_stream.py --per-query (about 1 minute)
+results/pq_e16_*.jsonl

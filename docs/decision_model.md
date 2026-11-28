@@ -1,4 +1,4 @@
-# The decision model ("Ours"): method description, draft for the thesis
+# ReTriage, the decision model: method description, draft for the thesis
 
 Status: frozen version, 23 Nov 2026. Code: `src/rl_decider.py` (offline training and
 evaluation), `src/online_decider.py` (online learning). Results: experiment log E10 to E12.
@@ -90,8 +90,8 @@ the per-question times measured in those runs.
 |---|---|---|---|---|
 | always BGE | 0.650 | 0.296 | 0.950 | 197 |
 | agreement rule | 0.654 | 0.283 | 0.968 | 131 |
-| Ours, online warm (whole stream) | 0.644 | 0.248 | 0.980 | 80 |
-| Ours, online warm (last 200 questions) | 0.647 | | | 105 |
+| ReTriage, online warm (whole stream) | 0.644 | 0.248 | 0.980 | 80 |
+| ReTriage, online warm (last 200 questions) | 0.647 | | | 105 |
 
 ## 8. Findings that shaped the design
 
@@ -102,7 +102,7 @@ the per-question times measured in those runs.
 
 ## 9. Limitations
 
-- Ours fixes fewer bad rankings (WL1) than always BGE or the agreement rule.
+- ReTriage fixes fewer bad rankings (WL1) than always BGE or the agreement rule.
 - Learning needs feedback on answer quality after each question.
 - Reranker times come from an RTX 2070; SciFact times at k = 20 are scaled from the k = 100 run.
 - Title signals assume Wikipedia-style passages with titles.

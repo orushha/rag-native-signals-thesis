@@ -17,6 +17,7 @@ python src/depth_deciders.py --data results/scifact_msmarco_rerank_per_query_k10
     --csv results/scifact_msmarco_rerank_per_query_k100.csv --ks 20 50 100 --tag scifact_msmarco
 """
 import argparse
+import json
 
 import numpy as np
 from sklearn.model_selection import train_test_split
@@ -26,7 +27,7 @@ import rl_decider as R
 COLS = ["Hit@10", "MRR@10", "nDCG@10", "MRR@20", "Recall@20"]
 
 
-def run_k(Q, seeds):
+def run_k(Q, seeds, pq=None, k=0):
     strat = np.array([1 if q["wl"] == "WL2" else 0 for q in Q])
     table, lam_used = {}, []
     for seed in seeds:
@@ -43,6 +44,8 @@ def run_k(Q, seeds):
         }
         for name, (fn, mode) in rows.items():
             table.setdefault(name, []).append(R.evaluate(test, fn, mode))
+            if pq is not None:
+                pq += [dict(r, seed=seed, method=name, k=k) for r in R.per_query(test, fn, mode)]
         best = None
         for lam in R.LAMBDAS:
             d = R.FallbackDecider(train, lam, "MRR@10", seed)
@@ -51,6 +54,8 @@ def run_k(Q, seeds):
                 best = (v, d, lam)
         lam_used.append(best[2])
         table.setdefault("ReTriage (offline)", []).append(R.evaluate(test, best[1].decide, "cascade"))
+        if pq is not None:
+            pq += [dict(r, seed=seed, method="ReTriage (offline)", k=k) for r in R.per_query(test, best[1].decide, "cascade")]
     return table, lam_used
 
 
@@ -61,10 +66,12 @@ def main():
     ap.add_argument("--ks", type=int, nargs="+", default=[20, 50, 100])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
+    ap.add_argument("--per-query", default="", help="also write per-question results here (for bootstrap_ci.py)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     R.SCALE_FREE = args.scale_free
     R.USE_TITLES = False
+    pq = [] if args.per_query else None
     L = []
     p = L.append
     p("E14 decision steps by reranking depth k | %s | test splits, mean of seeds %s" % (args.data, args.seeds))
@@ -73,7 +80,7 @@ def main():
         Q = R.load(args.data, args.csv, k)
         ceiling = np.mean([1.0 if sum(q["rel"]) else 0.0 for q in Q])
         n_wl1 = sum(1 for q in Q if q["wl"] == "WL1")
-        table, lam_used = run_k(Q, args.seeds)
+        table, lam_used = run_k(Q, args.seeds, pq, k)
         for g in ("ALL", "WL1", "WL2"):
             p("")
             p("== k = %d | %s | %d questions (WL1 %d) | pool ceiling (relevant anywhere in the %d) %.3f | ReTriage lambdas %s"
@@ -85,6 +92,10 @@ def main():
                   + "%10.1f%8.2f%8.2f" % (a("ms"), a("minilm_calls"), a("bge_calls")))
     text = "\n".join(L)
     print(text)
+    if pq is not None:
+        with open(args.per_query, "w") as f:
+            for r in pq:
+                f.write(json.dumps(r) + "\n")
     if args.tag:
         with open("results/e14_depth_%s.txt" % args.tag, "w") as f:
             f.write(text + "\n")
