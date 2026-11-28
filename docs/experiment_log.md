@@ -1085,7 +1085,7 @@ Other rows as in part 1.
 **What it means.** The Self-RAG critic judges the retriever's top passage relevant in 96.3% of
 all questions (mean P([Relevant]) 0.930), so the gate almost never reranks and behaves close to
 keep order: perfect on WL2 (nothing to break) but weak on WL1 (0.147 vs 0.269 for Ours). Ours is
-better on ALL and WL1; Self-RAG is better on WL2, by not reranking. Correction to part 1: Ours now
+better on ALL and WL1; Self-RAG is better on WL2, by not reranking. With this row added, Ours
 beats every compared decision step on ALL and WL1, but not on WL2. Self-RAG's critic is a
 generation-time relevance judge, not built for this decision, and my gate is an adaptation of it.
 Pilot results.
