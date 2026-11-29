@@ -1,0 +1,10 @@
+E20 time and memory on one GPU | NVIDIA A30 | 200 PopQA questions (+5 warm-up), title + text, one question per batch
+model (what it reads)                           median ms    mean ms      peak MB       params
+MiniLM reranker (20 passages)                        22.2       22.8          240   22,713,601
+BGE base reranker (20 passages)                     123.6      123.2         1359  278,044,417
+bge-reranker-v2-m3 (20 passages)                    408.2      404.3         2551  567,755,777
+CRAG evaluator, T5-large (10 passages)             1112.0     1111.9         5557  738,718,721
+Genc et al. router, bert-base (question)              6.0        6.0          432  109,484,547
+Self-RAG critic, 7B bf16 (10 passages)              454.6      461.5        16171 6,738,546,688
+Self-RAG critic, 7B bf16 (1 passage, the gate)       35.6       42.1        13084 6,738,546,688
+ReTriage decision step (CPU)                        0.308                 0 (CPU) 653 parameters (numpy, CPU)
