@@ -1414,3 +1414,44 @@ CRAG (+0.010*), Self-RAG (+0.022*) and both Genc routers (+0.010*, +0.018*).
    the cheapest fixed strategy (always MiniLM) is just as good in answers, so the time saving that
    matters for answers is "rerank cheaply", not "choose per question". Pilot results; one
    generator, one answer-match label.
+
+## E19: stricter gold-page label on PopQA (29 Nov 2026)
+
+**Goal.** Check whether the results depend on the loose answer-string label. New label: a passage
+is relevant if it comes from the question's own Wikipedia page (`s_wiki_title` of raw PopQA).
+
+**Setup.** HPC job 203019 (`slurm/gold_page.sh`, CPU, `src/export_gold_page.py`): joins raw
+PopQA (14,267 rows) with the long-tail file by id; all 1,399 matched. Writes gold page, `s_pop`,
+relation and a gold-page flag per retrieved passage (`results/popqa_gold_page_k20.jsonl`).
+Analysis on a CPU: `python src/gold_page_eval.py --tag popqa` -> `results/e19_gold_page_popqa.txt`.
+Deciders trained exactly as in E13 (answer-string label), evaluated with both labels on the same
+test splits; paired bootstrap (5,000 draws) on the gold-page label.
+
+**Result.**
+- Label agreement: 899 questions (64.3%) have a gold-page passage among the 20, 1,079 (77.1%) an
+  answer-string passage; 862 have both, 217 only an answer string, 37 only the gold page. 63.4%
+  of gold-page passages contain an answer string. The retriever's first passage is from the gold
+  page for 0.490 of questions (answer string: 0.542).
+- Popularity: `s_pop` median 67 (quartiles 49, 67, 82; range 2 to 99). The 18 questions with
+  `s_pop` below 10 never have the gold page among the 20.
+
+| Method (ALL, test, mean of 5 seeds) | answer label MRR@10 | gold-page MRR@10 | gold-page Hit@1 |
+|---|---|---|---|
+| keep order | 0.600 | 0.527 | 0.489 |
+| always MiniLM | 0.640 | 0.548 | 0.502 |
+| always BGE | 0.652 | 0.567 | 0.528 |
+| agreement rule | 0.660 | 0.571 | 0.539 |
+| ReTriage (offline) | 0.651 | 0.571 | 0.540 |
+
+Gold-page label, ReTriage minus rule: -0.001 [-0.011, +0.009]; ReTriage minus always BGE
++0.003 [-0.009, +0.015]; always BGE minus always MiniLM +0.020 [+0.005, +0.034]*; always BGE minus
+keep order +0.040 [+0.024, +0.057]*. On gold-page WL2, ReTriage and the rule beat always BGE by
++0.026* and +0.025*.
+
+**What it means.** With the stricter label, ReTriage and the agreement rule are equal (0.571 vs
+0.571, Hit@1 0.540 vs 0.539), both above always BGE without a significant difference, at 65% of the
+rule's and 44% of always BGE's reranker time. Part of the rule's small lead under the
+answer-string label comes from the loose label. The ranking of fixed strategies is the same under
+both labels (keep < MiniLM < BGE), and the gap between BGE and MiniLM is larger with the gold-page
+label (+0.020 vs +0.012). ReTriage was trained on the answer-string label, so it was not tuned to
+this label. Pilot results.

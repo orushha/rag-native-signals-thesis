@@ -1,0 +1,45 @@
+E19 gold-page label on PopQA | results/popqa_gold_page_k20.jsonl | 1399 questions
+
+== popularity s_pop (monthly page views of the subject): min 2, median 67, mean 64.6, max 99
+   quartiles [49, 67, 82]
+== relations (prop): country 274, author 198, sport 196, place of birth 173, occupation 121, genre 113, director 95, composer 48, screenwriter 42, religion 40, producer 37, capital 29, father 27, capital of 5, mother 1
+
+== label agreement (20 passages per question)
+   questions with a gold-page passage among the 20: 899 (64.3%); with an answer-string passage: 1079 (77.1%)
+   both / gold only / answer only / neither (questions): 862 / 37 / 217 / 283
+   passages: answer-string 7175, gold-page 1717, both 1089 (63.4% of gold-page passages contain an answer string)
+   retriever's first passage: answer-string 0.542, gold-page 0.490, both 0.436
+   s_pop 0 to 10: 18 questions, gold page in the 20: 0.000, answer string in the 20: 0.556
+   s_pop 10 to 30: 74 questions, gold page in the 20: 0.595, answer string in the 20: 0.743
+   s_pop 30 to 100: 1307 questions, gold page in the 20: 0.654, answer string in the 20: 0.776
+
+== methods, test splits, mean of seeds (ALL): answer-string label vs gold-page label
+method                    ans MRR  ans Hit@1 ans Hit@10 |   gold MRR gold Hit@1 gold Hit@10
+keep order                  0.600      0.540      0.722 |      0.527      0.489      0.608
+always MiniLM               0.640      0.579      0.744 |      0.548      0.502      0.627
+always BGE                  0.652      0.596      0.754 |      0.567      0.528      0.640
+agreement rule              0.660      0.609      0.754 |      0.571      0.539      0.636
+ReTriage (offline)          0.651      0.601      0.741 |      0.571      0.540      0.624
+
+== paired bootstrap, gold-page label, MRR@10 (A minus B, 95% interval, * excludes 0)
+-- ALL (WL by the gold-page label)
+ReTriage (offline)   agreement rule    -0.0008 [ -0.0113,  +0.0091]
+ReTriage (offline)   always BGE        +0.0033 [ -0.0086,  +0.0154]
+agreement rule       always BGE        +0.0040 [ -0.0036,  +0.0123]
+always BGE           keep order        +0.0403 [ +0.0240,  +0.0565]*
+always MiniLM        keep order        +0.0208 [ +0.0043,  +0.0377]*
+always BGE           always MiniLM     +0.0196 [ +0.0053,  +0.0335]*
+-- WL1 (WL by the gold-page label)
+ReTriage (offline)   agreement rule    -0.0033 [ -0.0223,  +0.0135]
+ReTriage (offline)   always BGE        -0.0189 [ -0.0384,  -0.0012]*
+agreement rule       always BGE        -0.0156 [ -0.0263,  -0.0060]*
+always BGE           keep order        +0.1143 [ +0.0878,  +0.1415]*
+always MiniLM        keep order        +0.0931 [ +0.0679,  +0.1183]*
+always BGE           always MiniLM     +0.0212 [ +0.0022,  +0.0403]*
+-- WL2 (WL by the gold-page label)
+ReTriage (offline)   agreement rule    +0.0015 [ -0.0074,  +0.0105]
+ReTriage (offline)   always BGE        +0.0264 [ +0.0129,  +0.0412]*
+agreement rule       always BGE        +0.0249 [ +0.0136,  +0.0376]*
+always BGE           keep order        -0.0375 [ -0.0525,  -0.0238]*
+always MiniLM        keep order        -0.0552 [ -0.0747,  -0.0381]*
+always BGE           always MiniLM     +0.0177 [ -0.0035,  +0.0384]

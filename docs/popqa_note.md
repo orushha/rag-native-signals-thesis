@@ -36,7 +36,7 @@ models know popular facts by heart but not rare ones, so for rare facts retrieva
 
 ## 4. What the 1,399 questions look like
 
-Relation types (found from keywords in the question; approximate):
+Relation types (from the `prop` field of raw PopQA, joined by question id, job 203019):
 
 | Relation | Questions | Example |
 |---|---|---|
@@ -51,10 +51,12 @@ Relation types (found from keywords in the question; approximate):
 | screenwriter | 42 | Who was the screenwriter for Death of a Batman? |
 | religion | 40 | What is the religion of James Albert Duffy? |
 | producer | 37 | Who was the producer of Benjamin Franklin, Jr.? |
-| capital of | 34 | What is Kluczewsko the capital of? |
+| capital / capital of | 29 / 5 | What is Kluczewsko the capital of? |
 | father | 27 | Who is the father of Carl Valentin Falsen? |
 | mother | 1 | Who is the mother of Louis? |
 
+- Popularity `s_pop` (monthly page views of the subject): median 67, quartiles 49 / 67 / 82,
+  range 2 to 99. 1,307 of the 1,399 questions have `s_pop` between 30 and 99.
 - Questions are short: median 6 words.
 - Accepted answers per question: median 3, mean 4.2, up to 43 aliases.
 
@@ -70,13 +72,18 @@ Relation types (found from keywords in the question; approximate):
 | Distinct Wikipedia pages among the 20 passages (median) | 17 |
 | Top 10 holds another page with the same base name as the top page, e.g. "X" and "X (film)" | 15.0% |
 | WL1 / WL2 at k = 20 (retriever's first passage wrong / right) | 641 / 758 |
+| A passage from the question's own Wikipedia page (gold page) among the 20 | 899 questions (64.3%) |
+| Retriever's first passage is from the gold page | 0.490 |
+| Gold-page passages that contain an answer string | 63.4% |
 
 ## 6. What this means for the thesis
 
 1. **The relevance label is loose.** "Relevant" means an accepted answer string appears in the
    passage. Short answers such as "One", "Louis" or a country name can appear by chance, and a
    passage can give the answer in other words. RQ1 found that about 40% of measured demotions are
-   such label artefacts. A stricter label (gold page via `s_wiki_title`) is a planned check.
+   such label artefacts. With the stricter gold-page label (E19: the passage comes from the
+   question's own Wikipedia page), the agreement rule and ReTriage are equal (MRR@10 0.571 both),
+   so part of the rule's lead under the answer-string label comes from the loose label.
 2. **Same-name entities are the main real difficulty.** Rare subjects often share a name with a
    more popular one ("One" the song vs other works called "One"). This is why title signals help
    ReTriage on PopQA (E11) and not on TriviaQA.
@@ -84,12 +91,12 @@ Relation types (found from keywords in the question; approximate):
    in the 20 (E13c). Gains from reranking are bounded by the pool.
 4. **The questions are templated and short.** A question-only router (Genc et al.) sees little
    that distinguishes easy from hard questions, which fits its weaker results in E13.
-5. **Popularity.** All questions have `s_pop < 100`; the thesis results are about rare entities.
+5. **Popularity.** All questions have `s_pop < 100` (median 67); the thesis results are about rare entities.
    Results on popular entities may differ (not tested).
 
 ## Open points
 
-- Check the 16 relation types and the `s_pop` definition against Mallen et al. (2023).
+- Check the `s_pop` definition against Mallen et al. (2023). Note: the long-tail subset has 15
+  `prop` values (capital and capital of are separate; no color questions).
 - Relation breakdown of the main results (does ReTriage or the rule do better on some relations?)
   can be computed from `results/pq_e13_popqa.jsonl` without new runs.
-- Gold-page label from `s_wiki_title` (needs the raw TSV joined on question text, on the HPC).
