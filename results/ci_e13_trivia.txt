@@ -1,0 +1,80 @@
+Paired bootstrap, 10000 draws over unique questions | results/pq_e13_trivia.jsonl 
+difference = A minus B (mean over seeds); 95%% percentile interval; p two-sided; * = interval excludes 0
+
+== MRR@10 | ALL
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         -0.0043   -0.0082 to   -0.0003  0.0332*  7621
+ReTriage (offline)                       always BGE (Jacob et al. setting)      -0.0034   -0.0083 to   +0.0014  0.1780   7621
+ReTriage (offline)                       always MiniLM                          +0.0004   -0.0031 to   +0.0039  0.8140   7621
+ReTriage (offline)                       CRAG evaluator gate                    +0.0236   +0.0183 to   +0.0289  0.0000*  7621
+ReTriage (offline)                       Self-RAG critic gate                   +0.0600   +0.0539 to   +0.0662  0.0000*  7621
+ReTriage (offline)                       Genc et al. router                     +0.0253   +0.0207 to   +0.0301  0.0000*  7621
+agreement rule                           always BGE (Jacob et al. setting)      +0.0008   -0.0023 to   +0.0040  0.6054   7621
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    +0.0701   +0.0629 to   +0.0775  0.0000*  7621
+ReTriage (offline)                       Genc et al. router (trained on PopQA   +0.0412   +0.0364 to   +0.0461  0.0000*  7621
+agreement rule                           always MiniLM                          +0.0046   -0.0007 to   +0.0097  0.0854   7621
+
+== MRR@10 | WL1
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         -0.0074   -0.0140 to   -0.0007  0.0312*  3686
+ReTriage (offline)                       always BGE (Jacob et al. setting)      -0.0324   -0.0401 to   -0.0246  0.0000*  3686
+ReTriage (offline)                       always MiniLM                          -0.0133   -0.0193 to   -0.0072  0.0000*  3686
+ReTriage (offline)                       CRAG evaluator gate                    +0.0546   +0.0455 to   +0.0641  0.0000*  3686
+ReTriage (offline)                       Self-RAG critic gate                   +0.1720   +0.1620 to   +0.1821  0.0000*  3686
+ReTriage (offline)                       Genc et al. router                     +0.0627   +0.0547 to   +0.0711  0.0000*  3686
+agreement rule                           always BGE (Jacob et al. setting)      -0.0250   -0.0298 to   -0.0205  0.0000*  3686
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    +0.2205   +0.2094 to   +0.2316  0.0000*  3686
+ReTriage (offline)                       Genc et al. router (trained on PopQA   +0.1072   +0.0991 to   +0.1155  0.0000*  3686
+agreement rule                           always MiniLM                          -0.0059   -0.0148 to   +0.0027  0.1878   3686
+
+== MRR@10 | WL2
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         -0.0014   -0.0057 to   +0.0030  0.5316   3935
+ReTriage (offline)                       always BGE (Jacob et al. setting)      +0.0238   +0.0179 to   +0.0297  0.0000*  3935
+ReTriage (offline)                       always MiniLM                          +0.0131   +0.0095 to   +0.0169  0.0000*  3935
+ReTriage (offline)                       CRAG evaluator gate                    -0.0054   -0.0109 to   -0.0001  0.0460*  3935
+ReTriage (offline)                       Self-RAG critic gate                   -0.0449   -0.0502 to   -0.0399  0.0000*  3935
+ReTriage (offline)                       Genc et al. router                     -0.0098   -0.0144 to   -0.0054  0.0000*  3935
+agreement rule                           always BGE (Jacob et al. setting)      +0.0251   +0.0211 to   +0.0294  0.0000*  3935
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    -0.0709   -0.0778 to   -0.0640  0.0000*  3935
+ReTriage (offline)                       Genc et al. router (trained on PopQA   -0.0206   -0.0250 to   -0.0162  0.0000*  3935
+agreement rule                           always MiniLM                          +0.0145   +0.0086 to   +0.0204  0.0000*  3935
+
+== ms | ALL
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                           -56.3     -58.4 to     -54.2  0.0000*  7621
+ReTriage (offline)                       always BGE (Jacob et al. setting)        -82.3     -83.9 to     -80.7  0.0000*  7621
+ReTriage (offline)                       always MiniLM                            +50.4      48.8 to      51.9  0.0000*  7621
+ReTriage (offline)                       CRAG evaluator gate                       -7.9     -10.4 to      -5.4  0.0000*  7621
+ReTriage (offline)                       Self-RAG critic gate                     +73.9      72.1 to      75.6  0.0000*  7621
+ReTriage (offline)                       Genc et al. router                       +42.2      40.2 to      44.1  0.0000*  7621
+agreement rule                           always BGE (Jacob et al. setting)        -26.0     -28.0 to     -24.0  0.0000*  7621
+always BGE (Jacob et al. setting)        keep order (KO_T10)                     +165.5     165.0 to     166.0  0.0000*  7621
+ReTriage (offline)                       Genc et al. router (trained on PopQA     +64.1      62.4 to      65.8  0.0000*  7621
+agreement rule                           always MiniLM                           +106.7     104.6 to     108.7  0.0000*  7621
+
+== ms | WL1
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                           -67.9     -70.8 to     -65.0  0.0000*  3686
+ReTriage (offline)                       always BGE (Jacob et al. setting)        -72.9     -75.2 to     -70.4  0.0000*  3686
+ReTriage (offline)                       always MiniLM                            +60.3      58.0 to      62.8  0.0000*  3686
+ReTriage (offline)                       CRAG evaluator gate                      -10.7     -14.2 to      -7.0  0.0000*  3686
+ReTriage (offline)                       Self-RAG critic gate                     +75.2      72.2 to      78.1  0.0000*  3686
+ReTriage (offline)                       Genc et al. router                       +55.3      52.4 to      58.3  0.0000*  3686
+agreement rule                           always BGE (Jacob et al. setting)         -5.0      -7.5 to      -2.5  0.0000*  3686
+always BGE (Jacob et al. setting)        keep order (KO_T10)                     +166.2     165.5 to     167.0  0.0000*  3686
+ReTriage (offline)                       Genc et al. router (trained on PopQA     +73.9      71.3 to      76.5  0.0000*  3686
+agreement rule                           always MiniLM                           +128.2     125.6 to     130.8  0.0000*  3686
+
+== ms | WL2
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                           -45.4     -48.3 to     -42.5  0.0000*  3935
+ReTriage (offline)                       always BGE (Jacob et al. setting)        -91.1     -93.2 to     -89.0  0.0000*  3935
+ReTriage (offline)                       always MiniLM                            +41.0      39.0 to      43.1  0.0000*  3935
+ReTriage (offline)                       CRAG evaluator gate                       -5.3      -8.8 to      -1.9  0.0018*  3935
+ReTriage (offline)                       Self-RAG critic gate                     +72.7      70.7 to      74.8  0.0000*  3935
+ReTriage (offline)                       Genc et al. router                       +29.8      27.2 to      32.4  0.0000*  3935
+agreement rule                           always BGE (Jacob et al. setting)        -45.6     -48.5 to     -42.8  0.0000*  3935
+always BGE (Jacob et al. setting)        keep order (KO_T10)                     +164.8     164.2 to     165.4  0.0000*  3935
+ReTriage (offline)                       Genc et al. router (trained on PopQA     +55.0      52.8 to      57.3  0.0000*  3935
+agreement rule                           always MiniLM                            +86.5      83.6 to      89.3  0.0000*  3935

@@ -1335,3 +1335,82 @@ lambda = 0.1: 0.642 at 31 ms vs MiniLM 0.640 at 40 ms); the agreement rule lies 
 (0.660 at 133 ms). On TriviaQA the curve stays below always MiniLM (best point 0.671 at 82 ms vs MiniLM 0.673 at 33 ms).
 Each point uses a fixed lambda on the test splits (not chosen on validation), so it shows the
 trade-off, not a tuned result.
+
+## E13 on TriviaQA: all decision steps compared (29 Nov 2026)
+
+**Runs.** HPC jobs 202091 (Self-RAG critic, A30 on cn7, 1 h 14 min), 202092 (CRAG evaluator,
+V100 on cn5, 2 h 54 min), 202093 (Genc et al. router trained on TriviaQA and on PopQA, V100 on cn6,
+32 min), all COMPLETED, node-local `/scratch` used. Table on a CPU:
+`python src/compare_deciders.py --name TriviaQA --transfer-from PopQA --data results/trivia_rerank_per_query_title_k20_scores.jsonl --csv results/trivia_rerank_per_query_title_k20.csv --titles results/titles_trivia_k20.jsonl --crag results/crag_scores_trivia.jsonl --selfrag results/selfrag_isrel_trivia.jsonl --genc results/genc_router_trivia.jsonl --genc-transfer results/genc_router_trivia_from_popqa.jsonl --per-query results/pq_e13_trivia.jsonl --tag trivia`
+-> `results/e13_compare_trivia.txt`; intervals: `python src/bootstrap_ci.py results/pq_e13_trivia.jsonl --preset e13 ... --tag e13_trivia` -> `results/ci_e13_trivia.txt`.
+CRAG keeps its PopQA threshold (0.59); the CRAG paper gives none for TriviaQA.
+
+**Result (TriviaQA, 11,313 questions, test splits, mean of 5 seeds; MRR@10).**
+
+| Method | ALL | WL1 | WL2 | rerank ms | decision step |
+|---|---|---|---|---|---|
+| keep order | 0.606 | 0.187 | 1.000 | 0 | |
+| always MiniLM | 0.673 | 0.388 | 0.940 | 33 | |
+| always BGE | 0.677 | 0.407 | 0.929 | 166 | |
+| agreement rule | 0.677 | 0.382 | 0.954 | 140 | 0 parameters |
+| CRAG evaluator gate | 0.649 | 0.320 | 0.958 | 91 | 0.77 B, 920 ms (V100) |
+| Self-RAG critic gate | 0.613 | 0.203 | 0.998 | 9 | 7 B, 37 ms per passage (A30) |
+| Genc et al. router (TriviaQA-trained) | 0.648 | 0.312 | 0.963 | 41 | 110 M, 6 ms |
+| Genc et al. router (PopQA-trained) | 0.632 | 0.267 | 0.974 | 19 | 110 M, 6 ms |
+| ReTriage (offline) | 0.673 | 0.375 | 0.953 | 83 | 653 parameters, 0.3 ms |
+
+Intervals (ReTriage minus, ALL MRR@10): rule -0.004 [-0.008, -0.000]*; always BGE -0.003
+[-0.008, +0.001]; always MiniLM +0.000 [-0.003, +0.004]; CRAG +0.024*, Self-RAG +0.060*,
+Genc (TriviaQA-trained) +0.025*, Genc (PopQA-trained) +0.041* (all intervals exclude 0).
+
+**What it means.** The PopQA picture holds on a second, 8 times larger dataset: ReTriage is
+significantly better than the CRAG, Self-RAG and Genc decision steps, about equal to always BGE,
+and a little below the rule (-0.004, just significant with 7,621 unique test questions). On
+TriviaQA, always MiniLM is as good as ReTriage at 40% of its time: the cheap reranker is already
+strong here, so a decision step has little to add. Pilot results.
+
+## E18 (RQ3): answer accuracy of every decision step, Qwen2.5-7B at k = 20 (29 Nov 2026)
+
+**Goal.** RQ3: does the choice of decision step change the final answers, and does ReTriage keep
+the answer accuracy of the best fixed strategy?
+
+**Setup.** HPC job 202094 (`slurm/rq3_generate_k20.sh`, A30 on cn7, 1 h 55 min, COMPLETED):
+Qwen2.5-7B-Instruct answers every question from the top-5 passages of the retriever, MiniLM and BGE
+orders, 20 candidates reranked. `src/rq3_deciders.py` (new, CPU) looks up the answer of the order
+each decision step chose per question (`path` in the per-question files) and computes accuracy
+(an accepted answer string in the answer) with paired bootstrap intervals.
+`python src/rq3_deciders.py --pq results/pq_e13_popqa.jsonl --rq3 results/rq3_popqa_qwen7b_k20.jsonl --tag popqa`
+`python src/rq3_deciders.py --pq results/pq_e13_trivia.jsonl --rq3 results/rq3_trivia_qwen7b_k20.jsonl --B 3000 --tag trivia`
+-> `results/e18_rq3_<tag>.txt`
+
+**Result (answer accuracy, test splits, mean of 5 seeds).**
+
+| Method | PopQA ALL | PopQA WL1 | PopQA WL2 | TriviaQA ALL | TriviaQA WL1 | TriviaQA WL2 |
+|---|---|---|---|---|---|---|
+| keep order | 0.560 | 0.199 | 0.868 | 0.664 | 0.409 | 0.904 |
+| always MiniLM | 0.550 | 0.230 | 0.823 | 0.689 | 0.458 | 0.905 |
+| always BGE | 0.558 | 0.236 | 0.832 | 0.690 | 0.464 | 0.902 |
+| agreement rule | 0.559 | 0.231 | 0.839 | 0.692 | 0.464 | 0.905 |
+| CRAG evaluator gate | 0.561 | 0.222 | 0.849 | 0.679 | 0.441 | 0.903 |
+| Self-RAG critic gate | 0.560 | 0.197 | 0.869 | 0.667 | 0.414 | 0.903 |
+| Genc et al. (cross-trained) | 0.556 | 0.219 | 0.844 | 0.671 | 0.425 | 0.901 |
+| ReTriage (offline) | 0.556 | 0.220 | 0.843 | 0.689 | 0.458 | 0.905 |
+
+PopQA: no difference between any two methods on ALL is significant (for example always BGE minus
+keep order -0.002 [-0.024, +0.020]; ReTriage minus rule -0.003 [-0.017, +0.011]).
+TriviaQA: reranking helps (always BGE minus keep order +0.026 [+0.018, +0.034]*); ReTriage equals
+always MiniLM, always BGE and the rule (all intervals include 0) and is significantly better than
+CRAG (+0.010*), Self-RAG (+0.022*) and both Genc routers (+0.010*, +0.018*).
+
+**What it means.**
+1. On PopQA, better ranking does not give better answers: reranking helps the hard questions
+   (WL1, about +3 points) and hurts the easy ones (WL2, about -4 points), and the two cancel out.
+   The same was seen at k = 10 (RQ3, 17 Nov). The generator reads 5 passages, so moving the answer
+   passage from rank 4 to rank 1 changes little, while pushing it out of the top 5 hurts.
+2. On TriviaQA, reranking helps answers by 2.5 points, and ReTriage keeps all of that gain at half
+   of always BGE's reranker time (83 vs 166 ms). Always MiniLM does the same at 33 ms.
+3. RQ3 answer: ReTriage keeps the answer accuracy of the best fixed strategy on both datasets
+   (no significant loss), and beats the CRAG, Self-RAG and Genc decision steps on TriviaQA. But
+   the cheapest fixed strategy (always MiniLM) is just as good in answers, so the time saving that
+   matters for answers is "rerank cheaply", not "choose per question". Pilot results; one
+   generator, one answer-match label.

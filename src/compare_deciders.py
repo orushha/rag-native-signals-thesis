@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--selfrag", default="results/selfrag_isrel_popqa.jsonl")
     ap.add_argument("--genc", default="results/genc_router_popqa.jsonl")
     ap.add_argument("--genc-transfer", default="results/genc_router_popqa_from_trivia.jsonl")
+    ap.add_argument("--name", default="PopQA", help="dataset name for the header")
+    ap.add_argument("--transfer-from", default="TriviaQA", help="where the transfer Genc router was trained")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
     ap.add_argument("--per-query", default="", help="also write per-question results here (for bootstrap_ci.py)")
@@ -58,7 +60,8 @@ def main():
     crag = {str(r["id"]): r for r in (read_jsonl(args.crag) or [])}
     selfrag = {str(r["id"]): r for r in (read_jsonl(args.selfrag) or [])}
     genc = {}
-    for name, path in (("Genc et al. router", args.genc), ("Genc et al. router (trained on TriviaQA)", args.genc_transfer)):
+    gt_name = "Genc et al. router (trained on %s)" % args.transfer_from
+    for name, path in (("Genc et al. router", args.genc), (gt_name, args.genc_transfer)):
         for r in (read_jsonl(path) or []):
             genc.setdefault(name, {})[(r["seed"], str(r["id"]))] = r
 
@@ -110,10 +113,10 @@ def main():
 
     params = {"ReTriage (offline)": "653 (2.6 KB)", "agreement rule": "0",
               "CRAG evaluator gate": "0.77 B", "Self-RAG critic gate": "7 B",
-              "Genc et al. router": "110 M", "Genc et al. router (trained on TriviaQA)": "110 M"}
+              "Genc et al. router": "110 M", gt_name: "110 M"}
     L = []
     p = L.append
-    p("E13 decision steps compared | PopQA, k = 20 reranked, metrics at 10 | test splits, mean of seeds %s" % args.seeds)
+    p("E13 decision steps compared | %s, k = 20 reranked, metrics at 10 | test splits, mean of seeds %s" % (args.name, args.seeds))
     p("rerank ms = reranker time per question (RTX 2070 runs); decision ms = the decision step's own time")
     p("(measured on the hardware each job got: CRAG Tesla V100 32 GB, Self-RAG NVIDIA A30 24 GB, Genc: see its log;")
     p(" ReTriage: a CPU in the analysis environment); params = decision step size; Self-RAG time = 1 of the 10 passages timed")

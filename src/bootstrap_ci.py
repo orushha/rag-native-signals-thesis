@@ -100,7 +100,7 @@ def main():
     L = []
     p = L.append
     p("Paired bootstrap, %d draws over unique questions | %s %s" % (args.B, args.per_query, filt or ""))
-    p("difference = A minus B (mean over seeds); 95%% percentile interval; p two-sided; * = interval excludes 0")
+    p("difference = A minus B (mean over seeds); 95% percentile interval; p two-sided; * = interval excludes 0")
     for metric in args.metrics:
         if not any(metric in r for m in data.values() for s in m.values() for r in s.values()):
             continue

@@ -535,7 +535,9 @@ def per_query(qs, choose, cost_mode):
     out = []
     for q in qs:
         r = evaluate([q], choose, cost_mode)["ALL"]
-        out.append({"id": str(q["id"]), "wl": q["wl"], "ms": r["ms"],
+        c = choose(q)
+        path = c[0] if isinstance(c, tuple) else c   # the order used for the final ranking
+        out.append({"id": str(q["id"]), "wl": q["wl"], "ms": r["ms"], "path": path,
                     "MRR@10": r["MRR@10"], "Hit@1": r["Hit@1"], "Hit@10": r["Hit@10"], "nDCG@10": r["nDCG@10"]})
     return out
 

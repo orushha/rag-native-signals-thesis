@@ -1,0 +1,78 @@
+E13 decision steps compared | TriviaQA, k = 20 reranked, metrics at 10 | test splits, mean of seeds [0, 1, 2, 3, 4]
+rerank ms = reranker time per question (RTX 2070 runs); decision ms = the decision step's own time
+(measured on the hardware each job got: CRAG Tesla V100 32 GB, Self-RAG NVIDIA A30 24 GB, Genc: see its log;
+ ReTriage: a CPU in the analysis environment); params = decision step size; Self-RAG time = 1 of the 10 passages timed
+
+== WL1
+method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
+keep order (KO_T10)                            0.363   0.544   0.187    0.233        0.0           -            -
+always MiniLM                                  0.445   0.575   0.388    0.362       33.0           -            -
+always BGE (Jacob et al. setting)              0.455   0.579   0.407    0.380      166.2           -            -
+agreement rule                                 0.450   0.576   0.382    0.368      161.3        0.00            0
+CRAG evaluator gate                            0.426   0.573   0.320    0.328      104.0      920.18       0.77 B
+Self-RAG critic gate                           0.370   0.548   0.203    0.246       18.2       37.41          7 B
+Genc et al. router                             0.414   0.561   0.312    0.314       38.0        5.87        110 M
+Genc et al. router (trained on PopQA)          0.396   0.555   0.267    0.285       19.5        5.84        110 M
+ReTriage (offline)                             0.435   0.570   0.375    0.354       93.4        0.30 653 (2.6 KB)
+
+== WL2
+method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
+keep order (KO_T10)                            0.671   1.000   1.000    0.780        0.0           -            -
+always MiniLM                                  0.733   0.998   0.940    0.816       32.7           -            -
+always BGE (Jacob et al. setting)              0.738   0.997   0.929    0.816      164.8           -            -
+agreement rule                                 0.735   0.997   0.954    0.823      119.1        0.00            0
+CRAG evaluator gate                            0.701   0.998   0.958    0.793       79.0      920.18       0.77 B
+Self-RAG critic gate                           0.671   0.999   0.998    0.779        1.0       37.41          7 B
+Genc et al. router                             0.716   0.999   0.963    0.808       43.9        5.87        110 M
+Genc et al. router (trained on PopQA)          0.695   0.999   0.974    0.794       18.7        5.84        110 M
+ReTriage (offline)                             0.716   0.998   0.953    0.806       73.7        0.30 653 (2.6 KB)
+
+== ALL
+method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
+keep order (KO_T10)                            0.522   0.779   0.606    0.516        0.0           -            -
+always MiniLM                                  0.594   0.793   0.673    0.597       32.8           -            -
+always BGE (Jacob et al. setting)              0.601   0.795   0.677    0.605      165.5           -            -
+agreement rule                                 0.597   0.793   0.677    0.603      139.5        0.00            0
+CRAG evaluator gate                            0.568   0.792   0.649    0.568       91.1      920.18       0.77 B
+Self-RAG critic gate                           0.525   0.781   0.613    0.521        9.3       37.41          7 B
+Genc et al. router                             0.570   0.787   0.648    0.569       41.1        5.87        110 M
+Genc et al. router (trained on PopQA)          0.550   0.785   0.632    0.548       19.1        5.84        110 M
+ReTriage (offline)                             0.580   0.791   0.673    0.587       83.2        0.30 653 (2.6 KB)
+
+== Cutoff 20 (the whole pool of 20): Recall@20 and Hit@20 are equal for all methods by construction
+
+== WL1 @20
+method                                     Recall@20  Hit@20  MRR@20  nDCG@20
+keep order (KO_T10)                            0.618   0.618   0.192    0.330
+always MiniLM                                  0.618   0.618   0.391    0.428
+always BGE (Jacob et al. setting)              0.618   0.618   0.410    0.442
+agreement rule                                 0.618   0.618   0.385    0.432
+CRAG evaluator gate                            0.618   0.618   0.323    0.402
+Self-RAG critic gate                           0.618   0.618   0.208    0.340
+Genc et al. router                             0.618   0.618   0.316    0.391
+Genc et al. router (trained on PopQA)          0.618   0.618   0.272    0.369
+ReTriage (offline)                             0.618   0.618   0.378    0.422
+
+== WL2 @20
+method                                     Recall@20  Hit@20  MRR@20  nDCG@20
+keep order (KO_T10)                            1.000   1.000   1.000    0.900
+always MiniLM                                  1.000   1.000   0.940    0.906
+always BGE (Jacob et al. setting)              1.000   1.000   0.929    0.903
+agreement rule                                 1.000   1.000   0.954    0.911
+CRAG evaluator gate                            1.000   1.000   0.958    0.898
+Self-RAG critic gate                           1.000   1.000   0.998    0.899
+Genc et al. router                             1.000   1.000   0.963    0.906
+Genc et al. router (trained on PopQA)          1.000   1.000   0.974    0.901
+ReTriage (offline)                             1.000   1.000   0.953    0.904
+
+== ALL @20
+method                                     Recall@20  Hit@20  MRR@20  nDCG@20
+keep order (KO_T10)                            0.815   0.815   0.609    0.624
+always MiniLM                                  0.815   0.815   0.674    0.674
+always BGE (Jacob et al. setting)              0.815   0.815   0.678    0.680
+agreement rule                                 0.815   0.815   0.679    0.679
+CRAG evaluator gate                            0.815   0.815   0.651    0.658
+Self-RAG critic gate                           0.815   0.815   0.615    0.628
+Genc et al. router                             0.815   0.815   0.650    0.657
+Genc et al. router (trained on PopQA)          0.815   0.815   0.634    0.644
+ReTriage (offline)                             0.815   0.815   0.675    0.671
