@@ -1,0 +1,83 @@
+E14 decision steps by reranking depth k | results/m3_scifact_msmarco_k100_scores.jsonl | test splits, mean of seeds [0, 1, 2, 3, 4]
+metrics at 10 and 20; ms = reranker time per question, scaled linearly from the measured n_ctx to k
+
+== k = 20 | ALL | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 20) 0.873 | ReTriage lambdas [0.0, 0.5, 0.0, 0.0, 0.02]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 0.810     0.632     0.670     0.636     0.863       0.0    0.00    0.00
+always MiniLM              0.827     0.651     0.691     0.654     0.863      45.4    1.00    0.00
+always BGE                 0.843     0.714     0.742     0.715     0.863     608.4    0.00    1.00
+agreement rule             0.837     0.701     0.730     0.703     0.863     270.5    1.00    0.37
+oracle                     0.863     0.755     0.776     0.755     0.863      84.3    0.12    0.13
+ReTriage (offline)         0.823     0.674     0.708     0.677     0.863     209.0    0.72    0.29
+
+== k = 20 | WL1 | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 20) 0.873 | ReTriage lambdas [0.0, 0.5, 0.0, 0.0, 0.02]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 0.573     0.176     0.271     0.185     0.694       0.0    0.00    0.00
+always MiniLM              0.611     0.320     0.389     0.325     0.694      45.3    1.00    0.00
+always BGE                 0.649     0.407     0.463     0.411     0.694     608.3    0.00    1.00
+agreement rule             0.634     0.358     0.422     0.364     0.694     439.5    1.00    0.65
+oracle                     0.694     0.451     0.508     0.451     0.694     189.1    0.27    0.29
+ReTriage (offline)         0.603     0.311     0.382     0.318     0.694     287.2    0.89    0.41
+
+== k = 20 | WL2 | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 20) 0.873 | ReTriage lambdas [0.0, 0.5, 0.0, 0.0, 0.02]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 1.000     1.000     0.992     1.000     1.000       0.0    0.00    0.00
+always MiniLM              1.000     0.919     0.934     0.919     1.000      45.6    1.00    0.00
+always BGE                 1.000     0.961     0.967     0.961     1.000     608.5    0.00    1.00
+agreement rule             1.000     0.977     0.979     0.977     1.000     133.7    1.00    0.14
+oracle                     1.000     1.000     0.992     1.000     1.000       0.0    0.00    0.00
+ReTriage (offline)         1.000     0.967     0.970     0.967     1.000     145.0    0.59    0.19
+
+== k = 50 | ALL | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 50) 0.917 | ReTriage lambdas [0.5, 0.5, 0.05, 0.02, 0.02]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 0.810     0.632     0.669     0.636     0.857       0.0    0.00    0.00
+always MiniLM              0.803     0.640     0.673     0.644     0.858     113.6    1.00    0.00
+always BGE                 0.853     0.702     0.732     0.705     0.892    1521.0    0.00    1.00
+agreement rule             0.847     0.694     0.724     0.697     0.885     721.9    1.00    0.40
+oracle                     0.897     0.755     0.780     0.755     0.895     226.7    0.13    0.14
+ReTriage (offline)         0.807     0.658     0.689     0.662     0.855     369.7    0.63    0.20
+
+== k = 50 | WL1 | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 50) 0.917 | ReTriage lambdas [0.5, 0.5, 0.05, 0.02, 0.02]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 0.573     0.176     0.269     0.185     0.681       0.0    0.00    0.00
+always MiniLM              0.558     0.302     0.357     0.311     0.682     113.2    1.00    0.00
+always BGE                 0.672     0.381     0.445     0.388     0.757    1520.7    0.00    1.00
+agreement rule             0.656     0.344     0.412     0.350     0.742    1189.7    1.00    0.71
+oracle                     0.768     0.451     0.517     0.451     0.764     508.2    0.28    0.31
+ReTriage (offline)         0.566     0.278     0.343     0.287     0.674     542.8    0.83    0.30
+
+== k = 50 | WL2 | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 50) 0.917 | ReTriage lambdas [0.5, 0.5, 0.05, 0.02, 0.02]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 1.000     1.000     0.992     1.000     1.000       0.0    0.00    0.00
+always MiniLM              1.000     0.913     0.928     0.913     1.000     113.9    1.00    0.00
+always BGE                 1.000     0.960     0.964     0.960     1.000    1521.2    0.00    1.00
+agreement rule             1.000     0.977     0.975     0.977     1.000     342.9    1.00    0.15
+oracle                     1.000     1.000     0.992     1.000     1.000       0.0    0.00    0.00
+ReTriage (offline)         1.000     0.964     0.967     0.964     1.000     228.4    0.46    0.12
+
+== k = 100 | ALL | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 100) 0.950 | ReTriage lambdas [0.2, 0.1, 0.02, 0.0, 0.0]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 0.810     0.632     0.666     0.636     0.854       0.0    0.00    0.00
+always MiniLM              0.777     0.632     0.659     0.637     0.845     227.2    1.00    0.00
+always BGE                 0.853     0.712     0.738     0.715     0.894    3042.0    0.00    1.00
+agreement rule             0.827     0.702     0.724     0.707     0.887    1464.1    1.00    0.41
+oracle                     0.897     0.766     0.785     0.766     0.891     453.3    0.13    0.14
+ReTriage (offline)         0.817     0.676     0.703     0.681     0.868    1011.0    0.65    0.28
+
+== k = 100 | WL1 | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 100) 0.950 | ReTriage lambdas [0.2, 0.1, 0.02, 0.0, 0.0]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 0.573     0.176     0.269     0.185     0.681       0.0    0.00    0.00
+always MiniLM              0.499     0.293     0.337     0.305     0.659     226.4    1.00    0.00
+always BGE                 0.671     0.403     0.460     0.411     0.770    3041.4    0.00    1.00
+agreement rule             0.611     0.361     0.414     0.372     0.755    2379.4    1.00    0.71
+oracle                     0.768     0.475     0.535     0.475     0.762    1015.3    0.28    0.31
+ReTriage (offline)         0.589     0.312     0.373     0.321     0.710    1505.6    0.86    0.43
+
+== k = 100 | WL2 | 300 questions (WL1 133) | pool ceiling (relevant anywhere in the 100) 0.950 | ReTriage lambdas [0.2, 0.1, 0.02, 0.0, 0.0]
+method                    Hit@10    MRR@10   nDCG@10    MRR@20 Recall@20        ms  MiniLM     BGE
+keep order                 1.000     1.000     0.987     1.000     0.994       0.0    0.00    0.00
+always MiniLM              1.000     0.905     0.919     0.905     0.994     227.8    1.00    0.00
+always BGE                 1.000     0.960     0.963     0.960     0.994    3042.4    0.00    1.00
+agreement rule             1.000     0.977     0.974     0.977     0.994     722.2    1.00    0.16
+oracle                     1.000     1.000     0.987     1.000     0.994       0.0    0.00    0.00
+ReTriage (offline)         1.000     0.971     0.968     0.971     0.994     609.1    0.49    0.16

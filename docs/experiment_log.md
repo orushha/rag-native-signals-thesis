@@ -1455,3 +1455,74 @@ answer-string label comes from the loose label. The ranking of fixed strategies 
 both labels (keep < MiniLM < BGE), and the gap between BGE and MiniLM is larger with the gold-page
 label (+0.020 vs +0.012). ReTriage was trained on the answer-string label, so it was not tuned to
 this label. Pilot results.
+
+## E20: time and memory of every model on one GPU (29 Nov 2026)
+
+**Goal.** The tables so far mix times from different machines (rerankers on an RTX 2070, CRAG on a
+V100, Self-RAG on an A30, ReTriage on a laptop CPU). Measure all models on one GPU, the same 200
+PopQA questions, the same way, and record GPU memory (the supervisor's "decision-step memory").
+
+**Setup.** HPC job 203021 (`slurm/latency_bench.sh`, `src/latency_bench.py`, NVIDIA A30 on cn7,
+12 min, COMPLETED). One question per batch, 5 warm-up questions, cuda synchronised, peak memory
+= `torch.cuda.max_memory_allocated` while scoring (includes the weights). ReTriage timed on the
+node's CPU. Result: `results/e20_latency_a30.txt`.
+
+**Result.**
+
+| Model (what it reads per question) | median ms | peak GPU MB | parameters |
+|---|---|---|---|
+| MiniLM reranker (20 passages) | 22.2 | 240 | 22.7 M |
+| BGE base reranker (20 passages) | 123.6 | 1,359 | 278 M |
+| bge-reranker-v2-m3 (20 passages) | 408.2 | 2,551 | 568 M |
+| CRAG evaluator, T5-large (10 passages) | 1,112.0 | 5,557 | 739 M |
+| Genc et al. router, bert-base (question only) | 6.0 | 432 | 109 M |
+| Self-RAG critic, 7B bf16 (10 passages) | 454.6 | 16,171 | 6.7 B |
+| Self-RAG critic, 7B bf16 (1 passage, the gate) | 35.6 | 13,084 | 6.7 B |
+| ReTriage decision step (CPU, numpy) | 0.31 | 0 | 653 |
+
+**What it means.** On the same GPU, ReTriage's decision costs 0.3 ms and no GPU memory; the other
+decision steps cost 6 ms and 0.4 GB (Genc), 36 ms and 13 GB (Self-RAG gate) and 1.1 s and 5.6 GB
+(CRAG, more than reranking all 20 passages with BGE base). The relative reranker costs are
+MiniLM : BGE base : m3 = 1 : 5.6 : 18. These are the times to use in the thesis tables.
+
+## E21: stronger expensive reranker, bge-reranker-v2-m3 (29 Nov 2026)
+
+**Goal.** Check whether the findings hold when the expensive reranker is bge-reranker-v2-m3
+(568 M parameters, the model used by Genc et al. and Jacob et al.) instead of BGE base.
+
+**Setup.** Download as a job (203013, `slurm/download_model.sh`), reranking jobs 203014 (PopQA
+k = 20, V100 cn3, 20 min) and 203016 (SciFact MS MARCO k = 100, V100 cn4, 18 min); TriviaQA
+(203015) still running. MiniLM rescored in the same jobs. New option `--expensive` in
+`compare_deciders.py` and `depth_deciders.py` replaces BGE base by another reranker (rows called
+"always BGE" then mean always m3). Commands:
+`python src/compare_deciders.py --expensive bge-reranker-v2-m3 --data results/m3_popqa_k20_scores.jsonl --csv results/m3_popqa_k20.csv --crag "" --selfrag "" --genc "" --genc-transfer "" --per-query results/pq_e21_m3_popqa.jsonl --tag m3_popqa`
+`python src/bootstrap_ci.py results/pq_e21_m3_popqa.jsonl --preset e13 --metrics MRR@10 --tag e21_m3_popqa`
+`python src/depth_deciders.py --expensive bge-reranker-v2-m3 --data results/m3_scifact_msmarco_k100_scores.jsonl --csv results/m3_scifact_msmarco_k100.csv --tag m3_scifact_msmarco`
+Reranker ms in these tables come from the V100 jobs; use E20 for comparable times.
+
+**Result, PopQA (test, mean of 5 seeds, MRR@10; share of questions whose final order is m3).**
+
+| Method | ALL | WL1 | WL2 | rerank ms (V100) | final order m3 |
+|---|---|---|---|---|---|
+| keep order | 0.600 | 0.131 | 1.000 | 0 | 0% |
+| always MiniLM | 0.640 | 0.282 | 0.944 | 124 | 0% |
+| always m3 | 0.672 | 0.327 | 0.967 | 458 | 100% |
+| agreement rule (MiniLM, then m3 if they disagree) | 0.672 | 0.313 | 0.978 | 347 | 48% |
+| ReTriage (offline) | 0.653 | 0.267 | 0.981 | 214 | 19% |
+
+ReTriage minus rule -0.019 [-0.031, -0.009]*; ReTriage minus always m3 -0.020 [-0.032, -0.008]*;
+rule minus always m3 -0.000 [-0.007, +0.006]. On WL2 the rule and ReTriage beat always m3
+(+0.011*, +0.014*).
+
+**Result, SciFact (ALL MRR@10 at k = 20 / 50 / 100).** always m3 0.714 / 0.702 / 0.712 (BGE base
+was 0.678 / 0.669 / 0.678); agreement rule 0.701 / 0.694 / 0.702; ReTriage 0.674 / 0.658 / 0.676;
+oracle 0.755 / 0.755 / 0.766. Pool ceiling unchanged (0.873 / 0.917 / 0.950).
+
+**What it means.**
+1. m3 is clearly stronger than BGE base (PopQA +0.020, SciFact about +0.035), but deeper pools
+   still do not help it (SciFact flat from k = 20 to 100).
+2. The agreement rule matches always m3 on PopQA (0.672 vs 0.672) while calling m3 on 48% of the
+   questions: with a stronger expensive reranker the rule's value is larger.
+3. ReTriage now falls significantly behind (-0.019): it calls m3 on only 19% of questions. With m3
+   costing 18 times MiniLM, the cost term in its reward makes m3 look expensive, and the quality
+   gain from m3 is not predictable enough from its signals to pay for it. Pilot results.

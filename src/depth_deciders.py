@@ -66,10 +66,13 @@ def main():
     ap.add_argument("--ks", type=int, nargs="+", default=[20, 50, 100])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
+    ap.add_argument("--expensive", default="", help="expensive reranker name in the score files (E21: bge-reranker-v2-m3); default BGE base")
     ap.add_argument("--per-query", default="", help="also write per-question results here (for bootstrap_ci.py)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     R.SCALE_FREE = args.scale_free
+    if args.expensive:
+        R.B = args.expensive  # the "BGE" path is now this reranker
     R.USE_TITLES = False
     pq = [] if args.per_query else None
     L = []

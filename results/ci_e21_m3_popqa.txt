@@ -1,0 +1,26 @@
+Paired bootstrap, 10000 draws over unique questions | results/pq_e21_m3_popqa.jsonl 
+difference = A minus B (mean over seeds); 95% percentile interval; p two-sided; * = interval excludes 0
+
+== MRR@10 | ALL
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         -0.0194   -0.0308 to   -0.0087  0.0000*   925
+ReTriage (offline)                       always BGE (Jacob et al. setting)      -0.0197   -0.0320 to   -0.0083  0.0008*   925
+ReTriage (offline)                       always MiniLM                          +0.0131   -0.0001 to   +0.0271  0.0520    925
+agreement rule                           always BGE (Jacob et al. setting)      -0.0003   -0.0067 to   +0.0061  0.9214    925
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    +0.0724   +0.0534 to   +0.0922  0.0000*   925
+
+== MRR@10 | WL1
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         -0.0459   -0.0686 to   -0.0256  0.0000*   426
+ReTriage (offline)                       always BGE (Jacob et al. setting)      -0.0595   -0.0817 to   -0.0393  0.0000*   426
+ReTriage (offline)                       always MiniLM                          -0.0148   -0.0373 to   +0.0076  0.1876    426
+agreement rule                           always BGE (Jacob et al. setting)      -0.0136   -0.0247 to   -0.0044  0.0032*   426
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    +0.1963   +0.1628 to   +0.2312  0.0000*   426
+
+== MRR@10 | WL2
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         +0.0031   -0.0055 to   +0.0120  0.5030    499
+ReTriage (offline)                       always BGE (Jacob et al. setting)      +0.0142   +0.0029 to   +0.0260  0.0116*   499
+ReTriage (offline)                       always MiniLM                          +0.0368   +0.0209 to   +0.0541  0.0000*   499
+agreement rule                           always BGE (Jacob et al. setting)      +0.0110   +0.0039 to   +0.0194  0.0002*   499
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    -0.0332   -0.0467 to   -0.0207  0.0000*   499
