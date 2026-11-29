@@ -20,6 +20,8 @@
 #   sbatch --export=ALL,ONLY=popqa slurm/rq3_generate_k20.sh
 # Fewer passages for the generator (N = 1 or 3; default 5). Output names get _n1 / _n3:
 #   sbatch --export=ALL,N=1 slurm/rq3_generate_k20.sh
+# Another generator (download it first with slurm/download_model.sh); MTAG goes into the file name:
+#   sbatch --export=ALL,GEN=models/Qwen2.5-3B-Instruct,MTAG=qwen3b slurm/rq3_generate_k20.sh
 set -e   # stop at the first error
 set -x   # print every command in the log
 echo "START: $(date) on $(hostname), git commit $(git -C ~/rag-native-signals-thesis rev-parse --short HEAD)"
@@ -76,15 +78,16 @@ nvidia-smi --query-gpu=name,memory.total --format=csv
 GEN=$(stage_model "${GEN:-models/Qwen2.5-7B-Instruct}")
 ONLY=${ONLY:-both}   # popqa, trivia or both
 N=${N:-5}            # passages the generator reads
+MTAG=${MTAG:-qwen7b} # generator name in the output file
 SUF=""; if [ "$N" != "5" ]; then SUF="_n${N}"; fi
 if [ "$ONLY" != "trivia" ]; then
   $PY src/generate_rq3.py --data data/selfrag/popqa_longtail.jsonl \
     --scores results/rerank_per_query_title_k20_scores.jsonl \
-    --model "$GEN" --dtype bfloat16 --n "$N" --k 20 --out "$OUTDIR/rq3_popqa_qwen7b_k20${SUF}.jsonl"
+    --model "$GEN" --dtype bfloat16 --n "$N" --k 20 --out "$OUTDIR/rq3_popqa_${MTAG}_k20${SUF}.jsonl"
 fi
 if [ "$ONLY" != "popqa" ]; then
   $PY src/generate_rq3.py --data data/selfrag/triviaqa_test.jsonl \
     --scores results/trivia_rerank_per_query_title_k20_scores.jsonl \
-    --model "$GEN" --dtype bfloat16 --n "$N" --k 20 --out "$OUTDIR/rq3_trivia_qwen7b_k20${SUF}.jsonl"
+    --model "$GEN" --dtype bfloat16 --n "$N" --k 20 --out "$OUTDIR/rq3_trivia_${MTAG}_k20${SUF}.jsonl"
 fi
 echo "FINISH: $(date)"
