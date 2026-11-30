@@ -26,6 +26,7 @@ python src/anchored_decider.py --data results/trivia_rerank_per_query_title_k20_
     --csv results/trivia_rerank_per_query_title_k20.csv --titles results/titles_trivia_k20.jsonl --tag trivia
 """
 import argparse
+import json
 
 import numpy as np
 from sklearn.model_selection import train_test_split
@@ -159,6 +160,7 @@ def main():
     ap.add_argument("--train-csv", default="")
     ap.add_argument("--train-titles", default="")
     ap.add_argument("--scale-free", action="store_true", help="scale-free state (E17)")
+    ap.add_argument("--per-query", default="", help="also write per-question results (for bootstrap_ci.py)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     R.SCALE_FREE = args.scale_free
@@ -167,6 +169,7 @@ def main():
     T = R.load(args.train_data, args.train_csv, args.k, args.train_titles) if args.train_data else None
     strat = np.array([1 if q["wl"] == "WL2" else 0 for q in Q])
     table, chosen, dev, params = {}, [], [], 0
+    pq = []
     for seed in args.seeds:
         idx = np.arange(len(Q))
         tr, rest = train_test_split(idx, test_size=0.4, random_state=seed, stratify=strat)
@@ -185,6 +188,9 @@ def main():
         dev.append(deviation_rate(d, test))
         params = d.n_params()
         table.setdefault("ReTriage anchored", []).append(R.evaluate(test, d.decide, "cascade"))
+        if args.per_query:
+            pq += [dict(r, seed=seed, method="ReTriage anchored") for r in R.per_query(test, d.decide, "cascade")]
+            pq += [dict(r, seed=seed, method="agreement rule") for r in R.per_query(test, R.agreement, "cascade")]
         # forced deviation at tau = 0 (no margin), to see what the learned gates alone do
         d.tau = 0.0
         table.setdefault("ReTriage anchored, tau = 0", []).append(R.evaluate(test, d.decide, "cascade"))
@@ -211,6 +217,10 @@ def main():
             p("anchored minus rule, MRR@10 per seed: %s" % ["%+.4f" % x for x in diffs])
     text = "\n".join(L)
     print(text)
+    if args.per_query:
+        with open(args.per_query, "w") as f:
+            for r in pq:
+                f.write(json.dumps(r) + "\n")
     if args.tag:
         with open("results/e15_anchored_%s.txt" % args.tag, "w") as f:
             f.write(text + "\n")

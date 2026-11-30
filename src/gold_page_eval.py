@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--titles", default="results/titles_popqa_k20.jsonl")
     ap.add_argument("--gold", default="results/popqa_gold_page_k20.jsonl")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--per-query", default="", help="also write per-question gold-label results")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     R.USE_TITLES = True
@@ -129,6 +130,12 @@ def main():
                 p("%-20s %-16s %+8.4f [%+8.4f, %+8.4f]%s" % (a, b, pt, lo, hi, "*" if lo > 0 or hi < 0 else ""))
     text = "\n".join(L)
     print(text)
+    if args.per_query:
+        with open(args.per_query, "w") as f:
+            for name, seeds in pq.items():
+                for seed, recs in seeds.items():
+                    for i, r in recs.items():
+                        f.write(json.dumps(dict(r, id=i, seed=seed, method=name)) + "\n")
     if args.tag:
         with open("results/e19_gold_page_%s.txt" % args.tag, "w") as f:
             f.write(text + "\n")
