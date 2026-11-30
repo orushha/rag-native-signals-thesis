@@ -1,0 +1,10 @@
+Paired bootstrap, 2000 draws over unique questions | /tmp/claude-0/-home-claude/173d8028-5ef3-53a2-80df-e0acf49b426a/scratchpad/pq_m3_trivia.jsonl 
+difference = A minus B (mean over seeds); 95% percentile interval; p two-sided; * = interval excludes 0
+
+== MRR@10 | ALL
+A                                        B                                        A - B          95% interval       p    n q
+ReTriage (offline)                       agreement rule                         +0.0091   +0.0061 to   +0.0122  0.0000*  7621
+ReTriage (offline)                       always BGE (Jacob et al. setting)      -0.0064   -0.0080 to   -0.0047  0.0000*  7621
+ReTriage (offline)                       always MiniLM                          +0.0580   +0.0524 to   +0.0636  0.0000*  7621
+agreement rule                           always BGE (Jacob et al. setting)      -0.0155   -0.0186 to   -0.0123  0.0000*  7621
+always BGE (Jacob et al. setting)        keep order (KO_T10)                    +0.1308   +0.1233 to   +0.1382  0.0000*  7621

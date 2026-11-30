@@ -1,0 +1,79 @@
+E18 (RQ3) answer accuracy of each decision step | generator Qwen2.5-7B-Instruct, top-5 passages of the chosen order, k = 20 | results/pq_e13_popqa.jsonl | test splits, mean of seeds | 0 per-question rows without an answer
+acc = an accepted answer string in Qwen's answer; strict = stricter match (generate_rq3.py); ms = reranker time
+
+== ALL
+method                                            acc   strict   MRR@10       ms
+keep order (KO_T10)                             0.556    0.551    0.600      0.0
+always MiniLM                                   0.553    0.552    0.640     40.4
+always BGE (Jacob et al. setting)               0.570    0.564    0.652    196.7
+agreement rule                                  0.570    0.565    0.660    132.8
+CRAG evaluator gate                             0.569    0.561    0.628    109.5
+Self-RAG critic gate                            0.560    0.555    0.608      8.9
+Genc et al. router                              0.549    0.546    0.612     29.2
+Genc et al. router (trained on TriviaQA)        0.564    0.560    0.626     65.8
+ReTriage (offline)                              0.569    0.563    0.651     86.8
+
+== WL1
+method                                            acc   strict   MRR@10       ms
+keep order (KO_T10)                             0.183    0.183    0.131      0.0
+always MiniLM                                   0.238    0.238    0.282     39.6
+always BGE (Jacob et al. setting)               0.244    0.239    0.304    195.2
+agreement rule                                  0.255    0.252    0.294    185.5
+CRAG evaluator gate                             0.213    0.210    0.228    138.6
+Self-RAG critic gate                            0.194    0.194    0.147     17.2
+Genc et al. router                              0.193    0.193    0.193     22.7
+Genc et al. router (trained on TriviaQA)        0.222    0.222    0.223     81.6
+ReTriage (offline)                              0.236    0.234    0.269    114.7
+
+== WL2
+method                                            acc   strict   MRR@10       ms
+keep order (KO_T10)                             0.873    0.864    1.000      0.0
+always MiniLM                                   0.821    0.820    0.944     41.1
+always BGE (Jacob et al. setting)               0.848    0.841    0.949    198.0
+agreement rule                                  0.839    0.832    0.972     87.9
+CRAG evaluator gate                             0.872    0.860    0.969     84.8
+Self-RAG critic gate                            0.872    0.862    1.000      1.8
+Genc et al. router                              0.853    0.848    0.969     34.7
+Genc et al. router (trained on TriviaQA)        0.856    0.848    0.969     52.3
+ReTriage (offline)                              0.852    0.843    0.977     62.9
+
+== paired bootstrap, answer accuracy (acc), A minus B, 95% interval, * = excludes 0
+-- ALL
+ReTriage (offline)                       keep order (KO_T10)                       +0.0129 [ -0.0045,  +0.0304] p 0.1432
+ReTriage (offline)                       always MiniLM                             +0.0157 [ +0.0011,  +0.0311] p 0.0300*
+ReTriage (offline)                       always BGE (Jacob et al. setting)         -0.0014 [ -0.0179,  +0.0150] p 0.8746
+ReTriage (offline)                       agreement rule                            -0.0014 [ -0.0167,  +0.0136] p 0.8670
+ReTriage (offline)                       CRAG evaluator gate                       -0.0000 [ -0.0159,  +0.0156] p 0.9910
+ReTriage (offline)                       Self-RAG critic gate                      +0.0086 [ -0.0086,  +0.0256] p 0.3180
+ReTriage (offline)                       Genc et al. router                        +0.0193 [ +0.0024,  +0.0366] p 0.0244*
+ReTriage (offline)                       Genc et al. router (trained on TriviaQA)  +0.0043 [ -0.0100,  +0.0188] p 0.5616
+agreement rule                           always BGE (Jacob et al. setting)         +0.0000 [ -0.0121,  +0.0118] p 0.9992
+agreement rule                           always MiniLM                             +0.0171 [ +0.0003,  +0.0345] p 0.0460*
+always BGE (Jacob et al. setting)        keep order (KO_T10)                       +0.0143 [ -0.0086,  +0.0370] p 0.2110
+always MiniLM                            keep order (KO_T10)                       -0.0029 [ -0.0250,  +0.0190] p 0.8114
+-- WL1
+ReTriage (offline)                       keep order (KO_T10)                       +0.0527 [ +0.0259,  +0.0805] p 0.0000*
+ReTriage (offline)                       always MiniLM                             -0.0016 [ -0.0200,  +0.0172] p 0.8486
+ReTriage (offline)                       always BGE (Jacob et al. setting)         -0.0078 [ -0.0321,  +0.0148] p 0.5368
+ReTriage (offline)                       agreement rule                            -0.0187 [ -0.0417,  +0.0017] p 0.0712
+ReTriage (offline)                       CRAG evaluator gate                       +0.0232 [ -0.0006,  +0.0477] p 0.0554
+ReTriage (offline)                       Self-RAG critic gate                      +0.0419 [ +0.0151,  +0.0697] p 0.0024*
+ReTriage (offline)                       Genc et al. router                        +0.0434 [ +0.0171,  +0.0715] p 0.0006*
+ReTriage (offline)                       Genc et al. router (trained on TriviaQA)  +0.0139 [ -0.0090,  +0.0357] p 0.2294
+agreement rule                           always BGE (Jacob et al. setting)         +0.0109 [ -0.0016,  +0.0262] p 0.0964
+agreement rule                           always MiniLM                             +0.0171 [ -0.0103,  +0.0461] p 0.2244
+always BGE (Jacob et al. setting)        keep order (KO_T10)                       +0.0605 [ +0.0256,  +0.0963] p 0.0004*
+always MiniLM                            keep order (KO_T10)                       +0.0543 [ +0.0250,  +0.0851] p 0.0002*
+-- WL2
+ReTriage (offline)                       keep order (KO_T10)                       -0.0212 [ -0.0425,  -0.0013] p 0.0368*
+ReTriage (offline)                       always MiniLM                             +0.0304 [ +0.0080,  +0.0538] p 0.0080*
+ReTriage (offline)                       always BGE (Jacob et al. setting)         +0.0039 [ -0.0186,  +0.0268] p 0.7354
+ReTriage (offline)                       agreement rule                            +0.0132 [ -0.0080,  +0.0347] p 0.2180
+ReTriage (offline)                       CRAG evaluator gate                       -0.0199 [ -0.0407,  +0.0001] p 0.0514
+ReTriage (offline)                       Self-RAG critic gate                      -0.0199 [ -0.0410,  -0.0002] p 0.0480*
+ReTriage (offline)                       Genc et al. router                        -0.0014 [ -0.0219,  +0.0186] p 0.9062
+ReTriage (offline)                       Genc et al. router (trained on TriviaQA)  -0.0040 [ -0.0226,  +0.0148] p 0.6788
+agreement rule                           always BGE (Jacob et al. setting)         -0.0093 [ -0.0284,  +0.0089] p 0.3336
+agreement rule                           always MiniLM                             +0.0172 [ -0.0038,  +0.0394] p 0.1112
+always BGE (Jacob et al. setting)        keep order (KO_T10)                       -0.0251 [ -0.0539,  +0.0024] p 0.0736
+always MiniLM                            keep order (KO_T10)                       -0.0516 [ -0.0824,  -0.0213] p 0.0004*

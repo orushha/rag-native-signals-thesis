@@ -1,0 +1,54 @@
+E13 decision steps compared | TriviaQA, k = 20 reranked, metrics at 10 | test splits, mean of seeds [0, 1, 2, 3, 4]
+rerank ms = reranker time per question (RTX 2070 runs); decision ms = the decision step's own time
+(measured on the hardware each job got: CRAG Tesla V100 32 GB, Self-RAG NVIDIA A30 24 GB, Genc: see its log;
+ ReTriage: a CPU in the analysis environment); params = decision step size; Self-RAG time = 1 of the 10 passages timed
+
+== WL1
+method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
+keep order (KO_T10)                            0.363   0.544   0.187    0.233        0.0           -            -
+always MiniLM                                  0.445   0.575   0.388    0.362       99.5           -            -
+always BGE (Jacob et al. setting)              0.531   0.604   0.491    0.471      337.0           -            -
+agreement rule                                 0.511   0.595   0.448    0.440      359.9        0.00            0
+ReTriage (offline)                             0.508   0.593   0.474    0.449      423.3        0.45 653 (2.6 KB)
+
+== WL2
+method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
+keep order (KO_T10)                            0.671   1.000   1.000    0.780        0.0           -            -
+always MiniLM                                  0.733   0.998   0.940    0.816       96.8           -            -
+always BGE (Jacob et al. setting)              0.818   0.999   0.968    0.908      336.1           -            -
+agreement rule                                 0.778   0.999   0.978    0.872      272.6        0.00            0
+ReTriage (offline)                             0.772   0.999   0.972    0.865      408.4        0.45 653 (2.6 KB)
+
+== ALL
+method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
+keep order (KO_T10)                            0.522   0.779   0.606    0.516        0.0           -            -
+always MiniLM                                  0.594   0.793   0.673    0.597       98.1           -            -
+always BGE (Jacob et al. setting)              0.679   0.808   0.737    0.696      336.6           -            -
+agreement rule                                 0.649   0.804   0.722    0.663      314.9        0.00            0
+ReTriage (offline)                             0.644   0.802   0.731    0.664      415.6        0.45 653 (2.6 KB)
+
+== Cutoff 20 (the whole pool of 20): Recall@20 and Hit@20 are equal for all methods by construction
+
+== WL1 @20
+method                                     Recall@20  Hit@20  MRR@20  nDCG@20
+keep order (KO_T10)                            0.618   0.618   0.192    0.330
+always MiniLM                                  0.618   0.618   0.391    0.428
+always BGE (Jacob et al. setting)              0.618   0.618   0.492    0.504
+agreement rule                                 0.618   0.618   0.450    0.480
+ReTriage (offline)                             0.618   0.618   0.476    0.490
+
+== WL2 @20
+method                                     Recall@20  Hit@20  MRR@20  nDCG@20
+keep order (KO_T10)                            1.000   1.000   1.000    0.900
+always MiniLM                                  1.000   1.000   0.940    0.906
+always BGE (Jacob et al. setting)              1.000   1.000   0.968    0.951
+agreement rule                                 1.000   1.000   0.978    0.937
+ReTriage (offline)                             1.000   1.000   0.972    0.933
+
+== ALL @20
+method                                     Recall@20  Hit@20  MRR@20  nDCG@20
+keep order (KO_T10)                            0.815   0.815   0.609    0.624
+always MiniLM                                  0.815   0.815   0.674    0.674
+always BGE (Jacob et al. setting)              0.815   0.815   0.738    0.735
+agreement rule                                 0.815   0.815   0.723    0.716
+ReTriage (offline)                             0.815   0.815   0.732    0.719

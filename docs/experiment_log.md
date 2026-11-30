@@ -1526,3 +1526,69 @@ oracle 0.755 / 0.755 / 0.766. Pool ceiling unchanged (0.873 / 0.917 / 0.950).
 3. ReTriage now falls significantly behind (-0.019): it calls m3 on only 19% of questions. With m3
    costing 18 times MiniLM, the cost term in its reward makes m3 look expensive, and the quality
    gain from m3 is not predictable enough from its signals to pay for it. Pilot results.
+
+## E21 continued: bge-reranker-v2-m3 on TriviaQA (30 Nov 2026)
+
+**Run.** HPC job 203015 (V100 on cn3, 1 h 26 min, COMPLETED): `results/m3_trivia_k20.csv`,
+`results/m3_trivia_k20_scores.jsonl`. Table: `python src/compare_deciders.py --expensive bge-reranker-v2-m3 --name TriviaQA --data results/m3_trivia_k20_scores.jsonl --csv results/m3_trivia_k20.csv --titles results/titles_trivia_k20.jsonl --crag "" --selfrag "" --genc "" --genc-transfer "" --per-query <file> --tag m3_trivia`
+-> `results/e13_compare_m3_trivia.txt`; intervals `results/ci_e21_m3_trivia.txt` (2,000 draws).
+
+**Result (TriviaQA, ALL MRR@10; reranker ms from the V100 job; share of questions ending in m3's order).**
+
+| Method | MRR@10 | rerank ms (V100) | m3 order |
+|---|---|---|---|
+| keep order | 0.606 | 0 | 0% |
+| always MiniLM | 0.673 | 98 | 0% |
+| always m3 | 0.737 | 337 | 100% |
+| agreement rule | 0.722 | 315 | 64% |
+| ReTriage (offline) | 0.731 | 416 | 66% |
+
+ReTriage minus rule +0.009 [+0.006, +0.012]*; ReTriage minus always m3 -0.006 [-0.008, -0.005]*;
+rule minus always m3 -0.016 [-0.019, -0.012]*.
+
+**What it means.** On TriviaQA m3 gives a large gain over MiniLM (+0.064), and here the first time a
+learned decider beats the agreement rule significantly (+0.009). But always m3 is better than both
+and, in this run, also not more expensive: ReTriage often runs MiniLM and then m3, which costs more
+than m3 alone. When the expensive reranker is much better on most questions, "always use it" is
+the right policy and no decision step helps. Pilot results.
+
+## E22 (RQ3): fewer passages for the generator, and a smaller generator (30 Nov 2026)
+
+**Goal.** E18 found that with 5 passages the decision step barely changes the answers. Check
+whether that depends on how many passages the generator reads (1, 3, 5) and on its size (Qwen2.5
+7B vs 3B).
+
+**Setup.** HPC jobs 203017 (Qwen 7B, 1 passage, A30 cn7, 33 min), 203018 (Qwen 7B, 3 passages,
+1 h 16 min), 203023 (Qwen2.5-3B-Instruct, 5 passages, 1 h 7 min; model downloaded by job 203022),
+all COMPLETED, `slurm/rq3_generate_k20.sh` with `N=1`, `N=3`, `GEN=... MTAG=qwen3b`. Accuracy of
+every decision step: `python src/rq3_deciders.py --pq results/pq_e13_<data>.jsonl --rq3 results/rq3_<data>_<variant>.jsonl --tag <data>_<variant>`
+-> `results/e18_rq3_<data>_<variant>.txt` (bootstrap 10,000 draws PopQA, 2,000 TriviaQA).
+
+**Result (answer accuracy, test splits, mean of 5 seeds; 5-passage Qwen 7B from E18 for comparison).**
+
+| Setting | keep | always MiniLM | always BGE | rule | ReTriage | CRAG | Self-RAG |
+|---|---|---|---|---|---|---|---|
+| PopQA, Qwen 7B, 1 passage | 0.514 | 0.531 | 0.560 | 0.568 | 0.566 | 0.543 | 0.517 |
+| PopQA, Qwen 7B, 3 passages | 0.556 | 0.553 | 0.570 | 0.570 | 0.569 | 0.569 | 0.560 |
+| PopQA, Qwen 7B, 5 passages | 0.560 | 0.550 | 0.558 | 0.559 | 0.556 | 0.561 | 0.560 |
+| PopQA, Qwen 3B, 5 passages | 0.516 | 0.529 | 0.519 | 0.526 | 0.524 | 0.533 | 0.517 |
+| TriviaQA, Qwen 7B, 1 passage | 0.574 | 0.624 | 0.633 | 0.635 | 0.631 | 0.613 | 0.580 |
+| TriviaQA, Qwen 7B, 3 passages | 0.640 | 0.676 | 0.677 | 0.681 | 0.677 | 0.664 | 0.643 |
+| TriviaQA, Qwen 7B, 5 passages | 0.664 | 0.689 | 0.690 | 0.692 | 0.689 | 0.679 | 0.667 |
+| TriviaQA, Qwen 3B, 5 passages | 0.616 | 0.642 | 0.644 | 0.645 | 0.645 | 0.634 | 0.616 |
+
+ReTriage minus always MiniLM: PopQA 1 passage +0.034 [+0.019, +0.051]*, 3 passages +0.016
+[+0.001, +0.031]*; TriviaQA 1 passage +0.008 [+0.002, +0.013]*. ReTriage minus always BGE and
+minus the rule: no significant difference in any setting. ReTriage minus keep order: PopQA
+1 passage +0.051*, TriviaQA +0.029 to +0.057* in all settings.
+
+**What it means.**
+1. The fewer passages the generator reads, the more the order matters: on PopQA reranking adds
+   about 5 points with 1 passage, 1 to 2 points with 3, and nothing with 5.
+2. With 1 or 3 passages ReTriage gives significantly better answers than always MiniLM and the same
+   answers as always BGE and the rule, at 44% of always BGE's and 65% of the rule's reranker time.
+   So per-question choice pays off in answers exactly when the generator's context is small.
+3. The smaller generator (Qwen 3B) gains less from good ranking on PopQA (no significant
+   differences); on TriviaQA the picture is the same as for 7B.
+4. The CRAG, Self-RAG and Genc decision steps are below ReTriage in every 1-passage setting.
+   Pilot results; one answer-match label.
