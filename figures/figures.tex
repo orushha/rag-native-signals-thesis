@@ -177,3 +177,16 @@
   and 18\% of questions without any answer passage among the 20 stay out of reach.}
   \label{fig:pool-ceiling}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f18_fix_break.pdf}
+  \caption{Every reranking strategy both fixes and breaks rankings; the agreement rule and ReTriage
+  break the fewest. Share of test questions (five test splits of the main comparison, pooled) where the
+  strategy's first passage contains the answer and the retriever's does not (fixed, right), or the
+  other way round (broken, left); ``net'' is fixed minus broken, in percentage points of Hit@1.
+  Always BGE fixes the most but also breaks about 5\% of the questions the retriever already had
+  right. The Self-RAG gate almost never reranks, so it breaks nothing but fixes almost nothing.
+  Answer-string label, $k = 20$.}
+  \label{fig:fix-break}
+\end{figure}
