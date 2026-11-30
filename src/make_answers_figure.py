@@ -21,8 +21,8 @@ plt = F.plt
 OURS, RULE = "#b4459b", "#2a78d6"
 METHODS = [("always MiniLM", "Always MiniLM", "#c9c8c2"),
            ("always BGE (Jacob et al. setting)", "Always BGE", "#7c7b76"),
-           ("agreement rule", "Agreement rule", RULE),
-           ("ReTriage (offline)", "ReTriage (ours)", OURS)]
+           ("agreement rule", "Agreement rule (67 to 84% of BGE's time)", RULE),
+           ("ReTriage (offline)", "ReTriage, ours (44 to 50% of BGE's time)", OURS)]
 FILES = {("PopQA", 1): "results/e18_rq3_popqa_qwen7b_k20_n1.txt",
          ("PopQA", 3): "results/e18_rq3_popqa_qwen7b_k20_n3.txt",
          ("PopQA", 5): "results/e18_rq3_popqa.txt",
@@ -40,6 +40,19 @@ def read_acc(path):
         if on and line.strip() and not line.startswith("method"):
             out[line[:44].strip()] = float(line[44:].split()[0])
     return out
+
+
+def read_ci(path):
+    """95% interval of ReTriage minus keep order (answer accuracy) from the -- ALL bootstrap block."""
+    on = False
+    for line in open(path):
+        if line.startswith("-- "):
+            on = line.strip() == "-- ALL"
+            continue
+        if on and line.startswith("ReTriage (offline)") and "keep order" in line:
+            inside = line.split("[")[1].split("]")[0].split(",")
+            return float(inside[0]), float(inside[1])
+    raise SystemExit("no interval in " + path)
 
 
 def main():
@@ -60,23 +73,32 @@ def main():
                 x = i + (j - 1.5) * w
                 ax.bar(x, g, width=w * 0.92, color=c, zorder=2, lw=0)
                 if c == OURS:
-                    yl = max(top, 0) + 0.2 if g >= 0 else g - 0.2
+                    lo, hi = read_ci(FILES[(ds, n)])
+                    ax.plot([x, x], [100 * lo, 100 * hi], color=F.INK, lw=1.0, zorder=4)
+                    ax.plot([x - w * 0.18, x + w * 0.18], [100 * lo] * 2, color=F.INK, lw=1.0, zorder=4)
+                    ax.plot([x - w * 0.18, x + w * 0.18], [100 * hi] * 2, color=F.INK, lw=1.0, zorder=4)
+                    yl = 100 * hi + 0.15 if g >= 0 else 100 * lo - 0.15
                     ax.text(x, yl, "%+.1f" % g, ha="center", va="bottom" if g >= 0 else "top",
                             fontsize=7.5, color=OURS, fontweight="bold")
             keeps.append(keep)
         ax.axhline(0, color=F.INK2, lw=0.8, zorder=3)
         ax.set_xticks(range(len(ns)))
         ax.set_xticklabels(["1 passage", "3 passages", "5 passages"])
+
         ax.text(0, 1.0, "without reranking: " + " / ".join("%.1f" % (100 * k) for k in keeps) + "% correct", transform=ax.transAxes, ha="left", va="bottom",
                 fontsize=7, color=F.INK2)
         ax.tick_params(axis="x", length=0, pad=4)
         ax.set_title(ds, loc="left", fontsize=10, fontweight="bold", pad=14)
         ax.grid(axis="x", visible=False)
-        ax.set_ylim(-1.6, 7.0)
-    axes[0].set_ylabel("answer accuracy gain over\nno reranking (percentage points)")
+        ax.set_ylim(-3.0, 8.6)
+    axes[0].set_ylabel("extra correct answers vs no reranking\n(percentage points)")
+    axes[1].text(1.0, 0.0, "black line: 95% interval for ReTriage", transform=axes[1].transAxes,
+                 ha="right", va="bottom", fontsize=7, color=F.INK2)
+    fig.text(0.5, -0.01, "number of passages given to the generator (Qwen2.5-7B), out of 20 retrieved",
+             ha="center", va="top", fontsize=8, color=F.INK2)
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(color=c, label=l) for _, l, c in METHODS], loc="lower center",
-               bbox_to_anchor=(0.5, -0.06), fontsize=8, frameon=False, ncol=4, handlelength=1.2,
+               bbox_to_anchor=(0.5, -0.215), fontsize=8, frameon=False, ncol=2, handlelength=1.2,
                columnspacing=1.6)
     F.save(fig, "f16_answers_by_passages")
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)
