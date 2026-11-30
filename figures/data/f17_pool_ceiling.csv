@@ -1,0 +1,17 @@
+dataset,order,category,questions,share
+PopQA,retriever order,rank 1,758,0.5418
+PopQA,retriever order,ranks 2 to 10,264,0.1887
+PopQA,retriever order,ranks 11 to 20,57,0.0407
+PopQA,retriever order,not among the 20 retrieved,320,0.2287
+PopQA,after BGE reranking,rank 1,835,0.5969
+PopQA,after BGE reranking,ranks 2 to 10,220,0.1573
+PopQA,after BGE reranking,ranks 11 to 20,24,0.0172
+PopQA,after BGE reranking,not among the 20 retrieved,320,0.2287
+TriviaQA,retriever order,rank 1,5838,0.516
+TriviaQA,retriever order,ranks 2 to 10,3021,0.267
+TriviaQA,retriever order,ranks 11 to 20,399,0.0353
+TriviaQA,retriever order,not among the 20 retrieved,2055,0.1816
+TriviaQA,after BGE reranking,rank 1,6887,0.6088
+TriviaQA,after BGE reranking,ranks 2 to 10,2141,0.1893
+TriviaQA,after BGE reranking,ranks 11 to 20,230,0.0203
+TriviaQA,after BGE reranking,not among the 20 retrieved,2055,0.1816

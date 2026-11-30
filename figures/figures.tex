@@ -166,3 +166,14 @@
   strategy changes the answers.}
   \label{fig:answers-by-passages}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f17_pool_ceiling.pdf}
+  \caption{The retrieved pool sets a ceiling that no reranker can pass. For every question, the rank
+  of the first passage that contains an answer string among the 20 retrieved passages, in the
+  retriever's order and after reranking all 20 with BGE base (all questions of each dataset).
+  Reranking moves 6 (PopQA) and 9 (TriviaQA) percentage points of questions to rank 1, but the 23\%
+  and 18\% of questions without any answer passage among the 20 stay out of reach.}
+  \label{fig:pool-ceiling}
+\end{figure}
