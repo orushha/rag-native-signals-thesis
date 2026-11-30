@@ -46,13 +46,13 @@ def main():
             bars.append((name, lab, shares, len(Q)))
             for (cat, _), c, s in zip(CATS, counts, shares):
                 rows_csv.append([name, lab, cat, c, round(s, 4)])
-    fig, ax = plt.subplots(figsize=(F.TEXTW, 2.9))
+    fig, ax = plt.subplots(figsize=(F.TEXTW, 3.3))
     ys, y, prev = [], 0.0, None
     for name, lab, _, _ in bars:
         if prev is not None and name != prev:
             y += 0.55
         ys.append(y)
-        y += 1.0
+        y += 1.35
         prev = name
     for (name, lab, shares, n), yy in zip(bars, ys):
         left = 0.0
@@ -77,8 +77,8 @@ def main():
     for name in ("PopQA", "TriviaQA"):
         idx = [i for i, b in enumerate(bars) if b[0] == name]
         gain = 100 * (bars[idx[1]][2][0] - bars[idx[0]][2][0])
-        ax.text(bars[idx[1]][2][0] + 0.005, ys[idx[1]] - 0.47, "+%d points at rank 1" % round(gain), ha="left",
-                va="bottom", fontsize=7, color="#1f6f5c")
+        ax.text(bars[idx[1]][2][0] + 0.005, ys[idx[1]] - 0.675, "+%d points at rank 1" % round(gain), ha="left",
+                va="center", fontsize=7, color="#1f6f5c")
     ax.set_ylim(ys[-1] + 0.55, -1.3)
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(F.matplotlib.ticker.PercentFormatter(1.0))
