@@ -141,3 +141,15 @@
   $k = 20$ passages reranked, MRR@10 on test splits, mean of five seeds. Pilot results.}
   \label{fig:tradeoff}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f15_overview.pdf}
+  \caption{ReTriage reaches the quality of always reranking with BGE at less than half the time, and
+  beats the decision steps of CRAG, Self-RAG and Genc et al. Left: ranking quality (MRR@10, test
+  splits, mean of five seeds); the dashed line marks always BGE. Right: time added per question,
+  reranker time (solid) plus the time of the decision step itself (hatched, measured on one NVIDIA
+  A30; ReTriage on a CPU). The CRAG bars are cut at 300 ms; the label gives the full value. The
+  CRAG and Self-RAG rows use their evaluators as gates, not their full systems. $k = 20$ passages.}
+  \label{fig:overview}
+\end{figure}
