@@ -1,0 +1,36 @@
+E16 distribution shift | stream mixed: TriviaQA (1500) -> PopQA (1399) -> SciFact (300) -> TriviaQA (1500) | lambda 0.1, exploration 0.05 (counted), seeds [0, 1, 2, 3, 4], titles False
+per segment: MRR@10 / reranker ms / utility (MRR@10 minus lambda * ms / mean BGE ms of the first 100 questions)
+
+== MRR@10 per segment (mean over seeds)
+method                  TriviaQ 1-1500PopQA 1501-2899SciFact 2900-3199TriviaQ 3200-4699     whole
+keep order                       0.607         0.604         0.641         0.606     0.608
+always MiniLM                    0.669         0.643         0.667         0.671     0.662
+always BGE                       0.672         0.650         0.688         0.677     0.668
+agreement rule                   0.673         0.654         0.679         0.678     0.669
+frozen ReTriage                  0.656         0.631         0.670         0.659     0.651
+online ReTriage, cold            0.646         0.636         0.677         0.662     0.650
+online ReTriage, warm            0.653         0.637         0.675         0.663     0.653
+best fixed, hindsight            0.673         0.654         0.688         0.678
+   (which one: agreement rule | agreement rule | always BGE | agreement rule)
+
+== ms per segment (mean over seeds)
+method                  TriviaQ 1-1500PopQA 1501-2899SciFact 2900-3199TriviaQ 3200-4699     whole
+keep order                           0             0             0             0         0
+always MiniLM                       33            40           107            33        40
+always BGE                         165           197           464           165       194
+agreement rule                     139           131           276           141       146
+frozen ReTriage                     27            27            57            27        29
+online ReTriage, cold               42            48            90            43        47
+online ReTriage, warm               43            47            91            42        47
+
+== utility per segment (mean over seeds)
+method                  TriviaQ 1-1500PopQA 1501-2899SciFact 2900-3199TriviaQ 3200-4699     whole
+keep order                       0.607         0.604         0.641         0.606     0.608
+always MiniLM                    0.650         0.619         0.603         0.651     0.638
+always BGE                       0.572         0.531         0.406         0.576     0.551
+agreement rule                   0.588         0.575         0.511         0.592     0.581
+frozen ReTriage                  0.640         0.615         0.635         0.643     0.633
+online ReTriage, cold            0.621         0.607         0.622         0.636     0.622
+online ReTriage, warm            0.627         0.608         0.620         0.638     0.624
+best fixed, hindsight            0.650         0.619         0.641         0.651
+   (which one: always MiniLM | always MiniLM | keep order | always MiniLM)

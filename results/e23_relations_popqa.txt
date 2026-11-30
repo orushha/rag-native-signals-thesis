@@ -1,0 +1,27 @@
+E23 PopQA MRR@10 per relation | results/pq_e13_popqa.jsonl | test rows of 5 seeds (n = question-seed pairs)
+relation             n      keep    MiniLM       BGE      rule  ReTriage      CRAG   RT - rule   BGE - keep
+country            258     0.939     0.918     0.931     0.932     0.935     0.934      +0.003       -0.009
+sport              214     0.783     0.844     0.841     0.863     0.840     0.814      -0.023       +0.058
+author             202     0.386     0.473     0.468     0.476     0.472     0.412      -0.004       +0.082
+place of birth     156     0.603     0.623     0.660     0.662     0.655     0.644      -0.007       +0.057
+genre              124     0.366     0.425     0.439     0.441     0.418     0.432      -0.022       +0.072
+occupation         119     0.703     0.722     0.773     0.783     0.762     0.735      -0.020       +0.070
+director           108     0.366     0.480     0.464     0.486     0.506     0.425      +0.019       +0.098
+other              101     0.501     0.487     0.518     0.506     0.522     0.523      +0.016       +0.017
+composer            42     0.298     0.407     0.470     0.464     0.377     0.371      -0.087       +0.172
+screenwriter        39     0.265     0.270     0.234     0.293     0.307     0.231      +0.014       -0.032
+religion            37     0.433     0.487     0.487     0.474     0.409     0.443      -0.065       +0.053
+ALL               1400     0.600     0.640     0.652     0.660     0.651     0.628      -0.009       +0.052
+
+share of questions ReTriage sends to keep / MiniLM / BGE, per relation
+country        keep 0.53  MiniLM 0.36  BGE 0.11
+sport          keep 0.46  MiniLM 0.41  BGE 0.13
+author         keep 0.30  MiniLM 0.47  BGE 0.23
+place of birth keep 0.47  MiniLM 0.33  BGE 0.21
+genre          keep 0.45  MiniLM 0.37  BGE 0.18
+occupation     keep 0.51  MiniLM 0.35  BGE 0.13
+director       keep 0.30  MiniLM 0.54  BGE 0.17
+other          keep 0.44  MiniLM 0.41  BGE 0.16
+composer       keep 0.40  MiniLM 0.48  BGE 0.12
+screenwriter   keep 0.31  MiniLM 0.46  BGE 0.23
+religion       keep 0.62  MiniLM 0.27  BGE 0.11

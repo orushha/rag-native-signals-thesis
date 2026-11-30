@@ -1592,3 +1592,79 @@ minus the rule: no significant difference in any setting. ReTriage minus keep or
    differences); on TriviaQA the picture is the same as for 7B.
 4. The CRAG, Self-RAG and Genc decision steps are below ReTriage in every 1-passage setting.
    Pilot results; one answer-match label.
+
+## E13 online row: ReTriage that keeps learning on the test questions (30 Nov 2026)
+
+**Goal.** Put the active (online) ReTriage into the main comparison table, next to the offline one.
+
+**Setup.** `compare_deciders.py` now adds "ReTriage (online)": it starts from the offline decider of
+that seed (lambda chosen on validation) and keeps learning on the test questions as they arrive
+(random order per seed), with 5% exploration counted in the result; each question is answered
+before the decider learns from it (`online_decider.stream`, which can now return the chosen path).
+Same commands as E13 for PopQA and TriviaQA; intervals in `results/ci_e13_popqa.txt`,
+`results/ci_e13_trivia.txt`.
+
+**Result (ALL MRR@10, reranker ms).**
+
+| | PopQA | TriviaQA |
+|---|---|---|
+| agreement rule | 0.660 / 133 | 0.677 / 140 |
+| ReTriage (offline) | 0.651 / 87 | 0.673 / 83 |
+| ReTriage (online) | 0.640 / 82 | 0.665 / 87 |
+| online minus offline | -0.011 [-0.020, -0.003]* | -0.009 [-0.012, -0.005]* |
+
+**What it means.** On test questions from the same data set it was trained on, continued online
+learning makes ReTriage slightly worse: exploration (5% random choices) and noisy single-question
+updates cost more than they teach. Online learning would only pay off when the questions differ
+from the training data (E16), and even there the gain was small. Pilot results.
+
+## E16b: distribution-shift stream at several cost weights (30 Nov 2026)
+
+**Setup.** As E16 (mixed stream TriviaQA -> PopQA -> SciFact -> TriviaQA, no titles, 5 seeds) with
+lambda 0, 0.05, 0.1, 0.2 (E16 used 0.02). `python src/shift_stream.py --stream mixed --lam <lambda> --tag mixed_lam<lambda>`
+-> `results/e16_shift_mixed_lam<lambda>.txt`.
+
+**Result (whole stream, MRR@10 / reranker ms).**
+
+| lambda | frozen ReTriage | online warm | online cold |
+|---|---|---|---|
+| 0 | 0.661 / 70 | 0.660 / 140 | 0.655 / 126 |
+| 0.02 (E16) | 0.659 / 55 | 0.659 / 108 | about 0.655 |
+| 0.05 | 0.655 / 42 | 0.655 / 77 | 0.652 / 77 |
+| 0.1 | 0.651 / 29 | 0.653 / 47 | 0.650 / 47 |
+| 0.2 | 0.644 / 20 | 0.639 / 24 | 0.638 / 26 |
+
+Fixed: agreement rule 0.669 / 146, always BGE 0.668, always MiniLM 0.662.
+
+**What it means.** At every cost weight the online learner is about as good as the frozen one while
+spending more reranker time; the agreement rule stays best on quality and always MiniLM is as good as
+ReTriage at lambda 0. Online adaptation does not pay off on this stream at any lambda.
+
+## E23: PopQA results per relation type (30 Nov 2026)
+
+**Setup.** `python src/relation_breakdown.py --tag popqa` -> `results/e23_relations_popqa.txt`.
+Joins E13's per-question results with the relation (`prop`) from the gold-page export.
+Question-seed pairs of the 5 test splits; relations under 40 questions grouped as "other".
+
+**Result (MRR@10).**
+
+| Relation | n | keep | MiniLM | BGE | rule | ReTriage | BGE minus keep |
+|---|---|---|---|---|---|---|---|
+| country | 258 | 0.939 | 0.918 | 0.931 | 0.932 | 0.935 | -0.009 |
+| sport | 214 | 0.783 | 0.844 | 0.841 | 0.863 | 0.840 | +0.058 |
+| author | 202 | 0.386 | 0.473 | 0.468 | 0.476 | 0.472 | +0.082 |
+| place of birth | 156 | 0.603 | 0.623 | 0.660 | 0.662 | 0.655 | +0.057 |
+| genre | 124 | 0.366 | 0.425 | 0.439 | 0.441 | 0.418 | +0.072 |
+| occupation | 119 | 0.703 | 0.722 | 0.773 | 0.783 | 0.762 | +0.070 |
+| director | 108 | 0.366 | 0.480 | 0.464 | 0.486 | 0.506 | +0.098 |
+| composer | 42 | 0.298 | 0.407 | 0.470 | 0.464 | 0.377 | +0.172 |
+| screenwriter | 39 | 0.265 | 0.270 | 0.234 | 0.293 | 0.307 | -0.032 |
+| religion | 37 | 0.433 | 0.487 | 0.487 | 0.474 | 0.409 | +0.053 |
+
+**What it means.** The relation type matters a lot: for "country" questions the retriever is
+already almost always right (0.939) and reranking slightly hurts; for author, director and
+composer questions the retriever is weak and BGE adds 8 to 17 points. ReTriage keeps 53% of country
+questions in the retriever order (good) but sends only 12% of composer questions to BGE, where BGE
+gains most. The relation (or question template) is a cheap signal that ReTriage does not use yet,
+and a candidate for the "new signal" discussed with the supervisor. Small groups are noisy (no
+intervals per relation).

@@ -98,8 +98,9 @@ def cold_decider(qs, lam, metric, seed, hidden):
     return dec
 
 
-def stream(dec, qs, eps, update, seed):
-    """Run the decider over the stream in order; returns per-question (quality, ms, wl)."""
+def stream(dec, qs, eps, update, seed, paths=None):
+    """Run the decider over the stream in order; returns per-question (quality, ms, wl).
+    If a list is given as paths, (final order, rerankers run) per question is appended to it."""
     rng = np.random.RandomState(seed + 100)
     Xn = [np.array([(np.array(f(q)) - dec.mu[j]) / dec.sd[j] for q in qs])
           for j, f in enumerate((R.feat_gate1, R.feat_gate2, R.feat_gate3))]
@@ -109,6 +110,8 @@ def stream(dec, qs, eps, update, seed):
         final, ran, called = act(dec, x, q, eps, rng)
         ms = (q["lat_m"] if ran in ("minilm", "both") else 0.0) + (q["lat_b"] if ran == "both" else 0.0)
         out.append((q["met"][final][dec.metric], ms, q["wl"]))
+        if paths is not None:
+            paths.append((final, ran))
         if update and called is not None:
             rows.append((t, bool(called)))
             learn(dec, Xn, qs, rows, rng)

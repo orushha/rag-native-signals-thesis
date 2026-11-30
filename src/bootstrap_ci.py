@@ -24,7 +24,9 @@ from collections import defaultdict
 import numpy as np
 
 PRESETS = {
-    "e13": [("ReTriage (offline)", "agreement rule"), ("ReTriage (offline)", "always BGE (Jacob et al. setting)"),
+    "e13": [("ReTriage (online)", "agreement rule"), ("ReTriage (online)", "ReTriage (offline)"),
+            ("ReTriage (online)", "always BGE (Jacob et al. setting)"),
+            ("ReTriage (offline)", "agreement rule"), ("ReTriage (offline)", "always BGE (Jacob et al. setting)"),
             ("ReTriage (offline)", "always MiniLM"), ("ReTriage (offline)", "CRAG evaluator gate"),
             ("ReTriage (offline)", "Self-RAG critic gate"), ("ReTriage (offline)", "Genc et al. router (trained on TriviaQA)"),
             ("ReTriage (offline)", "Genc et al. router"),

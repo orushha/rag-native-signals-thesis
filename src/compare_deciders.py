@@ -20,6 +20,7 @@ Usage:
 python src/compare_deciders.py --tag popqa
 """
 import argparse
+import copy
 import json
 import os
 
@@ -27,6 +28,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 
 import rl_decider as R
+from online_decider import stream
 
 CRAG_UPPER = 0.59  # CRAG paper, PopQA
 
@@ -112,9 +114,23 @@ def main():
         if args.per_query:
             pq += [dict(r, seed=seed, method="ReTriage (offline)") for r in R.per_query(test, best[1].decide, "cascade")]
         dec_ms.setdefault("ReTriage (offline)", []).append(R.time_decider(best[1], test) / 1000.0)
+        # ReTriage (online): starts from the offline decider and keeps learning on the test
+        # questions as they arrive (random order per seed), with counted exploration (5%), as in E12.
+        # Each question is answered before the decider learns from it.
+        online = copy.deepcopy(best[1])
+        order = list(np.random.RandomState(seed + 7).permutation(len(test)))
+        stream_qs = [test[i] for i in order]
+        paths = []
+        stream(online, stream_qs, 0.05, True, seed, paths)
+        took = {str(q["id"]): pr for q, pr in zip(stream_qs, paths)}
+        fn_on = lambda q: took[str(q["id"])]
+        table.setdefault("ReTriage (online)", []).append(R.evaluate(test, fn_on, "cascade"))
+        if args.per_query:
+            pq += [dict(r, seed=seed, method="ReTriage (online)") for r in R.per_query(test, fn_on, "cascade")]
+        dec_ms.setdefault("ReTriage (online)", []).append(dec_ms["ReTriage (offline)"][-1])
         dec_ms.setdefault("agreement rule", []).append(0.0)
 
-    params = {"ReTriage (offline)": "653 (2.6 KB)", "agreement rule": "0",
+    params = {"ReTriage (offline)": "653 (2.6 KB)", "ReTriage (online)": "653 (2.6 KB)", "agreement rule": "0",
               "CRAG evaluator gate": "0.77 B", "Self-RAG critic gate": "7 B",
               "Genc et al. router": "110 M", gt_name: "110 M"}
     L = []

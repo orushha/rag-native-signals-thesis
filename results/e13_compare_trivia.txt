@@ -13,7 +13,8 @@ CRAG evaluator gate                            0.426   0.573   0.320    0.328   
 Self-RAG critic gate                           0.370   0.548   0.203    0.246       18.2       37.41          7 B
 Genc et al. router                             0.414   0.561   0.312    0.314       38.0        5.87        110 M
 Genc et al. router (trained on PopQA)          0.396   0.555   0.267    0.285       19.5        5.84        110 M
-ReTriage (offline)                             0.435   0.570   0.375    0.354       93.4        0.30 653 (2.6 KB)
+ReTriage (offline)                             0.435   0.570   0.375    0.354       93.4        0.32 653 (2.6 KB)
+ReTriage (online)                              0.429   0.569   0.355    0.341       89.8        0.32 653 (2.6 KB)
 
 == WL2
 method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
@@ -25,7 +26,8 @@ CRAG evaluator gate                            0.701   0.998   0.958    0.793   
 Self-RAG critic gate                           0.671   0.999   0.998    0.779        1.0       37.41          7 B
 Genc et al. router                             0.716   0.999   0.963    0.808       43.9        5.87        110 M
 Genc et al. router (trained on PopQA)          0.695   0.999   0.974    0.794       18.7        5.84        110 M
-ReTriage (offline)                             0.716   0.998   0.953    0.806       73.7        0.30 653 (2.6 KB)
+ReTriage (offline)                             0.716   0.998   0.953    0.806       73.7        0.32 653 (2.6 KB)
+ReTriage (online)                              0.712   0.999   0.955    0.802       84.2        0.32 653 (2.6 KB)
 
 == ALL
 method                                     Recall@10  Hit@10  MRR@10  nDCG@10  rerank ms decision ms       params
@@ -37,7 +39,8 @@ CRAG evaluator gate                            0.568   0.792   0.649    0.568   
 Self-RAG critic gate                           0.525   0.781   0.613    0.521        9.3       37.41          7 B
 Genc et al. router                             0.570   0.787   0.648    0.569       41.1        5.87        110 M
 Genc et al. router (trained on PopQA)          0.550   0.785   0.632    0.548       19.1        5.84        110 M
-ReTriage (offline)                             0.580   0.791   0.673    0.587       83.2        0.30 653 (2.6 KB)
+ReTriage (offline)                             0.580   0.791   0.673    0.587       83.2        0.32 653 (2.6 KB)
+ReTriage (online)                              0.575   0.791   0.665    0.579       86.9        0.32 653 (2.6 KB)
 
 == Cutoff 20 (the whole pool of 20): Recall@20 and Hit@20 are equal for all methods by construction
 
@@ -52,6 +55,7 @@ Self-RAG critic gate                           0.618   0.618   0.208    0.340
 Genc et al. router                             0.618   0.618   0.316    0.391
 Genc et al. router (trained on PopQA)          0.618   0.618   0.272    0.369
 ReTriage (offline)                             0.618   0.618   0.378    0.422
+ReTriage (online)                              0.618   0.618   0.358    0.413
 
 == WL2 @20
 method                                     Recall@20  Hit@20  MRR@20  nDCG@20
@@ -64,6 +68,7 @@ Self-RAG critic gate                           1.000   1.000   0.998    0.899
 Genc et al. router                             1.000   1.000   0.963    0.906
 Genc et al. router (trained on PopQA)          1.000   1.000   0.974    0.901
 ReTriage (offline)                             1.000   1.000   0.953    0.904
+ReTriage (online)                              1.000   1.000   0.955    0.902
 
 == ALL @20
 method                                     Recall@20  Hit@20  MRR@20  nDCG@20
@@ -76,3 +81,4 @@ Self-RAG critic gate                           0.815   0.815   0.615    0.628
 Genc et al. router                             0.815   0.815   0.650    0.657
 Genc et al. router (trained on PopQA)          0.815   0.815   0.634    0.644
 ReTriage (offline)                             0.815   0.815   0.675    0.671
+ReTriage (online)                              0.815   0.815   0.666    0.665
