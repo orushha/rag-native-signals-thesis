@@ -153,3 +153,16 @@
   CRAG and Self-RAG rows use their evaluators as gates, not their full systems. $k = 20$ passages.}
   \label{fig:overview}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f16_answers_by_passages.pdf}
+  \caption{Passage order matters for the answers when the generator reads few passages.
+  Qwen2.5-7B-Instruct answers from the top 1, 3 or 5 of the 20 candidates as ordered by each strategy;
+  bars show the gain in answer accuracy over no reranking, in percentage points (test splits, mean of
+  five seeds; the accuracy without reranking is given above each panel). With one passage, ReTriage
+  is 3.4 (PopQA) and 0.8 (TriviaQA) points above always MiniLM, a significant difference, and not
+  significantly different from always BGE or the agreement rule. On PopQA with five passages no
+  strategy changes the answers.}
+  \label{fig:answers-by-passages}
+\end{figure}
