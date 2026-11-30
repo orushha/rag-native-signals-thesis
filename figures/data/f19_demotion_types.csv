@@ -1,0 +1,9 @@
+reranker,category,breaks,share
+BGE,label artefact (not a real loss),25,0.4032
+BGE,"same page, other paragraph",6,0.0968
+BGE,similar-name page (entity confusion),25,0.4032
+BGE,unrelated page,6,0.0968
+MiniLM,label artefact (not a real loss),30,0.4225
+MiniLM,"same page, other paragraph",4,0.0563
+MiniLM,similar-name page (entity confusion),31,0.4366
+MiniLM,unrelated page,6,0.0845

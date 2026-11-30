@@ -190,3 +190,18 @@
   Answer-string label, $k = 20$.}
   \label{fig:fix-break}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f19_demotion_types.pdf}
+  \caption{Why rerankers break rankings the retriever had right (PopQA, all 1,399 questions, 20
+  candidates). A break: the retriever's first passage contains an answer string and the reranker's
+  does not. Each break is classified with the question's own Wikipedia page (gold page). About 40\%
+  are label artefacts: the retriever's first passage is from another page and contains the answer
+  string by chance. Most real breaks are entity confusion: the reranker prefers a page with a
+  similar name, for example \emph{Fire (Cashore novel)} instead of \emph{Fire (Rodgers novel)}, or
+  \emph{Henry Wemyss Feilden} instead of \emph{Henry Feilden}. Similar name: the titles, without a
+  bracketed suffix, share a word of at least four letters or are at least 70\% alike (automatic,
+  approximate rule).}
+  \label{fig:demotion-types}
+\end{figure}
