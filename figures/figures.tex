@@ -205,3 +205,14 @@
   approximate rule).}
   \label{fig:demotion-types}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f20_depth.pdf}
+  \caption{Reranking more candidates costs much more and gains almost nothing (SciFact, 300 claims,
+  test splits of five seeds). Left: share of claims with a relevant abstract in the top 10 after each
+  strategy, and anywhere among the $k$ candidates (the ceiling). The ceiling grows from 87\% to 95\%,
+  but the top 10 of the strong rerankers stays at about 85\%, and MiniLM gets worse with depth.
+  Right: reranker time per claim, which grows linearly with $k$ (measured at $k = 100$ and scaled).}
+  \label{fig:depth}
+\end{figure}
