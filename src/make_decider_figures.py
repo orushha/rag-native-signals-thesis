@@ -67,10 +67,10 @@ def f11(runs):
              ("cold", "ReTriage, online cold", OURS, "--", "v"),
              ("frozen", "ReTriage, frozen (TriviaQA)", OURS, ":", "x"),
              ("cascade", "Agreement rule", COL["cascade"], "-", "^"),
-             ("minilm", "Always MiniLM", COL["minilm"], "-", "s")]
+             ("minilm", "Always-MiniLM", COL["minilm"], "-", "s")]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(F.TEXTW, 4.4), sharex=True,
                                  gridspec_kw={"height_ratios": [1.6, 1]})
-    a1.axhline(0, color=COL["bge"], lw=1.2, label="Always BGE (reference)")
+    a1.axhline(0, color=COL["bge"], lw=1.2, label="Always-BGE (reference)")
     out = [["window_mid"] + [k for k, *_ in lines] + ["bge_mrr"]]
     vals = {}
     for k, lab, c, ls, mk in lines:
@@ -82,7 +82,7 @@ def f11(runs):
     bms, _ = windows(runs, "bge", n_win, 1)
     a2.plot(x, bms, color=COL["bge"], marker="D", ms=3.5, lw=1.2)
     a1.legend(loc="upper center", bbox_to_anchor=(0.5, 1.32), ncol=3, fontsize=7.5, handlelength=2.4)
-    a1.set_ylabel("MRR@10 minus always BGE")
+    a1.set_ylabel("MRR@10 minus Always-BGE")
     a2.set_ylabel("Reranker ms per question")
     a2.set_xlabel("Position in the PopQA question stream (window means, %d windows)" % n_win)
     a1.set_xlim(0, edges[-1])

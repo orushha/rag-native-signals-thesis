@@ -35,7 +35,7 @@ B, M = "bge-reranker-base", "ms-marco-MiniLM-L-6-v2"
 INK, INK2, GRID, AXIS = "#0b0b0b", "#52514e", "#e6e5e0", "#a3a29c"
 COL = {"keep": "#8a8984", "minilm": "#eb6834", "bge": "#1baf7a", "cascade": "#2a78d6"}
 MK = {"keep": "o", "minilm": "s", "bge": "D", "cascade": "^"}
-LAB = {"keep": "Keep order", "minilm": "Always MiniLM", "bge": "Always BGE", "cascade": "Agreement cascade"}
+LAB = {"keep": "No reranking", "minilm": "Always-MiniLM", "bge": "Always-BGE", "cascade": "Agreement rule"}
 DATASETS = [("PopQA", "rerank_per_query_title"), ("TriviaQA", "trivia_rerank_per_query_title"),
             ("SciFact", "scifact_msmarco_rerank_per_query_k10")]
 TEXTW = 6.3  # inches, a typical LaTeX text width
@@ -122,7 +122,7 @@ def f1():
             ax.errorbar(i, m, yerr=[[m - lo], [hi - m]], fmt=MK[s], color=COL[s], ms=6, capsize=0, elinewidth=1.4)
             ax.annotate("%.3f" % m, (i, hi), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7, color=INK2)
         ax.set_xticks(range(4))
-        ax.set_xticklabels(["Keep", "MiniLM", "BGE", "Cascade"], fontsize=7)
+        ax.set_xticklabels(["No-rerank", "MiniLM", "BGE", "Rule"], fontsize=7)
         ax.set_title(dname, loc="left", fontweight="bold")
         ax.grid(axis="x", visible=False)
         ax.set_xlim(-0.6, 3.6)
@@ -265,7 +265,7 @@ def f6():
         ax.scatter(ag[1], ag[0], s=48, marker="^", color=COL["cascade"], edgecolor="white", linewidth=0.6, zorder=5)
         direct_label(ax, fixed[2][1][1], fixed[2][1][0], "BGE", INK2, dx=0, dy=-7, ha="center", va="top", size=6.8)
         direct_label(ax, fixed[1][1][1], fixed[1][1][0], "MiniLM", INK2, dx=4, dy=-5, ha="left", va="top", size=6.8)
-        direct_label(ax, fixed[0][1][1], fixed[0][1][0], "keep", INK2, dx=4, dy=0, size=6.8)
+        direct_label(ax, fixed[0][1][1], fixed[0][1][0], "No-rerank", INK2, dx=4, dy=0, size=6.8)
         ax.set_title(dname, loc="left", fontweight="bold")
         ax.set_xlabel("Reranker ms per question")
         lo = min(ys + [p[0] for p in routers if p]) - 0.01
@@ -276,7 +276,7 @@ def f6():
          plt.Line2D([], [], ls="", marker="o", color="#c3c2b7", ms=5),
          plt.Line2D([], [], ls="", marker="^", markerfacecolor="white", markeredgecolor=COL["cascade"], ms=6),
          plt.Line2D([], [], ls="", marker="^", color=COL["cascade"], ms=6.5)]
-    fig.legend(h, ["mixing fixed strategies", "pre-rerank routers (LR, MLP, gap rule)", "learned cascades (LR, MLP)", "agreement cascade (no training)"],
+    fig.legend(h, ["mixing fixed strategies", "pre-rerank routers (LR, MLP, gap rule)", "learned cascades (LR, MLP)", "Agreement rule (no training)"],
                ncol=4, loc="lower left", bbox_to_anchor=(0.0, 0.9), fontsize=7, handlelength=1.6, columnspacing=1.0)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "f6_cost_quality")
@@ -341,7 +341,7 @@ def f8():
             m, lo, hi = boot([r[k]["correct"] for r in Rq])
             ax.errorbar(i, m, yerr=[[m - lo], [hi - m]], fmt=MK[s], color=COL[s], ms=6, elinewidth=1.4, capsize=0)
             ax.annotate("%.3f" % m, (i, hi), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7, color=INK2)
-        ax.set_xticks(range(4)); ax.set_xticklabels(["Keep", "MiniLM", "BGE", "Cascade"], fontsize=7)
+        ax.set_xticks(range(4)); ax.set_xticklabels(["No-rerank", "MiniLM", "BGE", "Rule"], fontsize=7)
         ax.set_xlim(-0.6, 3.6); ax.grid(axis="x", visible=False)
         ax.set_title("%s (n = %s)" % (dname, format(len(Rq), ",")), loc="left", fontweight="bold")
     axes[0].set_ylabel("Answer accuracy")

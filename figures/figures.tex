@@ -6,7 +6,7 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/f1_fixed_strategies.pdf}
-  \caption{Reranking lifts rank 1 on all three datasets, and the agreement cascade matches always BGE.
+  \caption{Reranking lifts rank 1 on all three datasets, and the Agreement rule matches Always-BGE.
   Hit@1 of the four strategies when the top 10 Contriever candidates are reranked (passage title + text).
   Points show the share of questions with a relevant passage at rank 1; bars show 95\% bootstrap
   confidence intervals (2{,}000 resamples). PopQA long tail $n = 1{,}399$, TriviaQA $n = 11{,}313$,
@@ -59,11 +59,11 @@
   \centering
   \includegraphics[width=\textwidth]{figures/f6_cost_quality.pdf}
   \caption{Routers that decide before any reranker runs land on the line of simply mixing the
-  fixed strategies; the agreement cascade sits on or above it at lower cost than always BGE.
+  fixed strategies; the Agreement rule sits on or above it at lower cost than Always-BGE.
   Held-out Hit@1 (mean over five 60/20/20 splits) against reranker time per question.
   Pre-rerank routers: score-gap rule, logistic regression and MLP on retriever scores or question
   text. Learned cascades: logistic regression and MLP deciding when to call BGE after MiniLM.
-  Agreement cascade: call BGE only if MiniLM's top passage differs from the retriever's.
+  Agreement rule: call BGE only if MiniLM's top passage differs from the retriever's.
   Reranker times measured on an RTX 2070; SciFact test splits have 60 claims and are noisy.}
   \label{fig:cost-quality}
 \end{figure}
@@ -82,7 +82,7 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.8\textwidth]{figures/f8_rq3_answers.pdf}
-  \caption{The agreement cascade keeps answer accuracy at the always-BGE level. Qwen2.5-7B-Instruct
+  \caption{The Agreement rule keeps answer accuracy at the Always-BGE level. Qwen2.5-7B-Instruct
   reads the top 5 of the 10 candidates ranked by each strategy; an answer counts as correct if an
   accepted answer string appears in it. Bars: 95\% bootstrap confidence intervals. On PopQA,
   reranking barely changes answer accuracy (BGE 0.552 against 0.550 for the retriever order).}
@@ -112,7 +112,7 @@
   \centering
   \includegraphics[width=\textwidth]{figures/f11_online_learning.pdf}
   \caption{The decision model learns while it works. PopQA questions arrive in random order
-  (5 orders, means over 7 windows of 200 questions). Top: MRR@10 relative to always BGE; bottom:
+  (5 orders, means over 7 windows of 200 questions). Top: MRR@10 relative to Always-BGE; bottom:
   reranker time per question. The warm decider starts from a TriviaQA-trained policy and keeps
   learning; the cold one starts untrained; the frozen one is the TriviaQA policy without updates.
   Exploration costs are included. Pilot results.}
@@ -123,8 +123,7 @@
   \centering
   \includegraphics[width=\textwidth]{figures/f12_workloads.pdf}
   \caption{Fixing and protecting rankings. MRR@10 on WL1 (the retriever's first passage is not
-  relevant, MRR@10 $<$ 1) and WL2 (it is, MRR@10 $=$ 1), $k = 20$ passages reranked. Keep: no
-  reranking; MiniLM and BGE: always that reranker; Rule: the agreement rule, BGE only when MiniLM's top passage
+  relevant, MRR@10 $<$ 1) and WL2 (it is, MRR@10 $=$ 1), $k = 20$ passages reranked. No-rerank: No reranking; MiniLM and BGE: always that reranker; Rule: the Agreement rule, BGE only when MiniLM's top passage
   differs from the retriever's; ReTriage: online decider (whole stream, warm start from the other
   dataset). Each panel has its own vertical scale. PopQA: 5 stream orders; TriviaQA: 3. Pilot results.}
   \label{fig:workloads}
