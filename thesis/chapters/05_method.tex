@@ -4,7 +4,19 @@
 
 \section{Pipeline and decision points}
 % Figure: retriever, gate 1, MiniLM, gate 2, BGE, gate 3, generator.
-\todo{pipeline figure and text}
+\todo{pipeline text}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f22_pipeline.pdf}
+  \caption{The pipeline and where ReTriage decides. The retriever returns 20 candidates. Three small
+  gates decide for each question: gate 1 stops (retriever order) or runs MiniLM; gate 2 keeps
+  MiniLM's order, falls back to the retriever's order, or runs BGE; gate 3 keeps BGE's order or
+  falls back to an earlier one. The chosen order goes to the generator. Each gate sees only signals
+  from the steps already run.}
+  \label{fig:pipeline}
+\end{figure}
+
 
 \section{Baseline strategies}
 % Keep order, always MiniLM, always BGE, agreement rule, oracle.
