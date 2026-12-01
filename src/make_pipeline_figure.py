@@ -54,19 +54,19 @@ def main():
     ax.axis("off")
     y, bh = 1.5, 0.5
     # main path, left to right: (centre x, width, text, fill, edge)
-    boxes = [(0.33, 0.58, "question", "white", F.AXIS),
-             (1.14, 0.86, "retriever\n20 candidates", FIX, F.AXIS),
-             (2.55, 0.62, "MiniLM\n(cheap)", "#fde3d6", MINI),
-             (3.96, 0.78, "BGE\n(expensive)", "#d3f0e3", BGE),
-             (5.66, 1.1, "generator reads\nthe top passages", "white", F.AXIS)]
+    boxes = [(0.30, 0.54, "question", "white", F.AXIS),
+             (1.15, 0.84, "retriever\n20 candidates", FIX, F.AXIS),
+             (2.68, 0.62, "MiniLM\n(cheap)", "#fde3d6", MINI),
+             (4.18, 0.78, "BGE\n(expensive)", "#d3f0e3", BGE),
+             (5.82, 0.9, "generator\nreads the top\npassages", "white", F.AXIS)]
     for x, w, t, fc, ec in boxes:
         box(ax, x, y, w, bh, t, fc, ec)
-    gx = [1.82, 3.16, 4.62]
+    gx = [1.96, 3.38, 4.96]
     for n, x in enumerate(gx, 1):
         gate(ax, x, y, n)
     # forward arrows: question -> retriever -> gate 1 -run-> MiniLM -> gate 2 -run-> BGE -> gate 3
-    for x0, x1, lab in [(0.62, 0.71, ""), (1.57, gx[0] - R, ""), (gx[0] + R, 2.24, "run"),
-                        (2.86, gx[1] - R, ""), (gx[1] + R, 3.57, "run"), (4.35, gx[2] - R, "")]:
+    for x0, x1, lab in [(0.57, 0.73, ""), (1.57, gx[0] - R, ""), (gx[0] + R, 2.37, "run"),
+                        (2.99, gx[1] - R, ""), (gx[1] + R, 3.79, "run"), (4.57, gx[2] - R, "")]:
         arrow(ax, x0, y, x1, y)
         if lab:
             ax.text(x0 + 0.015, y + 0.03, lab, ha="left", va="bottom", fontsize=5.6, color=OURS)
@@ -74,14 +74,14 @@ def main():
     by = 0.78
     exits = ["stop: keep the\nretriever order",
              "stop: MiniLM order,\nor back to retriever",
-             "BGE order, or back to\nMiniLM or retriever"]
+             "BGE order, or back\nto an earlier one"]
     for x, lab in zip(gx, exits):
         ax.plot([x, x], [y - R, by], color=OURS, lw=1.0, ls=(0, (3, 2)), zorder=1)
         ax.text(x + 0.06, (y - R + by) / 2, lab, ha="left", va="center", fontsize=6, color=F.INK2,
                 linespacing=1.1)
-    ax.plot([gx[0], 5.66], [by, by], color=OURS, lw=1.0, ls=(0, (3, 2)), zorder=1)
-    arrow(ax, 5.66, by, 5.66, y - bh / 2, color=OURS)
-    ax.text(5.72, (by + y - bh / 2) / 2, "chosen\norder", ha="left", va="center", fontsize=5.6, color=OURS)
+    ax.plot([gx[0], 5.82], [by, by], color=OURS, lw=1.0, ls=(0, (3, 2)), zorder=1)
+    arrow(ax, 5.82, by, 5.82, y - bh / 2, color=OURS)
+    ax.text(5.88, (by + y - bh / 2) / 2, "chosen\norder", ha="left", va="center", fontsize=5.6, color=OURS)
     ax.text(W / 2, 2.02, "ReTriage = the three gates: one small network each, 653 parameters in total, "
             "about 0.3 ms per question on a CPU", ha="center", va="center", fontsize=7.3, color=OURS,
             fontweight="bold")
