@@ -21,67 +21,70 @@ OURS = "#b4459b"
 MINI, BGE, FIX = "#eb6834", "#1baf7a", "#f1f0ec"
 
 
-def box(ax, x, y, w, h, text, fc, ec, size=7.5):
+def box(ax, x, y, w, h, text, fc, ec, size=9):
     ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.05",
-                                fc=fc, ec=ec, lw=1.0, zorder=2))
+                                fc=fc, ec=ec, lw=1.1, zorder=2))
     ax.text(x, y, text, ha="center", va="center", fontsize=size, color=F.INK, zorder=3, linespacing=1.15)
 
 
-R = 0.23  # gate half-width, inches
+R = 0.26  # gate half-width, inches
 
 
 def gate(ax, x, y, n):
     ax.add_patch(Polygon([(x, y + R), (x + R, y), (x, y - R), (x - R, y)], closed=True, fc="white",
-                         ec=OURS, lw=1.5, zorder=2))
-    ax.text(x, y, "gate\n%d" % n, ha="center", va="center", fontsize=6.3, color=OURS, fontweight="bold",
+                         ec=OURS, lw=1.6, zorder=2))
+    ax.text(x, y, "gate\n%d" % n, ha="center", va="center", fontsize=7.6, color=OURS, fontweight="bold",
             zorder=3, linespacing=0.95)
 
 
 def arrow(ax, x0, y0, x1, y1, color=None, ls="-"):
     ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=1,
-                arrowprops=dict(arrowstyle="-|>", color=color or F.INK2, lw=0.9, ls=ls,
-                                shrinkA=0, shrinkB=0, mutation_scale=8))
+                arrowprops=dict(arrowstyle="-|>", color=color or F.INK2, lw=1.0, ls=ls,
+                                shrinkA=0, shrinkB=0, mutation_scale=9))
 
 
 def main():
     F.style()
-    W, H = F.TEXTW, 1.2
+    W, H = F.TEXTW, 1.32
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
     ax.set_aspect("equal")
     ax.axis("off")
-    y, bh = 0.92, 0.5
+    y, bh = 1.02, 0.52
     # main path, left to right: (centre x, width, text, fill, edge)
-    boxes = [(0.30, 0.54, "question", "white", F.AXIS),
-             (1.15, 0.84, "retriever\n20 candidates", FIX, F.AXIS),
+    boxes = [(0.34, 0.66, "question", "white", F.AXIS),
+             (1.16, 0.74, "retriever\n(top 20)", FIX, F.AXIS),
              (2.68, 0.62, "MiniLM\n(cheap)", "#fde3d6", MINI),
-             (4.18, 0.78, "BGE\n(expensive)", "#d3f0e3", BGE),
-             (5.82, 0.9, "generator\nreads the top\npassages", "white", F.AXIS)]
+             (4.26, 0.86, "BGE\n(expensive)", "#d3f0e3", BGE),
+             (5.90, 0.78, "generator\n(LLM)", "white", F.AXIS)]
     for x, w, t, fc, ec in boxes:
         box(ax, x, y, w, bh, t, fc, ec)
-    gx = [1.96, 3.38, 4.96]
+    edge = {t.split("\n")[0]: (x - w / 2, x + w / 2) for x, w, t, _, _ in boxes}
+    gx = [1.91, 3.37, 5.07]
     for n, x in enumerate(gx, 1):
         gate(ax, x, y, n)
     # forward arrows: question -> retriever -> gate 1 -run-> MiniLM -> gate 2 -run-> BGE -> gate 3
-    for x0, x1, lab in [(0.57, 0.73, ""), (1.57, gx[0] - R, ""), (gx[0] + R, 2.37, "run"),
-                        (2.99, gx[1] - R, ""), (gx[1] + R, 3.79, "run"), (4.57, gx[2] - R, "")]:
+    for x0, x1, lab in [(edge["question"][1], edge["retriever"][0], ""),
+                        (edge["retriever"][1], gx[0] - R, ""), (gx[0] + R, edge["MiniLM"][0], "run"),
+                        (edge["MiniLM"][1], gx[1] - R, ""), (gx[1] + R, edge["BGE"][0], "run"),
+                        (edge["BGE"][1], gx[2] - R, "")]:
         arrow(ax, x0, y, x1, y)
         if lab:
-            ax.text(x0 + 0.015, y + 0.03, lab, ha="left", va="bottom", fontsize=5.6, color=OURS)
+            ax.text((x0 + x1) / 2, y + 0.04, lab, ha="center", va="bottom", fontsize=6.8, color=OURS)
     # every gate can stop: the order chosen so far goes down to one line into the generator
-    by = 0.16
+    by, gen = 0.2, 6.12
     exits = ["stop: keep the\nretriever order",
              "stop: MiniLM order,\nor back to retriever",
-             "BGE order, or back\nto an earlier one"]
+             "BGE order, or\nan earlier one"]
     for x, lab in zip(gx, exits):
-        ax.plot([x, x], [y - R, by], color=OURS, lw=1.0, ls=(0, (3, 2)), zorder=1)
-        ax.text(x + 0.06, (y - R + by) / 2, lab, ha="left", va="center", fontsize=6, color=F.INK2,
-                linespacing=1.1)
-    ax.plot([gx[0], 5.82], [by, by], color=OURS, lw=1.0, ls=(0, (3, 2)), zorder=1)
-    arrow(ax, 5.82, by, 5.82, y - bh / 2, color=OURS)
-    ax.text(5.88, (by + y - bh / 2) / 2, "chosen\norder", ha="left", va="center", fontsize=5.6, color=OURS)
+        ax.plot([x, x], [y - R, by], color=OURS, lw=1.1, ls=(0, (3, 2)), zorder=1)
+        ax.text(x + 0.06, (y - R + by) / 2, lab, ha="left", va="center", fontsize=7.2, color=F.INK2,
+                linespacing=1.15)
+    ax.plot([gx[0], gen], [by, by], color=OURS, lw=1.1, ls=(0, (3, 2)), zorder=1)
+    arrow(ax, gen, by, gen, y - bh / 2, color=OURS)
+    ax.text(gen - 0.06, by - 0.04, "chosen order", ha="right", va="top", fontsize=6.8, color=OURS)
     F.save(fig, "f22_pipeline")
 
 
