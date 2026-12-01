@@ -33,13 +33,13 @@ ROWS = [
     ("Other ways to learn", "Shift stream, frozen", "results/pq_e16_mixed.jsonl", "frozen ReTriage", RULE),
     ("Other ways to learn", "Shift stream, online", "results/pq_e16_mixed.jsonl", "online ReTriage, warm", RULE),
     ("Robustness", "Gold-page label, PopQA", "results/pq_e19_gold_popqa.jsonl", "ReTriage (offline)", RULE),
-    ("Robustness", "Stronger reranker (m3), PopQA", "results/pq_e21_m3_popqa.jsonl", "ReTriage (offline)", RULE),
-    ("Robustness", "Stronger reranker (m3), TriviaQA", "results/pq_e21_m3_trivia.jsonl", "ReTriage (offline)", RULE),
-    ("Other decision steps, PopQA", "Always BGE", "results/pq_e13_popqa.jsonl", "always BGE (Jacob et al. setting)", RULE),
-    ("Other decision steps, PopQA", "Always MiniLM", "results/pq_e13_popqa.jsonl", "always MiniLM", RULE),
-    ("Other decision steps, PopQA", "CRAG evaluator gate", "results/pq_e13_popqa.jsonl", "CRAG evaluator gate", RULE),
+    ("Robustness", "m3 as expensive reranker, PopQA", "results/pq_e21_m3_popqa.jsonl", "ReTriage (offline)", RULE),
+    ("Robustness", "m3 as expensive reranker, TriviaQA", "results/pq_e21_m3_trivia.jsonl", "ReTriage (offline)", RULE),
+    ("Other decision steps, PopQA", "Always-BGE", "results/pq_e13_popqa.jsonl", "always BGE (Jacob et al. setting)", RULE),
+    ("Other decision steps, PopQA", "Always-MiniLM", "results/pq_e13_popqa.jsonl", "always MiniLM", RULE),
+    ("Other decision steps, PopQA", "CRAG gate", "results/pq_e13_popqa.jsonl", "CRAG evaluator gate", RULE),
     ("Other decision steps, PopQA", "Genc et al. router", "results/pq_e13_popqa.jsonl", "Genc et al. router (trained on TriviaQA)", RULE),
-    ("Other decision steps, PopQA", "Self-RAG critic gate", "results/pq_e13_popqa.jsonl", "Self-RAG critic gate", RULE),
+    ("Other decision steps, PopQA", "Self-RAG gate", "results/pq_e13_popqa.jsonl", "Self-RAG critic gate", RULE),
 ]
 
 

@@ -44,9 +44,9 @@ def main():
     F.style()
     base = parse("results/e14_depth_scifact_msmarco.txt")
     m3 = parse("results/e14_depth_m3_scifact_msmarco.txt")
-    lines = [("always m3", m3, "always BGE", "#1f6f5c", "o", "Always bge-reranker-v2-m3"),
-             ("always BGE", base, "always BGE", "#5fae96", "s", "Always BGE base"),
-             ("always MiniLM", base, "always MiniLM", "#c4553a", "^", "Always MiniLM"),
+    lines = [("always m3", m3, "always BGE", "#1f6f5c", "o", "Always-m3"),
+             ("always BGE", base, "always BGE", "#5fae96", "s", "Always-BGE"),
+             ("always MiniLM", base, "always MiniLM", "#c4553a", "^", "Always-MiniLM"),
              ("keep", base, "keep order", "#7c7b76", "", "No reranking")]
     rows = [["k", "series", "Hit@10", "MRR@10", "reranker_ms"]]
     fig, (axl, axr) = plt.subplots(1, 2, figsize=(F.TEXTW, 2.9), gridspec_kw={"wspace": 0.3})

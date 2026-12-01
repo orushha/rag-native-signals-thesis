@@ -19,8 +19,8 @@ import make_thesis_figures as F  # noqa: E402
 
 plt = F.plt
 OURS, RULE = "#b4459b", "#2a78d6"
-METHODS = [("always MiniLM", "Always MiniLM", "#c9c8c2"),
-           ("always BGE (Jacob et al. setting)", "Always BGE", "#7c7b76"),
+METHODS = [("always MiniLM", "Always-MiniLM", "#c9c8c2"),
+           ("always BGE (Jacob et al. setting)", "Always-BGE", "#7c7b76"),
            ("agreement rule", "Agreement rule (67 to 84% of BGE's time)", RULE),
            ("ReTriage (offline)", "ReTriage, ours (44 to 50% of BGE's time)", OURS)]
 FILES = {("PopQA", 1): "results/e18_rq3_popqa_qwen7b_k20_n1.txt",
@@ -85,7 +85,7 @@ def main():
         ax.set_xticks(range(len(ns)))
         ax.set_xticklabels(["1 passage", "3 passages", "5 passages"])
 
-        ax.text(0, 1.0, "without reranking: " + " / ".join("%.1f" % (100 * k) for k in keeps) + "% correct", transform=ax.transAxes, ha="left", va="bottom",
+        ax.text(0, 1.0, "no reranking: " + " / ".join("%.1f" % (100 * k) for k in keeps) + "% correct", transform=ax.transAxes, ha="left", va="bottom",
                 fontsize=7, color=F.INK2)
         ax.tick_params(axis="x", length=0, pad=4)
         ax.set_title(ds, loc="left", fontsize=10, fontweight="bold", pad=14)

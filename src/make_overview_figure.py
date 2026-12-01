@@ -21,11 +21,11 @@ OURS, RULE, PAPER, FIXED = "#b4459b", "#2a78d6", "#52514e", "#a3a29c"
 
 # label, row name in e13_compare (PopQA, TriviaQA), colour, decision-step ms on the A30 (E20)
 ROWS = [
-    ("Keep retriever order", "keep order (KO_T10)", "keep order (KO_T10)", FIXED, 0.0),
-    ("Always MiniLM", "always MiniLM", "always MiniLM", FIXED, 0.0),
-    ("Always BGE", "always BGE (Jacob et al. setting)", "always BGE (Jacob et al. setting)", FIXED, 0.0),
-    ("Self-RAG critic as gate", "Self-RAG critic gate", "Self-RAG critic gate", PAPER, 35.6),
-    ("CRAG evaluator as gate", "CRAG evaluator gate", "CRAG evaluator gate", PAPER, 1112.0),
+    ("No reranking", "keep order (KO_T10)", "keep order (KO_T10)", FIXED, 0.0),
+    ("Always-MiniLM", "always MiniLM", "always MiniLM", FIXED, 0.0),
+    ("Always-BGE", "always BGE (Jacob et al. setting)", "always BGE (Jacob et al. setting)", FIXED, 0.0),
+    ("Self-RAG gate", "Self-RAG critic gate", "Self-RAG critic gate", PAPER, 35.6),
+    ("CRAG gate", "CRAG evaluator gate", "CRAG evaluator gate", PAPER, 1112.0),
     ("Genc et al. router", "Genc et al. router (trained on TriviaQA)", "Genc et al. router", PAPER, 6.0),
     ("Agreement rule", "agreement rule", "agreement rule", RULE, 0.0),
     ("ReTriage (ours)", "ReTriage (offline)", "ReTriage (offline)", OURS, 0.31),
@@ -70,7 +70,7 @@ def main():
             mrr, rms = data[ds][n_pop if ds == "PopQA" else n_tri]
             vals.append((label, c, mrr, rms, dms))
             rows_csv.append([ds, label, mrr, rms, dms, rms + dms])
-        bge = [v for v in vals if v[0] == "Always BGE"][0][2]
+        bge = [v for v in vals if v[0] == "Always-BGE"][0][2]
         # highlight band behind ReTriage's row
         for ax in (axq, axt):
             ax.axhspan(ys[-1] - 0.5, ys[-1] + 0.5, color="#f6ecf4", zorder=0, lw=0)
@@ -92,7 +92,7 @@ def main():
             axq.set_title("Ranking quality, MRR@10\n(higher is better \u2192)", loc="left", fontsize=8.5)
         axq.text(-0.02, 1.0 if r == 0 else 1.02, ds, transform=axq.transAxes, ha="right", va="bottom",
                  fontsize=10, fontweight="bold", color=F.INK)
-        axq.text(bge - 0.002, (ys[2] + ys[3]) / 2, "always-BGE level", ha="right", va="center", fontsize=7,
+        axq.text(bge - 0.002, (ys[2] + ys[3]) / 2, "Always-BGE level", ha="right", va="center", fontsize=7,
                  color=F.INK2)
         # time: reranker time + decision-step time, stacked
         for (label, c, mrr, rms, dms), yy in zip(vals, ys):

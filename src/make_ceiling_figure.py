@@ -38,7 +38,7 @@ def main():
     bars = []  # (dataset, row label, shares)
     for name, data, csvp in DATA:
         Q = R.load(data, csvp, 0)
-        for lab, key in (("retriever order", "keep"), ("after BGE reranking", "bge")):
+        for lab, key in (("No reranking", "keep"), ("Always-BGE", "bge")):
             counts = [0, 0, 0, 0]
             for q in Q:
                 counts[bucket(q["orders"][key], q["rel"])] += 1

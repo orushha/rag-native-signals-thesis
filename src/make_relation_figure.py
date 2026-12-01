@@ -69,8 +69,8 @@ def main():
     ax.text(1.16, -1.0, "ReTriage\nuses BGE", transform=ax.get_yaxis_transform(), ha="left", va="center",
             fontsize=7.5, color=OURS, fontweight="bold")
     from matplotlib.lines import Line2D
-    ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=7, color=KEEP, label="no reranking"),
-                       Line2D([], [], ls="", marker="o", ms=7, color=BGE, label="always BGE")],
+    ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=7, color=KEEP, label="No reranking"),
+                       Line2D([], [], ls="", marker="o", ms=7, color=BGE, label="Always-BGE")],
               loc="lower right", fontsize=8, frameon=False, ncol=2, bbox_to_anchor=(1.0, 1.0))
     F.save(fig, "f21_relations")
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)

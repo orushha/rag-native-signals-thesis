@@ -97,7 +97,7 @@ def wl(runs, key, w):
 
 
 def f12(pop, tri):
-    keys = [("keep", "Keep"), ("minilm", "MiniLM"), ("bge", "BGE"),
+    keys = [("keep", "No-rerank"), ("minilm", "MiniLM"), ("bge", "BGE"),
             ("cascade", "Rule"), ("warm", "ReTriage")]
     marker = dict(F.MK, warm="P")
     fig, axes = plt.subplots(2, 2, figsize=(F.TEXTW, 4.3))

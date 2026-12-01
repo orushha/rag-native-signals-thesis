@@ -20,10 +20,10 @@ import make_thesis_figures as F  # noqa: E402
 plt = F.plt
 OURS = "#b4459b"
 FIX, BREAK = "#1f6f5c", "#c4553a"
-ROWS = [("always MiniLM", "Always MiniLM", "Always MiniLM"),
-        ("always BGE (Jacob et al. setting)", "Always BGE", "Always BGE"),
-        ("Self-RAG critic gate", "Self-RAG critic as gate", "Self-RAG critic as gate"),
-        ("CRAG evaluator gate", "CRAG evaluator as gate", "CRAG evaluator as gate"),
+ROWS = [("always MiniLM", "Always-MiniLM", "Always-MiniLM"),
+        ("always BGE (Jacob et al. setting)", "Always-BGE", "Always-BGE"),
+        ("Self-RAG critic gate", "Self-RAG gate", "Self-RAG gate"),
+        ("CRAG evaluator gate", "CRAG gate", "CRAG gate"),
         ("Genc et al. router (trained on TriviaQA)", "Genc et al. router", None),
         ("Genc et al. router", None, "Genc et al. router"),
         ("agreement rule", "Agreement rule", "Agreement rule"),
@@ -93,7 +93,7 @@ def main():
         ax.text(0.3, -0.75, "fixed →", ha="left", va="bottom", fontsize=7.5, color=FIX)
         ax.set_ylim(len(items) - 0.4, -1.1)
     fig.text(0.5, -0.03, "% of questions where the strategy's first passage gains (fixed) or loses (broken) the answer,"
-             " compared with the retriever's order", ha="center", va="top", fontsize=7.8, color=F.INK2)
+             " compared with no reranking", ha="center", va="top", fontsize=7.8, color=F.INK2)
     F.save(fig, "f18_fix_break")
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)
     with open(os.path.join(F.OUT, "data", "f18_fix_break.csv"), "w", newline="") as f:

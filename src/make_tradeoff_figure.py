@@ -49,7 +49,7 @@ def main():
     F.style()
     panels = [("PopQA", "results/e10_rl_popqa_k20_titles_fb.txt"),
               ("TriviaQA", "results/e10_rl_trivia_k20_titles_fb.txt")]
-    fixed = [("keep", "keep order", "Keep"), ("minilm", "always MiniLM", "MiniLM"),
+    fixed = [("keep", "keep order", "No-rerank"), ("minilm", "always MiniLM", "MiniLM"),
              ("bge", "always BGE", "BGE"), ("cascade", "agreement cascade", "Rule")]
     others = [("CRAG evaluator gate", "CRAG", "v"), ("Self-RAG critic gate", "Self-RAG", "<"),
               ("Genc et al. router (trained on TriviaQA)", "Genc et al.", ">")]
