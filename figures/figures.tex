@@ -216,3 +216,16 @@
   Right: reranker time per claim, which grows linearly with $k$ (measured at $k = 100$ and scaled).}
   \label{fig:depth}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/f21_relations.pdf}
+  \caption{How much reranking helps depends on the type of question (PopQA, by relation). Grey: MRR@10
+  without reranking; green: always reranking with BGE; right: the gain, and the share of these
+  questions ReTriage sends to BGE. For \emph{country} questions the retriever is already almost always
+  right and reranking does not help; for \emph{author}, \emph{director} and \emph{composer} questions
+  BGE adds 8 to 17 points, yet ReTriage sends only 12 to 23\% of them to BGE. The question type is a
+  cheap signal ReTriage does not use yet. Numbers in brackets: test rows over the five splits;
+  small groups are noisy.}
+  \label{fig:relations}
+\end{figure}

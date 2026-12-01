@@ -1,0 +1,11 @@
+relation,test_rows,MRR@10_keep,MRR@10_always_BGE,gain,ReTriage_to_BGE_share
+screenwriter,39,0.265,0.234,-0.031,0.23
+country,258,0.939,0.931,-0.008,0.11
+religion,37,0.433,0.487,0.054,0.11
+place of birth,156,0.603,0.66,0.057,0.21
+sport,214,0.783,0.841,0.058,0.13
+occupation,119,0.703,0.773,0.07,0.13
+genre,124,0.366,0.439,0.073,0.18
+author,202,0.386,0.468,0.082,0.23
+director,108,0.366,0.464,0.098,0.17
+composer,42,0.298,0.47,0.172,0.12
