@@ -13,7 +13,9 @@
   gates decide for each question: gate 1 stops (retriever order) or runs MiniLM; gate 2 keeps
   MiniLM's order, falls back to the retriever's order, or runs BGE; gate 3 keeps BGE's order or
   falls back to an earlier one. The chosen order goes to the generator. Each gate sees only signals
-  from the steps already run.}
+  from the steps already run (score gaps, agreement between orders, and whether passage titles match
+  the question), so a reranker is paid for only when a gate says run. The three gates are one small
+  network each (653 parameters in total) and take about 0.3\,ms per question on a CPU.}
   \label{fig:pipeline}
 \end{figure}
 

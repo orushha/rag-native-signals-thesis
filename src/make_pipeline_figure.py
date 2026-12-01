@@ -45,14 +45,14 @@ def arrow(ax, x0, y0, x1, y1, color=None, ls="-"):
 
 def main():
     F.style()
-    W, H = F.TEXTW, 2.25
+    W, H = F.TEXTW, 1.2
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
     ax.set_aspect("equal")
     ax.axis("off")
-    y, bh = 1.5, 0.5
+    y, bh = 0.92, 0.5
     # main path, left to right: (centre x, width, text, fill, edge)
     boxes = [(0.30, 0.54, "question", "white", F.AXIS),
              (1.15, 0.84, "retriever\n20 candidates", FIX, F.AXIS),
@@ -71,7 +71,7 @@ def main():
         if lab:
             ax.text(x0 + 0.015, y + 0.03, lab, ha="left", va="bottom", fontsize=5.6, color=OURS)
     # every gate can stop: the order chosen so far goes down to one line into the generator
-    by = 0.78
+    by = 0.16
     exits = ["stop: keep the\nretriever order",
              "stop: MiniLM order,\nor back to retriever",
              "BGE order, or back\nto an earlier one"]
@@ -82,12 +82,6 @@ def main():
     ax.plot([gx[0], 5.82], [by, by], color=OURS, lw=1.0, ls=(0, (3, 2)), zorder=1)
     arrow(ax, 5.82, by, 5.82, y - bh / 2, color=OURS)
     ax.text(5.88, (by + y - bh / 2) / 2, "chosen\norder", ha="left", va="center", fontsize=5.6, color=OURS)
-    ax.text(W / 2, 2.02, "ReTriage = the three gates: one small network each, 653 parameters in total, "
-            "about 0.3 ms per question on a CPU", ha="center", va="center", fontsize=7.3, color=OURS,
-            fontweight="bold")
-    ax.text(W / 2, 0.42, "Each gate sees only signals from the steps already run: score gaps, agreement "
-            "between orders,\nand whether passage titles match the question. A reranker is paid for only "
-            "when a gate says run.", ha="center", va="center", fontsize=6.6, color=F.INK2, linespacing=1.3)
     F.save(fig, "f22_pipeline")
 
 
