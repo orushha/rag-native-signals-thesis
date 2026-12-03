@@ -7,10 +7,10 @@ PopQA,ReTriage,0.2,0.63,19.1
 PopQA,ReTriage,0.3,0.626,15.2
 PopQA,ReTriage,0.5,0.614,8.2
 PopQA,ReTriage,1.0,0.602,1.5
-PopQA,No-rerank,,0.6,0.0
-PopQA,MiniLM,,0.64,40.4
-PopQA,BGE,,0.652,196.7
-PopQA,Rule,,0.66,132.8
+PopQA,No reranking,,0.6,0.0
+PopQA,Always-MiniLM,,0.64,40.4
+PopQA,Always-BGE,,0.652,196.7
+PopQA,Agreement rule,,0.66,132.8
 PopQA,CRAG,,0.628,109.5
 PopQA,Self-RAG,,0.608,8.9
 PopQA,Genc et al.,,0.626,65.8
@@ -22,7 +22,7 @@ TriviaQA,ReTriage,0.2,0.654,18.1
 TriviaQA,ReTriage,0.3,0.638,11.8
 TriviaQA,ReTriage,0.5,0.613,2.2
 TriviaQA,ReTriage,1.0,0.606,0.1
-TriviaQA,No-rerank,,0.606,0.0
-TriviaQA,MiniLM,,0.673,32.8
-TriviaQA,BGE,,0.677,165.5
-TriviaQA,Rule,,0.677,139.5
+TriviaQA,No reranking,,0.606,0.0
+TriviaQA,Always-MiniLM,,0.673,32.8
+TriviaQA,Always-BGE,,0.677,165.5
+TriviaQA,Agreement rule,,0.677,139.5
