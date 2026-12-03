@@ -7,7 +7,25 @@
 
 \section{RQ1: What rerankers do to the answer passage}
 \label{sec:rq1}
-\todo{RQ1 text: the pool ceiling, fixes and breaks, why breaks happen, question types, depth}
+
+RQ1 asks what rerankers do to the passage that contains the answer: how often they promote or
+demote it, why correct passages are demoted, and how this depends on the question type and on how
+many candidates are reranked. The answers shape the design of ReTriage in Chapter~\ref{ch:method},
+so they come first. This section uses the fixed strategies only, except where a figure also shows
+the decision steps for comparison.
+
+\subsection{The retrieved pool sets the ceiling}
+\label{sec:rq1-ceiling}
+
+A reranker can only reorder the candidates it is given. Figure~\ref{fig:pool-ceiling} shows, for
+every question, where the first passage with an answer string sits before and after reranking with
+BGE. For 22.9\% of PopQA questions and 18.2\% of TriviaQA questions, no candidate among the 20
+contains the answer, so no reranker can help them; this share is the same for every strategy and
+lowers all results equally. Among the questions that can be helped, BGE raises the share with the
+answer at rank 1 from 54.2\% to 59.7\% on PopQA and from 51.6\% to 60.9\% on TriviaQA. It also
+pulls answer passages up from ranks 11 to 20: the number of PopQA questions whose first answer
+passage sits there falls from 57 to 24, and on TriviaQA from 399 to 230. This is why the main
+setting reranks 20 candidates but evaluates the top 10 (Section~\ref{sec:protocol}).
 
 \begin{figure}[t]
   \centering
@@ -20,6 +38,24 @@
   \label{fig:pool-ceiling}
 \end{figure}
 
+\subsection{Rerankers fix and break rankings}
+\label{sec:rq1-fixbreak}
+
+A reranker changes the first passage for many questions, and not always for the better.
+Figure~\ref{fig:fix-break} counts, on the test splits, the questions a strategy \emph{fixes} (the
+retriever's first passage has no answer, the strategy's first passage has one) and \emph{breaks}
+(the other way round). Always-BGE fixes 10.4\% of PopQA questions but breaks 4.8\%, so its net gain
+at rank 1 is 5.6 points. Always-MiniLM breaks about as many (5.0\%) and fixes fewer (8.9\%). On
+TriviaQA the pattern is the same, at a higher level: Always-BGE fixes 15.6\% and breaks 6.0\%.
+
+The WL1 and WL2 groups (Section~\ref{sec:protocol}) show the same effect in MRR@10. On PopQA, on the
+WL1 questions, where the retriever's order is not perfect, Always-BGE raises MRR@10 from 0.131 to
+0.304. On the WL2 questions, where the retriever already put an answer passage first, it lowers
+MRR@10 from 1.000 to 0.949. In other words, reranking every question pays for its gains on hard
+questions with losses on easy ones. A decision step that leaves the easy questions alone can keep
+most of the gains and avoid most of the losses: the Agreement rule and ReTriage break only 2.5\%
+and 2.2\% of PopQA questions (Figure~\ref{fig:fix-break}). Section~\ref{sec:rq2} returns to this.
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f18_fix_break.pdf}
@@ -27,11 +63,32 @@
   break the fewest. Share of test questions (five test splits of the main comparison, pooled) where the
   strategy's first passage contains the answer and the retriever's does not (fixed, right), or the
   other way round (broken, left); ``net'' is fixed minus broken, in percentage points of Hit@1.
-  Always-BGE fixes the most but also breaks about 5\% of the questions the retriever already had
-  right. The Self-RAG gate almost never reranks, so it breaks nothing but fixes almost nothing.
+  Always-BGE fixes the most but also breaks 4.8\% (PopQA) and 6.0\% (TriviaQA) of all test
+  questions. The Self-RAG gate almost never reranks, so it breaks nothing but fixes almost nothing.
   Answer-string label, $k = 20$.}
   \label{fig:fix-break}
 \end{figure}
+
+\subsection{Why correct passages are demoted}
+\label{sec:rq1-why}
+
+To see why a reranker breaks a ranking the retriever had right, every break on PopQA (all 1,399
+questions, 20 candidates) was classified with the gold-page label (Section~\ref{sec:setup-labels}):
+does the retriever's first passage come from the page the question asks about, and where does the
+reranker's first passage come from? Figure~\ref{fig:demotion-types} shows the result. About 40\% of
+the breaks are not real losses but label artefacts: the retriever's first passage comes from another
+page and contains the answer string by chance, for example a short answer that appears in an
+unrelated text. Of the real breaks, most are entity confusion: the reranker prefers a passage from a
+page whose title is similar to the right one, such as \emph{Fire (Cashore novel)} instead of
+\emph{Fire (Rodgers novel)}. This holds for both rerankers (BGE: 25 of 62 breaks; MiniLM: 31 of 71).
+A small share are passages from the right page that happen not to contain the answer string, or
+passages from unrelated pages.
+
+The classification uses an automatic, approximate rule for ``similar name'', which I checked by hand
+on the listed examples; the counts are small, so the shares are indicative. Still, the finding is
+clear enough to guide the design: a reranker's main weakness on these questions is telling apart
+entities with the same or a similar name. This is why ReTriage receives title signals
+(Section~\ref{sec:state}) and can fall back to an earlier order after a reranker has run.
 
 \begin{figure}[t]
   \centering
@@ -48,6 +105,19 @@
   \label{fig:demotion-types}
 \end{figure}
 
+\subsection{The gain depends on the question type}
+\label{sec:rq1-relations}
+
+PopQA questions have a relation type, such as \emph{country}, \emph{author} or \emph{composer}.
+Figure~\ref{fig:relations} shows MRR@10 per relation, without reranking and with Always-BGE, on the
+test splits. The differences are large. For \emph{country} questions the retriever is already
+almost always right (MRR@10 0.939), and reranking does not help ($-0.008$). For \emph{author},
+\emph{director} and \emph{composer} questions, the retriever is weak (0.30 to 0.39) and BGE adds 8
+to 17 points. ReTriage, however, sends only 12 to 23\% of these questions to BGE, because it does
+not see the question type. The groups are small (for example 42 test rows for \emph{composer}), so
+the exact gains are noisy, but the direction suggests a cheap signal that a future decision step
+could use (Chapter~\ref{ch:discussion}).
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f21_relations.pdf}
@@ -61,6 +131,22 @@
   \label{fig:relations}
 \end{figure}
 
+\subsection{Reranking more candidates}
+\label{sec:rq1-depth}
+
+If the pool sets the ceiling, giving the reranker more candidates should raise it. SciFact, where
+the retrieval is my own, allows reranking 20, 50 or 100 candidates (Figure~\ref{fig:depth}). The
+ceiling does rise: a relevant abstract is among the candidates for 87.3\% of claims at $k = 20$
+and 95.0\% at $k = 100$. But the top 10 hardly changes. With Always-BGE, a relevant abstract is in
+the top 10 for 85.0\%, 86.3\% and 85.3\% of claims at $k = 20$, 50 and 100, and MRR@10 stays at
+0.678, 0.669 and 0.678, while the reranking time grows five times, from 464\,ms to 2,318\,ms per
+claim. The stronger bge-reranker-v2-m3 behaves the same way (MRR@10 0.714, 0.702, 0.712), and
+Always-MiniLM gets worse with depth (Hit@10 from 82.7\% to 77.7\%): the extra candidates give the
+weaker reranker more ways to make mistakes. On this data, the gap between the ceiling and the top
+10 widens with depth, so more candidates buy time costs, not quality. This agrees with the finding
+of \citet{jacob2024drowning} that reranking deeper does not keep helping. The main setting
+therefore stays at 20 candidates.
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f20_depth.pdf}
@@ -71,6 +157,16 @@
   Right: reranker time per claim, which grows linearly with $k$ (measured at $k = 100$ and scaled).}
   \label{fig:depth}
 \end{figure}
+
+\subsection{Answer to RQ1}
+
+Rerankers help where the retriever is wrong and hurt where it is right. On PopQA, Always-BGE fixes
+about twice as many first passages as it breaks, but its losses fall on questions the retriever
+had already solved. About 40\% of the measured breaks are artefacts of the answer-string label;
+most real ones are confusions between entities with similar names. How much reranking helps
+depends strongly on the question type, and reranking more candidates raises the ceiling without
+improving the top 10. These findings motivate a decision step that reranks only where it is likely
+to help, protects questions the retriever already got right, and pays attention to page titles.
 
 \section{RQ2: Deciding when to rerank}
 \label{sec:rq2}

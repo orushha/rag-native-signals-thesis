@@ -27,7 +27,7 @@ ROWS = [("always MiniLM", "Always-MiniLM", "Always-MiniLM"),
         ("Genc et al. router (trained on TriviaQA)", "Genc et al. router", None),
         ("Genc et al. router", None, "Genc et al. router"),
         ("agreement rule", "Agreement rule", "Agreement rule"),
-        ("ReTriage (offline)", "ReTriage (ours)", "ReTriage (ours)")]
+        ("ReTriage (offline)", "ReTriage", "ReTriage")]
 DATA = [("PopQA", "results/pq_e13_popqa.jsonl"), ("TriviaQA", "results/pq_e13_trivia.jsonl")]
 
 
