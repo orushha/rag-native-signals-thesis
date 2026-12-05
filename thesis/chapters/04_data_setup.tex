@@ -124,7 +124,7 @@ All model runs took place on the IT University of Copenhagen's high-performance 
 through the SLURM job scheduler; every run has a job identifier recorded in the experiment log.
 The models were downloaded once and loaded offline. Two Python environments were used: Python 3.6
 for the reranking runs, and Python 3.10 with PyTorch 2.5.1 and Transformers 4.49 for the
-generator, the CRAG and Self-RAG components and the Genc et al.\ router.
+generator, the CRAG and Self-RAG components and the Adaptive Re-Ranking router.
 
 \paragraph{Reranking scores.} Each reranker scored every candidate of every query once, and the
 scores and per-query times were saved (Section~\ref{sec:replay}). The reranking times in the
@@ -171,7 +171,7 @@ perfect (MRR@10 below 1): reranking has something to fix. \textbf{WL2} are the q
 already perfect (MRR@10 = 1): reranking can only keep it or make it worse. The split shows whether
 a strategy fixes bad rankings, damages good ones, or both.
 
-\paragraph{Splits and seeds.} The decision steps that learn (ReTriage, the Genc et al.\ router) are
+\paragraph{Splits and seeds.} The decision steps that learn (ReTriage, the Adaptive Re-Ranking router) are
 trained on 60\% of the queries, tuned on 20\% (validation) and tested on the remaining 20\%. The
 splits are stratified by WL1 and WL2, so each part has the same share of easy queries, and are
 repeated with five random seeds. All strategies, including the fixed ones, are evaluated on the

@@ -13,7 +13,7 @@ PopQA,Always-BGE,,0.652,196.7
 PopQA,Agreement rule,,0.66,132.8
 PopQA,CRAG,,0.628,109.5
 PopQA,Self-RAG,,0.608,8.9
-PopQA,Genc et al.,,0.626,65.8
+PopQA,Adaptive Re-Ranking,,0.626,65.8
 TriviaQA,ReTriage,0.0,0.671,81.5
 TriviaQA,ReTriage,0.02,0.67,58.0
 TriviaQA,ReTriage,0.05,0.668,39.2

@@ -3,13 +3,13 @@ PopQA,Always-MiniLM,0.0893,0.05,3.93,1400
 PopQA,Always-BGE,0.1043,0.0479,5.64,1400
 PopQA,Self-RAG gate,0.0071,0.0,0.71,1400
 PopQA,CRAG gate,0.0579,0.0279,3.0,1400
-PopQA,Genc et al. router,0.055,0.0271,2.79,1400
+PopQA,Adaptive Re-Ranking,0.055,0.0271,2.79,1400
 PopQA,Agreement rule,0.0943,0.025,6.93,1400
 PopQA,ReTriage,0.0829,0.0221,6.07,1400
 TriviaQA,Always-MiniLM,0.1414,0.053,8.84,11315
 TriviaQA,Always-BGE,0.1563,0.0597,9.66,11315
 TriviaQA,Self-RAG gate,0.0102,0.0015,0.87,11315
 TriviaQA,CRAG gate,0.0905,0.0344,5.61,11315
-TriviaQA,Genc et al. router,0.0889,0.0323,5.66,11315
+TriviaQA,Adaptive Re-Ranking,0.0889,0.0323,5.66,11315
 TriviaQA,Agreement rule,0.1351,0.038,9.71,11315
 TriviaQA,ReTriage,0.1333,0.0411,9.22,11315

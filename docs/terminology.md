@@ -16,7 +16,7 @@ alternatives that make the same choice for every question, without deciding anyt
 
 Together these "fixed strategies" span the range from cheapest to most expensive. A decision step
 earns its place if it reaches the quality of the expensive one at a cost closer to the cheap ones.
-Genc et al. (2026), the closest related work, use the same three fixed pipelines (no reranking,
+Adaptive Re-Ranking (Genc et al., 2026), the closest related work, use the same three fixed pipelines (no reranking,
 light reranker, heavy reranker) as baselines, so our comparison follows the same logic.
 
 The **oracle** is the opposite end: the best path per question, chosen by looking at the answers.
@@ -39,7 +39,7 @@ It cannot be used in practice; it shows how much a perfect decision step could g
 | ReTriage | ReTriage | The learned decision model of this thesis (three gates). Offline unless written "ReTriage (online)". |
 | CRAG gate | CRAG | CRAG's evaluator (T5-large) used as a gate: keep the order if it judges the retrieval correct (score >= 0.59), else rerank with BGE. |
 | Self-RAG gate | Self-RAG | Self-RAG's critic (7B) used as a gate: keep the order if it judges the top passage relevant, else rerank with BGE. |
-| Genc et al. router | Genc | Their question-only BERT router, re-trained on our data. |
+| Adaptive Re-Ranking router | Adaptive Re-Ranking | The question-only BERT router of Adaptive Re-Ranking (Genc et al., ICTIR 2026), re-trained on our data. Write "Adaptive Re-Ranking (Genc et al., 2026)" at first mention; not the graph-based adaptive re-ranking (GAR) of MacAvaney et al. (2022). |
 | Oracle | Oracle | The best path per question, chosen with the answers known: an upper bound, not a usable method. |
 
 ## Other terms

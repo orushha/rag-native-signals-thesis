@@ -24,8 +24,8 @@ ROWS = [("always MiniLM", "Always-MiniLM", "Always-MiniLM"),
         ("always BGE (Jacob et al. setting)", "Always-BGE", "Always-BGE"),
         ("Self-RAG critic gate", "Self-RAG gate", "Self-RAG gate"),
         ("CRAG evaluator gate", "CRAG gate", "CRAG gate"),
-        ("Genc et al. router (trained on TriviaQA)", "Genc et al. router", None),
-        ("Genc et al. router", None, "Genc et al. router"),
+        ("Genc et al. router (trained on TriviaQA)", "Adaptive Re-Ranking", None),
+        ("Genc et al. router", None, "Adaptive Re-Ranking"),
         ("agreement rule", "Agreement rule", "Agreement rule"),
         ("ReTriage (offline)", "ReTriage", "ReTriage")]
 DATA = [("PopQA", "results/pq_e13_popqa.jsonl"), ("TriviaQA", "results/pq_e13_trivia.jsonl")]

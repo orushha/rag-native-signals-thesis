@@ -38,7 +38,7 @@ ROWS = [
     ("Other decision steps, PopQA", "Always-BGE", "results/pq_e13_popqa.jsonl", "always BGE (Jacob et al. setting)", RULE),
     ("Other decision steps, PopQA", "Always-MiniLM", "results/pq_e13_popqa.jsonl", "always MiniLM", RULE),
     ("Other decision steps, PopQA", "CRAG gate", "results/pq_e13_popqa.jsonl", "CRAG evaluator gate", RULE),
-    ("Other decision steps, PopQA", "Genc et al. router", "results/pq_e13_popqa.jsonl", "Genc et al. router (trained on TriviaQA)", RULE),
+    ("Other decision steps, PopQA", "Adaptive Re-Ranking", "results/pq_e13_popqa.jsonl", "Genc et al. router (trained on TriviaQA)", RULE),
     ("Other decision steps, PopQA", "Self-RAG gate", "results/pq_e13_popqa.jsonl", "Self-RAG critic gate", RULE),
 ]
 

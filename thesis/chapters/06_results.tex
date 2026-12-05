@@ -176,7 +176,7 @@ to help, protects questions the retriever already got right, and pays attention 
   \centering
   \includegraphics[width=\textwidth]{f15_overview.pdf}
   \caption{ReTriage reaches the quality of Always-BGE at less than half the time, and
-  beats the decision steps of CRAG, Self-RAG and Genc et al. Left: ranking quality (MRR@10, test
+  beats the decision steps of CRAG, Self-RAG and Adaptive Re-Ranking. Left: ranking quality (MRR@10, test
   splits, mean of five seeds); the dashed line marks Always-BGE. Right: time added per question,
   reranker time (solid) plus the time of the decision step itself (hatched, measured on one NVIDIA
   A30; ReTriage on a CPU). The CRAG bars are cut at 300 ms; the label gives the full value. The
@@ -189,9 +189,9 @@ to help, protects questions the retriever already got right, and pays attention 
   \includegraphics[width=\textwidth]{f13_tradeoff.pdf}
   \caption{Quality against reranker time. ReTriage (offline, title signals and fallback) trained
   with cost weights $\lambda = 0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1$; each dot is one $\lambda$, from
-  $\lambda = 0$ (top right) to $\lambda = 1$ (bottom left). On PopQA, open markers are the CRAG gate, the Self-RAG gate and the Genc
-  et al.\ router, adapted to this task. The x-axis shows reranker time only; the decision steps' own time is not
-  included (CRAG gate 1,112\,ms, Self-RAG gate 36\,ms, Genc et al.\ router 6\,ms, ReTriage 0.3\,ms per
+  $\lambda = 0$ (top right) to $\lambda = 1$ (bottom left). On PopQA, open markers are the CRAG gate, the Self-RAG gate and the Adaptive
+  Re-Ranking router, adapted to this task. The x-axis shows reranker time only; the decision steps' own time is not
+  included (CRAG gate 1,112\,ms, Self-RAG gate 36\,ms, Adaptive Re-Ranking router 6\,ms, ReTriage 0.3\,ms per
   question; Figure~\ref{fig:overview}).
   $k = 20$ passages reranked, MRR@10 on test splits, mean of five seeds. Pilot results.}
   \label{fig:tradeoff}
@@ -205,7 +205,7 @@ to help, protects questions the retriever already got right, and pays attention 
   (2,000 draws). Filled marker: the interval excludes 0; open marker: it does not. ReTriage in the
   main setting is close to the rule (PopQA $-0.009$, not significant; TriviaQA $-0.004$, significant).
   Only one comparison is above the rule: ReTriage with m3 as the expensive reranker on TriviaQA
-  ($+0.009$). The CRAG gate, the Self-RAG gate and the Genc et al.\ router are 0.03 to 0.05 below it
+  ($+0.009$). The CRAG gate, the Self-RAG gate and the Adaptive Re-Ranking router are 0.03 to 0.05 below it
   on PopQA. $k = 20$.}
   \label{fig:rule-gap}
 \end{figure}

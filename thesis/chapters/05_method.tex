@@ -77,7 +77,7 @@ the names used in the text, tables and figures.
     CRAG gate & The retrieval evaluator of CRAG \citep{yan2024crag} used as a gate
       (Section~\ref{sec:compared}). \\
     Self-RAG gate & The critic of Self-RAG \citep{asai2024selfrag} used as a gate. \\
-    Genc et al.\ router & The query-only router of \citet{genc2026adaptive}, re-trained on the same training splits. \\
+    Adaptive Re-Ranking router & The query-only router of \citet{genc2026adaptive}, re-trained on the same training splits. \\
     Oracle & The best path per query, chosen with the answers known; an upper bound, not a usable
       method. \\
     \bottomrule
@@ -221,7 +221,7 @@ queries, so that costs can be compared fairly (Section~\ref{sec:setup-compute}).
 \section{Decision steps of related methods}
 \label{sec:compared}
 
-CRAG, Self-RAG and Genc et al.\ each contain a component that decides whether the retrieved
+CRAG, Self-RAG and Adaptive Re-Ranking each contain a component that decides whether the retrieved
 passages are good enough. Each is run as a gate in the same pipeline, on the same queries,
 candidates and splits as ReTriage: if the component judges the retrieval good, the retrieval order
 is kept; otherwise the candidates are reranked. These are adaptations of their decision components
@@ -235,10 +235,13 @@ to this task, not their full systems.
   \item \textbf{Self-RAG gate.} Self-RAG's 7B critic gives the probability that the top passage is
     relevant, from its relevance tokens and with the authors' prompt. If it is at least 0.5, the
     retrieval order is kept; otherwise BGE reranks.
-  \item \textbf{Genc et al.\ router.} A BERT-base classifier reads only the query and picks no
-    reranking, MiniLM or BGE before anything runs. Following \citet{genc2026adaptive}, each training
-    query is labelled with the option of highest utility, the mean of nDCG@10 and MRR@10 minus
-    $0.05$ times the time, with ties going to the cheaper option; the classes are down-sampled to
+  \item \textbf{Adaptive Re-Ranking router.} Adaptive Re-Ranking \citep{genc2026adaptive} (not to be
+    confused with the graph-based adaptive re-ranking of \citet{macavaney2022gar}) trains a BERT-base
+    classifier that reads only the query and picks no reranking, the light reranker or the heavy
+    reranker before anything runs. Each training query is labelled with the option of highest
+    utility, $u_m = (1-\lambda)\,e_m + \lambda\,(1 - t_m/\max_j t_j)$, where $e_m$ is the mean of
+    nDCG@10 and MRR@10 of option $m$, $t_m$ its time on that query and $\lambda = 0.05$;
+    \todo{after the replication: confirm this is the formula used in our re-implementation} the classes are down-sampled to
     the smallest class, and the router is trained with AdamW (learning rate $3\cdot10^{-5}$) for 20
     epochs, keeping the epoch with the best validation accuracy. Their released router was trained
     on BM25 candidates from BEIR and does not fit this pipeline, so I re-trained it with the same

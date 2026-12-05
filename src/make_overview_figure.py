@@ -26,9 +26,9 @@ ROWS = [
     ("Always-BGE", "always BGE (Jacob et al. setting)", "always BGE (Jacob et al. setting)", FIXED, 0.0),
     ("Self-RAG gate", "Self-RAG critic gate", "Self-RAG critic gate", PAPER, 35.6),
     ("CRAG gate", "CRAG evaluator gate", "CRAG evaluator gate", PAPER, 1112.0),
-    ("Genc et al. router", "Genc et al. router (trained on TriviaQA)", "Genc et al. router", PAPER, 6.0),
+    ("Adaptive Re-Ranking", "Genc et al. router (trained on TriviaQA)", "Genc et al. router", PAPER, 6.0),
     ("Agreement rule", "agreement rule", "agreement rule", RULE, 0.0),
-    ("ReTriage (ours)", "ReTriage (offline)", "ReTriage (offline)", OURS, 0.31),
+    ("ReTriage", "ReTriage (offline)", "ReTriage (offline)", OURS, 0.31),
 ]
 GROUPS = [("Fixed strategies", 0), ("Decision steps", 3)]
 
