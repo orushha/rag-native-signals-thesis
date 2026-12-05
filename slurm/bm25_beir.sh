@@ -14,10 +14,11 @@ PY=env310/bin/python
 $PY -c "import bm25s, Stemmer" 2>/dev/null || $PY -m pip install -q bm25s PyStemmer
 URL=https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets
 
-for DS in scifact nfcorpus fiqa; do
+for DS in ${DSETS:-scifact nfcorpus fiqa}; do
   D=data/beir/$DS
   [ -f $D/qrels/train.tsv ] || { wget -qP data/beir $URL/$DS.zip && unzip -oq data/beir/$DS.zip -d data/beir && rm data/beir/$DS.zip; }
   for S in train test; do
-    $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --out data/beir/${DS}_bm25_top50_$S.jsonl
+    M=0; [ $S = train ] && M=${MAXQ:-0}   # MAXQ: random sample of training queries (MS MARCO has 502k)
+    $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M --out data/beir/${DS}_bm25_top50_$S.jsonl
   done
 done

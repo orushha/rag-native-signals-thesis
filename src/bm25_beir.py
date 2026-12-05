@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import os
+import random
 import time
 
 import bm25s
@@ -44,7 +45,8 @@ def main():
     ap.add_argument("--beir-dir", required=True)
     ap.add_argument("--split", default="test")
     ap.add_argument("--k", type=int, default=50)
-    ap.add_argument("--max-queries", type=int, default=0, help="0 = all queries of the split")
+    ap.add_argument("--max-queries", type=int, default=0,
+                    help="0 = all queries of the split; else a random sample of this size (seed 0)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -62,8 +64,8 @@ def main():
     print("index built (%.0f s)" % (time.time() - t0), flush=True)
 
     qids = [q for q in qrels if q in queries]
-    if a.max_queries:
-        qids = qids[:a.max_queries]
+    if a.max_queries and a.max_queries < len(qids):
+        qids = sorted(random.Random(0).sample(sorted(qids), a.max_queries))
     q_tok = bm25s.tokenize([queries[q] for q in qids], stopwords=None, stemmer=stemmer)
     idx, scores = retriever.retrieve(q_tok, k=a.k)
 
