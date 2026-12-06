@@ -17,8 +17,9 @@ URL=https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets
 for DS in ${DSETS:-scifact nfcorpus fiqa}; do
   D=data/beir/$DS
   [ -f $D/qrels/train.tsv ] || { wget -qP data/beir $URL/$DS.zip && unzip -oq data/beir/$DS.zip -d data/beir && rm data/beir/$DS.zip; }
-  for S in train test; do
+  for S in ${SPLITS:-train test}; do   # MS MARCO: SPLITS="train dev" (BEIR's "test" is the 43 TREC DL 2019 queries)
     M=0; [ $S = train ] && M=${MAXQ:-0}   # MAXQ: random sample of training queries (MS MARCO has 502k)
-    $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M --out data/beir/${DS}_bm25_top50_$S.jsonl
+    $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M --out data/beir/${DS}_bm25_top50_$S.jsonl \
+      --grades-out results/ar_${DS}_bm25_k50_${S}_grades.jsonl
   done
 done

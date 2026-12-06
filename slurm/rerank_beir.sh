@@ -16,8 +16,8 @@ export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1
 PY=env310/bin/python
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
-for DS in scifact nfcorpus fiqa; do
-  for S in train test; do
+for DS in ${DSETS:-scifact nfcorpus fiqa}; do
+  for S in ${SPLITS:-train test}; do
     $PY src/rerank_eval.py --data data/beir/${DS}_bm25_top50_$S.jsonl --k 50 --match qrels --with-title \
       --models models/bge-reranker-v2-m3 models/ms-marco-MiniLM-L-6-v2 models/bge-reranker-base \
       --batch 16 --out results/ar_${DS}_bm25_k50_$S.csv

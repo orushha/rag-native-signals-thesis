@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--max-queries", type=int, default=0,
                     help="0 = all queries of the split; else a random sample of this size (seed 0)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--grades-out", default="",
+                    help="optional small file: per query, the grade of each candidate and all judged grades (for graded nDCG)")
     a = ap.parse_args()
 
     t0 = time.time()
@@ -82,6 +84,15 @@ def main():
             n_hit += any(c["id"] in gold for c in ctxs)
             f.write(json.dumps({"id": qid, "question": queries[qid], "answers": [], "gold_ids": gold,
                                 "qrels": qrels[qid], "split": a.split, "ctxs": ctxs}) + "\n")
+    if a.grades_out:
+        cand = {}
+        for l in open(a.out, encoding="utf-8"):
+            r = json.loads(l)
+            cand[r["id"]] = [r["qrels"].get(c["id"], 0) for c in r["ctxs"]]
+        with open(a.grades_out, "w", encoding="utf-8") as f:
+            for qid in qids:
+                f.write(json.dumps({"id": qid, "grades": cand[qid],
+                                    "judged": sorted((g for g in qrels[qid].values() if g > 0), reverse=True)}) + "\n")
     print("wrote %d queries to %s; relevant doc in top %d for %.1f%% (%.0f s)"
           % (len(qids), a.out, a.k, 100.0 * n_hit / max(len(qids), 1), time.time() - t0), flush=True)
 
