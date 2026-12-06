@@ -7,6 +7,7 @@
 #SBATCH --time=03:00:00
 # Adaptive Re-Ranking replication, step 1 (CPU): BEIR data (official UKP server) + BM25 top 50.
 set -euo pipefail
+IFS=$' \t\n:'   # dataset and split lists are separated by ":"
 cd ~/rag-native-signals-thesis
 mkdir -p logs /home/orth/tmp
 export TMPDIR=/home/orth/tmp TMP_DIR=/home/orth/tmp TMP=/home/orth/tmp TEMP=/home/orth/tmp
@@ -14,10 +15,10 @@ PY=env310/bin/python
 $PY -c "import bm25s, Stemmer" 2>/dev/null || $PY -m pip install -q bm25s PyStemmer
 URL=https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets
 
-for DS in ${DSETS:-scifact nfcorpus fiqa}; do
+for DS in ${DSETS:-scifact:nfcorpus:fiqa}; do   # lists use ':' (e.g. DSETS=msmarco, SPLITS=train:dev)
   D=data/beir/$DS
   [ -f $D/qrels/train.tsv ] || { wget -qP data/beir $URL/$DS.zip && unzip -oq data/beir/$DS.zip -d data/beir && rm data/beir/$DS.zip; }
-  for S in ${SPLITS:-train test}; do   # MS MARCO: SPLITS="train dev" (BEIR's "test" is the 43 TREC DL 2019 queries)
+  for S in ${SPLITS:-train:test}; do   # MS MARCO: SPLITS=train:dev (BEIR's "test" is the 43 TREC DL 2019 queries)
     M=0; [ $S = train ] && M=${MAXQ:-0}   # MAXQ: random sample of training queries (MS MARCO has 502k)
     $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M --out data/beir/${DS}_bm25_top50_$S.jsonl \
       --grades-out results/ar_${DS}_bm25_k50_${S}_grades.jsonl
