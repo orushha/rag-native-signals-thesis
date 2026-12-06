@@ -25,7 +25,12 @@ Taken from the paper (re-implemented, not copied):
   measured per query in single-query mode.
 
 Where: `src/bm25_beir.py` (first stage), `slurm/bm25_beir.sh`, `slurm/rerank_beir.sh`,
-`src/genc_router.py` (router recipe), analysis script for the replication (to be added).
+`src/genc_router.py` (router recipe, main setting), `src/ar_router.py` and `slurm/router_beir.sh`
+(router recipe, replication), `src/ar_replication.py` (labels, oracle and comparison table).
+
+Not stated in the paper, chosen by me: router batch size 32, queries truncated and padded to 64
+tokens; one router per dataset (the paper may pool all training queries; to check with the
+supervisor).
 
 Differences from the paper (state them in the thesis):
 - BM25 index: bm25s with the Snowball stemmer; the paper used its own Python inverted index with

@@ -109,12 +109,14 @@ def retriage(train, test, seeds, metric="MRR@10"):
     return list(np.mean(rows, axis=0)), lams
 
 
-def router_choice(path):
+def router_rows(test, path):
+    """Mean over the seeds in the router's prediction file (one line per seed and test query)."""
     preds = {}
     for line in open(path):
         r = json.loads(line)
-        preds[str(r["id"])] = r["pred"]
-    return lambda q: preds[str(q["id"])]
+        preds.setdefault(r.get("seed", 0), {})[str(r["id"])] = r["pred"]
+    rows = [summarise(test, lambda q, p=p: p[str(q["id"])], "fixed") for p in preds.values()]
+    return list(np.mean(rows, axis=0))
 
 
 def main():
@@ -139,7 +141,7 @@ def main():
                 ("Always-m3", summarise(test, lambda q: "bge", "fixed"), p[2]),
                 ("Agreement rule", summarise(test, R.agreement, "cascade"), "")]
         if a.router and os.path.exists(a.router.format(ds=ds)):
-            rows.append(("Adaptive Re-Ranking", summarise(test, router_choice(a.router.format(ds=ds)), "fixed"), p[3]))
+            rows.append(("Adaptive Re-Ranking", router_rows(test, a.router.format(ds=ds)), p[3]))
         rt, lams = retriage(train, test, a.seeds)
         rows.append(("ReTriage (lambda %s)" % "/".join("%g" % l for l in lams), rt, ""))
         rows.append(("Oracle (utility)", summarise(test, best_util, "fixed"), p[4]))
