@@ -1668,3 +1668,42 @@ questions in the retriever order (good) but sends only 12% of composer questions
 gains most. The relation (or question template) is a cheap signal that ReTriage does not use yet,
 and a candidate for the "new signal" discussed with the supervisor. Small groups are noisy (no
 intervals per relation).
+
+## E24: Adaptive Re-Ranking replication on BEIR, fixed strategies, rule and ReTriage (6 Dec 2026)
+
+**Goal.** Rebuild the setup of Adaptive Re-Ranking (Genc et al., ICTIR 2026) and add the agreement
+rule and ReTriage, as asked in the supervisor meeting of 4 Dec.
+**Setup.** BM25 (bm25s, k1 1.2, b 0.75, Snowball stemmer, title + text) top 50 on BEIR SciFact,
+NFCorpus, FiQA; rerankers MiniLM, bge-reranker-v2-m3 (heavy, as in the paper) and BGE base, title +
+text, V100, float32, one query at a time. Official train split for learning, official test split for
+evaluation. Graded nDCG@10 (linear gains, ideal over all judged documents), MRR@10. Their labels:
+util = 0.95 (nDCG@10 + MRR@10)/2 + 0.05 (1 - t / max t of the query). ReTriage: three gates, heavy
+reranker = m3, trained on 80% of train, lambda chosen on the other 20% (best validation MRR@10),
+5 seeds. Oracle: best option per query by their utility.
+**Commands.** `sbatch slurm/bm25_beir.sh` (jobs 207301, 208286), `sbatch slurm/rerank_beir.sh`
+(job 207302), then `python src/ar_replication.py --ds scifact nfcorpus fiqa`
+(results/e24_ar_replication_beir.txt).
+**Result (test, nDCG@10; paper in brackets).**
+
+| | SciFact | NFCorpus | FiQA |
+|---|---|---|---|
+| BM25 only | 0.682 (.658) | 0.318 (.314) | 0.251 (.238) |
+| Always-MiniLM | 0.686 (.676) | 0.349 (.330) | 0.341 (.327) |
+| Always-m3 | 0.745 (.720) | 0.341 (.324) | 0.383 (.371) |
+| Agreement rule | 0.720, 688 ms | 0.343, 923 ms | 0.370, 1,154 ms |
+| ReTriage | 0.714, 625 ms | 0.342, 396 ms | 0.368, 1,319 ms |
+| Oracle (utility) | 0.785 (.756) | 0.379 (.370) | 0.414 (.403) |
+| Adaptive Re-Ranking router | to run (.697) | to run (.337) | to run (.306) |
+
+**What it means.** The replication works: the fixed strategies are within 0.004 to 0.025 nDCG@10
+of the paper, in the same order on every dataset, including NFCorpus where MiniLM beats m3. Label
+shares on train (BM25 57 to 75%, m3 9 to 17%) resemble their pooled 59.6 / 28.8 / 11.6%. On this
+data no decision step beats the best fixed strategy in quality (Always-m3 on SciFact and FiQA,
+Always-MiniLM on NFCorpus); the rule and ReTriage land in between, with ReTriage cheaper than the
+rule on SciFact and NFCorpus and dearer on FiQA. The oracle leaves 0.03 to 0.04 nDCG@10 of room.
+Times: our V100 float32 times are about 5 times theirs (L40S, FP16), and m3 costs about 13 times
+MiniLM here against about 5 times in their table, which makes the heavy reranker relatively more
+expensive in our labels and in ReTriage's cost. ReTriage's lambda was chosen for quality (mostly
+lambda 0), so it is not yet at the same operating point as their utility labels.
+**Next step.** Train their router on the same splits (GPU job), compare all decision steps at equal
+cost (cost-quality curve), then MS MARCO (jobs 208287, 208288).

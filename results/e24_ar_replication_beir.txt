@@ -1,0 +1,30 @@
+
+== scifact: 809 train queries, 300 test queries; labels on train (their utility, lambda 0.05): BM25 75.2%, MiniLM 15.7%, m3 9.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+BM25 only                   0.682    0.646       0.0       0.0      0%      0%   0.658
+Always-MiniLM               0.686    0.657     119.8     116.5    100%      0%   0.676
+Always-m3                   0.745    0.719    1533.6    1538.5      0%    100%   0.720
+Agreement rule              0.720    0.696     688.4     128.4    100%     37%   
+ReTriage (lambda 0/0.05/0/0.02/0)    0.714    0.687     624.7     416.7     71%     35%   
+Oracle (utility)            0.785    0.765     202.1       0.0     15%     12%   0.756
+
+== nfcorpus: 2590 train queries, 323 test queries; labels on train (their utility, lambda 0.05): BM25 63.4%, MiniLM 26.6%, m3 9.9%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+BM25 only                   0.318    0.522       0.0       0.0      0%      0%   0.314
+Always-MiniLM               0.349    0.582     110.5     111.0    100%      0%   0.330
+Always-m3                   0.341    0.548    1509.8    1515.1      0%    100%   0.324
+Agreement rule              0.343    0.559     922.5    1572.9    100%     54%   
+ReTriage (lambda 0.02/0.05/0/0/0.02)    0.342    0.569     395.6     110.8     73%     21%   
+Oracle (utility)            0.379    0.643     167.2       0.0     28%      9%   0.370
+
+== fiqa: 5500 train queries, 648 test queries; labels on train (their utility, lambda 0.05): BM25 57.5%, MiniLM 26.1%, m3 16.5%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+BM25 only                   0.251    0.308       0.0       0.0      0%      0%   0.238
+Always-MiniLM               0.341    0.416     117.0     113.2    100%      0%   0.327
+Always-m3                   0.383    0.483    1449.9    1483.0      0%    100%   0.371
+Agreement rule              0.370    0.466    1153.6    1570.1    100%     71%   
+ReTriage (lambda 0/0/0/0/0.02)    0.368    0.466    1319.4    1576.3     99%     83%   
+Oracle (utility)            0.414    0.528     341.4       0.0     23%     22%   0.403
+
+
+[exited with code 0]
