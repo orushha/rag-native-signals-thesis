@@ -7,7 +7,7 @@ Inputs (from rerank_beir.sh and bm25_beir.sh, pushed from the HPC):
   results/ar_<ds>_bm25_k50_<split>.csv            per-query reranker times
   results/ar_<ds>_bm25_k50_<split>_grades.jsonl   relevance grades of the 50 candidates + all judged grades
 Strategies on the test split:
-  BM25 only, Always-MiniLM, Always-m3 (fixed); Agreement rule (MiniLM, then m3 if the top passage
+  No reranking (BM25), Always-MiniLM, Always-m3 (fixed); Agreement rule (MiniLM, then m3 if the top passage
   changed); ReTriage (three gates, trained on the train split, lambda chosen on a validation part of
   the train split, 5 seeds); Oracle (best option per query by their utility, ties to the cheaper).
   The Adaptive Re-Ranking router is added from its prediction file when it exists (--router).
@@ -136,7 +136,7 @@ def main():
               *[100.0 * lab.count(p) / len(lab) for p in ("keep", "minilm", "bge")]), flush=True)
         print(head)
         p = PAPER.get(ds, ("",) * 5)
-        rows = [("BM25 only", summarise(test, lambda q: "keep", "fixed"), p[0]),
+        rows = [("No reranking (BM25)", summarise(test, lambda q: "keep", "fixed"), p[0]),
                 ("Always-MiniLM", summarise(test, lambda q: "minilm", "fixed"), p[1]),
                 ("Always-m3", summarise(test, lambda q: "bge", "fixed"), p[2]),
                 ("Agreement rule", summarise(test, R.agreement, "cascade"), "")]

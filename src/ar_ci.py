@@ -32,7 +32,7 @@ def main():
     rng = np.random.RandomState(0)
     for ds in a.ds:
         train, test = A.load(ds, "train"), A.load(ds, "dev" if ds == "msmarco" else "test")
-        S = {"BM25 only": per_query(test, lambda q: "keep"), "Always-MiniLM": per_query(test, lambda q: "minilm"),
+        S = {"No reranking (BM25)": per_query(test, lambda q: "keep"), "Always-MiniLM": per_query(test, lambda q: "minilm"),
              "Always-m3": per_query(test, lambda q: "bge"), "Agreement rule": per_query(test, R.agreement)}
         rp = "results/ar_router_%s.jsonl" % ds
         if os.path.exists(rp):
