@@ -17,7 +17,13 @@ URL=https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets
 
 for DS in ${DSETS:-scifact:nfcorpus:fiqa}; do   # lists use ':' (e.g. DSETS=msmarco, SPLITS=train:dev)
   D=data/beir/$DS
-  [ -f $D/qrels/train.tsv ] || { wget -qP data/beir $URL/$DS.zip && unzip -oq data/beir/$DS.zip -d data/beir && rm data/beir/$DS.zip; }
+  if [ ! -f $D/corpus.jsonl ]; then   # download inside the job; stop with a clear message if anything fails
+    T=data/beir/tmp_$DS; rm -rf $T $D; mkdir -p $T
+    wget -q -O $T.zip $URL/$DS.zip || { echo "ERROR: download of $DS failed"; exit 1; }
+    unzip -oq $T.zip -d $T && rm $T.zip && mv $T/* $D && rmdir $T   # whatever the folder in the zip is called
+    [ -f $D/corpus.jsonl ] || { echo "ERROR: $D/corpus.jsonl missing after unzip"; ls -R $D | head; exit 1; }
+  fi
+  ls $D $D/qrels
   for S in ${SPLITS:-train:test}; do   # MS MARCO: SPLITS=train:dev (BEIR's "test" is the 43 TREC DL 2019 queries)
     M=0; [ $S = train ] && M=${MAXQ:-0}   # MAXQ: random sample of training queries (MS MARCO has 502k)
     $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M --out data/beir/${DS}_bm25_top50_$S.jsonl \
