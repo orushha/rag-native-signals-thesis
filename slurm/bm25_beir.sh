@@ -19,7 +19,7 @@ for DS in ${DSETS:-scifact:nfcorpus:fiqa}; do   # lists use ':' (e.g. DSETS=msma
   D=data/beir/$DS
   if [ ! -f $D/corpus.jsonl ]; then   # download inside the job; stop with a clear message if anything fails
     T=data/beir/tmp_$DS; rm -rf $T $D; mkdir -p $T
-    wget -q -O $T.zip $URL/$DS.zip || { echo "ERROR: download of $DS failed"; exit 1; }
+    wget -nv --tries=5 --waitretry=60 --timeout=120 -O $T.zip $URL/$DS.zip || { echo "ERROR: download of $DS failed"; exit 1; }
     unzip -oq $T.zip -d $T && rm $T.zip && mv $T/* $D && rmdir $T   # whatever the folder in the zip is called
     [ -f $D/corpus.jsonl ] || { echo "ERROR: $D/corpus.jsonl missing after unzip"; ls -R $D | head; exit 1; }
   fi
