@@ -109,11 +109,14 @@ def retriage(train, test, seeds, metric="MRR@10"):
     return list(np.mean(rows, axis=0)), lams
 
 
-def router_rows(test, path):
-    """Mean over the seeds in the router's prediction file (one line per seed and test query)."""
+def router_rows(test, path, ds=None):
+    """Mean over the seeds in the router's prediction file (one line per seed and test query).
+    A pooled file holds several datasets; then only the lines of dataset ds are used."""
     preds = {}
     for line in open(path):
         r = json.loads(line)
+        if ds and r.get("ds", ds) != ds:
+            continue
         preds.setdefault(r.get("seed", 0), {})[str(r["id"])] = r["pred"]
     rows = [summarise(test, lambda q, p=p: p[str(q["id"])], "fixed") for p in preds.values()]
     return list(np.mean(rows, axis=0))
@@ -123,6 +126,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ds", nargs="+", default=["scifact", "nfcorpus", "fiqa"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--pooled", default="", help="prediction file of the pooled router (all datasets)")
     ap.add_argument("--router", default="", help="prediction file pattern with {ds}, e.g. results/ar_router_{ds}.jsonl")
     a = ap.parse_args()
     head = "%-24s %8s %8s %9s %9s %7s %7s   %s" % ("strategy", "nDCG@10", "MRR@10", "ms mean", "ms med",
@@ -141,7 +145,9 @@ def main():
                 ("Always-m3", summarise(test, lambda q: "bge", "fixed"), p[2]),
                 ("Agreement rule", summarise(test, R.agreement, "cascade"), "")]
         if a.router and os.path.exists(a.router.format(ds=ds)):
-            rows.append(("Adaptive Re-Ranking", router_rows(test, a.router.format(ds=ds)), p[3]))
+            rows.append(("Adaptive Re-Ranking", router_rows(test, a.router.format(ds=ds), ds), p[3]))
+        if a.pooled and os.path.exists(a.pooled):
+            rows.append(("Adaptive Re-Ranking, pooled", router_rows(test, a.pooled, ds), ""))
         rt, lams = retriage(train, test, a.seeds)
         rows.append(("ReTriage (lambda %s)" % "/".join("%g" % l for l in lams), rt, ""))
         rows.append(("Oracle (utility)", summarise(test, best_util, "fixed"), p[4]))
