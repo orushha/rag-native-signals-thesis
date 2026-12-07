@@ -1,0 +1,21 @@
+
+== scifact (300 test queries), nDCG@10 difference ReTriage minus B, 95% interval
+BM25 only              +0.017 [-0.000, +0.035]
+Always-MiniLM          +0.013 [-0.004, +0.030]
+Always-m3              -0.046 [-0.067, -0.026] *
+Agreement rule         -0.022 [-0.040, -0.004] *
+Adaptive Re-Ranking    +0.004 [-0.011, +0.021]
+
+== nfcorpus (323 test queries), nDCG@10 difference ReTriage minus B, 95% interval
+BM25 only              +0.019 [+0.010, +0.031] *
+Always-MiniLM          -0.011 [-0.018, -0.005] *
+Always-m3              -0.003 [-0.014, +0.008]
+Agreement rule         -0.005 [-0.016, +0.005]
+Adaptive Re-Ranking    -0.007 [-0.013, -0.002] *
+
+== fiqa (648 test queries), nDCG@10 difference ReTriage minus B, 95% interval
+BM25 only              +0.092 [+0.076, +0.109] *
+Always-MiniLM          +0.002 [-0.001, +0.006]
+Always-m3              -0.040 [-0.051, -0.029] *
+Agreement rule         -0.027 [-0.037, -0.017] *
+Adaptive Re-Ranking    +0.052 [+0.040, +0.065] *

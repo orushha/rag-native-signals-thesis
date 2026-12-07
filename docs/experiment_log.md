@@ -1731,4 +1731,8 @@ On NFCorpus and MS MARCO, Always-MiniLM (0.349 at 111 ms; 0.393 at 35 ms) is as 
 than every decision step at the lowest cost: there the light reranker is as good as the heavy one,
 so a decision has little to gain. No confidence intervals yet; one router per dataset (the paper
 may pool all training queries).
-**Next.** Router on MS MARCO (GPU job), paired bootstrap intervals, cost-quality figure.
+Paired bootstrap (`python src/ar_ci.py`, 10,000 draws over test queries; results/e24_ar_ci.txt),
+ReTriage at the lambda matching the router's time, minus the router: SciFact +0.004 [-0.011, +0.021]
+(not significant), NFCorpus -0.007 [-0.013, -0.002] (router better), FiQA +0.052 [+0.040, +0.065]
+(ReTriage better).
+**Next.** Router on MS MARCO (GPU job 210319), cost-quality figure.
