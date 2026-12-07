@@ -5,6 +5,7 @@ BM25 only                   0.682    0.646       0.0       0.0      0%      0%  
 Always-MiniLM               0.686    0.657     119.8     116.5    100%      0%   0.676
 Always-m3                   0.745    0.719    1533.6    1538.5      0%    100%   0.720
 Agreement rule              0.720    0.696     688.4     128.4    100%     37%   
+Adaptive Re-Ranking         0.694    0.662     160.5      21.3     14%      9%   0.697
 ReTriage (lambda 0/0.05/0/0.02/0)    0.714    0.687     624.7     416.7     71%     35%   
 Oracle (utility)            0.785    0.765     202.1       0.0     15%     12%   0.756
 
@@ -14,6 +15,7 @@ BM25 only                   0.318    0.522       0.0       0.0      0%      0%  
 Always-MiniLM               0.349    0.582     110.5     111.0    100%      0%   0.330
 Always-m3                   0.341    0.548    1509.8    1515.1      0%    100%   0.324
 Agreement rule              0.343    0.559     922.5    1572.9    100%     54%   
+Adaptive Re-Ranking         0.345    0.562     239.7      64.5     33%     13%   0.337
 ReTriage (lambda 0.02/0.05/0/0/0.02)    0.342    0.569     395.6     110.8     73%     21%   
 Oracle (utility)            0.379    0.643     167.2       0.0     28%      9%   0.370
 
@@ -23,8 +25,15 @@ BM25 only                   0.251    0.308       0.0       0.0      0%      0%  
 Always-MiniLM               0.341    0.416     117.0     113.2    100%      0%   0.327
 Always-m3                   0.383    0.483    1449.9    1483.0      0%    100%   0.371
 Agreement rule              0.370    0.466    1153.6    1570.1    100%     71%   
+Adaptive Re-Ranking         0.291    0.359     279.2      39.6     16%     18%   0.306
 ReTriage (lambda 0/0/0/0/0.02)    0.368    0.466    1319.4    1576.3     99%     83%   
 Oracle (utility)            0.414    0.528     341.4       0.0     23%     22%   0.403
 
-
-[exited with code 0]
+== msmarco: 10000 train queries, 6980 dev queries; labels on train (their utility, lambda 0.05): BM25 58.9%, MiniLM 30.5%, m3 10.6%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+BM25 only                   0.225    0.179       0.0       0.0      0%      0%   0.220
+Always-MiniLM               0.393    0.349      35.3      35.0    100%      0%   0.388
+Always-m3                   0.395    0.351     479.5     475.9      0%    100%   0.390
+Agreement rule              0.395    0.351     429.6     490.7    100%     82%   
+ReTriage (lambda 0/0/0/0/0.02)    0.393    0.349     212.0      39.1    100%     37%   
+Oracle (utility)            0.444    0.411      57.4       0.0     32%     10%   0.439

@@ -1707,3 +1707,28 @@ expensive in our labels and in ReTriage's cost. ReTriage's lambda was chosen for
 lambda 0), so it is not yet at the same operating point as their utility labels.
 **Next step.** Train their router on the same splits (GPU job), compare all decision steps at equal
 cost (cost-quality curve), then MS MARCO (jobs 208287, 208288).
+
+### E24b: their router, MS MARCO, and the comparison at equal cost (7 Dec 2026)
+
+Jobs 208306 (router, 22 min), 208307 (MS MARCO BM25: 8,841,823 passages, 10,000 sampled train and
+6,980 dev queries, 2 h 9 min) and 208308 (MS MARCO reranking, 3 h 17 min), all COMPLETED.
+`python src/ar_replication.py --ds scifact nfcorpus fiqa msmarco --router "results/ar_router_{ds}.jsonl"`
+(results/e24_ar_replication_beir.txt) and `python src/ar_curve.py ...` (results/e24_ar_retriage_curve.txt).
+
+Their router, our run of their recipe (paper in brackets), nDCG@10: SciFact 0.694 (.697),
+NFCorpus 0.345 (.337), FiQA 0.291 (.306). The replication of the router works. MS MARCO: fixed
+strategies 0.225 / 0.393 / 0.395 (paper .220 / .388 / .390); router not yet run.
+
+At equal or lower reranker time (ReTriage at the lambda closest to the router's time):
+
+| | Router | ReTriage | difference |
+|---|---|---|---|
+| SciFact | 0.694 at 161 ms | 0.699 at 113 ms (lambda 0.2) | +0.005, cheaper |
+| NFCorpus | 0.345 at 240 ms | 0.338 at 179 ms (lambda 0.05) | -0.007 |
+| FiQA | 0.291 at 279 ms | 0.343 at 213 ms (lambda 0.1) | +0.052, cheaper |
+
+On NFCorpus and MS MARCO, Always-MiniLM (0.349 at 111 ms; 0.393 at 35 ms) is as good as or better
+than every decision step at the lowest cost: there the light reranker is as good as the heavy one,
+so a decision has little to gain. No confidence intervals yet; one router per dataset (the paper
+may pool all training queries).
+**Next.** Router on MS MARCO (GPU job), paired bootstrap intervals, cost-quality figure.
