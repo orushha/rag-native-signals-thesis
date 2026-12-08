@@ -1,31 +1,113 @@
 \chapter{Introduction}
 \label{ch:intro}
-% Write near the end, when the results are fixed. Plain words first, then technical.
 
 \section{Motivation}
-% RAG: a language model answers from retrieved passages. Retrieval is fast but rough;
-% cross-encoder rerankers improve the order but cost time, and sometimes make it worse.
-% Running the expensive reranker on every query wastes compute. Business angle: cost per query.
-\todo{motivation}
+\label{sec:motivation}
+
+Ask a language model who composed a little-known 1929 song, and it may answer quickly, confidently
+and wrongly. Large language models answer from what they absorbed during training, and for rare
+facts that knowledge is thin. Retrieval-augmented generation (RAG) fixes part of this problem by
+letting the model look things up: a retriever searches a large collection such as Wikipedia, and the
+model answers from the passages it finds~\citep{lewis2020rag}. RAG is now a standard way to build
+question answering systems, search assistants and company chatbots.
+
+But the model reads only the first few passages, so their order matters. Fast retrievers are good at
+finding roughly the right passages and worse at putting the best one first. The common remedy is a
+reranker: a second, slower model that reads the question and each candidate passage together and
+reorders them~\citep{nogueira2019passage}. Stronger rerankers order better on average, and they cost
+more. On one GPU, the strong reranker used in this thesis needs about 400\,ms to rerank 20 passages
+for one question, twice as long as the language model needs to write the answer
+(Section~\ref{sec:rq3}). For a system that answers millions of questions, that time is paid in
+hardware, energy and waiting users.
+
+Most pipelines pay it for every question. Yet many questions do not need it. Sometimes the retriever
+already put the right passage first, and reranking can only keep it there or push it down. Sometimes
+the right passage is not among the candidates at all, and no reranker can find it. And sometimes a
+cheap reranker does the job as well as an expensive one. Worse, rerankers also make mistakes: on the
+long-tail questions studied here, a strong reranker often replaces a correct first passage with one
+about a different person or work that has the same name.
+
+This suggests a simple idea: decide per question how much reranking it needs. Keep the retriever's
+order when it is probably right, use a cheap reranker when that is enough, and pay for the expensive
+one only when it is likely to make a difference. The question is how to make that decision cheaply,
+before the cost has already been paid.
 
 \section{Problem statement}
-% Per query, after the retriever returns its candidates: keep the order, rerank cheaply, or
-% rerank expensively? Decide so that quality stays high and reranking cost drops.
-\todo{problem statement}
+\label{sec:problem}
+
+After the retriever has returned its candidates for a question, a RAG pipeline can do one of three
+things: keep the retriever's order, rerank with a cheap cross-encoder, or rerank with an expensive
+one. The goal is a decision step that chooses per question so that ranking quality, and in the end
+answer quality, stays as high as with the best fixed choice while the expensive reranker runs as
+rarely as possible. The decision step must itself be cheap, or it would eat the saving.
+
+Existing work makes related decisions from the question alone. Adaptive retrieval methods decide
+whether to retrieve~\citep{jeong2024adaptive,asai2024selfrag}, and Adaptive Re-Ranking~\citep{genc2026adaptive}
+routes each query to no reranker, a light one or a heavy one with a classifier that reads the query
+text. This thesis asks whether the decision is better made a step later, from what the retriever and
+the cheap reranker have already returned: how confident their scores are, and whether they agree on
+the best passage.
 
 \section{Research questions}
-% Final wording to be agreed with the supervisor. Current working versions:
-% RQ1: How do cross-encoder rerankers move the answer-bearing passage, and why are correct
-%      passages demoted?
-% RQ2: Can a small, online, reinforcement-learning decision model decide per query when to
-%      rerank, so that ranking quality is kept on queries the retriever already ranks well (WL2)
-%      and improved on the others (WL1), at lower cost than fixed strategies and other methods?
-% RQ3: Does this carry over to the final answers of a RAG system?
-\todo{research questions, final wording}
+\label{sec:rqs}
+% Check this wording against the research questions agreed with the supervisor.
 
-\section{Contributions}
-% Hedge: "based on the literature reviewed so far".
-\todo{contributions}
+\begin{description}[style=nextline]
+  \item[RQ1] How do cross-encoder rerankers move the passage that contains the answer within the
+    retrieved list, and why are correct passages demoted?
+  \item[RQ2] Can signals of the retrieved list decide, per question, whether to keep the retriever's
+    order or rerank with a cheap or an expensive cross-encoder, so that ranking quality matches the
+    best fixed strategy with fewer expensive reranker calls, and does such a decision transfer to new
+    datasets better than a decision made from the query alone?
+  \item[RQ3] Does such a decision keep the answer accuracy of the best fixed strategy in a RAG pipeline
+    while reducing reranking time?
+\end{description}
+
+\section{Approach and contributions}
+\label{sec:contributions}
+
+The thesis first measures what rerankers do to the answer passage (RQ1), then builds and tests
+decision steps that use the signals of the retrieved list (RQ2), and finally measures the effect on
+the answers of a generator (RQ3). Its contributions are:
+\begin{enumerate}[nosep]
+  \item \textbf{A diagnosis of reranker errors} on long-tail questions: how often cross-encoders fix
+    and break the first passage, and why. About 40\% of the measured demotions are artefacts of the
+    usual answer-string label; most real ones are confusions between entities with the same name.
+  \item \textbf{ReTriage}, a decision model of 653 parameters that runs on a CPU in 0.3\,ms. It decides
+    in stages, after retrieval and again after the cheap reranker, can fall back to an earlier order,
+    and is trained from a reward of ranking quality minus reranking time, whose weight sets the
+    trade-off between quality and cost.
+  \item \textbf{A comparison of decision steps on two benchmarks}: on PopQA and TriviaQA against fixed
+    strategies, a training-free Agreement rule and the decision steps of CRAG, Self-RAG and Adaptive
+    Re-Ranking; and on the BEIR benchmark of Adaptive Re-Ranking, rebuilt for this purpose, in-domain
+    and on its zero-shot datasets, with paired bootstrap confidence intervals.
+  \item \textbf{An explanation of when deciding helps}: where the expensive reranker's gain is
+    concentrated, which signals matter, why a query-only router fails on new datasets, and how the
+    cost ratio between the rerankers changes the picture.
+  \item \textbf{An end-to-end evaluation} of answer accuracy with two generator sizes and one to five
+    passages, and the time of each pipeline step on one GPU.
+\end{enumerate}
+Based on the literature reviewed so far, deciding between rerankers in stages from the agreement and
+score signals of rankings already computed, with a small policy trained from a cost-aware reward and
+judged by the final answers as well as by ranking quality, has not been studied in this form
+(Chapter~\ref{ch:related}).
+
+In short, the results show that the decision is best made from the retrieved lists: ReTriage keeps the
+quality of always using the expensive reranker with less than half of its reranker time, beats the
+compared decision steps of other methods, and transfers to new datasets where the query-only router
+does not. The training-free Agreement rule is as good in most settings, and the most robust.
 
 \section{Thesis outline}
-\todo{one sentence per chapter}
+\label{sec:outline}
+
+Chapter~\ref{ch:background} explains retrieval-augmented generation, sparse and dense retrieval,
+cross-encoder reranking, the ranking metrics and learning from feedback.
+Chapter~\ref{ch:related} reviews related work on adaptive retrieval, adaptive reranking, cascades and
+query performance prediction.
+Chapter~\ref{ch:setup} describes the datasets, labels, models, computing environment and evaluation
+protocol.
+Chapter~\ref{ch:method} presents the pipeline, the strategies compared and ReTriage.
+Chapter~\ref{ch:results} answers the three research questions and compares the decision steps on the
+Adaptive Re-Ranking benchmark.
+Chapter~\ref{ch:discussion} interprets the results and discusses their limitations, and
+Chapter~\ref{ch:conclusion} concludes.

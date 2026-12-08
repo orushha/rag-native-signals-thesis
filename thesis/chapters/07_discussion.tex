@@ -97,7 +97,9 @@ MARCO, most likely because it was trained on 10,000 instead of several hundred t
 queries. A router trained on more data might transfer better than the one compared here; the zero-shot
 result agrees, however, with the paper's own zero-shot table for FEVER and DBPedia. On ArguAna,
 self-matches were removed; the paper's BM25 score on ArguAna (0.368) is close to this thesis's score
-before the removal (0.352), so the two ArguAna numbers may not be directly comparable.
+before the removal (0.352), so the two ArguAna numbers may not be directly comparable. In the main setting (PopQA and TriviaQA), the router's training labels use a simpler
+linear time penalty than the paper's utility (Section~\ref{sec:strategies}); the benchmark replication
+uses the paper's formula.
 
 \paragraph{Adapted baselines.} CRAG and Self-RAG were not designed to decide about reranking. Their
 evaluators were used as gates, with CRAG's threshold for PopQA kept on TriviaQA. Their results show

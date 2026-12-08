@@ -1,5 +1,23 @@
 \begin{abstract}
-% Write last (week of 11 Dec). About 200 to 300 words: problem, approach, main results with
-% numbers, what it means. Check every number against docs/experiment_log.md.
-\todo{abstract}
+Retrieval-augmented generation (RAG) systems often rerank the retrieved passages with a cross-encoder
+before a language model answers. Stronger rerankers order passages better on average but are slow,
+and they are usually run for every question, including questions where the retriever was already
+right and questions where reranking makes the order worse. This thesis studies how to decide, per
+question, whether to keep the retriever's order or rerank with a cheap or an expensive cross-encoder.
+
+A diagnosis on long-tail PopQA questions shows that rerankers fix wrong rankings but also break correct
+ones, mostly by preferring passages about a different entity with the same name, and that about 40\%
+of the measured demotions are artefacts of the answer-string label. Building on this, the thesis
+proposes ReTriage, a decision model of 653 parameters that runs on a CPU, decides in stages from score
+and agreement signals of the rankings already computed, and is trained from a reward of ranking
+quality minus reranking time. On PopQA and TriviaQA, ReTriage keeps the ranking quality of always
+using the expensive reranker (MRR@10 0.651 against 0.652, and 0.673 against 0.677) with less than half
+of its reranker time, and it beats the decision steps of CRAG, Self-RAG and Adaptive Re-Ranking. On a
+rebuilt version of the Adaptive Re-Ranking benchmark, decision steps that read the retrieved lists beat
+the query-only router (the training-free rule on all eight datasets, ReTriage on seven) and transfer to datasets they were not trained on,
+where the router falls below always using the cheap reranker; an analysis shows that the router learns
+how often a dataset needs each reranker, not which queries do. A training-free rule that calls the
+expensive reranker only when the cheap one changes the first passage is as good as ReTriage in most
+settings. In the generated answers, ReTriage keeps the accuracy of the best fixed strategy, and the
+choice per question matters most when the generator reads few passages.
 \end{abstract}

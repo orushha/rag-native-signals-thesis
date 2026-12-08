@@ -238,13 +238,15 @@ to this task, not their full systems.
   \item \textbf{Adaptive Re-Ranking router.} Adaptive Re-Ranking \citep{genc2026adaptive} (not to be
     confused with the graph-based adaptive re-ranking of \citet{macavaney2022gar}) trains a BERT-base
     classifier that reads only the query and picks no reranking, the light reranker or the heavy
-    reranker before anything runs. Each training query is labelled with the option of highest
-    utility, $u_m = (1-\lambda)\,e_m + \lambda\,(1 - t_m/\max_j t_j)$, where $e_m$ is the mean of
-    nDCG@10 and MRR@10 of option $m$, $t_m$ its time on that query and $\lambda = 0.05$;
-    \todo{after the replication: confirm this is the formula used in our re-implementation} the classes are down-sampled to
-    the smallest class, and the router is trained with AdamW (learning rate $3\cdot10^{-5}$) for 20
-    epochs, keeping the epoch with the best validation accuracy. Their released router was trained
-    on BM25 candidates from BEIR and does not fit this pipeline, so I re-trained it with the same
-    recipe on the training splits of this thesis. Time is measured in units of the mean BGE time, as in
-    Equation~\ref{eq:reward}.
+    reranker before anything runs. In the paper, each training query is labelled with the option of
+highest utility, $u_m = (1-\lambda)\,e_m + \lambda\,(1 - t_m/\max_j t_j)$, where $e_m$ is the mean of
+nDCG@10 and MRR@10 of option $m$, $t_m$ its time on that query and $\lambda = 0.05$; the classes are
+down-sampled to the smallest class, and the router is trained with AdamW (learning rate
+$3\cdot10^{-5}$) for 20 epochs, keeping the epoch with the best validation accuracy. Their released
+router was trained on BM25 candidates from BEIR and does not fit this pipeline, so I re-trained it
+with the same recipe on the training splits of this thesis. In this main setting, built before the
+replication, the label uses a simpler time penalty, $u_m = e_m - \lambda\, t_m / \bar{t}_{\mathrm{BGE}}$,
+with time in units of the mean BGE time as in Equation~\ref{eq:reward} and $\lambda = 0.05$. Both
+penalties are small at this $\lambda$, so the labels mostly agree; the replication on the paper's own
+benchmark (Section~\ref{sec:ar}) uses the paper's formula exactly (Equation~\ref{eq:utility}).
 \end{itemize}
