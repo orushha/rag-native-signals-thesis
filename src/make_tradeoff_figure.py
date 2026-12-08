@@ -52,7 +52,7 @@ LABELS = {
     "TriviaQA": {"keep": (7, 2, "left"), "minilm": (-8, -7, "right"), "bge": (6, -14, "right"),
                  "cascade": (-8, -3, "right")},
 }
-OTHER_LABELS = {"CRAG": (7, -3, "left"), "Self-RAG": (7, -3, "left"), "Adaptive Re-Ranking": (7, -13, "left")}
+OTHER_LABELS = {"CRAG gate": (7, -3, "left"), "Self-RAG gate": (7, -3, "left"), "Adaptive Re-Ranking": (7, -13, "left")}
 
 
 def main():
@@ -61,7 +61,7 @@ def main():
               ("TriviaQA", "results/e10_rl_trivia_k20_titles_fb.txt")]
     fixed = [("keep", "keep order", "No reranking"), ("minilm", "always MiniLM", "Always-MiniLM"),
              ("bge", "always BGE", "Always-BGE"), ("cascade", "agreement cascade", "Agreement rule")]
-    others = [("CRAG evaluator gate", "CRAG", "v"), ("Self-RAG critic gate", "Self-RAG", "<"),
+    others = [("CRAG evaluator gate", "CRAG gate", "v"), ("Self-RAG critic gate", "Self-RAG gate", "<"),
               ("Genc et al. router (trained on TriviaQA)", "Adaptive Re-Ranking", ">")]
     fig, axes = plt.subplots(1, 2, figsize=(F.TEXTW, 3.0), gridspec_kw={"wspace": 0.22})
     rows = [["dataset", "method", "lambda", "MRR@10", "rerank_ms"]]

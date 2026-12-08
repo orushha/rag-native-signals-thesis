@@ -11,8 +11,8 @@ PopQA,No reranking,,0.6,0.0
 PopQA,Always-MiniLM,,0.64,40.4
 PopQA,Always-BGE,,0.652,196.7
 PopQA,Agreement rule,,0.66,132.8
-PopQA,CRAG,,0.628,109.5
-PopQA,Self-RAG,,0.608,8.9
+PopQA,CRAG gate,,0.628,109.5
+PopQA,Self-RAG gate,,0.608,8.9
 PopQA,Adaptive Re-Ranking,,0.626,65.8
 TriviaQA,ReTriage,0.0,0.671,81.5
 TriviaQA,ReTriage,0.02,0.67,58.0

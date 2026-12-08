@@ -6,7 +6,7 @@ f23  Cost and quality on the four datasets of the Adaptive Re-Ranking paper (BM2
      5 seeds). Points: No reranking, Always-MiniLM, Always-m3, Agreement rule, and the Adaptive
      Re-Ranking router trained on that dataset (results/e24_ar_replication_beir.txt).
 f24  Transfer. Both learned decision steps trained once on the pooled train splits of SciFact,
-     NFCorpus, FiQA and MS MARCO, tested on those four and on four unseen datasets. Per dataset:
+     NFCorpus, FiQA and MS MARCO, tested on those four and on four zero-shot datasets. Per dataset:
      nDCG@10 minus Always-MiniLM, with 95% paired bootstrap intervals (10,000 draws over test
      queries), from results/e25_pooled_perquery.json (written by src/ar_ci_pooled.py --dump).
 Writes figures/f23_ar_tradeoff.pdf/.png, figures/f24_ar_transfer.pdf/.png and their data CSVs.
@@ -162,13 +162,13 @@ def f24(draws=10000):
     ax.axvline(0, color=F.COL["minilm"], lw=1.2, zorder=2)
     ax.text(0.002, -0.85, "Always-MiniLM", color=F.COL["minilm"], fontsize=7, ha="left", va="center")
     ax.set_yticks([ys[d] for d in order])
-    ax.set_yticklabels(["%s\n(%s)" % (TITLES[d].replace(" (dev)", ""), "%d queries" % len(pq[d]["Always-MiniLM"]))
+    ax.set_yticklabels(["%s\n(%s)" % (TITLES[d].replace(" (dev)", ""), "{:,} queries".format(len(pq[d]["Always-MiniLM"])))
                         for d in order], fontsize=7.5, linespacing=1.0)
     ax.set_ylim(ys[order[-1]] + 0.6, -1.15)
     ax.axhline((ys["msmarco"] + ys["arguana"]) / 2, color=F.GRID, lw=0.8)
     ax.text(1.0, ys["scifact"] - 0.55, "datasets in the pooled training set (their test splits)", transform=ax.get_yaxis_transform(),
             ha="right", fontsize=7, color=F.INK2, style="italic")
-    ax.text(1.0, ys["arguana"] - 0.55, "unseen datasets: no training queries from them", transform=ax.get_yaxis_transform(),
+    ax.text(1.0, ys["arguana"] - 0.55, "zero-shot datasets: no training queries from them", transform=ax.get_yaxis_transform(),
             ha="right", fontsize=7, color=F.INK2, style="italic")
     ax.set_xlabel("nDCG@10 difference from Always-MiniLM (dot: mean; line: 95% interval)")
     ax.grid(axis="x", color=F.GRID, lw=0.8)

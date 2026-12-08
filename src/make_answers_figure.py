@@ -22,7 +22,7 @@ OURS, RULE = "#b4459b", "#2a78d6"
 METHODS = [("always MiniLM", "Always-MiniLM", "#c9c8c2"),
            ("always BGE (Jacob et al. setting)", "Always-BGE", "#7c7b76"),
            ("agreement rule", "Agreement rule (67 to 84% of BGE's time)", RULE),
-           ("ReTriage (offline)", "ReTriage, ours (44 to 50% of BGE's time)", OURS)]
+           ("ReTriage (offline)", "ReTriage (44 to 50% of BGE's time)", OURS)]
 FILES = {("PopQA", 1): "results/e18_rq3_popqa_qwen7b_k20_n1.txt",
          ("PopQA", 3): "results/e18_rq3_popqa_qwen7b_k20_n3.txt",
          ("PopQA", 5): "results/e18_rq3_popqa.txt",

@@ -59,8 +59,9 @@ and 2.2\% of PopQA questions (Figure~\ref{fig:fix-break}). Section~\ref{sec:rq2}
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f18_fix_break.pdf}
-  \caption{Every reranking strategy both fixes and breaks rankings; the Agreement rule and ReTriage
-  break the fewest. Share of test questions (five test splits of the main comparison, pooled) where the
+  \caption{Every reranking strategy both fixes and breaks rankings. The Agreement rule and ReTriage
+  keep most of Always-BGE's fixes with fewer breaks (about half as many on PopQA), and the Agreement
+  rule has the highest net gain on both datasets. Share of test questions (five test splits of the main comparison, pooled) where the
   strategy's first passage contains the answer and the retriever's does not (fixed, right), or the
   other way round (broken, left); ``net'' is fixed minus broken, in percentage points of Hit@1.
   Always-BGE fixes the most but also breaks 4.8\% (PopQA) and 6.0\% (TriviaQA) of all test
