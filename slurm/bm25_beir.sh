@@ -27,7 +27,8 @@ for DS in ${D_LIST//:/ }; do   # lists use ':' (e.g. DSETS=msmarco, SPLITS=train
   S_LIST=${SPLITS:-train:test}
   for S in ${S_LIST//:/ }; do   # MS MARCO: SPLITS=train:dev (BEIR's "test" is the 43 TREC DL 2019 queries)
     M=0; [ $S = train ] && M=${MAXQ:-0}   # MAXQ: random sample of training queries (MS MARCO has 502k)
-    $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M --out data/beir/${DS}_bm25_top50_$S.jsonl \
+    X=""; case $DS in arguana|quora) X=--drop-self;; esac   # queries come from the corpus: drop the query itself
+    $PY src/bm25_beir.py --beir-dir $D --split $S --k 50 --max-queries $M $X --out data/beir/${DS}_bm25_top50_$S.jsonl \
       --grades-out results/ar_${DS}_bm25_k50_${S}_grades.jsonl
   done
 done

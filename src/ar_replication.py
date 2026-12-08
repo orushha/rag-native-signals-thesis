@@ -18,6 +18,7 @@ nDCG@10 is graded with linear gains and the ideal ranking over all judged docume
 pytrec_eval, used by BEIR). MRR@10 counts a document as relevant if its grade is above 0.
 
 Usage: python src/ar_replication.py --ds scifact nfcorpus fiqa [--router results/ar_router_{ds}.jsonl]
+       pooled / out-of-domain: --train-ds scifact nfcorpus fiqa msmarco --ds arguana quora ... --pooled results/ar_router_pooled.jsonl
 Python 3.6 compatible; numpy and scikit-learn only.
 """
 import argparse
@@ -92,18 +93,27 @@ def summarise(test, choose, mode):
     return [np.mean(nd), np.mean(mr), np.mean(ms), np.median(ms), np.mean(cm), np.mean(cb)]
 
 
+_TRAINED = {}
+
+
 def retriage(train, test, seeds, metric="MRR@10"):
+    """Per seed: learn on 80% of train for each lambda, keep the lambda with the best validation
+    metric. The learned deciders are kept, so a pooled train set is learned once for all test sets."""
     rows, lams = [], []
     strat = np.array([1 if q["wl"] == "WL2" else 0 for q in train])
     for seed in seeds:
-        tr, va = train_test_split(np.arange(len(train)), test_size=0.2, random_state=seed, stratify=strat)
-        tr_q, va_q = [train[i] for i in tr], [train[i] for i in va]
-        best = None
-        for lam in R.LAMBDAS:
-            dec = R.FallbackDecider(tr_q, lam, metric, seed)
-            v = R.evaluate(va_q, dec.decide, "cascade")["ALL"][metric]
-            if best is None or v > best[0] + 1e-9:
-                best = (v, lam, dec)
+        key = (id(train), seed, metric)
+        if key not in _TRAINED:
+            tr, va = train_test_split(np.arange(len(train)), test_size=0.2, random_state=seed, stratify=strat)
+            tr_q, va_q = [train[i] for i in tr], [train[i] for i in va]
+            best = None
+            for lam in R.LAMBDAS:
+                dec = R.FallbackDecider(tr_q, lam, metric, seed)
+                v = R.evaluate(va_q, dec.decide, "cascade")["ALL"][metric]
+                if best is None or v > best[0] + 1e-9:
+                    best = (v, lam, dec)
+            _TRAINED[key] = best
+        best = _TRAINED[key]
         lams.append(best[1])
         rows.append(summarise(test, best[2].decide, "cascade"))
     return list(np.mean(rows, axis=0)), lams
@@ -128,15 +138,22 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--pooled", default="", help="prediction file of the pooled router (all datasets)")
     ap.add_argument("--router", default="", help="prediction file pattern with {ds}, e.g. results/ar_router_{ds}.jsonl")
+    ap.add_argument("--train-ds", nargs="+", default=[],
+                    help="pooled: learn ReTriage on these datasets' train splits together (as the pooled router)")
+    ap.add_argument("--scale-free", action="store_true", help="ReTriage reads only scale-free signals (E17)")
     a = ap.parse_args()
+    R.SCALE_FREE = a.scale_free
+    pooled_train = [q for d in a.train_ds for q in load(d, "train")]
     head = "%-24s %8s %8s %9s %9s %7s %7s   %s" % ("strategy", "nDCG@10", "MRR@10", "ms mean", "ms med",
                                                   "MiniLM", "m3", "paper nDCG@10")
     for ds in a.ds:
         test_split = "dev" if ds == "msmarco" else "test"
-        train, test = load(ds, "train"), load(ds, test_split)
+        train = pooled_train or load(ds, "train")
+        test = load(ds, test_split)
         lab = [best_util(q) for q in train]
-        print("\n== %s: %d train queries, %d %s queries; labels on train (their utility, lambda 0.05): "
-              "BM25 %.1f%%, MiniLM %.1f%%, m3 %.1f%%" % (ds, len(train), len(test), test_split,
+        print("\n== %s: %d train queries%s, %d %s queries; labels on train (their utility, lambda 0.05): "
+              "BM25 %.1f%%, MiniLM %.1f%%, m3 %.1f%%" % (ds, len(train), " (pooled)" if pooled_train else "",
+              len(test), test_split,
               *[100.0 * lab.count(p) / len(lab) for p in ("keep", "minilm", "bge")]), flush=True)
         print(head)
         p = PAPER.get(ds, ("",) * 5)
@@ -149,7 +166,7 @@ def main():
         if a.pooled and os.path.exists(a.pooled):
             rows.append(("Adaptive Re-Ranking, pooled", router_rows(test, a.pooled, ds), ""))
         rt, lams = retriage(train, test, a.seeds)
-        rows.append(("ReTriage (lambda %s)" % "/".join("%g" % l for l in lams), rt, ""))
+        rows.append(("ReTriage%s (lambda %s)" % (", pooled" if pooled_train else "", "/".join("%g" % l for l in lams)), rt, ""))
         rows.append(("Oracle (utility)", summarise(test, best_util, "fixed"), p[4]))
         for name, r, pv in rows:
             print("%-24s %8.3f %8.3f %9.1f %9.1f %6.0f%% %6.0f%%   %s"

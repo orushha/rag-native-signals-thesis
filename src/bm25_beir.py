@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--k", type=int, default=50)
     ap.add_argument("--max-queries", type=int, default=0,
                     help="0 = all queries of the split; else a random sample of this size (seed 0)")
+    ap.add_argument("--drop-self", action="store_true",
+                    help="drop a candidate whose id equals the query id (BEIR's ignore_identical_ids; ArguAna, Quora)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--grades-out", default="",
                     help="optional small file: per query, the grade of each candidate and all judged grades (for graded nDCG)")
@@ -69,17 +71,21 @@ def main():
     if a.max_queries and a.max_queries < len(qids):
         qids = sorted(random.Random(0).sample(sorted(qids), a.max_queries))
     q_tok = bm25s.tokenize([queries[q] for q in qids], stopwords=None, stemmer=stemmer)
-    idx, scores = retriever.retrieve(q_tok, k=a.k)
+    idx, scores = retriever.retrieve(q_tok, k=a.k + 1 if a.drop_self else a.k)
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    n_hit = 0
+    n_hit = n_self = 0
     with open(a.out, "w", encoding="utf-8") as f:
         for i, qid in enumerate(qids):
             ctxs = []
             for j, s in zip(idx[i], scores[i]):
                 d = docs[int(j)]
+                if a.drop_self and d["_id"] == qid:
+                    n_self += 1
+                    continue
                 ctxs.append({"id": d["_id"], "title": d.get("title", ""), "text": d.get("text", ""),
                              "score": float(s)})
+            ctxs = ctxs[:a.k]
             gold = [d for d, r in qrels[qid].items() if r > 0]
             n_hit += any(c["id"] in gold for c in ctxs)
             f.write(json.dumps({"id": qid, "question": queries[qid], "answers": [], "gold_ids": gold,
@@ -93,8 +99,8 @@ def main():
             for qid in qids:
                 f.write(json.dumps({"id": qid, "grades": cand[qid],
                                     "judged": sorted((g for g in qrels[qid].values() if g > 0), reverse=True)}) + "\n")
-    print("wrote %d queries to %s; relevant doc in top %d for %.1f%% (%.0f s)"
-          % (len(qids), a.out, a.k, 100.0 * n_hit / max(len(qids), 1), time.time() - t0), flush=True)
+    print("wrote %d queries to %s; relevant doc in top %d for %.1f%%; dropped %d self-matches (%.0f s)"
+          % (len(qids), a.out, a.k, 100.0 * n_hit / max(len(qids), 1), n_self, time.time() - t0), flush=True)
 
 
 if __name__ == "__main__":
