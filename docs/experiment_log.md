@@ -1886,3 +1886,17 @@ twice as long as Qwen2.5-7B writing the answer. Reranker plus generator, median:
 calls therefore saves a large share of the end-to-end time here. With long answers (hundreds of
 tokens) generation would dominate instead; this was not measured.
 **Next step.** Writing.
+
+### Correction to E25 (8 Dec 2026): the four "unseen" datasets are the paper's own zero-shot sets
+
+Genc et al. (arXiv 2606.25249, Table 3b) already report zero-shot results on FEVER, ArguAna, DBPedia
+and Quora, with the router trained on pooled BEIR training splits (306,544 queries, Section 3.3;
+the caption marks Quora as an exception, and the text is not consistent on this). E25 is therefore a
+replication of their zero-shot setting, not an extension. Their numbers (nDCG@10, BM25 / MiniLM /
+m3 / router): FEVER .476 / .724 / .759 / .656; ArguAna .368 / .322 / .421 / .363; DBPedia
+.279 / .403 / .407 / .357; Quora .774 / .830 / .879 / .856. Their router is below MiniLM on FEVER and
+DBPedia, as in our E25b. New in this thesis: the list-based decision steps (Agreement rule, ReTriage)
+on the same zero-shot sets with paired bootstrap intervals, the 2 x 2 agreement table and the signal
+ablation. Their ArguAna BM25 (.368) is close to ours before removing self-matches (.352) and far from
+ours after (.474), so they may not have removed self-matches; ArguAna numbers are not directly
+comparable with theirs. Their limitations section says the router "may not be fully general".
