@@ -72,7 +72,8 @@ decision steps that use the signals of the retrieved list (RQ2), and finally mea
 the answers of a generator (RQ3). Its contributions are:
 \begin{enumerate}[nosep]
   \item \textbf{A diagnosis of reranker errors} on long-tail questions: how often cross-encoders fix
-    and break the first passage, and why. About 40\% of the measured demotions are artefacts of the
+    and break the first passage, and why. About a third of the measured demotions (35\%, read by hand)
+    are artefacts of the
     usual answer-string label; most real ones are confusions between entities with the same name.
   \item \textbf{ReTriage}, a decision model of 653 parameters that runs on a CPU in 0.3\,ms. It decides
     in stages, after retrieval and again after the cheap reranker, can fall back to an earlier order,

@@ -9,7 +9,7 @@ the lists transfers to new datasets where deciding from the question alone does 
 
 The thesis first diagnoses what rerankers do on long-tail PopQA questions. They fix wrong rankings
 but also break correct ones, mostly by preferring a passage about a different entity with the same
-name, and about 40\% of the measured breaks are artefacts of the usual answer-string label. It then
+name, and about a third of the measured breaks are artefacts of the usual answer-string label. It then
 proposes ReTriage, a small decision model (653 parameters, running on a CPU) that decides in stages
 from the score and agreement signals of the rankings already computed and is trained from a reward of
 ranking quality minus reranking time. On PopQA and TriviaQA, ReTriage keeps the quality of always

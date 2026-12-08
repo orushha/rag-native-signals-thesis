@@ -1,0 +1,63 @@
+case,id,relation,automatic,by_hand,note
+1,4382392,occupation,C,C,
+2,2062111,occupation,C,C,
+3,3930846,occupation,B,B,
+4,2712125,occupation,C,C,
+5,1136027,occupation,A,A,retriever hit a disambiguation hatnote on the violinist's page
+6,2827342,occupation,B,B,
+7,658003,occupation,A,A,
+8,3387429,place of birth,C,C,
+9,2415819,place of birth,A,A,
+10,2471916,place of birth,A,A,
+11,6113871,place of birth,B,B,
+12,1184585,genre,C,C,
+13,3680895,genre,C,C,
+14,6275770,genre,D,D,BGE picked the screenwriter of a different The Bridge TV series
+15,3525079,country,A,A,
+16,4760063,country,A,A,retriever matched 'France' on a page about Crown Princess Mary of Denmark
+17,3785558,country,A,A,retriever matched 'US' in an irrelevant context on a Nigerian art organisation page
+18,428077,country,A,A,
+19,425031,country,A,A,
+20,1949764,country,A,D,retriever passage is genuinely about Tegher Monastery and states the right country; title mismatch fooled the automatic rule
+21,5875403,country,D,C,Taia (river) vs Taipa River: near-identical names; automatic rule said unrelated
+22,1918483,country,A,A,
+23,4558262,country,A,A,
+24,5614172,country,A,A,
+25,2100090,country,A,A,
+26,2025404,country,A,A,
+27,4904058,director,C,C,
+28,311014,director,B,B,
+29,2187704,capital of,C,C,"Kluczewsko vs Kluczewko, different Polish villages"
+30,5386404,screenwriter,D,C,page titled with the directors' names but about their film Party; automatic rule said unrelated
+31,5907057,screenwriter,C,C,
+32,5907058,screenwriter,C,C,"duplicate of 31 (same question, consecutive PopQA id)"
+33,1108231,composer,C,C,
+34,1108230,composer,C,C,"duplicate of 33 (same question, consecutive PopQA id)"
+35,1189879,sport,D,D,BGE picked raw table markup from the 2006 Asian Games
+36,632979,sport,D,D,
+37,957958,sport,A,A,
+38,580143,sport,A,A,
+39,331490,sport,A,A,retriever got Siegfried Pfeiffer instead of Walter Pfeiffer
+40,1319519,sport,A,A,retriever got the 2010-11 season instead of 1990-91
+41,2252492,sport,A,C,retriever passage is about the tournament under its old name (South Orange Open); real break
+42,5175436,sport,C,C,
+43,5168782,sport,A,A,retriever got the FIL European Luge Championships page
+44,6020866,sport,B,B,
+45,6045815,sport,A,A,
+46,4729881,sport,A,A,"retriever got John Anthony Parsons, a journalist, instead of the footballer"
+47,5188636,sport,C,C,
+48,6120764,sport,A,A,
+49,2266361,sport,C,C,BGE passage is a one-line table footnote from the national team page
+50,4109854,author,C,C,
+51,668466,author,C,C,
+52,1114616,author,C,C,
+53,6213518,author,C,C,
+54,4124871,author,B,B,
+55,4034856,author,C,C,
+56,5332462,author,D,C,"author biography of Nelson W. Aldrich Jr., picked because he wrote a book titled Old Money; automatic rule said unrelated"
+57,3980147,author,C,C,
+58,5141442,author,C,C,
+59,4089904,author,C,C,
+60,5347073,author,C,C,
+61,1688613,capital,A,C,"retriever got the town Brzeszcze, which answers the question; title mismatch with Gmina Brzeszcze; real break"
+62,5702088,capital,C,C,BGE picked the town Gordes instead of Canton of Gordes

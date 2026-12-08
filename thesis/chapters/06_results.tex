@@ -76,21 +76,25 @@ and 2.2\% of PopQA questions (Figure~\ref{fig:fix-break}). Section~\ref{sec:rq2}
 To see why a reranker breaks a ranking the retriever had right, every break on PopQA (all 1,399
 questions, 20 candidates) was classified with the gold-page label (Section~\ref{sec:setup-labels}):
 does the retriever's first passage come from the page the question asks about, and where does the
-reranker's first passage come from? Figure~\ref{fig:demotion-types} shows the result. About 40\% of
-the breaks are not real losses but label artefacts: the retriever's first passage comes from another
-page and contains the answer string by chance, for example a short answer that appears in an
-unrelated text. Of the real breaks, most are entity confusion: the reranker prefers a passage from a
-page whose title is similar to the right one, such as \emph{Fire (Cashore novel)} instead of
-\emph{Fire (Rodgers novel)}. This holds for both rerankers (BGE: 25 of 62 breaks; MiniLM: 31 of 71).
-A small share are passages from the right page that happen not to contain the answer string, or
-passages from unrelated pages.
+reranker's first passage come from? Figure~\ref{fig:demotion-types} shows the result of an automatic
+classification by page titles, and I then read all 62 BGE breaks by hand. By hand, 22 of the 62 BGE
+breaks (35\%) are not real losses but label artefacts: the retriever's first passage is about a
+different entity and contains the answer string by chance, for example a page about a jazz violinist
+that mentions a politician of the same name in its first line. Of the 40 real breaks, 30 (75\%) are
+entity confusion: the reranker prefers a passage about a different entity with the same or a similar
+name, such as \emph{Henry Wemyss Feilden} instead of \emph{Henry Feilden}, or the village
+\emph{Kluczewko} instead of \emph{Kluczewsko}. Six are passages from the right page that happen not
+to contain the answer string, and four come from unrelated pages.
 
-The classification uses an automatic, approximate rule for ``similar name'', which I checked by hand
-on the listed examples. In an earlier run with 10 candidates, all 51 BGE breaks were also read by
-hand: 20 of them (39\%) were label artefacts, and the real breaks in which the reranker moved a
-different page to rank 1 were almost all same-name confusions, the same picture as the automatic
-classification. The counts are small, so the shares
-are indicative. Still, the finding is
+The automatic rule (a gold-page check plus an approximate test for ``similar name'') gives the same
+picture: 40\% artefacts and 25 of 62 similar-name pages for BGE, and 31 of 71 for MiniLM. It agrees
+with the reading by hand on 56 of the 62 BGE breaks. It errs where page titles mislead: three
+retriever passages it counted as artefacts were about the right entity under another title (for
+example the town \emph{Brzeszcze} for a question about \emph{Gmina Brzeszcze}), and three passages it
+called unrelated were same-name confusions hidden behind a different title (for example a biography of
+an author who wrote a book with the title the question asks about). PopQA also contains two questions
+twice, under different identifiers. An earlier reading of all 51 BGE breaks with 10 candidates gave 39\%
+artefacts. The counts are small, so the shares are indicative. Still, the finding is
 clear enough to guide the design: a reranker's main weakness on these questions is telling apart
 entities with the same or a similar name. This is why ReTriage receives title signals
 (Section~\ref{sec:state}) and can fall back to an earlier order after a reranker has run.
@@ -100,8 +104,8 @@ entities with the same or a similar name. This is why ReTriage receives title si
   \includegraphics[width=\textwidth]{f19_demotion_types.pdf}
   \caption{Why rerankers break rankings the retriever had right (PopQA, all 1,399 questions, 20
   candidates). A break: the retriever's first passage contains an answer string and the reranker's
-  does not. Each break is classified with the question's own Wikipedia page (gold page). About 40\%
-  are label artefacts: the retriever's first passage is from another page and contains the answer
+  does not. Each break is classified automatically with the question's own Wikipedia page (gold
+  page); read by hand, 35\% of the 62 BGE breaks are label artefacts (text). Label artefacts: the retriever's first passage is from another page and contains the answer
   string by chance. Most real breaks are entity confusion: the reranker prefers a page with a
   similar name, for example \emph{Fire (Cashore novel)} instead of \emph{Fire (Rodgers novel)}, or
   \emph{Henry Wemyss Feilden} instead of \emph{Henry Feilden}. Similar name: the titles, without a
@@ -166,8 +170,9 @@ therefore stays at 20 candidates.
 
 Rerankers help where the retriever is wrong and hurt where it is right. On PopQA, Always-BGE fixes
 about twice as many first passages as it breaks, but its losses fall on questions the retriever
-had already solved. About 40\% of the measured breaks are artefacts of the answer-string label;
-most real ones are confusions between entities with similar names. How much reranking helps
+had already solved. About a third of the measured breaks are artefacts of the answer-string label
+(35\% of the BGE breaks, read by hand); three quarters of the real ones are confusions between
+entities with the same or a similar name. How much reranking helps
 depends strongly on the question type, and reranking more candidates raises the ceiling without
 improving the top 10. These findings motivate a decision step that reranks only where it is likely
 to help, protects questions the retriever already got right, and pays attention to page titles.

@@ -1986,3 +1986,18 @@ step (E26); with long answers generation dominates: reranker plus 7B generator 2
 2,919 for BGE base, 3,203 for m3, so m3 is about 13% of a query and Always-m3 only about 14% slower
 than Always-MiniLM. Saving reranker calls matters most in short-answer RAG.
 **Next step.** Orusha reads the 62 breaks and fills in the class by reading; then update RQ1.
+
+## E32: the 62 BGE breaks read by hand (8 Dec 2026)
+
+**Goal.** Check the automatic classification of RQ1 (Figure 6.3) by reading every BGE break at
+k = 20. **Setup.** results/rq1_bge_breaks_k20.md (from E30); each case read by Orusha and classified
+as A label artefact, B same page other paragraph, C similar-name page, D unrelated page; three cases
+(20, 41, 61) re-checked after a first pass. Labels and notes: results/rq1_bge_breaks_k20_hand.csv.
+**Result.** By hand: A 22 (35%), B 6, C 30, D 4. Of the 40 real breaks, 30 (75%) are same-name or
+similar-name confusion. Automatic rule: A 25 (40%), B 6, C 25, D 6; agreement 56 of 62. The rule errs
+where titles mislead: 3 retriever passages about the right entity under another title counted as
+artefacts (20, 41, 61), 3 same-name confusions behind a different title counted as unrelated
+(21, 30, 56). PopQA has two duplicated questions (31/32, 33/34). Earlier hand reading at k = 10:
+20 of 51 (39%) artefacts.
+**Meaning.** The RQ1 finding holds when read by hand: about a third of measured breaks are label
+artefacts, and most real ones are entity confusion. Thesis text now reports the hand-checked numbers.
