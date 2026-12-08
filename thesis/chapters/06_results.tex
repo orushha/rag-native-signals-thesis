@@ -599,37 +599,52 @@ significantly on PopQA, and on TriviaQA the picture is that of the 7B model (ReT
 \begin{table}[t]
 \centering
 \small
-\caption{Time per question of each step on one NVIDIA A30, the same 200 PopQA questions, median of one
-question per batch. These times differ from the reranker times of the scoring runs in
-Table~\ref{tab:rq2} and Figure~\ref{fig:overview}, which ran on a different GPU; relative costs use
-this table. Rerankers score 20 passages; the generator reads 5 passages (701 prompt tokens on
-average) and writes 4.6 tokens on average. Last column: the reranker plus the generator, i.e. the
-time per question of Always-MiniLM, Always-BGE or Always-m3 with Qwen2.5-7B.}
+\caption{Time per question of each step, median over the same 200 PopQA questions, one question at a
+time. Rerankers and generators on one NVIDIA A30; these reranker times differ from those of the
+scoring runs in Table~\ref{tab:rq2} and Figure~\ref{fig:overview}, which ran on a different GPU, and
+relative costs use this table. Rerankers score 20 passages. The generator reads 5 passages (about 700
+prompt tokens) and writes a short answer (4.6 tokens on average) or, when asked for a detailed answer
+of about 150 words, a long one (113 tokens for the 7B model, 142 for the 3B model). BM25 retrieval of the
+top 50 on two BEIR corpora of different size, on an Intel Xeon Gold 6342 CPU (the PopQA retrieval
+was precomputed). Last two columns: the reranker plus Qwen2.5-7B, i.e. the time per question of
+Always-MiniLM, Always-BGE or Always-m3.}
 \label{tab:e2e-time}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Step & ms & With Qwen2.5-7B (ms) \\
+& & \multicolumn{2}{c}{With Qwen2.5-7B (ms)} \\
+\cmidrule(lr){3-4}
+Step & ms & short answer & long answer \\
 \midrule
-MiniLM reranker & 22 & 222 \\
-BGE base reranker & 124 & 324 \\
-bge-reranker-v2-m3 & 408 & 608 \\
-Qwen2.5-7B-Instruct, answer & 200 & \\
-Qwen2.5-3B-Instruct, answer & 168 & \\
+BM25 retrieval, FiQA (58k documents) & 0.6 & & \\
+BM25 retrieval, Quora (523k documents) & 3.2 & & \\
+\midrule
+MiniLM reranker & 22 & 222 & 2,817 \\
+BGE base reranker & 124 & 324 & 2,919 \\
+bge-reranker-v2-m3 & 408 & 608 & 3,203 \\
+\midrule
+Qwen2.5-7B-Instruct, short answer & 200 & & \\
+Qwen2.5-7B-Instruct, long answer & 2,795 & & \\
+Qwen2.5-3B-Instruct, short answer & 168 & & \\
+Qwen2.5-3B-Instruct, long answer & 3,430 & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{How much of a query's time is reranking.} The decision steps save reranking time only.
-Whether that matters for a whole RAG query depends on how long the generator takes.
-Table~\ref{tab:e2e-time} puts the two side by side. Because the answers are short, Qwen2.5-7B needs
-about 200\,ms per answer, while bge-reranker-v2-m3 needs about 408\,ms for 20 passages; in this setting
-the expensive reranker, not the generator, is the largest step, and Always-m3 takes almost three times
-as long per question as Always-MiniLM. With long answers the generator would dominate and the saving
-would matter less; this was not measured, and retrieval time is not included.
+Whether that matters for a whole RAG query depends on how long the other steps take.
+Table~\ref{tab:e2e-time} puts them side by side. Retrieval is negligible: BM25 needs 0.6 to 3.2\,ms
+per query even on a corpus of half a million documents. With short answers, Qwen2.5-7B needs about
+200\,ms per answer, while bge-reranker-v2-m3 needs about 408\,ms for 20 passages: the expensive
+reranker, not the generator, is the largest step, and Always-m3 takes almost three times as long per
+question as Always-MiniLM. With long answers the picture reverses. The 7B generator needs about
+2.8\,s for a 113-token answer, m3 is about 13\% of the whole query, and Always-m3 takes only about 14\%
+longer than Always-MiniLM. Saving reranker calls therefore matters most in RAG with short answers,
+such as question answering, and much less in RAG that writes long texts. (The 3B model is slower than
+the 7B model for long answers because it writes longer ones.)
 
 \paragraph{Answer to RQ3.} ReTriage keeps the answer accuracy of the best fixed strategy on both
 datasets, with less than half of Always-BGE's reranker time. In short-answer RAG, reranking is a large
 share of the whole query: BGE base takes about 60\% as long as the generator, and bge-reranker-v2-m3
-about twice as long. The choice per question pays off in the answers when the
+about twice as long; with long answers, reranking is a small share. The choice per question pays off in the answers when the
 generator reads few passages; with five passages, reranking every question with the cheap reranker is
 as good.

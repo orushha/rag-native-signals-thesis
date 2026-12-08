@@ -27,7 +27,7 @@ is as good as ReTriage or better in most settings and was the most robust decisi
 on both datasets. The decision per question matters for the answers when the generator reads one to
 three passages; with five, the cheap reranker alone gives the same answers. In short-answer RAG,
 reranking is a large part of a query's time: BGE base takes about 60\% as long as the generator, and
-bge-reranker-v2-m3 about twice as long.
+bge-reranker-v2-m3 about twice as long. With long answers the generator dominates and the saving matters much less.
 
 \paragraph{Main takeaway.} Whether to rerank is best decided after retrieval, from what the retriever
 and a cheap reranker returned, rather than from the question alone. The simplest version of that idea,

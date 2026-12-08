@@ -1967,3 +1967,22 @@ state; 11 relations with at least 30 questions, the rest "other". Same test spli
 quality with about 20% less reranker time and fewer BGE calls (the time difference was not tested for
 significance; the chosen lambdas differ). The type is PopQA metadata; most collections have no such
 field, so this is a check of the idea, not a general signal. Still below the Agreement rule (0.660).
+
+## E30: retrieval and long-answer time, and the BGE breaks for checking by hand (8 Dec 2026)
+
+**Goal.** Close the "not measured" limitation of E26 (retrieval time, long answers) and export the 62
+BGE breaks of RQ1 (k = 20) with their passages for a hand check. **Setup.** Job 212159
+(`slurm/e30_timing.sh`), node cn18, NVIDIA A30, CPU Intel Xeon Gold 6342 @ 2.80 GHz, COMPLETED in
+30 min. `src/rq1_breaks_k20.py` -> results/rq1_bge_breaks_k20.md; `src/retrieval_latency.py`
+(bm25s, settings of bm25_beir.py, top 50, one query at a time, 200 queries after 5 warm-up) ->
+results/e30_retrieval_latency.txt; `src/gen_latency.py --long --max-new-tokens 256` (RQ3 prompt with
+the instruction to write a detailed answer of about 150 words, same 200 PopQA questions, greedy,
+batch 1, bfloat16) -> results/e30_gen_long_a30.txt.
+**Result.** Breaks: 62, automatic classes 25 / 6 / 25 / 6 (as Figure 6.3). BM25 median ms per query:
+FiQA (57,638 docs) 0.6, Quora (522,931 docs) 3.2 (mean 5.9). Long answers: Qwen2.5-7B median 2,795 ms,
+113.2 new tokens on average; Qwen2.5-3B 3,430 ms, 141.6 tokens (writes longer, so slower).
+**Meaning.** Retrieval is negligible next to reranking. With short answers m3 (408 ms) is the largest
+step (E26); with long answers generation dominates: reranker plus 7B generator 2,817 ms for MiniLM,
+2,919 for BGE base, 3,203 for m3, so m3 is about 13% of a query and Always-m3 only about 14% slower
+than Always-MiniLM. Saving reranker calls matters most in short-answer RAG.
+**Next step.** Orusha reads the 62 breaks and fills in the class by reading; then update RQ1.

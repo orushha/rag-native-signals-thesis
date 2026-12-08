@@ -61,7 +61,8 @@ and the rule is a single comparison. The saving it controls is not small in shor
 A30, bge-reranker-v2-m3 takes about twice as long per query as Qwen2.5-7B takes to write the answer
 (Table~\ref{tab:e2e-time}). The saving shrinks when the expensive reranker is only a few times slower
 than the cheap one, because the cascades always run the cheap reranker first, and when the generator
-writes long answers.
+writes long answers: for a 113-token answer, Qwen2.5-7B needs about 2.8\,s, and m3 is only about 13\%
+of the query.
 
 \section{Limitations and threats to validity}
 \label{sec:disc-limits}
@@ -84,7 +85,7 @@ statement about relative cost. The cost ratio between the rerankers depends on t
 numeric precision: about 12 to 15 to 1 on most datasets here (7 to 1 on Quora) against about 5 to 1
 in the Adaptive Re-Ranking paper.
 Quality results do not depend on it; the cost advantage of the cascades does
-(Section~\ref{sec:ar-why-rule}). Retrieval time and long-answer generation were not measured.
+(Section~\ref{sec:ar-why-rule}). Retrieval and generation were timed separately, not in one live pipeline.
 
 \paragraph{Single scoring runs and overlapping splits.} Each reranker scored each candidate once.
 Reranker scores are deterministic, so this affects only the measured times. The learned decision

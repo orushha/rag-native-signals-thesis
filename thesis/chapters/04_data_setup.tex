@@ -194,7 +194,8 @@ generator, the CRAG and Self-RAG components and the Adaptive Re-Ranking router.
 scores and per-query times were saved (Section~\ref{sec:replay}). The reranking times in the
 results tables are these per-query times, measured one query at a time. The scoring runs of the
 main setting ran on an NVIDIA RTX 2070 (cluster jobs 182585 and 182587, according to the scheduler's
-accounting); the BEIR runs used an NVIDIA V100.
+accounting); the BEIR runs used an NVIDIA V100. CPU timings (BM25 retrieval, Table~\ref{tab:e2e-time}) ran
+on an Intel Xeon Gold 6342.
 
 \paragraph{Fair timing.} The scoring runs and the components of other methods ran on different GPUs,
 so their times are not directly comparable. All models were therefore also timed on one NVIDIA A30
