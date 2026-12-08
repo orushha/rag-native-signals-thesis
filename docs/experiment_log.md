@@ -49,7 +49,7 @@ where it exists). Reranker latencies are only comparable if measured on the same
 
 **Software.** `env/` (Python 3.6) for reranking; `env310/` (Python 3.10, torch 2.5.1 + CUDA 12.1,
 transformers 4.49, scikit-learn 1.7) for vectors, MLPs and the generator. All jobs run with
-`TRANSFORMERS_OFFLINE=1` and `HF_HUB_OFFLINE=1` (models are downloaded once on the login node).
+`TRANSFORMERS_OFFLINE=1` and `HF_HUB_OFFLINE=1` (models are stored locally in `models/`).
 
 **AI assistance.** Analysis scripts, SLURM job files, figures and drafts of this log were written
 with Claude (Anthropic) as a coding assistant; I designed the experiments, ran all jobs and checked
