@@ -329,6 +329,14 @@ the cheap reranker is already strong, the simplest fixed strategy is the best lo
   \label{fig:rule-gap}
 \end{figure}
 
+\paragraph{The question type as a signal.} Figure~\ref{fig:relations} suggests a signal ReTriage does
+not use: how much reranking helps depends on the type of question. With the PopQA relation added to
+every gate's state, ReTriage reaches the same quality (MRR@10 0.654 against 0.651, difference $+0.003$,
+$[-0.005, +0.011]$) with less reranker time (70 against 87\,ms; it ends in BGE's order for 22 instead of
+29\% of the questions). The type helps ReTriage save cost rather than gain quality. It is metadata of
+PopQA, which most collections do not have, so this is a check of the idea rather than a general
+signal.
+
 \paragraph{A stronger expensive reranker.} With bge-reranker-v2-m3 instead of BGE base, the
 Agreement rule matches Always-m3 on PopQA (0.672 both) while calling m3 for 48\% of the questions.
 ReTriage falls behind there (0.653, $-0.019$ against the rule, significant): m3 costs about 18 times
