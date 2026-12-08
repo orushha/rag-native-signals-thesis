@@ -120,8 +120,7 @@ almost always right (MRR@10 0.939), and reranking does not help ($-0.008$). For 
 \emph{director} and \emph{composer} questions, the retriever is weak (0.30 to 0.39) and BGE adds 8
 to 17 points. ReTriage, however, sends only 12 to 23\% of these questions to BGE, because it does
 not see the question type. The groups are small (for example 42 test rows for \emph{composer}), so
-the exact gains are noisy, but the direction suggests a cheap signal that a future decision step
-could use (Chapter~\ref{ch:discussion}).
+the exact gains are noisy, but the direction suggests a cheap signal; Section~\ref{sec:rq2} tests it.
 
 \begin{figure}[t]
   \centering
@@ -130,8 +129,8 @@ could use (Chapter~\ref{ch:discussion}).
   with No reranking; green: with Always-BGE; right: the gain, and the share of these
   questions ReTriage sends to BGE. For \emph{country} questions the retriever is already almost always
   right and reranking does not help; for \emph{author}, \emph{director} and \emph{composer} questions
-  BGE adds 8 to 17 points, yet ReTriage sends only 12 to 23\% of them to BGE. The question type is a
-  cheap signal ReTriage does not use yet. Numbers in brackets: test rows over the five splits;
+  BGE adds 8 to 17 points, yet ReTriage sends only 12 to 23\% of them to BGE. Adding the question type
+  to ReTriage's signals is tested in Section~\ref{sec:rq2}. Numbers in brackets: test rows over the five splits;
   small groups are noisy.}
   \label{fig:relations}
 \end{figure}
