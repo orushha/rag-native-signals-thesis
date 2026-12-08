@@ -1939,3 +1939,15 @@ about 0.08 to 0.20. ReTriage was trained with the measured times and is not re-t
    after MiniLM. The cascade design pays off most when the heavy reranker is much more expensive
    than the light one, as with our 13 x.
 **Next step.** Results chapter.
+
+## E28: what ReTriage learned, paths per question (8 Dec 2026)
+
+**Goal.** Show the policy itself (review feedback): which rerankers ReTriage runs and which order it
+keeps. **Setup.** CPU, from the per-question files of E13 (`results/pq_e13_<data>.jsonl`): a question
+whose reranker time is 0 ran no reranker; equal to Always-MiniLM's time on the same question and
+seed: MiniLM only; more: MiniLM and BGE. The final order is the `path` field. Five test splits pooled.
+**Result (share of test questions).** PopQA, ReTriage: no reranker 25.1%; MiniLM only, keep MiniLM
+32.6%, back to retriever 13.5%; MiniLM and BGE, keep BGE 16.1%, back to MiniLM 7.4%, back to retriever
+5.3%. Rule: MiniLM order 52.3%, BGE 47.7%. TriviaQA, ReTriage: 3.4 / 51.2 / 14.3 / 20.1 / 6.5 / 4.5%;
+rule 35.7 / 64.3%. **Meaning.** ReTriage uses all its options, including stopping early and falling
+back; it calls BGE for 29% of PopQA questions against the rule's 48%. Table 6.x in the thesis.

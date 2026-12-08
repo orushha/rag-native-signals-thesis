@@ -15,7 +15,8 @@ reranking more candidates does not improve the top of the list.
 \paragraph{RQ2: deciding per question.} Signals from the retrieved lists are enough to decide.
 ReTriage, a 653-parameter decision model trained from a reward of ranking quality minus time, keeps
 the quality of always using BGE with less than half of its reranker time on PopQA and TriviaQA, and
-clearly beats the decision steps of CRAG, Self-RAG and Adaptive Re-Ranking. On the benchmark of
+beats the evaluators of CRAG and Self-RAG used as gates and a re-trained Adaptive Re-Ranking router.
+On the benchmark of
 Adaptive Re-Ranking, deciding from the retrieved lists also transfers to datasets the decision step
 was not trained on, where the query-only router falls below always using the cheap reranker; the
 router learns how often a dataset needs each reranker, not which queries do. The training-free
@@ -24,9 +25,9 @@ is as good as ReTriage or better in most settings and was the most robust decisi
 
 \paragraph{RQ3: effect on the answers.} ReTriage keeps the answer accuracy of the best fixed strategy
 on both datasets. The decision per question matters for the answers when the generator reads one to
-three passages; with five, the cheap reranker alone gives the same answers. In short-answer RAG, the
-expensive reranker takes longer per question than the generator, so the reranking time saved is a
-large part of the whole.
+three passages; with five, the cheap reranker alone gives the same answers. In short-answer RAG,
+reranking is a large part of a query's time: BGE base takes about 60\% as long as the generator, and
+bge-reranker-v2-m3 about twice as long.
 
 \paragraph{Main takeaway.} Whether to rerank is best decided after retrieval, from what the retriever
 and a cheap reranker returned, rather than from the question alone. The simplest version of that idea,

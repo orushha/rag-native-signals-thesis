@@ -15,8 +15,9 @@ But the model reads only the first few passages, so their order matters. Fast re
 finding roughly the right passages and worse at putting the best one first. The common remedy is a
 reranker: a second, slower model that reads the question and each candidate passage together and
 reorders them~\citep{nogueira2019passage}. Stronger rerankers order better on average, and they cost
-more. On one GPU, the strong reranker used in this thesis needs about 400\,ms to rerank 20 passages
-for one question, twice as long as the language model needs to write the answer
+more. On one GPU, the strongest reranker used in this thesis, bge-reranker-v2-m3, needs about 400\,ms
+to rerank 20 passages for one question, twice as long as the language model needs to write a short
+answer
 (Section~\ref{sec:rq3}). For a system that answers millions of questions, that time is paid in
 hardware, energy and waiting users.
 
@@ -92,10 +93,14 @@ score signals of rankings already computed, with a small policy trained from a c
 judged by the final answers as well as by ranking quality, has not been studied in this form
 (Chapter~\ref{ch:related}).
 
-In short, the results show that the decision is best made from the retrieved lists: ReTriage keeps the
-quality of always using the expensive reranker with less than half of its reranker time, beats the
-compared decision steps of other methods, and transfers to new datasets where the query-only router
-does not. The training-free Agreement rule is as good in most settings, and the most robust.
+In short, the results show that the decision is best made from the retrieved lists rather than from
+the query. A simple check, whether the cheap reranker keeps the retriever's first passage, is already
+a strong default: as a training-free rule it was the most robust decision step in this thesis.
+ReTriage is the flexible version of the same idea: it keeps the quality of always using the expensive
+reranker with less than half of its reranker time, can stop before any reranker runs or fall back to
+an earlier order, and can be tuned to a cost budget. Both beat the evaluators of CRAG and Self-RAG used
+as gates and the re-trained Adaptive Re-Ranking router, and both transfer to new datasets where the
+query-only router does not.
 
 \section{Thesis outline}
 \label{sec:outline}

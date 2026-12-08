@@ -78,7 +78,7 @@ answer as correct if it contains an accepted answer string. Other generators, ot
 stricter answer check might change the size of the effects.
 
 \paragraph{Timing.} The reranker times in the result tables come from the scoring runs, which ran on
-different GPUs (an RTX 2070 for the main setting, a V100 for BEIR). All models were therefore also
+different GPUs (Section~\ref{sec:setup-compute}). All models were therefore also
 timed on one A30 with the same queries (Table~\ref{tab:models}), and these times support every
 statement about relative cost. The cost ratio between the rerankers depends on the hardware and the
 numeric precision: about 12 to 15 to 1 on most datasets here (7 to 1 on Quora) against about 5 to 1
@@ -98,7 +98,7 @@ queries. A router trained on more data might transfer better than the one compar
 result agrees, however, with the paper's own zero-shot table for FEVER and DBPedia. On ArguAna,
 self-matches were removed; the paper's BM25 score on ArguAna (0.368) is close to this thesis's score
 before the removal (0.352), so the two ArguAna numbers may not be directly comparable. In the main setting (PopQA and TriviaQA), the router's training labels use a simpler
-linear time penalty than the paper's utility (Section~\ref{sec:strategies}); the benchmark replication
+linear time penalty than the paper's utility (Section~\ref{sec:compared}); the benchmark replication
 uses the paper's formula.
 
 \paragraph{Adapted baselines.} CRAG and Self-RAG were not designed to decide about reranking. Their

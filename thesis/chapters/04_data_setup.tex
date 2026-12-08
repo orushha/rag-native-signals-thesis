@@ -186,13 +186,15 @@ identical under two strategies share one generation.
 All model runs took place on the IT University of Copenhagen's high-performance computing cluster,
 through the SLURM job scheduler; every run has a job identifier recorded in the experiment log.
 The models were downloaded once and loaded offline. Two Python environments were used: Python 3.6
-for the reranking runs, and Python 3.10 with PyTorch 2.5.1 and Transformers 4.49 for the
+for the reranking runs, the environment available on the cluster when the project started and kept
+for these runs so that all reranker scores come from the same software, and Python 3.10 with PyTorch 2.5.1 and Transformers 4.49 for the
 generator, the CRAG and Self-RAG components and the Adaptive Re-Ranking router.
 
 \paragraph{Reranking scores.} Each reranker scored every candidate of every query once, and the
 scores and per-query times were saved (Section~\ref{sec:replay}). The reranking times in the
-results tables are these per-query times, measured one query at a time.
-\todo{verify the GPU type of the k = 20 scoring jobs (sacct NodeList / AllocTRES); E1 was an RTX 2070}
+results tables are these per-query times, measured one query at a time. The result files of the
+main setting record an NVIDIA RTX 2070; the BEIR runs used an NVIDIA V100.
+\todo{confirm the RTX 2070 for the k = 20 scoring jobs with sacct (NodeList, AllocTRES)}
 
 \paragraph{Fair timing.} The scoring runs and the components of other methods ran on different GPUs,
 so their times are not directly comparable. All models were therefore also timed on one NVIDIA A30
@@ -203,6 +205,11 @@ and peak GPU memory during scoring (Table~\ref{tab:models}). On that GPU the hea
 \paragraph{Decision steps and analysis.} Training and evaluating ReTriage, the agreement rule and
 the oracle need no GPU, because they replay the saved scores (Section~\ref{sec:replay}). They run
 on a CPU in minutes, with NumPy and scikit-learn.
+
+\paragraph{Code and data availability.} All code, job scripts, per-query result files, the
+experiment log and the data behind every figure are in the thesis repository,
+\url{https://github.com/orushha/rag-native-signals-thesis}.
+\todo{make the repository public or give the examiners access before submission}
 
 \section{Evaluation protocol}
 \label{sec:protocol}
@@ -245,4 +252,8 @@ each draw resamples the query identifiers with replacement and recomputes the me
 between the two strategies on the same queries. Because the five test splits overlap, the draws
 are over unique queries rather than over seeds, and each seed's difference is weighted by how often
 its test queries were drawn. The 95\% interval is the 2.5th to 97.5th percentile of 10,000 draws unless stated otherwise;
-a difference is called significant when its interval does not include zero.
+a difference is called significant when its interval does not include zero. Differences are
+computed per query and then averaged, so a reported difference can deviate by 0.001 from the
+difference of the rounded means in a table. Many comparisons are reported and no correction for
+multiple comparisons is applied; differences whose intervals only just exclude zero should be read as
+indicative.

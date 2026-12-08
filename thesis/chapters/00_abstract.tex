@@ -12,7 +12,8 @@ proposes ReTriage, a decision model of 653 parameters that runs on a CPU, decide
 and agreement signals of the rankings already computed, and is trained from a reward of ranking
 quality minus reranking time. On PopQA and TriviaQA, ReTriage keeps the ranking quality of always
 using the expensive reranker (MRR@10 0.651 against 0.652, and 0.673 against 0.677) with less than half
-of its reranker time, and it beats the decision steps of CRAG, Self-RAG and Adaptive Re-Ranking. On a
+of its reranker time, and it beats the evaluators of CRAG and Self-RAG used as gates and a re-trained
+Adaptive Re-Ranking router. On a
 rebuilt version of the Adaptive Re-Ranking benchmark, decision steps that read the retrieved lists beat
 the query-only router (the training-free rule on all eight datasets, ReTriage on seven) and transfer to datasets they were not trained on,
 where the router falls below always using the cheap reranker; an analysis shows that the router learns
