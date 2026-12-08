@@ -1753,7 +1753,7 @@ IFS, which also cut the download URL (fixed, commit e7b30e5); and ArguAna querie
 the corpus, so BM25 put the query itself at rank 1 for 92% of queries. BEIR's evaluation drops such
 self-matches (ignore_identical_ids); `bm25_beir.py --drop-self` now does the same for ArguAna and
 Quora (commit 5570369). It dropped 1,298 of 1,406 ArguAna queries' self-matches and 0 for Quora.
-ArguAna is being reranked again (job 211871); its numbers below are left out until then.
+ArguAna was reranked again (job 211871, COMPLETED) and is included in E25b below.
 
 **Commands.**
 `python src/ar_replication.py --train-ds scifact nfcorpus fiqa msmarco --ds <all> --pooled results/ar_router_pooled.jsonl [--scale-free]`
@@ -1813,3 +1813,45 @@ Quora pooled 0.869 / 0.873 / 0.864. They differ more in how often they call m3 t
 
 **Next step.** ArguAna after job 211871; paired bootstrap for the pooled table; cost-quality
 figure; why the query-only router fails on unseen data (predicted vs best label shares).
+
+### E25b: ArguAna and confidence intervals for the transfer comparison (8 Dec 2026)
+
+**Setup.** ArguAna without self-matches (jobs 211870, 211871). Paired bootstrap over test queries,
+10,000 draws, nDCG@10, learned decision steps averaged over 5 seeds:
+`python src/ar_ci_pooled.py --train-ds scifact nfcorpus fiqa msmarco --ds <all 8> --pooled results/ar_router_pooled.jsonl`
+-> results/e25_ci_pooled.txt; main table again with ArguAna -> results/e25_ar_pooled.txt.
+
+**ArguAna, nDCG@10 (mean reranker ms).** No reranking 0.474, Always-MiniLM 0.428 (138),
+Always-m3 0.687 (1568), Agreement rule 0.621 (1105), Adaptive Re-Ranking pooled 0.609 (1068),
+ReTriage pooled 0.580 (992). MiniLM is worse than BM25 here; m3 is far better than both.
+
+**Differences in nDCG@10 with 95% intervals (* = interval excludes 0).**
+
+| | Rule minus AR | ReTriage minus AR | ReTriage minus rule | AR minus Always-MiniLM |
+|---|---|---|---|---|
+| SciFact | +0.024 * | +0.027 * | +0.004 | +0.010 |
+| NFCorpus | +0.013 * | +0.008 * | -0.005 | -0.019 * |
+| FiQA | +0.029 * | +0.024 * | -0.005 | +0.000 |
+| MS MARCO | +0.107 * | +0.104 * | -0.003 * | -0.105 * |
+| ArguAna (unseen) | +0.012 * | -0.029 * | -0.041 * | +0.181 * |
+| Quora (unseen) | +0.046 * | +0.037 * | -0.009 * | -0.000 |
+| DBPedia (unseen) | +0.086 * | +0.080 * | -0.006 * | -0.082 * |
+| FEVER (unseen) | +0.131 * | +0.127 * | -0.003 * | -0.105 * |
+
+(AR = Adaptive Re-Ranking router trained on the pooled train splits.)
+
+**What it means.**
+1. With pooled training, the Agreement rule is better than the Adaptive Re-Ranking router on all
+   eight datasets (all intervals exclude 0), and ReTriage on seven of eight.
+2. The router falls significantly below Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER,
+   is level with it on SciFact, FiQA and Quora, and is far above it only on ArguAna, where MiniLM
+   is worse than BM25 and the router sends 67% of queries to m3.
+3. ReTriage is never significantly better than the rule with pooled training; the rule is
+   significantly better on five datasets, by 0.003 to 0.009 except on ArguAna (0.041). On ArguAna
+   ReTriage, trained on datasets where MiniLM helps, keeps MiniLM's order too often (MiniLM is
+   called for 88% of queries, m3 for 56%). This is the clearest limit of the learned decider.
+4. Message for the thesis: deciding from the retrieved list transfers better than deciding from
+   the query alone, and the training-free rule is the most robust of the decision steps.
+
+**Next step.** Generator timing (E26, job 212041); cost-quality figure; why the query-only router
+fails (predicted vs best label shares).

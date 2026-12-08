@@ -41,13 +41,13 @@ Oracle (utility)            0.444    0.411      57.4       0.0     32%     10%  
 
 == arguana: 18899 train queries (pooled), 1406 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
 strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
-No reranking (BM25)         0.352    0.231       0.0       0.0      0%      0%   
-Always-MiniLM               0.320    0.206     123.5     120.7    100%      0%   
-Always-m3                   0.579    0.479    1515.0    1520.7      0%    100%   
-Agreement rule              0.321    0.207     129.0     120.7    100%      0%   
-Adaptive Re-Ranking, pooled    0.497    0.390    1031.0    1228.1     17%     67%   
-ReTriage, pooled (lambda 0/0/0/0/0.02)    0.359    0.241     120.7      24.4     33%      5%   
-Oracle (utility)            0.612    0.513     858.4    1484.5     12%     56%   
+No reranking (BM25)         0.474    0.387       0.0       0.0      0%      0%   
+Always-MiniLM               0.428    0.343     137.6     135.1    100%      0%   
+Always-m3                   0.687    0.621    1568.1    1563.9      0%    100%   
+Agreement rule              0.621    0.553    1104.7    1664.0    100%     62%   
+Adaptive Re-Ranking, pooled    0.609    0.535    1067.8    1262.2     17%     67%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.580    0.507     991.8    1342.2     88%     56%   
+Oracle (utility)            0.756    0.704     675.6     133.0     16%     42%   
 
 == quora: 18899 train queries (pooled), 10000 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
 strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
