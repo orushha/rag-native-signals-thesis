@@ -277,8 +277,9 @@ router's 0.626 (68\,ms); on TriviaQA, at 39\,ms ($\lambda = 0.05$), 0.668 agains
   \caption{ReTriage reaches the quality of Always-BGE at less than half the time, and
   beats the CRAG and Self-RAG evaluators used as gates and the re-trained Adaptive Re-Ranking router. Left: ranking quality (MRR@10, test
   splits, mean of five seeds); the dashed line marks Always-BGE. Right: time added per question,
-  reranker time (solid) plus the time of the decision step itself (hatched, measured on one NVIDIA
-  A30; ReTriage on a CPU). The CRAG bars are cut at 300 ms; the label gives the full value. The
+  reranker time from the scoring runs (solid; Section~\ref{sec:setup-compute}) plus the time of the
+  decision step itself (hatched, measured on one NVIDIA A30; ReTriage on a CPU). The same models timed
+  on one A30 are in Tables~\ref{tab:models} and~\ref{tab:e2e-time}; there BGE takes 124\,ms. The CRAG bars are cut at 300 ms; the label gives the full value. The
   CRAG and Self-RAG rows use their evaluators as gates, not their full systems. $k = 20$ passages.}
   \label{fig:overview}
 \end{figure}
@@ -592,7 +593,9 @@ significantly on PopQA, and on TriviaQA the picture is that of the 7B model (ReT
 \centering
 \small
 \caption{Time per question of each step on one NVIDIA A30, the same 200 PopQA questions, median of one
-question per batch. Rerankers score 20 passages; the generator reads 5 passages (701 prompt tokens on
+question per batch. These times differ from the reranker times of the scoring runs in
+Table~\ref{tab:rq2} and Figure~\ref{fig:overview}, which ran on a different GPU; relative costs use
+this table. Rerankers score 20 passages; the generator reads 5 passages (701 prompt tokens on
 average) and writes 4.6 tokens on average.}
 \label{tab:e2e-time}
 \begin{tabular}{@{}lrr@{}}
