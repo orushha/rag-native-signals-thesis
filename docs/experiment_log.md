@@ -1736,3 +1736,80 @@ ReTriage at the lambda matching the router's time, minus the router: SciFact +0.
 (not significant), NFCorpus -0.007 [-0.013, -0.002] (router better), FiQA +0.052 [+0.040, +0.065]
 (ReTriage better).
 **Next.** Router on MS MARCO (GPU job 210319), cost-quality figure.
+
+## E25: transfer to unseen datasets, why the Agreement rule works, and which signals ReTriage needs (8 Dec 2026)
+
+**Goal.** (1) Test the decision steps on four BEIR datasets that no decision step was trained on
+(ArguAna, Quora, DBPedia, FEVER), with one ReTriage and one Adaptive Re-Ranking router trained on
+the pooled train splits of the four in-domain datasets (SciFact, NFCorpus, FiQA, MS MARCO).
+(2) Explain when the Agreement rule works. (3) Ablate ReTriage's signals.
+
+**Setup.** Jobs 210550 (BM25 ArguAna + Quora, 2 min), 210551 (BM25 DBPedia + FEVER, 34 min,
+24 GB peak), 210552 (reranking of the four, V100, 5 h 17 min), 210553 (pooled router, 1 h 43 min),
+all COMPLETED. Same setup as E24 (BM25 top 50, MiniLM, m3, graded nDCG@10, their utility label).
+Pooled train set: 18,899 queries; label shares BM25 59.8%, MiniLM 28.1%, m3 12.1% (paper's pooled
+set: 59.6 / 28.8 / 11.6%). Two fixes on the way: the job scripts split the dataset list on ':' with
+IFS, which also cut the download URL (fixed, commit e7b30e5); and ArguAna queries are documents of
+the corpus, so BM25 put the query itself at rank 1 for 92% of queries. BEIR's evaluation drops such
+self-matches (ignore_identical_ids); `bm25_beir.py --drop-self` now does the same for ArguAna and
+Quora (commit 5570369). It dropped 1,298 of 1,406 ArguAna queries' self-matches and 0 for Quora.
+ArguAna is being reranked again (job 211871); its numbers below are left out until then.
+
+**Commands.**
+`python src/ar_replication.py --train-ds scifact nfcorpus fiqa msmarco --ds <all> --pooled results/ar_router_pooled.jsonl [--scale-free]`
+-> results/e25_ar_pooled.txt, results/e25_ar_pooled_scalefree.txt;
+`python src/ar_agreement_table.py --ds ...` -> results/e25_agreement_table.txt;
+`python src/ar_ablation.py --ds scifact nfcorpus fiqa msmarco` (in-domain) and
+`python src/ar_ablation.py --train-ds scifact nfcorpus fiqa msmarco --ds ...` (pooled)
+-> results/e25_ablation_indomain.txt, results/e25_ablation_pooled.txt.
+
+**Result 1: pooled training, nDCG@10 (mean reranker ms).** No confidence intervals yet.
+
+| | Always-MiniLM | Always-m3 | Agreement rule | Adaptive Re-Ranking, pooled | ReTriage, pooled |
+|---|---|---|---|---|---|
+| SciFact | 0.686 (120) | 0.745 (1534) | 0.720 (688) | 0.696 (176) | 0.724 (879) |
+| NFCorpus | 0.349 (111) | 0.341 (1510) | 0.343 (923) | 0.330 (110) | 0.338 (825) |
+| FiQA | 0.341 (117) | 0.383 (1450) | 0.370 (1154) | 0.341 (876) | 0.365 (1150) |
+| MS MARCO | 0.393 (35) | 0.395 (480) | 0.395 (430) | 0.289 (48) | 0.393 (293) |
+| Quora (unseen) | 0.832 (18) | 0.883 (130) | 0.879 (61) | 0.832 (52) | 0.869 (91) |
+| DBPedia (unseen) | 0.428 (31) | 0.431 (409) | 0.432 (350) | 0.347 (62) | 0.426 (272) |
+| FEVER (unseen) | 0.746 (71) | 0.783 (1089) | 0.772 (701) | 0.641 (326) | 0.769 (708) |
+
+Scale-free ReTriage (E17 state) is cheaper and slightly weaker: for example Quora 0.863 at 49 ms,
+FEVER 0.763 at 497 ms, SciFact 0.707 at 506 ms.
+
+**Result 2: when does the Agreement rule work?** Gain of m3 over MiniLM (nDCG@10) when MiniLM's top
+passage equals BM25's ("agree") and when it does not ("disagree"); the rule calls m3 only in the
+second group.
+
+| | agree: share, m3 gain | disagree: share, m3 gain |
+|---|---|---|
+| SciFact | 63%, +0.039 | 37%, +0.092 |
+| NFCorpus | 46%, -0.005 | 54%, -0.011 |
+| FiQA | 29%, +0.046 | 71%, +0.041 |
+| MS MARCO | 18%, -0.001 | 82%, +0.002 |
+| Quora | 67%, +0.007 | 33%, +0.140 |
+| DBPedia | 22%, -0.005 | 78%, +0.005 |
+| FEVER | 42%, +0.026 | 58%, +0.044 |
+
+**Result 3: signal ablation.** ReTriage with all signals, score signals only, or agreement signals
+only (same training and lambda choice). All three are within about 0.01 to 0.02 nDCG@10 of each
+other on every dataset, in-domain and pooled; for example FiQA in-domain 0.368 / 0.371 / 0.374,
+Quora pooled 0.869 / 0.873 / 0.864. They differ more in how often they call m3 than in quality.
+
+**What it means.**
+1. Transfer: the query-only router, trained on the pooled train sets, falls below Always-MiniLM on
+   MS MARCO, DBPedia and FEVER and reaches Always-MiniLM's level on Quora; the decision steps
+   that read the retrieved list (rule and ReTriage) stay within about 0.01 to 0.02 of Always-m3
+   on the unseen datasets. ReTriage does not beat the Agreement rule on unseen data; on Quora the
+   rule is both better and cheaper. Preliminary until the paired bootstrap is run.
+2. The Agreement rule works where m3's gain is concentrated in the queries where BM25 and MiniLM
+   disagree (Quora, SciFact, partly FEVER). It wastes m3 calls where m3 helps nowhere (NFCorpus,
+   MS MARCO, DBPedia: Always-MiniLM is best there) and misses gains where m3 also helps when they
+   agree (FiQA).
+3. The signals are redundant: agreement signals alone are about as good as all signals. ReTriage's
+   in-domain gain over the rule on FiQA therefore comes from learning how often to call m3 on that
+   dataset (about 82% of queries against the rule's 71%), not from extra signals.
+
+**Next step.** ArguAna after job 211871; paired bootstrap for the pooled table; cost-quality
+figure; why the query-only router fails on unseen data (predicted vs best label shares).

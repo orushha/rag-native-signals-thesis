@@ -1,0 +1,80 @@
+
+== scifact: 18899 train queries (pooled), 300 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.682    0.646       0.0       0.0      0%      0%   0.658
+Always-MiniLM               0.686    0.657     119.8     116.5    100%      0%   0.676
+Always-m3                   0.745    0.719    1533.6    1538.5      0%    100%   0.720
+Agreement rule              0.720    0.696     688.4     128.4    100%     37%   
+Adaptive Re-Ranking, pooled    0.696    0.664     175.6       0.0      5%     11%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.724    0.698     878.6    1020.0     79%     51%   
+Oracle (utility)            0.785    0.765     202.1       0.0     15%     12%   0.756
+
+== nfcorpus: 18899 train queries (pooled), 323 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.318    0.522       0.0       0.0      0%      0%   0.314
+Always-MiniLM               0.349    0.582     110.5     111.0    100%      0%   0.330
+Always-m3                   0.341    0.548    1509.8    1515.1      0%    100%   0.324
+Agreement rule              0.343    0.559     922.5    1572.9    100%     54%   
+Adaptive Re-Ranking, pooled    0.330    0.540     109.8      20.0     16%      6%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.338    0.561     824.6     702.2     80%     49%   
+Oracle (utility)            0.379    0.643     167.2       0.0     28%      9%   0.370
+
+== fiqa: 18899 train queries (pooled), 648 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.251    0.308       0.0       0.0      0%      0%   0.238
+Always-MiniLM               0.341    0.416     117.0     113.2    100%      0%   0.327
+Always-m3                   0.383    0.483    1449.9    1483.0      0%    100%   0.371
+Agreement rule              0.370    0.466    1153.6    1570.1    100%     71%   
+Adaptive Re-Ranking, pooled    0.341    0.423     875.8     920.1     11%     59%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.365    0.463    1149.8    1288.1     99%     71%   
+Oracle (utility)            0.414    0.528     341.4       0.0     23%     22%   0.403
+
+== msmarco: 18899 train queries (pooled), 6980 dev queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.225    0.179       0.0       0.0      0%      0%   0.220
+Always-MiniLM               0.393    0.349      35.3      35.0    100%      0%   0.388
+Always-m3                   0.395    0.351     479.5     475.9      0%    100%   0.390
+Agreement rule              0.395    0.351     429.6     490.7    100%     82%   
+Adaptive Re-Ranking, pooled    0.289    0.244      47.9      11.6     27%      8%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.393    0.350     293.1     295.3    100%     54%   
+Oracle (utility)            0.444    0.411      57.4       0.0     32%     10%   0.439
+
+== arguana: 18899 train queries (pooled), 1406 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.352    0.231       0.0       0.0      0%      0%   
+Always-MiniLM               0.320    0.206     123.5     120.7    100%      0%   
+Always-m3                   0.579    0.479    1515.0    1520.7      0%    100%   
+Agreement rule              0.321    0.207     129.0     120.7    100%      0%   
+Adaptive Re-Ranking, pooled    0.497    0.390    1031.0    1228.1     17%     67%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.359    0.241     120.7      24.4     33%      5%   
+Oracle (utility)            0.612    0.513     858.4    1484.5     12%     56%   
+
+== quora: 18899 train queries (pooled), 10000 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.800    0.794       0.0       0.0      0%      0%   
+Always-MiniLM               0.832    0.817      18.2      18.0    100%      0%   
+Always-m3                   0.883    0.878     130.0     124.2      0%    100%   
+Agreement rule              0.879    0.876      60.6      18.5    100%     33%   
+Adaptive Re-Ranking, pooled    0.832    0.824      52.0      49.0     21%     35%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.869    0.867      91.3      87.2     90%     58%   
+Oracle (utility)            0.919    0.930      19.0       0.0     17%     13%   
+
+== dbpedia-entity: 18899 train queries (pooled), 400 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.301    0.563       0.0       0.0      0%      0%   
+Always-MiniLM               0.428    0.745      31.4      30.6    100%      0%   
+Always-m3                   0.431    0.754     408.6     399.3      0%    100%   
+Agreement rule              0.432    0.760     349.7     419.1    100%     78%   
+Adaptive Re-Ranking, pooled    0.347    0.631      62.0      11.4     25%     13%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.426    0.750     272.2     327.9    100%     59%   
+Oracle (utility)            0.456    0.814      73.1      29.8     57%     14%   
+
+== fever: 18899 train queries (pooled), 6666 test queries; labels on train (their utility, lambda 0.05): BM25 59.8%, MiniLM 28.1%, m3 12.1%
+strategy                  nDCG@10   MRR@10   ms mean    ms med  MiniLM      m3   paper nDCG@10
+No reranking (BM25)         0.511    0.473       0.0       0.0      0%      0%   
+Always-MiniLM               0.746    0.753      71.2      70.7    100%      0%   
+Always-m3                   0.783    0.799    1088.9    1105.7      0%    100%   
+Agreement rule              0.772    0.784     700.7     817.7    100%     58%   
+Adaptive Re-Ranking, pooled    0.641    0.629     325.9     340.2     24%     27%   
+ReTriage, pooled (lambda 0/0/0/0/0.02)    0.769    0.782     707.6     722.5     98%     58%   
+Oracle (utility)            0.801    0.823     165.5       0.0     38%     12%   
