@@ -1807,9 +1807,10 @@ Quora pooled 0.869 / 0.873 / 0.864. They differ more in how often they call m3 t
    disagree (Quora, SciFact, partly FEVER). It wastes m3 calls where m3 helps nowhere (NFCorpus,
    MS MARCO, DBPedia: Always-MiniLM is best there) and misses gains where m3 also helps when they
    agree (FiQA).
-3. The signals are redundant: agreement signals alone are about as good as all signals. ReTriage's
-   in-domain gain over the rule on FiQA therefore comes from learning how often to call m3 on that
-   dataset (about 82% of queries against the rule's 71%), not from extra signals.
+3. The signals are redundant: agreement signals alone are about as good as all signals.
+   (Corrected 8 Dec: an earlier version said ReTriage beats the rule in-domain on FiQA. It does not:
+   in-domain FiQA ReTriage 0.368 vs rule 0.370 (E24). ReTriage beats the Adaptive Re-Ranking router
+   on FiQA (+0.052, E24b). It calls m3 more often than the rule there, 83% vs 71%, without gaining.)
 
 **Next step.** ArguAna after job 211871; paired bootstrap for the pooled table; cost-quality
 figure; why the query-only router fails on unseen data (predicted vs best label shares).
