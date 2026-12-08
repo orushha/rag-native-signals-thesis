@@ -1867,3 +1867,22 @@ training data. We sample 10,000 MS MARCO train queries; the paper pools 306,544 
 most from MS MARCO. This is a threat to validity for the transfer comparison (our pooled router
 saw 18,899 queries) and must be stated next to it. A router trained on far more MS MARCO queries
 might transfer better; this was not tested.
+
+## E26: generator time per question, next to the reranker times (8 Dec 2026)
+
+**Goal.** The decision steps save reranking time only. Measure how long the generator takes, so
+the share of reranking in a whole RAG query is known (the Amdahl question).
+**Setup.** Job 212041 (`slurm/gen_latency.sh`, `src/gen_latency.py`), NVIDIA A30, the same 200
+PopQA questions as E20, the RQ3 prompt (top 5 passages, "title: text"), greedy, at most 32 new
+tokens, batch 1, bfloat16, 5 warm-up questions, cuda synchronised. Result:
+`results/e26_gen_latency_a30.txt`. Retrieval time is not measured (Contriever results are
+precomputed in the PopQA file).
+**Result.** Qwen2.5-7B-Instruct: median 199.9 ms, mean 218.5 ms, 14.8 GB peak. Qwen2.5-3B-Instruct:
+median 168.2 ms, mean 196.4 ms, 6.1 GB. Prompts 701 tokens, answers 4.6 new tokens on average.
+With E20 (same GPU and questions, 20 passages): MiniLM 22 ms, BGE base 124 ms, m3 408 ms.
+**What it means.** For short-answer RAG, the expensive reranker is the largest step: m3 takes about
+twice as long as Qwen2.5-7B writing the answer. Reranker plus generator, median: Always-m3 about
+608 ms, Always-BGE about 324 ms, Always-MiniLM about 222 ms per question. Saving expensive reranker
+calls therefore saves a large share of the end-to-end time here. With long answers (hundreds of
+tokens) generation would dominate instead; this was not measured.
+**Next step.** Writing.
