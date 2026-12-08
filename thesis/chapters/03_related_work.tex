@@ -22,7 +22,7 @@ to emit reflection tokens that decide whether to retrieve and whether a retrieve
 relevant. CRAG~\citep{yan2024crag} adds a separate retrieval evaluator, a fine-tuned T5-large model,
 that grades the retrieved passages and triggers corrective actions (refining the passages or
 searching the web) when retrieval looks wrong. Adaptive-RAG~\citep{jeong2024adaptive} trains a
-classifier on the question to predict its complexity and chooses between no retrieval, single-step
+T5-large classifier on the question to predict its complexity and chooses between no retrieval, single-step
 and multi-step retrieval. MBA-RAG~\citep{tang2025mbarag} makes the same choice with a multi-armed
 bandit over retrieval strategies, learning from feedback instead of fixed complexity labels.
 
@@ -146,7 +146,7 @@ Work & Decides & Signals & Decision model & Evaluated on \\
 \midrule
 Self-RAG~\citep{asai2024selfrag} & retrieve or not; passage relevance & question, passages & 7B language model & answers \\
 CRAG~\citep{yan2024crag} & correct the retrieval or not & question, passages & T5-large evaluator & answers \\
-Adaptive-RAG~\citep{jeong2024adaptive} & retrieval strategy & question & trained classifier & answers \\
+Adaptive-RAG~\citep{jeong2024adaptive} & retrieval strategy & question & T5-large classifier & answers \\
 MBA-RAG~\citep{tang2025mbarag} & retrieval strategy & question & multi-armed bandit & answers \\
 Adaptive Re-Ranking~\citep{genc2026adaptive} & no / light / heavy reranker, before reranking & question & BERT-base classifier & ranking \\
 Bacellar~\citep{bacellar2026gating} & LLM reranker or fallback & retrieved lists, question & classifier per setting & ranking (coverage) \\
