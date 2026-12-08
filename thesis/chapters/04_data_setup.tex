@@ -192,9 +192,9 @@ generator, the CRAG and Self-RAG components and the Adaptive Re-Ranking router.
 
 \paragraph{Reranking scores.} Each reranker scored every candidate of every query once, and the
 scores and per-query times were saved (Section~\ref{sec:replay}). The reranking times in the
-results tables are these per-query times, measured one query at a time. The result files of the
-main setting record an NVIDIA RTX 2070; the BEIR runs used an NVIDIA V100.
-\todo{confirm the RTX 2070 for the k = 20 scoring jobs with sacct (NodeList, AllocTRES)}
+results tables are these per-query times, measured one query at a time. The scoring runs of the
+main setting ran on an NVIDIA RTX 2070 (cluster jobs 182585 and 182587, according to the scheduler's
+accounting); the BEIR runs used an NVIDIA V100.
 
 \paragraph{Fair timing.} The scoring runs and the components of other methods ran on different GPUs,
 so their times are not directly comparable. All models were therefore also timed on one NVIDIA A30
