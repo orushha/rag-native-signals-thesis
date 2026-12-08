@@ -102,13 +102,13 @@ adding the title does not change them.
     Retriever & Contriever-MS MARCO \citep{izacard2022contriever} & 110\,M & n/a & n/a \\
     Light reranker & ms-marco-MiniLM-L-6-v2 \citep{wang2020minilm} & 22.7\,M & 22 & 0.2\,GB \\
     Heavy reranker & bge-reranker-base \citep{xiao2023cpack} & 278\,M & 124 & 1.4\,GB \\
-    Heavy reranker (check) & bge-reranker-v2-m3 & 568\,M & 408 & 2.6\,GB \\
+    Heavy reranker (check) & bge-reranker-v2-m3 \citep{chen2024m3} & 568\,M & 408 & 2.6\,GB \\
     Generator (RQ3) & Qwen2.5-7B-Instruct \citep{qwen2025} & 7.6\,B & n/a & n/a \\
     Generator (check) & Qwen2.5-3B-Instruct \citep{qwen2025} & 3.1\,B & n/a & n/a \\
     \bottomrule
   \end{tabular}
 \end{table}
-\todo{cite bge-reranker-v2-m3 (BGE M3 paper); confirm the 110 M, 7.6 B and 3.1 B sizes on the model cards}
+\todo{confirm the 110 M, 7.6 B and 3.1 B sizes on the model cards}
 
 \paragraph{Generator.} For RQ3, the generator reads the top passages of the order chosen for a
 question, formatted as ``[i] title: text'', with a short instruction to answer in a few words. It
