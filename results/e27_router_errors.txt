@@ -1,0 +1,41 @@
+dataset         best (BM25/Mini/m3 %)  predicted (%)            acc  nDCG@10 lost vs best: too cheap / too dear
+scifact         73/15/12               84/5/11                  67%  +0.082 / +0.006
+    sent to m3: 18% of queries where m3 is best, 10% of the others; reranked at all: 22% where reranking is best, 13% where BM25 is best
+    best BM25   -> predicted BM25  63.3%  MiniLM   2.7%  m3   6.9%
+    best MiniLM -> predicted BM25  12.1%  MiniLM   1.0%  m3   1.9%
+    best m3     -> predicted BM25   8.9%  MiniLM   0.9%  m3   2.2%
+nfcorpus        63/28/9                78/16/6                  58%  +0.045 / +0.004
+    sent to m3: 10% of queries where m3 is best, 6% of the others; reranked at all: 28% where reranking is best, 19% where BM25 is best
+    best BM25   -> predicted BM25  51.2%  MiniLM   8.7%  m3   3.0%
+    best MiniLM -> predicted BM25  20.4%  MiniLM   5.6%  m3   2.2%
+    best m3     -> predicted BM25   6.3%  MiniLM   1.8%  m3   0.9%
+fiqa            55/23/22               30/11/59                 33%  +0.052 / +0.021
+    sent to m3: 61% of queries where m3 is best, 58% of the others; reranked at all: 73% where reranking is best, 69% where BM25 is best
+    best BM25   -> predicted BM25  17.3%  MiniLM   6.2%  m3  31.5%
+    best MiniLM -> predicted BM25   6.7%  MiniLM   2.5%  m3  14.3%
+    best m3     -> predicted BM25   5.6%  MiniLM   2.8%  m3  13.3%
+msmarco         58/32/10               65/27/8                  50%  +0.144 / +0.012
+    sent to m3: 9% of queries where m3 is best, 8% of the others; reranked at all: 39% where reranking is best, 32% where BM25 is best
+    best BM25   -> predicted BM25  39.3%  MiniLM  14.1%  m3   4.5%
+    best MiniLM -> predicted BM25  19.7%  MiniLM  10.0%  m3   2.6%
+    best m3     -> predicted BM25   6.1%  MiniLM   2.8%  m3   0.8%
+arguana         42/16/42               17/17/67                 38%  +0.085 / +0.062
+    sent to m3: 67% of queries where m3 is best, 67% of the others; reranked at all: 83% where reranking is best, 83% where BM25 is best
+    best BM25   -> predicted BM25   7.1%  MiniLM   6.7%  m3  28.5%
+    best MiniLM -> predicted BM25   2.7%  MiniLM   2.9%  m3  10.2%
+    best m3     -> predicted BM25   6.9%  MiniLM   7.0%  m3  28.1%
+quora           71/17/13               45/21/35                 38%  +0.066 / +0.021
+    sent to m3: 32% of queries where m3 is best, 35% of the others; reranked at all: 53% where reranking is best, 56% where BM25 is best
+    best BM25   -> predicted BM25  30.7%  MiniLM  14.8%  m3  25.1%
+    best MiniLM -> predicted BM25   7.8%  MiniLM   3.4%  m3   5.6%
+    best m3     -> predicted BM25   6.2%  MiniLM   2.4%  m3   4.1%
+dbpedia-entity  29/58/14               62/25/13                 32%  +0.103 / +0.007
+    sent to m3: 16% of queries where m3 is best, 13% of the others; reranked at all: 35% where reranking is best, 43% where BM25 is best
+    best BM25   -> predicted BM25  16.4%  MiniLM   8.1%  m3   4.3%
+    best MiniLM -> predicted BM25  37.3%  MiniLM  13.6%  m3   6.6%
+    best m3     -> predicted BM25   8.7%  MiniLM   2.8%  m3   2.2%
+fever           50/38/12               48/24/27                 36%  +0.153 / +0.007
+    sent to m3: 28% of queries where m3 is best, 27% of the others; reranked at all: 51% where reranking is best, 52% where BM25 is best
+    best BM25   -> predicted BM25  24.0%  MiniLM  12.4%  m3  14.0%
+    best MiniLM -> predicted BM25  18.6%  MiniLM   9.1%  m3  10.1%
+    best m3     -> predicted BM25   5.6%  MiniLM   2.9%  m3   3.3%

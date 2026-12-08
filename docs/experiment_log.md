@@ -1900,3 +1900,41 @@ on the same zero-shot sets with paired bootstrap intervals, the 2 x 2 agreement 
 ablation. Their ArguAna BM25 (.368) is close to ours before removing self-matches (.352) and far from
 ours after (.474), so they may not have removed self-matches; ArguAna numbers are not directly
 comparable with theirs. Their limitations section says the router "may not be fully general".
+
+## E27: why the query-only router fails, and does the cost ratio matter? (8 Dec 2026)
+
+**Goal.** Two analyses planned on 7 Dec. (1) Explain the errors of the Adaptive Re-Ranking router
+trained on the pooled train sets. (2) Check whether conclusions depend on the cost ratio between
+the rerankers: m3 costs 7 to 15 times MiniLM on our V100, about 5 times in the paper.
+**Setup.** CPU only, cached results. `python src/ar_router_errors.py --pooled results/ar_router_pooled.jsonl --ds <all 8>`
+-> results/e27_router_errors.txt; `python src/ar_cost_ratio.py` -> results/e27_cost_ratio.txt.
+Best option per query = the paper's utility label (ties to the cheaper option).
+
+**Result 1: router errors.** Router accuracy against the best option: SciFact 67%, NFCorpus 58%,
+MS MARCO 50%, ArguAna 38%, Quora 38%, FEVER 36%, FiQA 33%, DBPedia 32%. Share of queries sent to
+m3 when m3 is the best option vs when it is not: SciFact 18 vs 10%, NFCorpus 10 vs 6%, FiQA 61 vs
+58%, MS MARCO 9 vs 8%, ArguAna 67 vs 67%, Quora 32 vs 35%, DBPedia 16 vs 13%, FEVER 28 vs 27%. The
+router's rate of choosing m3 changes a lot between datasets (6 to 67% of queries) but hardly
+between queries of one dataset that need m3 and queries that do not. nDCG@10 lost against the best
+option comes mostly from choosing too cheap (BM25 when reranking was best): MS MARCO 0.144, FEVER
+0.153, DBPedia 0.103, against at most 0.062 from choosing too expensive.
+
+**Result 2: cost ratio.** (a) Utility labels on the pooled train set: measured times 59.8 / 28.1 /
+12.1% (BM25 / MiniLM / m3); with m3 scaled to 5 x MiniLM 60.1 / 27.4 / 12.5%; to 20 x 59.7 / 28.2 /
+12.1%. With lambda = 0.05 the labels hardly depend on the ratio, so the router comparison does not
+either. (b) Reranker cost in m3-call units at the measured ratio and at r = 5 (nDCG@10 does not
+change): the Agreement rule rises from 0.45 to 0.57 (SciFact), 0.89 to 1.02 (MS MARCO), 0.86 to
+0.98 (DBPedia); ReTriage from 0.57 to 0.67, 0.61 to 0.74, 0.67 to 0.79. Always-MiniLM rises from
+about 0.08 to 0.20. ReTriage was trained with the measured times and is not re-trained at r = 5.
+
+**What it means.**
+1. The query-only router learns how often a dataset needs each reranker, not which queries need it.
+   That explains its zero-shot results: its m3 rate follows the phrasing of a dataset's queries, and
+   where it guesses too low (MS MARCO, DBPedia, FEVER) it falls below Always-MiniLM.
+2. The quality conclusions do not depend on the cost ratio, and the router's labels barely do.
+3. The cost advantage of the cascades (rule, ReTriage) shrinks when the heavy reranker is
+   relatively cheaper, because they always run MiniLM first: at r = 5 the rule costs as much as
+   Always-m3 on MS MARCO and DBPedia. ReTriage is cheaper than the rule there because it can stop
+   after MiniLM. The cascade design pays off most when the heavy reranker is much more expensive
+   than the light one, as with our 13 x.
+**Next step.** Results chapter.
