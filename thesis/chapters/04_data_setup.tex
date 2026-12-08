@@ -10,9 +10,11 @@ model and the strategies it is compared with.
 \section{Datasets}
 \label{sec:setup-data}
 
-Three datasets are used (Table~\ref{tab:datasets}). Two are open-domain question answering
-datasets with passages from Wikipedia; the third is a scientific claim verification dataset with
-human relevance judgements, which gives a check that does not depend on answer strings.
+The main experiments use three datasets (Table~\ref{tab:datasets}). Two are open-domain question
+answering datasets with passages from Wikipedia; the third is a scientific claim verification
+dataset with human relevance judgements, which gives a check that does not depend on answer strings.
+The comparison with Adaptive Re-Ranking uses eight BEIR datasets in that paper's setup
+(Section~\ref{sec:setup-beir}).
 
 \paragraph{PopQA long tail.} PopQA \citep{mallen2023popqa} asks questions about entities from
 Wikidata, such as ``Who was the composer of \emph{X}?''. I use the long-tail subset from the
@@ -52,6 +54,68 @@ is also the dataset used to study reranking depth (20, 50 and 100 candidates).
     PopQA long tail & Entity questions & 1,399 & 20 & Answer string; gold page \\
     TriviaQA (test) & Trivia questions & 11,313 & 20 & Answer string \\
     SciFact (BEIR) & Scientific claims & 300 & 20, 50, 100 & Human judgements (qrels) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The Adaptive Re-Ranking setup}
+\label{sec:setup-beir}
+
+For the comparison with Adaptive Re-Ranking (Section~\ref{sec:ar}), the setup of Genc et
+al.~\citep{genc2026adaptive} was rebuilt from the paper's description. Their code was read to
+resolve details but not reused.
+
+\paragraph{Datasets.} Eight datasets from BEIR~\citep{thakur2021beir}, downloaded from the official
+BEIR distribution inside a cluster job (Table~\ref{tab:beir}). SciFact, NFCorpus, FiQA and MS MARCO
+are the in-domain datasets: their train splits are used for learning and their test splits (the dev
+split for MS MARCO, whose test split has only 43 queries) for evaluation. For MS MARCO, 10,000 train
+queries were sampled at random (seed 0). ArguAna, Quora, DBPedia and FEVER are the zero-shot datasets
+of the paper and are used for evaluation only. All relevance judgements are graded as provided.
+
+\paragraph{Retrieval.} BM25 (Equation~\ref{eq:bm25}) with $k_1 = 1.2$ and $b = 0.75$ over title and
+text, English Snowball stemming and no stop-word removal, implemented with the bm25s library; the top
+50 documents per query are the candidates. In ArguAna, the queries are themselves documents of the
+corpus, and BM25 returned the query's own document at rank 1 for most queries. As in the BEIR
+evaluation, a candidate whose identifier equals the query's is removed and the next one moves up;
+this removed 1,298 self-matches in ArguAna and none in Quora.
+
+\paragraph{Rerankers, labels and metrics.} MiniLM and bge-reranker-v2-m3 rescore all 50 candidates
+with title and text, on an NVIDIA V100 in 32-bit floating point (bge-reranker-base is scored as
+well). nDCG@10 uses the graded judgements with linear gains and the ideal order over all judged
+documents of the query, as in BEIR's evaluation; MRR@10 counts a document as relevant if its grade is
+above 0. The best option per query follows the paper's utility label,
+\begin{equation}
+  u(p) = (1 - \lambda) \, \frac{\mathrm{nDCG@10}(p) + \mathrm{MRR@10}(p)}{2}
+         + \lambda \left(1 - \frac{t(p)}{\max_{p'} t(p')}\right), \qquad \lambda = 0.05,
+  \label{eq:utility}
+\end{equation}
+where $t(p)$ is the reranker time of option $p$ for that query; ties go to the cheaper option.
+
+\paragraph{Router.} The Adaptive Re-Ranking router follows the paper's recipe: a BERT-base classifier
+that reads the query only (at most 64 tokens), fine-tuned with AdamW at a learning rate of
+$3\cdot10^{-5}$ for 20 epochs on training data down-sampled to the smallest class, keeping the epoch
+with the best validation accuracy. It is trained with the same five splits of the training data as
+ReTriage (80\% for learning, 20\% for validation, stratified), either per dataset or on the pooled
+training splits of the four in-domain datasets (18,899 queries).
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{BEIR datasets of the Adaptive Re-Ranking comparison. Queries are those with relevance
+  judgements; BM25 top 50 candidates for each.}
+  \label{tab:beir}
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Dataset & Role & Train queries & Test queries \\
+    \midrule
+    SciFact & in-domain & 809 & 300 \\
+    NFCorpus & in-domain & 2,590 & 323 \\
+    FiQA & in-domain & 5,500 & 648 \\
+    MS MARCO & in-domain & 10,000 (sampled) & 6,980 (dev) \\
+    ArguAna & zero-shot & -- & 1,406 \\
+    Quora & zero-shot & -- & 10,000 \\
+    DBPedia & zero-shot & -- & 400 \\
+    FEVER & zero-shot & -- & 6,666 \\
     \bottomrule
   \end{tabular}
 \end{table}

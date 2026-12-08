@@ -1,4 +1,34 @@
 \chapter{Conclusion}
 \label{ch:conclusion}
-% One paragraph per research question, then the main takeaway. Write last.
-\todo{conclusion}
+
+This thesis studied when a retrieval-augmented generation pipeline should spend time on reranking:
+keep the retriever's order, rerank with a cheap cross-encoder, or rerank with an expensive one, decided
+per question.
+
+\paragraph{RQ1: what rerankers do to the answer passage.} Rerankers help where the retriever is wrong
+and hurt where it is right. On PopQA, the expensive reranker fixes about twice as many first passages
+as it breaks, but its losses fall on questions the retriever had already solved. About 40\% of the
+measured demotions are artefacts of the answer-string label; most of the real ones are confusions
+between entities with the same name. How much reranking helps depends on the question type, and
+reranking more candidates does not improve the top of the list.
+
+\paragraph{RQ2: deciding per question.} Signals from the retrieved lists are enough to decide.
+ReTriage, a 653-parameter decision model trained from a reward of ranking quality minus time, keeps
+the quality of always using BGE with less than half of its reranker time on PopQA and TriviaQA, and
+clearly beats the decision steps of CRAG, Self-RAG and Adaptive Re-Ranking. On the benchmark of
+Adaptive Re-Ranking, deciding from the retrieved lists also transfers to datasets the decision step
+was not trained on, where the query-only router falls below always using the cheap reranker; the
+router learns how often a dataset needs each reranker, not which queries do. The training-free
+Agreement rule, which calls the expensive reranker only when the cheap one changes the first passage,
+is as good as ReTriage or better in most settings and was the most robust decision step tested.
+
+\paragraph{RQ3: effect on the answers.} ReTriage keeps the answer accuracy of the best fixed strategy
+on both datasets. The decision per question matters for the answers when the generator reads one to
+three passages; with five, the cheap reranker alone gives the same answers. In short-answer RAG, the
+expensive reranker takes longer per question than the generator, so the reranking time saved is a
+large part of the whole.
+
+\paragraph{Main takeaway.} Whether to rerank is best decided after retrieval, from what the retriever
+and a cheap reranker returned, rather than from the question alone. The simplest version of that idea,
+checking whether two rankings agree on the first passage, is a strong default; a learned policy adds
+control over the cost.
