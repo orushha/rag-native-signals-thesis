@@ -19,7 +19,11 @@ import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+import generate_rq3
 from generate_rq3 import prompt_for
+
+LONG = ("Answer the question using the passages. Write a detailed answer of about 150 words that "
+        "explains the answer and the evidence for it.")
 
 
 def load_questions(path, n, top):
@@ -34,7 +38,7 @@ def load_questions(path, n, top):
     return items
 
 
-def time_generator(path, items, dtype, warm=5):
+def time_generator(path, items, dtype, max_new, warm=5):
     dev = torch.device("cuda")
     tok = AutoTokenizer.from_pretrained(path)
     model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=getattr(torch, dtype)).to(dev).eval()
@@ -43,7 +47,7 @@ def time_generator(path, items, dtype, warm=5):
     def run(p):
         enc = tok(p, return_tensors="pt").to(dev)
         with torch.no_grad():
-            out = model.generate(**enc, max_new_tokens=32, do_sample=False, pad_token_id=tok.eos_token_id)
+            out = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.eos_token_id)
         return enc["input_ids"].shape[1], out.shape[1] - enc["input_ids"].shape[1]
 
     for p in prompts[:warm]:
@@ -71,16 +75,21 @@ def main():
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--top", type=int, default=5, help="passages in the prompt (RQ3 used 5)")
     ap.add_argument("--dtype", default="bfloat16")
+    ap.add_argument("--long", action="store_true", help="ask for a detailed answer of about 150 words (E30)")
+    ap.add_argument("--max-new-tokens", type=int, default=32)
     ap.add_argument("--out", default="results/e26_gen_latency_a30.txt")
     a = ap.parse_args()
+    if a.long:
+        generate_rq3.SYSTEM = LONG   # prompt_for reads this module-level instruction
     items = load_questions(a.data, a.n, a.top)
-    lines = ["GPU: %s; %d PopQA questions, top %d passages, greedy, max 32 new tokens, batch 1, %s"
-             % (torch.cuda.get_device_name(0), len(items), a.top, a.dtype),
+    lines = ["GPU: %s; %d PopQA questions, top %d passages, greedy, max %d new tokens, batch 1, %s%s"
+             % (torch.cuda.get_device_name(0), len(items), a.top, a.max_new_tokens, a.dtype,
+                ", long answers" if a.long else ""),
              "%-28s %10s %10s %12s %10s %12s" % ("generator", "median ms", "mean ms", "prompt tok",
                                                   "new tok", "peak GPU MB")]
     print(lines[0], flush=True)
     for path in a.models:
-        med, mean, n_in, n_out, peak = time_generator(path, items, a.dtype)
+        med, mean, n_in, n_out, peak = time_generator(path, items, a.dtype, a.max_new_tokens)
         lines.append("%-28s %10.1f %10.1f %12.0f %10.1f %12.0f" % (path.rstrip("/").split("/")[-1],
                                                                     med, mean, n_in, n_out, peak))
         print(lines[-1], flush=True)
