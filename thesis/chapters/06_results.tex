@@ -443,11 +443,11 @@ Dataset & Rule $-$ AR & ReTriage $-$ AR & ReTriage $-$ Rule & AR $-$ Always-Mini
 \midrule
 SciFact & $+0.024$* & $+0.027$* & $+0.004$ & $+0.010$ \\
 NFCorpus & $+0.013$* & $+0.008$* & $-0.005$ & $-0.019$* \\
-FiQA & $+0.029$* & $+0.024$* & $-0.005$ & $+0.000$ \\
+FiQA & $+0.029$* & $+0.024$* & $-0.005$ & $0.000$ \\
 MS MARCO & $+0.107$* & $+0.104$* & $-0.003$* & $-0.105$* \\
 \midrule
 ArguAna (zero-shot) & $+0.012$* & $-0.029$* & $-0.041$* & $+0.181$* \\
-Quora (zero-shot) & $+0.046$* & $+0.037$* & $-0.009$* & $-0.000$ \\
+Quora (zero-shot) & $+0.046$* & $+0.037$* & $-0.009$* & $0.000$ \\
 DBPedia (zero-shot) & $+0.086$* & $+0.080$* & $-0.006$* & $-0.082$* \\
 FEVER (zero-shot) & $+0.131$* & $+0.127$* & $-0.003$* & $-0.105$* \\
 \bottomrule
@@ -596,11 +596,12 @@ significantly on PopQA, and on TriviaQA the picture is that of the 7B model (ReT
 question per batch. These times differ from the reranker times of the scoring runs in
 Table~\ref{tab:rq2} and Figure~\ref{fig:overview}, which ran on a different GPU; relative costs use
 this table. Rerankers score 20 passages; the generator reads 5 passages (701 prompt tokens on
-average) and writes 4.6 tokens on average.}
+average) and writes 4.6 tokens on average. Last column: the reranker plus the generator, i.e. the
+time per question of Always-MiniLM, Always-BGE or Always-m3 with Qwen2.5-7B.}
 \label{tab:e2e-time}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Step & ms & Always-x plus Qwen2.5-7B \\
+Step & ms & With Qwen2.5-7B (ms) \\
 \midrule
 MiniLM reranker & 22 & 222 \\
 BGE base reranker & 124 & 324 \\
