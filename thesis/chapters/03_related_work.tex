@@ -1,25 +1,159 @@
 \chapter{Related work}
 \label{ch:related}
-% Sources: docs/related_work_notes.md, the related-work slide and the E13 log entry.
-% Aim for 3 to 5 pages. For each group: what they decide, with what model, how trained,
-% what is measured, and how this thesis differs. Verify every citation before submitting.
+
+This thesis decides, per question, how much reranking a retrieval-augmented generation (RAG)
+pipeline should spend. Three lines of work make related decisions: adaptive retrieval in RAG decides
+\emph{whether} to retrieve; adaptive and cost-aware reranking decides \emph{how} to rerank; and
+cascades and query performance prediction supply the general ideas of escalating to a more expensive
+model and of predicting, without labels, how good a ranking is. For each line this chapter states
+what is decided, from which signals, with what model, and how the work differs from this thesis.
+Section~\ref{sec:rw-position} summarises the comparison in one table.
 
 \section{Adaptive retrieval in RAG}
-% Self-RAG \citep{asai2024selfrag} (decision inside a 7B LM, reflection tokens), CRAG
-% \citep{yan2024crag} (T5-large evaluator fine-tuned on PopQA), Adaptive-RAG \citep{jeong2024adaptive}
-% (query-complexity classifier), MBA-RAG \citep{tang2025mbarag} (bandit on the question).
-% PopQA adaptive retrieval by popularity \citep{mallen2023popqa}.
-\todo{adaptive retrieval}
+\label{sec:rw-adaptive-rag}
+
+Mallen et al.~\citep{mallen2023popqa} introduced PopQA and showed that retrieval helps most for
+questions about less popular entities, while it can hurt for popular ones; they proposed to retrieve
+only when the subject's popularity is below a threshold. The long-tail part of PopQA used in this
+thesis comes from this line of work.
+
+Self-RAG~\citep{asai2024selfrag} moves the decision into the generator: a 7B language model is trained
+to emit reflection tokens that decide whether to retrieve and whether a retrieved passage is
+relevant. CRAG~\citep{yan2024crag} adds a separate retrieval evaluator, a fine-tuned T5-large model,
+that grades the retrieved passages and triggers corrective actions (refining the passages or
+searching the web) when retrieval looks wrong. Adaptive-RAG~\citep{jeong2024adaptive} trains a
+classifier on the question to predict its complexity and chooses between no retrieval, single-step
+and multi-step retrieval. MBA-RAG~\citep{tang2025mbarag} makes the same choice with a multi-armed
+bandit over retrieval strategies, learning from feedback instead of fixed complexity labels.
+
+These methods decide whether and how to \emph{retrieve}; none of them decides whether to
+\emph{rerank} a list that has already been retrieved. Two of them, however, contain a judgement of
+retrieval quality that can be used as a reranking gate: CRAG's evaluator and Self-RAG's relevance
+critic. This thesis uses both in that way, as baselines (the CRAG gate and the Self-RAG gate,
+Chapter~\ref{ch:method}). Their decision models are large (0.7 billion and 7 billion parameters) and
+run on a GPU, while ReTriage is a 653-parameter network that runs on a CPU.
 
 \section{Adaptive and cost-aware reranking}
-% Genc et al. \citep{genc2026adaptive} (query-only BERT router before reranking), AcuRank
-% \citep{acurank2025}, deep reranking does not help \citep{jacob2024drowning}, cascades.
-\todo{adaptive reranking}
+\label{sec:rw-adaptive-rerank}
+
+\paragraph{Adaptive Re-Ranking.} The closest related work is Adaptive Re-Ranking by Genc et
+al.~\citep{genc2026adaptive}. In a BM25 top-50 pipeline, a BERT-base classifier reads the query text
+and routes it to one of three paths: no reranking, a light cross-encoder (MiniLM-L6) or a heavy one
+(bge-reranker-v2-m3). Its training labels come from a utility that combines effectiveness (the mean
+of nDCG@10 and MRR@10) with a latency penalty, and the router is trained on 306,544 labelled queries
+pooled from BEIR training splits. The authors evaluate in-domain on SciFact, NFCorpus, FiQA and
+MS MARCO and zero-shot on FEVER, ArguAna, DBPedia and Quora. They report large latency savings, a
+router accuracy of about 65\%, and a router that trails the heavy reranker on most zero-shot
+datasets, which they attribute to the heavy path being rare in the training labels. They also test
+the BM25 score gap between the first two results as a signal and find it weak. Their limitations
+section notes that the router may not be fully general.
+
+Chapter~\ref{ch:results} replicates this setup and uses it as the shared benchmark for all decision
+steps. The main difference is \emph{when} and \emph{from what} the decision is made. Adaptive
+Re-Ranking decides once, before any reranker runs, from the query alone. ReTriage decides in stages,
+after retrieval and again after the cheap reranker, from what these steps returned: score gaps and
+the agreement between rankings. It is trained from a reward (quality minus a time cost) rather than
+from fixed class labels, and it is evaluated on the final RAG answer as well as on ranking quality.
+The name Adaptive Re-Ranking is also used by MacAvaney et al.~\citep{macavaney2022gar} for a
+different method, graph-based adaptive re-ranking (GAR), which extends the candidate pool during
+reranking with neighbours from a corpus graph; this thesis does not study GAR.
+
+\paragraph{Gating an expensive reranker.} Bacellar~\citep{bacellar2026gating} trains, per dataset and
+cut-off, a classifier that predicts before the call whether a large LLM reranker (Llama-3.3-70B) will
+improve on a cheap fallback ranking in multi-hop retrieval. Its features are mostly statistics of
+the retrieved lists, including the overlap between two lists, together with simple surface features
+of the question. The gate skips about half of the reranker calls at a small loss in coverage, but its
+predictions of harm discriminate weakly between queries. This is the work closest to the signals used
+here: it also reads the retrieved lists and their agreement. It differs in that it gates a single LLM
+reranker with classifiers trained per setting, while this thesis chooses between two cross-encoders in
+stages, with one small model trained from a cost-aware reward, and measures the effect on RAG answers.
+
+\paragraph{Adaptive computation inside a reranker.} AcuRank~\citep{acurank2025} adapts how much
+listwise LLM reranking is spent on which candidates, using a Bayesian uncertainty estimate of each
+document's relevance. The adaptation happens inside one reranker; there is no choice between
+rerankers of different cost.
+
+\paragraph{How deep to rerank.} Jacob et al.~\citep{jacob2024drowning} show that cross-encoders,
+including bge-reranker-v2-m3, gain little or even lose quality when they rerank more candidates.
+Huo et al.~\citep{huo2026depth} treat the reranking depth as a property of each query and find that
+many queries have a clear optimal depth, beyond which effectiveness stops improving or degrades; standard
+query performance predictors fail to predict it, while a predictor based on LLM judgements of the
+first-stage ranking helps. This thesis keeps the depth fixed and decides which reranker to run; its
+depth experiments (Chapter~\ref{ch:results}) agree that quality at rank 1 does not improve beyond
+about ten candidates.
 
 \section{Cascades and learned controllers}
-% LLM cascades with RL (TREACLE \citep{treacle2024}), early-exit ranking cascades.
-\todo{cascades}
+\label{sec:rw-cascades}
+
+Running cheap models first and expensive ones only where needed is an old idea in ranking. Wang et
+al.~\citep{wang2011cascade} learn a cascade of increasingly complex ranking functions that prune the
+candidate set stage by stage, trading effectiveness against efficiency. Novais et
+al.~\citep{novais2026funnel} evaluate a similar ``semantic funnel'' of cross-encoders over shrinking
+candidate sets for Portuguese legal documents and report a 60\% lower latency at a small loss in
+recall. In such cascades every query passes every stage on fewer candidates. In this thesis the
+candidate set stays the same and the decision is whether the expensive stage runs at all.
+
+For large language models, TREACLE~\citep{treacle2024} learns a reinforcement-learning policy that
+chooses, per question, which LLM and prompt to use under a budget, using the question embedding and
+the answers obtained so far. ReTriage follows the same idea of learning a cost-aware policy from
+feedback, but for reranking: its state holds signals of the retrieved list rather than of the
+question or the generated answers, and its policy is learned as a contextual bandit~\citep{sutton2018rl}
+with a reward of ranking quality minus a time cost.
+
+\section{Query performance prediction}
+\label{sec:rw-qpp}
+
+Query performance prediction (QPP) estimates how good a ranking is without relevance judgements.
+Cronen-Townsend et al.~\citep{cronen2002predicting} introduced the clarity score, which compares the
+language of the top-ranked documents with that of the collection. Aslam and
+Pavlu~\citep{aslam2007hardness} showed that the disagreement between the ranked lists of several
+retrieval systems predicts query difficulty: easy queries get similar lists, hard queries get
+different ones. The Agreement rule and ReTriage's agreement signals apply the same intuition to the
+retriever and the cheap reranker. More recently, Ni et al.~\citep{ni2026rerankerqpp} ask whether an
+LLM reranker can estimate the quality of its own ranking and suggest using such estimates to trigger
+stronger reranking, without implementing that step.
+
+The difference to this thesis is the use of the prediction. QPP usually predicts quality and is
+judged by its correlation with it. Here the prediction is only a means to a decision, whether the
+next reranker is worth its cost, and it is judged by the quality and cost of the pipeline that
+results.
 
 \section{Positioning of this thesis}
-% Comparison table (decision step, model size, training, metrics). Hedged novelty sentence.
-\todo{positioning table}
+\label{sec:rw-position}
+
+Table~\ref{tab:rw-position} compares the decision steps that are closest to this thesis. Based on the
+literature reviewed so far, deciding between rerankers of different cost in stages, from the
+agreement and score signals of the rankings already computed, with a small policy trained from a
+cost-aware reward, and judging that decision by the final RAG answer as well as by ranking quality,
+appears not to have been studied. Its ingredients are not new: disagreement between rankings is a
+known difficulty signal~\citep{aslam2007hardness}, list features have been used to gate an LLM
+reranker~\citep{bacellar2026gating}, and learned cost-aware policies exist for LLM
+cascades~\citep{treacle2024}. The contribution of this thesis is to combine them for reranking in RAG,
+to compare the result against a published query-only router on that router's own benchmark, and to
+explain when and why the decision helps.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Decision steps related to this thesis: what they decide, when, from which signals and with
+which model, and how they are evaluated.}
+\label{tab:rw-position}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{2.7cm}L{3.0cm}L{2.9cm}L{3.0cm}L{2.2cm}@{}}
+\toprule
+Work & Decides & Signals & Decision model & Evaluated on \\
+\midrule
+Self-RAG~\citep{asai2024selfrag} & retrieve or not; passage relevance & question, passages & 7B language model & answers \\
+CRAG~\citep{yan2024crag} & correct the retrieval or not & question, passages & T5-large evaluator & answers \\
+Adaptive-RAG~\citep{jeong2024adaptive} & retrieval strategy & question & trained classifier & answers \\
+MBA-RAG~\citep{tang2025mbarag} & retrieval strategy & question & multi-armed bandit & answers \\
+Adaptive Re-Ranking~\citep{genc2026adaptive} & no / light / heavy reranker, before reranking & question & BERT-base classifier & ranking \\
+Bacellar~\citep{bacellar2026gating} & LLM reranker or fallback & retrieved lists, question & classifier per setting & ranking (coverage) \\
+AcuRank~\citep{acurank2025} & computation inside one LLM reranker & document uncertainty & Bayesian model & ranking \\
+Huo et al.~\citep{huo2026depth} & reranking depth & first-stage ranking & predictor & ranking \\
+\midrule
+ReTriage (this thesis) & no / light / heavy reranker, in stages, with fallback & score gaps and agreement of the computed rankings & 653-parameter network, contextual bandit, CPU & ranking and answers \\
+\bottomrule
+\end{tabular}
+\end{table}
