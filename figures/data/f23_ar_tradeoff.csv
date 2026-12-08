@@ -1,0 +1,53 @@
+dataset,method,lambda,nDCG@10,rerank_ms
+scifact,ReTriage,1.0,0.69,26.1
+scifact,ReTriage,0.5,0.691,43.7
+scifact,ReTriage,0.3,0.696,61.2
+scifact,ReTriage,0.2,0.699,113.1
+scifact,ReTriage,0.1,0.703,216.4
+scifact,ReTriage,0.05,0.712,379.2
+scifact,ReTriage,0.02,0.711,536.0
+scifact,ReTriage,0.0,0.718,767.6
+scifact,No reranking (BM25),,0.682,0.0
+scifact,Always-MiniLM,,0.686,119.8
+scifact,Always-m3,,0.745,1533.6
+scifact,Agreement rule,,0.72,688.4
+scifact,Adaptive Re-Ranking,,0.694,160.5
+nfcorpus,ReTriage,1.0,0.318,2.6
+nfcorpus,ReTriage,0.5,0.33,28.2
+nfcorpus,ReTriage,0.3,0.335,47.3
+nfcorpus,ReTriage,0.2,0.332,49.6
+nfcorpus,ReTriage,0.1,0.335,77.9
+nfcorpus,ReTriage,0.05,0.338,178.6
+nfcorpus,ReTriage,0.02,0.342,376.9
+nfcorpus,ReTriage,0.0,0.34,567.2
+nfcorpus,No reranking (BM25),,0.318,0.0
+nfcorpus,Always-MiniLM,,0.349,110.5
+nfcorpus,Always-m3,,0.341,1509.8
+nfcorpus,Agreement rule,,0.343,922.5
+nfcorpus,Adaptive Re-Ranking,,0.345,239.7
+fiqa,ReTriage,1.0,0.323,85.6
+fiqa,ReTriage,0.5,0.333,102.3
+fiqa,ReTriage,0.3,0.337,110.0
+fiqa,ReTriage,0.2,0.337,111.9
+fiqa,ReTriage,0.1,0.343,212.6
+fiqa,ReTriage,0.05,0.354,777.2
+fiqa,ReTriage,0.02,0.363,1082.4
+fiqa,ReTriage,0.0,0.369,1330.4
+fiqa,No reranking (BM25),,0.251,0.0
+fiqa,Always-MiniLM,,0.341,117.0
+fiqa,Always-m3,,0.383,1449.9
+fiqa,Agreement rule,,0.37,1153.6
+fiqa,Adaptive Re-Ranking,,0.291,279.2
+msmarco,ReTriage,1.0,0.388,34.6
+msmarco,ReTriage,0.3,0.391,35.1
+msmarco,ReTriage,0.2,0.39,35.2
+msmarco,ReTriage,0.5,0.392,35.2
+msmarco,ReTriage,0.1,0.391,35.3
+msmarco,ReTriage,0.05,0.392,65.1
+msmarco,ReTriage,0.02,0.391,122.0
+msmarco,ReTriage,0.0,0.392,215.3
+msmarco,No reranking (BM25),,0.225,0.0
+msmarco,Always-MiniLM,,0.393,35.3
+msmarco,Always-m3,,0.395,479.5
+msmarco,Agreement rule,,0.395,429.6
+msmarco,Adaptive Re-Ranking,,0.304,48.1

@@ -1855,3 +1855,15 @@ ReTriage pooled 0.580 (992). MiniLM is worse than BM25 here; m3 is far better th
 
 **Next step.** Generator timing (E26, job 212041); cost-quality figure; why the query-only router
 fails (predicted vs best label shares).
+
+### E25c: figures f23, f24 and the router on MS MARCO in-domain (8 Dec 2026)
+
+`python src/ar_replication.py --ds scifact nfcorpus fiqa msmarco --router "results/ar_router_{ds}.jsonl"`
+(results/e24_ar_replication_beir.txt, now with MS MARCO) and `python3 src/make_ar_figures.py`
+(figures/f23_ar_tradeoff, figures/f24_ar_transfer, data in figures/data/).
+Adaptive Re-Ranking router trained on MS MARCO alone: nDCG@10 0.304 on dev, against 0.363 in the
+paper. On SciFact, NFCorpus and FiQA our run matches the paper (within 0.015). Likely cause:
+training data. We sample 10,000 MS MARCO train queries; the paper pools 306,544 training queries,
+most from MS MARCO. This is a threat to validity for the transfer comparison (our pooled router
+saw 18,899 queries) and must be stated next to it. A router trained on far more MS MARCO queries
+might transfer better; this was not tested.

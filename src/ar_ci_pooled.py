@@ -38,7 +38,9 @@ def main():
     ap.add_argument("--pooled", required=True)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--draws", type=int, default=10000)
+    ap.add_argument("--dump", default="", help="write per-query nDCG@10 of every method to this JSON (for f24)")
     a = ap.parse_args()
+    dump = {}
     pooled = [q for d in a.train_ds for q in A.load(d, "train")]
     preds = {}
     for line in open(a.pooled):
@@ -55,6 +57,7 @@ def main():
              "Adaptive Re-Ranking": np.mean([per_query(test, lambda q, p=p: p[str(q["id"])])
                                              for p in preds[ds].values()], 0),
              "ReTriage": np.mean([per_query(test, d.decide) for d in decs], 0)}
+        dump[ds] = dict((k, [float(x) for x in v]) for k, v in S.items())
         print("\n== %s (%d test queries), nDCG@10: %s" % (ds, len(test), ", ".join(
             "%s %.3f" % (k, v.mean()) for k, v in S.items())))
         idx = rng.randint(0, len(test), size=(a.draws, len(test)))
@@ -63,6 +66,9 @@ def main():
             lo, hi = np.percentile(d[idx].mean(1), [2.5, 97.5])
             print("  %-20s - %-20s %+.3f [%+.3f, %+.3f]%s" % (x, y, d.mean(), lo, hi,
                                                             " *" if lo > 0 or hi < 0 else ""), flush=True)
+    if a.dump:
+        with open(a.dump, "w") as f:
+            json.dump(dump, f)
 
 
 if __name__ == "__main__":
