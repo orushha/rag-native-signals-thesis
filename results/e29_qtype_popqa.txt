@@ -1,0 +1,8 @@
+E29 question type as a ReTriage signal | PopQA k = 20, titles + fallback | test splits, seeds [0, 1, 2, 3, 4]
+relation types used (>= 30 questions): author, composer, country, director, genre, occupation, place of birth, producer, religion, screenwriter, sport, other
+
+variant                      MRR@10    Hit@10        ms BGE calls  lambdas
+ReTriage                      0.651     0.741      86.8       29%  0/0/0.02/0/0
+ReTriage + question type      0.654     0.749      69.6       22%  0.02/0/0.02/0.05/0.02
+
+MRR@10, with type minus without: +0.0030 [-0.0048, +0.0110]  (925 unique test questions)

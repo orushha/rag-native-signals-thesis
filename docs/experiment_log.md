@@ -1951,3 +1951,19 @@ seed: MiniLM only; more: MiniLM and BGE. The final order is the `path` field. Fi
 5.3%. Rule: MiniLM order 52.3%, BGE 47.7%. TriviaQA, ReTriage: 3.4 / 51.2 / 14.3 / 20.1 / 6.5 / 4.5%;
 rule 35.7 / 64.3%. **Meaning.** ReTriage uses all its options, including stopping early and falling
 back; it calls BGE for 29% of PopQA questions against the rule's 48%. Table 6.x in the thesis.
+
+## E29: question type as a signal for ReTriage (8 Dec 2026)
+
+**Goal.** Figure 6.4 (E23) shows that reranking helps some PopQA question types far more than others,
+while ReTriage does not see the type. Does adding it help? **Setup.** CPU, saved scores.
+`python src/qtype_e29.py` -> results/e29_qtype_popqa.txt. ReTriage trained exactly as in the main
+comparison (titles, fallback, 60/20/20 stratified splits, five seeds, lambda chosen by validation
+MRR@10), once as is and once with the relation (raw PopQA `prop`) as a one-hot vector in every gate's
+state; 11 relations with at least 30 questions, the rest "other". Same test splits.
+**Result.** ReTriage MRR@10 0.651, Hit@10 0.741, 86.8 ms, 29% of questions end in BGE's order
+(reproduces E13). With question type: 0.654, 0.749, 69.6 ms, 22%. MRR@10 difference +0.003
+[-0.005, +0.011] over 925 unique test questions (not significant).
+**Meaning.** The question type does not raise quality significantly, but ReTriage reaches the same
+quality with about 20% less reranker time and fewer BGE calls (the time difference was not tested for
+significance; the chosen lambdas differ). The type is PopQA metadata; most collections have no such
+field, so this is a check of the idea, not a general signal. Still below the Agreement rule (0.660).
