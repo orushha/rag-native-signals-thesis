@@ -1,0 +1,4 @@
+BM25 retrieval per query (bm25s, top 50, one query at a time, 200 queries, CPU)
+dataset       documents    median ms      mean ms
+fiqa              57638          0.6          0.7
+quora            522931          3.2          5.9

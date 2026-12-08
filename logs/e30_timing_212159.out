@@ -1,0 +1,23 @@
+START Tue Dec  8 20:46:56 CET 2026 on cn18.hpc.itu.dk, commit 577e2fb
+name, memory.total [MiB]
+NVIDIA A30, 24576 MiB
+CPU(s):              96
+Model name:          Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz
+wrote results/rq1_bge_breaks_k20.md: 62 breaks; [25, 6, 25, 6]
+BM25 retrieval per query (bm25s, top 50, one query at a time, 200 queries, CPU)
+fiqa              57638          0.6          0.7
+quora            522931          3.2          5.9
+GPU: NVIDIA A30; 200 PopQA questions, top 5 passages, greedy, max 256 new tokens, batch 1, bfloat16, long answers
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.23s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.44s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.24s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.27s/it]
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/orth/rag-native-signals-thesis/env310/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Qwen2.5-7B-Instruct              2795.1     2964.3          695      113.2        14827
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.68s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.80s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.78s/it]
+Qwen2.5-3B-Instruct              3430.0     3874.2          695      141.6         6144
+wrote results/e30_gen_long_a30.txt
+FINISH Tue Dec  8 21:17:27 CET 2026

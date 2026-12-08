@@ -1,0 +1,4 @@
+GPU: NVIDIA A30; 200 PopQA questions, top 5 passages, greedy, max 256 new tokens, batch 1, bfloat16, long answers
+generator                     median ms    mean ms   prompt tok    new tok  peak GPU MB
+Qwen2.5-7B-Instruct              2795.1     2964.3          695      113.2        14827
+Qwen2.5-3B-Instruct              3430.0     3874.2          695      141.6         6144
