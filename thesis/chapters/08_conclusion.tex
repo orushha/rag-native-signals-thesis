@@ -9,7 +9,7 @@ per question.
 and hurt where it is right. On PopQA, the expensive reranker fixes about twice as many first passages
 as it breaks, but its losses fall on questions the retriever had already solved. About a third of the
 measured demotions are artefacts of the answer-string label; most of the real ones are confusions
-between entities with the same name. How much reranking helps depends on the question type, and
+between entities with the same or a similar name. How much reranking helps depends on the question type, and
 reranking more candidates does not improve the top of the list.
 
 \paragraph{RQ2: deciding per question.} Signals from the retrieved lists are enough to decide.
@@ -18,7 +18,8 @@ the quality of always using BGE with about half of its reranker time (44\% on Po
 beats the evaluators of CRAG and Self-RAG used as gates and a re-trained Adaptive Re-Ranking router.
 On the benchmark of
 Adaptive Re-Ranking, deciding from the retrieved lists also transfers to datasets the decision step
-was not trained on, where the query-only router falls below always using the cheap reranker; the
+was not trained on, where the query-only router falls below always using the cheap reranker on two
+of the four; the
 router learns how often a dataset needs each reranker, not which queries do, also when trained on five
 times more MS MARCO queries. The training-free
 Agreement rule, which calls the expensive reranker only when the cheap one changes the first passage,

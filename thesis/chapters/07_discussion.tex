@@ -33,7 +33,7 @@ instead of helping, that learned habit is wrong.
 
 \paragraph{Protecting correct rankings matters as much as fixing wrong ones.} RQ1 found that rerankers
 break rankings the retriever had right, mostly by preferring a passage about a different entity with
-the same name. Both list-based decision steps gain most of their advantage there: on PopQA they keep
+the same or a similar name. Both list-based decision steps gain most of their advantage there: on PopQA they keep
 the questions the retriever already ranked perfectly (WL2) better than Always-BGE, and give up a
 little on the others. A decision step is therefore not only a way to save time; it is also a guard
 against the reranker's own errors.

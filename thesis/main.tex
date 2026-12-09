@@ -29,6 +29,7 @@
 
 % ---------------------------------------------------------------- front page
 % TODO: check the front-page rules and the course code in ITU's thesis requirements.
+\pagenumbering{Alph}
 \begin{titlepage}
   \centering
   {\large Department of Computer Science\par}
@@ -46,6 +47,7 @@
 
 \pagenumbering{roman}
 \input{chapters/00_abstract}
+\setcounter{page}{2}  % the abstract environment resets the page counter
 \tableofcontents
 \listoffigures
 \listoftables

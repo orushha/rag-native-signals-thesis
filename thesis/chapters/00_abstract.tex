@@ -9,13 +9,13 @@ the lists transfers to new datasets where deciding from the question alone does 
 
 The thesis first diagnoses what rerankers do on long-tail PopQA questions. They fix wrong rankings
 but also break correct ones, mostly by preferring a passage about a different entity with the same
-name, and about a third of the measured breaks are artefacts of the usual answer-string label. It then
+or a similar name, and about a third of the measured breaks are artefacts of the usual answer-string label. It then
 proposes ReTriage, a small decision model (653 parameters, running on a CPU) that decides in stages
 from the score and agreement signals of the rankings already computed and is trained from a reward of
 ranking quality minus reranking time. On PopQA and TriviaQA, ReTriage keeps the quality of always
 using the expensive reranker with about half of its reranker time (44\% on PopQA, 50\% on TriviaQA), and it beats the evaluators of
 CRAG and Self-RAG used as gates and a re-trained Adaptive Re-Ranking router. On a rebuilt version of
-the Adaptive Re-Ranking benchmark, the list-based decisions beat the published query-only router (the
+the Adaptive Re-Ranking benchmark, the list-based decisions beat a re-implementation of the published query-only router (the
 training-free rule on all eight datasets, ReTriage on seven); an analysis shows that the router learns
 how often a dataset needs each reranker, not which of its questions do, and five times more
 MS MARCO training queries do not change this. The training-free agreement

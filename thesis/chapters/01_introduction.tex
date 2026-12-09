@@ -26,7 +26,7 @@ already put the right passage first, and reranking can only keep it there or pus
 the right passage is not among the candidates at all, and no reranker can find it. And sometimes a
 cheap reranker does the job as well as an expensive one. Worse, rerankers also make mistakes: on the
 long-tail questions studied here, a strong reranker often replaces a correct first passage with one
-about a different person or work that has the same name.
+about a different person or work with the same or a similar name.
 
 This suggests a simple idea: decide per question how much reranking it needs. Keep the retriever's
 order when it is probably right, use a cheap reranker when that is enough, and pay for the expensive
@@ -74,7 +74,8 @@ the answers of a generator (RQ3). Its contributions are:
   \item \textbf{A diagnosis of reranker errors} on long-tail questions: how often cross-encoders fix
     and break the first passage, and why. About a third of the measured demotions (35\%, read by hand)
     are artefacts of the
-    usual answer-string label; most real ones are confusions between entities with the same name.
+    usual answer-string label; most real ones are confusions between entities with the same or a
+    similar name.
   \item \textbf{ReTriage}, a decision model of 653 parameters that runs on a CPU in 0.3\,ms. It decides
     in stages, after retrieval and again after the cheap reranker, can fall back to an earlier order,
     and is trained from a reward of ranking quality minus reranking time, whose weight sets the
