@@ -1987,6 +1987,63 @@ step (E26); with long answers generation dominates: reranker plus 7B generator 2
 than Always-MiniLM. Saving reranker calls matters most in short-answer RAG.
 **Next step.** Orusha reads the 62 breaks and fills in the class by reading; then update RQ1.
 
+## E31: the pooled router with 50,000 MS MARCO training queries (9 Dec 2026)
+
+**Goal.** Test whether the query-only router (Adaptive Re-Ranking, pooled) was weak in E25 only
+because it saw 10,000 sampled MS MARCO training queries, against the paper's larger pooled set.
+
+**Setup.** Jobs 212263 (BM25 on 50,000 sampled MS MARCO train queries, cores, 3 h 39 min),
+212264_[0-4] (MiniLM and m3 reranking in 5 parts, V100, about 1 h 35 min each), 212955 (merge and
+pooled router, V100, 2 h 36 min), all COMPLETED. A first router job (212265) stopped at its
+consistency check: the HPC copy of the Quora test grades file had been rewritten by the
+self-match rerun (E25b) without the Quora reranking; the committed copy was restored and the
+router run again. Pooled train set now 58,899 queries (SciFact, NFCorpus, FiQA, 50,000 MS MARCO);
+label shares BM25 59.7%, MiniLM 29.3%, m3 11.0%. Router validation accuracy per seed 0.43 to 0.51
+(three balanced classes). ReTriage was learned again on the same 58,899 queries. The scores file
+is stored gzipped (`_scores.jsonl.gz`, over GitHub's 100 MB limit); unpack with `gunzip -k`.
+
+**Commands.**
+`python src/ar_replication.py --train-ds scifact nfcorpus fiqa msmarco50k --ds <all 8> --pooled results/ar_router_pooled50k.jsonl`
+-> results/e31_ar_pooled50k.txt;
+`python src/ar_ci_pooled.py --train-ds scifact nfcorpus fiqa msmarco50k --ds <all 8> --pooled results/ar_router_pooled50k.jsonl --dump results/e31_pooled50k_perquery.json`
+-> results/e31_ci_pooled50k.txt.
+
+**Result: nDCG@10, 10,000 (E25) vs 50,000 MS MARCO training queries (mean reranker ms for the 50k run).**
+
+| | Always-MiniLM | Agreement rule | Adaptive Re-Ranking 10k | Adaptive Re-Ranking 50k | ReTriage 10k | ReTriage 50k |
+|---|---|---|---|---|---|---|
+| SciFact | 0.686 | 0.720 | 0.696 | 0.690 (117) | 0.724 | 0.717 (676) |
+| NFCorpus | 0.349 | 0.343 | 0.330 | 0.329 (266) | 0.338 | 0.342 (767) |
+| FiQA | 0.341 | 0.370 | 0.341 | 0.353 (1005) | 0.365 | 0.360 (912) |
+| MS MARCO | 0.393 | 0.395 | 0.289 | 0.319 (83) | 0.393 | 0.394 (211) |
+| ArguAna | 0.428 | 0.621 | 0.609 | 0.542 (589) | 0.580 | 0.503 (687) |
+| Quora | 0.832 | 0.879 | 0.832 | 0.837 (59) | 0.869 | 0.862 (62) |
+| DBPedia | 0.428 | 0.432 | 0.347 | 0.393 (89) | 0.426 | 0.428 (206) |
+| FEVER | 0.746 | 0.772 | 0.641 | 0.675 (195) | 0.769 | 0.762 (495) |
+
+Paired bootstrap (10,000 draws, 5 seeds averaged): the Agreement rule is above the 50k router on
+all eight datasets (intervals exclude 0; smallest gap NFCorpus +0.014, SciFact +0.030). ReTriage
+(50k pool) is above the 50k router on six (SciFact, NFCorpus, MS MARCO, Quora, DBPedia, FEVER),
+level on FiQA (+0.007 [-0.000, +0.015]) and below on ArguAna (-0.039). The 50k router is still
+below Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER. ReTriage (50k pool) is below the rule
+on FiQA, ArguAna, Quora and FEVER and level on the other four.
+
+**What it means.**
+1. Five times more MS MARCO training data helps the query-only router where it was weakest
+   (MS MARCO +0.030, DBPedia +0.046, FEVER +0.034) but closes less than a third of its gap to
+   Always-MiniLM on MS MARCO, and it loses 0.067 on ArguAna. The main E25 conclusion holds: the
+   training-free Agreement rule is better on all eight datasets.
+2. The extra data is 85% MS MARCO, where m3 rarely helps. Both learned steps move towards that
+   prior: ReTriage calls m3 less (for example FEVER 708 -> 495 ms, ArguAna 992 -> 687 ms) and
+   loses a little quality on the datasets where m3 helps. A bigger pool is not automatically a
+   better pool; its mix matters.
+3. The paper's pooled set (306,544 queries) is still about five times larger; this run reduces but
+   does not remove the training-size caveat.
+
+**Next step.** Decide whether E31 goes into Section 6.3 as a robustness check next to E25
+(proposed) or replaces it; then update 6.3.1 to 6.3.3, Table 6.4, f24, limitations, Chapter 7
+future work and docs/provenance.md.
+
 ## E32: the 62 BGE breaks read by hand (8 Dec 2026)
 
 **Goal.** Check the automatic classification of RQ1 (Figure 6.3) by reading every BGE break at

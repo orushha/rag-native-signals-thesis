@@ -1,0 +1,64 @@
+
+== scifact (300 test queries), nDCG@10: Always-MiniLM 0.686, Always-m3 0.745, Agreement rule 0.720, Adaptive Re-Ranking 0.690, ReTriage 0.717
+  ReTriage             - Adaptive Re-Ranking  +0.026 [+0.007, +0.046] *
+  Agreement rule       - Adaptive Re-Ranking  +0.030 [+0.008, +0.052] *
+  ReTriage             - Agreement rule       -0.004 [-0.012, +0.005]
+  ReTriage             - Always-MiniLM        +0.031 [+0.014, +0.048] *
+  ReTriage             - Always-m3            -0.028 [-0.043, -0.014] *
+  Adaptive Re-Ranking  - Always-MiniLM        +0.004 [-0.022, +0.031]
+
+== nfcorpus (323 test queries), nDCG@10: Always-MiniLM 0.349, Always-m3 0.341, Agreement rule 0.343, Adaptive Re-Ranking 0.329, ReTriage 0.342
+  ReTriage             - Adaptive Re-Ranking  +0.012 [+0.004, +0.021] *
+  Agreement rule       - Adaptive Re-Ranking  +0.014 [+0.004, +0.025] *
+  ReTriage             - Agreement rule       -0.002 [-0.007, +0.004]
+  ReTriage             - Always-MiniLM        -0.008 [-0.015, -0.001] *
+  ReTriage             - Always-m3            +0.001 [-0.006, +0.008]
+  Adaptive Re-Ranking  - Always-MiniLM        -0.020 [-0.032, -0.010] *
+
+== fiqa (648 test queries), nDCG@10: Always-MiniLM 0.341, Always-m3 0.383, Agreement rule 0.370, Adaptive Re-Ranking 0.353, ReTriage 0.360
+  ReTriage             - Adaptive Re-Ranking  +0.007 [-0.000, +0.015]
+  Agreement rule       - Adaptive Re-Ranking  +0.017 [+0.008, +0.025] *
+  ReTriage             - Agreement rule       -0.009 [-0.015, -0.004] *
+  ReTriage             - Always-MiniLM        +0.020 [+0.013, +0.027] *
+  ReTriage             - Always-m3            -0.023 [-0.030, -0.016] *
+  Adaptive Re-Ranking  - Always-MiniLM        +0.012 [+0.001, +0.024] *
+
+== msmarco (6980 test queries), nDCG@10: Always-MiniLM 0.393, Always-m3 0.395, Agreement rule 0.395, Adaptive Re-Ranking 0.319, ReTriage 0.394
+  ReTriage             - Adaptive Re-Ranking  +0.075 [+0.070, +0.079] *
+  Agreement rule       - Adaptive Re-Ranking  +0.077 [+0.072, +0.081] *
+  ReTriage             - Agreement rule       -0.002 [-0.004, +0.001]
+  ReTriage             - Always-MiniLM        +0.000 [-0.001, +0.002]
+  ReTriage             - Always-m3            -0.001 [-0.004, +0.001]
+  Adaptive Re-Ranking  - Always-MiniLM        -0.075 [-0.079, -0.070] *
+
+== arguana (1406 test queries), nDCG@10: Always-MiniLM 0.428, Always-m3 0.687, Agreement rule 0.621, Adaptive Re-Ranking 0.542, ReTriage 0.503
+  ReTriage             - Adaptive Re-Ranking  -0.039 [-0.050, -0.028] *
+  Agreement rule       - Adaptive Re-Ranking  +0.079 [+0.066, +0.093] *
+  ReTriage             - Agreement rule       -0.118 [-0.132, -0.104] *
+  ReTriage             - Always-MiniLM        +0.075 [+0.067, +0.084] *
+  ReTriage             - Always-m3            -0.184 [-0.198, -0.169] *
+  Adaptive Re-Ranking  - Always-MiniLM        +0.114 [+0.099, +0.129] *
+
+== quora (10000 test queries), nDCG@10: Always-MiniLM 0.832, Always-m3 0.883, Agreement rule 0.879, Adaptive Re-Ranking 0.837, ReTriage 0.862
+  ReTriage             - Adaptive Re-Ranking  +0.025 [+0.022, +0.027] *
+  Agreement rule       - Adaptive Re-Ranking  +0.041 [+0.038, +0.044] *
+  ReTriage             - Agreement rule       -0.016 [-0.018, -0.015] *
+  ReTriage             - Always-MiniLM        +0.030 [+0.028, +0.033] *
+  ReTriage             - Always-m3            -0.021 [-0.023, -0.018] *
+  Adaptive Re-Ranking  - Always-MiniLM        +0.005 [+0.002, +0.009] *
+
+== dbpedia-entity (400 test queries), nDCG@10: Always-MiniLM 0.428, Always-m3 0.431, Agreement rule 0.432, Adaptive Re-Ranking 0.393, ReTriage 0.428
+  ReTriage             - Adaptive Re-Ranking  +0.035 [+0.028, +0.043] *
+  Agreement rule       - Adaptive Re-Ranking  +0.040 [+0.030, +0.049] *
+  ReTriage             - Agreement rule       -0.004 [-0.010, +0.001]
+  ReTriage             - Always-MiniLM        -0.000 [-0.005, +0.005]
+  ReTriage             - Always-m3            -0.003 [-0.009, +0.003]
+  Adaptive Re-Ranking  - Always-MiniLM        -0.036 [-0.043, -0.028] *
+
+== fever (6666 test queries), nDCG@10: Always-MiniLM 0.746, Always-m3 0.783, Agreement rule 0.772, Adaptive Re-Ranking 0.675, ReTriage 0.762
+  ReTriage             - Adaptive Re-Ranking  +0.088 [+0.083, +0.092] *
+  Agreement rule       - Adaptive Re-Ranking  +0.097 [+0.092, +0.102] *
+  ReTriage             - Agreement rule       -0.009 [-0.011, -0.008] *
+  ReTriage             - Always-MiniLM        +0.016 [+0.014, +0.018] *
+  ReTriage             - Always-m3            -0.020 [-0.023, -0.018] *
+  Adaptive Re-Ranking  - Always-MiniLM        -0.072 [-0.076, -0.068] *
