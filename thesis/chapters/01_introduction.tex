@@ -98,7 +98,7 @@ In short, the results show that the decision is best made from the retrieved lis
 the query. A simple check, whether the cheap reranker keeps the retriever's first passage, is already
 a strong default: as a training-free rule it was the most robust decision step in this thesis.
 ReTriage is the flexible version of the same idea: it keeps the quality of always using the expensive
-reranker with less than half of its reranker time, can stop before any reranker runs or fall back to
+reranker with about half of its reranker time, can stop before any reranker runs or fall back to
 an earlier order, and can be tuned to a cost budget. Both beat the evaluators of CRAG and Self-RAG used
 as gates and the re-trained Adaptive Re-Ranking router, and both transfer to new datasets where the
 query-only router does not.

@@ -91,8 +91,8 @@ def main():
         for k, ((cat, col), c) in enumerate(zip(CATS, cnt)):
             s = c / tot
             ax.barh(yi, s, left=left, color=col, height=0.6, lw=0, zorder=2)
-            if s >= 0.08:
-                ax.text(left + s / 2, yi, "%d%%" % round(100 * s), ha="center", va="center", fontsize=8,
+            if s >= 0.045:
+                ax.text(left + s / 2, yi, "%d%%" % round(100 * s), ha="center", va="center", fontsize=8 if s >= 0.08 else 6.5,
                         color="white" if k in (2, 3) else F.INK, fontweight="bold" if k == 2 else "normal")
             left += s
         ax.text(1.01, yi, "%d breaks" % tot, transform=ax.get_yaxis_transform(), va="center", fontsize=7.5,

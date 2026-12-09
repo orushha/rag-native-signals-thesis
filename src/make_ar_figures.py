@@ -75,8 +75,8 @@ LAB = {
                  "cascade": (0, -13, "center"), "ar": (6, 5, "left"), "rt": (-3, -21, "right")},
     "fiqa": {"keep": (6, -3, "left"), "minilm": (8, -11, "left"), "bge": (-7, 5, "right"),
              "cascade": (-7, 5, "right"), "ar": (6, -10, "left"), "rt": (4, -19, "left")},
-    "msmarco": {"keep": (6, -3, "left"), "minilm": (6, 6, "left"), "bge": (-7, -12, "right"),
-                "cascade": (0, 7, "center"), "ar": (6, 4, "left"), "rt": (-2, -19, "right")},
+    "msmarco": {"keep": (6, -3, "left"), "minilm": (6, 6, "left"), "bge": (0, -13, "center"),
+                "cascade": (-5, 7, "right"), "ar": (6, 4, "left"), "rt": (-2, -19, "right")},
 }
 
 

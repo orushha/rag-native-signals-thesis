@@ -14,7 +14,7 @@ reranking more candidates does not improve the top of the list.
 
 \paragraph{RQ2: deciding per question.} Signals from the retrieved lists are enough to decide.
 ReTriage, a 653-parameter decision model trained from a reward of ranking quality minus time, keeps
-the quality of always using BGE with less than half of its reranker time on PopQA and TriviaQA, and
+the quality of always using BGE with about half of its reranker time (44\% on PopQA, 50\% on TriviaQA), and
 beats the evaluators of CRAG and Self-RAG used as gates and a re-trained Adaptive Re-Ranking router.
 On the benchmark of
 Adaptive Re-Ranking, deciding from the retrieved lists also transfers to datasets the decision step

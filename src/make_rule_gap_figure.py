@@ -85,7 +85,8 @@ def main():
         sig = lo > 0 or hi < 0
         ax.plot([lo, hi], [yy, yy], color=c, lw=1.6, solid_capstyle="round", zorder=2)
         ax.plot([pt], [yy], "o", ms=6, color=c, mfc=c if sig else "white", mew=1.5, zorder=3)
-        ax.text(1.03, yy, "%+.3f  [%+.3f, %+.3f]" % (pt, lo, hi), va="center", ha="left", fontsize=7.5,
+        fmt = lambda v: ("%+.4f" if abs(v) < 0.0005 else "%+.3f") % v   # -0.0002 not shown as -0.000
+        ax.text(1.03, yy, "%+.3f  [%s, %s]" % (pt, fmt(lo), fmt(hi)), va="center", ha="left", fontsize=7.5,
                 color=F.INK2, transform=ax.get_yaxis_transform(), family="DejaVu Sans Mono")
     ax.set_yticks(ys)
     ax.set_yticklabels([d[1] for d in data])

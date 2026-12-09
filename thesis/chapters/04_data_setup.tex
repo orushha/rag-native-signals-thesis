@@ -157,8 +157,11 @@ adding the title does not change them.
 \begin{table}[t]
   \centering
   \small
-  \caption{Models. Parameter counts and times are measured on one NVIDIA A30 with the same 200
-  PopQA queries (median time per query, 20 candidates, one query per batch).}
+  \caption{Models and decision steps. Parameter counts and times are measured on one NVIDIA A30 with
+  the same 200 PopQA queries (median time per query, 20 candidates unless stated, one query per
+  batch); ReTriage on the CPU of the same node. The router is BERT-base and reads the question; the
+  CRAG evaluator is T5-large and reads 10 passages; the Self-RAG critic is Self-RAG's 7B model and,
+  as a gate, judges the first passage.}
   \label{tab:models}
   \begin{tabular}{@{}lllrr@{}}
     \toprule
@@ -170,6 +173,11 @@ adding the title does not change them.
     Heavy reranker (check) & bge-reranker-v2-m3 \citep{chen2024m3} & 568\,M & 408 & 2.6\,GB \\
     Generator (RQ3) & Qwen2.5-7B-Instruct \citep{qwen2025} & 7.6\,B & n/a & n/a \\
     Generator (check) & Qwen2.5-3B-Instruct \citep{qwen2025} & 3.1\,B & n/a & n/a \\
+    \midrule
+    Decision step & ReTriage (CPU) & 653 & 0.3 & n/a \\
+    Decision step & Adaptive Re-Ranking router & 109\,M & 6 & 0.4\,GB \\
+    Decision step & CRAG evaluator & 739\,M & 1,112 & 5.6\,GB \\
+    Decision step & Self-RAG critic & 6.7\,B & 36 & 13.1\,GB \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -186,10 +194,12 @@ identical under two strategies share one generation.
 
 All model runs took place on the IT University of Copenhagen's high-performance computing cluster,
 through the SLURM job scheduler; every run has a job identifier recorded in the experiment log.
-The models were downloaded once and loaded offline. Two Python environments were used: Python 3.6
-for the reranking runs, the environment available on the cluster when the project started and kept
-for these runs so that all reranker scores come from the same software, and Python 3.10 with PyTorch 2.5.1 and Transformers 4.49 for the
-generator, the CRAG and Self-RAG components and the Adaptive Re-Ranking router.
+The models were downloaded once and loaded offline. Two Python environments were used. Python 3.6, the environment available on the cluster when the
+project started, ran the MiniLM and BGE base scoring of PopQA, TriviaQA and SciFact, and was kept for
+these runs so that their scores come from the same software. Python 3.10 with PyTorch 2.5.1 and
+Transformers 4.49 ran everything added later: the bge-reranker-v2-m3 scoring, the BM25 benchmark of
+Adaptive Re-Ranking (Section~\ref{sec:setup-beir}), the generator, the CRAG and Self-RAG components, the Adaptive Re-Ranking router and the timing runs on
+the A30.
 
 \paragraph{Reranking scores.} Each reranker scored every candidate of every query once, and the
 scores and per-query times were saved (Section~\ref{sec:replay}). The reranking times in the

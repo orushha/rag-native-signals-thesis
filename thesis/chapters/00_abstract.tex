@@ -13,12 +13,12 @@ name, and about a third of the measured breaks are artefacts of the usual answer
 proposes ReTriage, a small decision model (653 parameters, running on a CPU) that decides in stages
 from the score and agreement signals of the rankings already computed and is trained from a reward of
 ranking quality minus reranking time. On PopQA and TriviaQA, ReTriage keeps the quality of always
-using the expensive reranker with less than half of its reranker time, and it beats the evaluators of
+using the expensive reranker with about half of its reranker time (44\% on PopQA, 50\% on TriviaQA), and it beats the evaluators of
 CRAG and Self-RAG used as gates and a re-trained Adaptive Re-Ranking router. On a rebuilt version of
 the Adaptive Re-Ranking benchmark, the list-based decisions beat the published query-only router (the
 training-free rule on all eight datasets, ReTriage on seven); an analysis shows that the router learns
 how often a dataset needs each reranker, not which of its questions do, and five times more
-training data does not change this. The training-free agreement
+MS MARCO training queries do not change this. The training-free agreement
 rule is as good as ReTriage in most settings; ReTriage adds the ability to stop before any reranker
 runs, fall back to an earlier order, and follow a cost budget. In the generated answers, ReTriage
 keeps the accuracy of the best fixed strategy, and the choice per question matters most when the
