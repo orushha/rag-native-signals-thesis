@@ -7,6 +7,7 @@ OUT = sys.argv[2]
 aux = open(os.path.join(T, "main.aux")).read()
 labels = {m.group(1): m.group(2) for m in re.finditer(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", aux)}
 cites = {m.group(1): m.group(2) for m in re.finditer(r"\\bibcite\{([^}]+)\}\{\{(\d+)\}", aux)}
+authors = {m.group(1): m.group(2).replace("~", " ") for m in re.finditer(r"\\bibcite\{([^}]+)\}\{\{\d+\}\{[^}]*\}\{\{([^}]*)\}\}", aux)}
 
 def inline(path):
     s = open(path).read()
@@ -57,6 +58,28 @@ for i, p in enumerate(parts):
     out.append(re.sub(r"\\(chapter|section|subsection|subsubsection)(\*?)\{((?:[^{}]|\{[^{}]*\})*)\}", head, p))
 s = "".join(out)
 
+# equation numbers, written next to the equations as in the PDF
+def number_equations(s):
+    out, pos, chapno, n = [], 0, None, 0
+    pat = re.compile(r"\\chapter\*\{(\d+) |\\begin\{(equation|align)\}(.*?)\\end\{\2\}", re.S)
+    for m in pat.finditer(s):
+        out.append(s[pos:m.start()]); pos = m.end()
+        if m.group(1):
+            chapno, n = m.group(1), 0
+            out.append(m.group(0)); continue
+        env, body = m.group(2), m.group(3)
+        lines = re.split(r"\\\\", body) if env == "align" else [body]
+        new = []
+        for ln in lines:
+            if re.search(r"\\(nonumber|notag)", ln) or chapno is None:
+                new.append(re.sub(r"\\(nonumber|notag)|\\label\{[^}]*\}", "", ln)); continue
+            n += 1
+            new.append(re.sub(r"\\label\{[^}]*\}", "", ln).rstrip() + r" \qquad (%s.%d)" % (chapno, n))
+        out.append("\\begin{%s}%s\\end{%s}" % (env, "\\\\".join(new), env))
+    out.append(s[pos:])
+    return "".join(out)
+s = number_equations(s)
+
 # references to labels and equations
 s = re.sub(r"\\eqref\{([^}]+)\}", lambda m: "(%s)" % labels.get(m.group(1), "??"), s)
 s = re.sub(r"\\(?:ref|autoref)\{([^}]+)\}", lambda m: labels.get(m.group(1), "??"), s)
@@ -65,7 +88,11 @@ def cite(m):
     keys = [k.strip() for k in m.group(1).split(",")]
     return "[" + ", ".join(cites.get(k, "??") for k in keys) + "]"
 USED = set(int(cites[k.strip()]) for m in re.finditer(r"\\cite\w*\*?(?:\[[^\]]*\])?\{([^}]+)\}", s) for k in m.group(1).split(",") if k.strip() in cites)
-s = re.sub(r"\\cite[pt]?\*?(?:\[[^\]]*\])?\{([^}]+)\}", cite, s)
+def citet(m):
+    keys = [k.strip() for k in m.group(1).split(",")]
+    return ", ".join("%s [%s]" % (authors.get(k, "??"), cites.get(k, "??")) for k in keys)
+s = re.sub(r"\\citet\*?\{([^}]+)\}", citet, s)
+s = re.sub(r"\\cite[p]?\*?(?:\[[^\]]*\])?\{([^}]+)\}", cite, s)
 
 # bibliography from the .bbl, as numbered paragraphs
 bbl = open(os.path.join(T, "main.bbl")).read()
@@ -91,6 +118,8 @@ s = re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^}]+?)(\.pdf)?\}",
            lambda m: "\\includegraphics[width=6in]{fig/%s.png}" % os.path.basename(m.group(2)), s)
 s = re.sub(r"\\newcolumntype\{L\}\[1\]\{[^\n]*\n", "", s)
 s = re.sub(r"L\{(\d+(?:\.\d+)?cm)\}", r"p{\1}", s)
+s = re.sub(r"\\multicolumn\{(\d+)\}\{@\{\}([lcr])(@\{\})?\}", r"\\multicolumn{\1}{\2}", s)
+s = re.sub(r"p\{(0?\.\d+)\\textwidth\}", lambda m: "p{%.1fcm}" % (float(m.group(1)) * 16), s)
 s = re.sub(r"\\renewcommand\{\\arraystretch\}\{[^}]*\}|\\setlength\{\\tabcolsep\}\{[^}]*\}", "", s)
 s = re.sub(r"\\cmidrule(\([a-z]*\))?\{[^}]*\}", "", s)
 s = s.replace("PCTSIGN", "\\%")
