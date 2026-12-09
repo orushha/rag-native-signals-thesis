@@ -74,6 +74,13 @@ of the fixed strategies unchanged and makes ReTriage and the rule equal (MRR@10 
 rule's small lead under the answer-string label partly comes from the label. SciFact and the BEIR
 datasets use human judgements.
 
+\paragraph{Single-hop questions and one retriever per benchmark.} PopQA and TriviaQA ask for one
+fact that one passage can hold. In multi-hop questions, such as those of HotpotQA, the answer needs
+two passages, and a reranker that moves one of them out of the top passages can hurt more; the
+Agreement rule, which looks only at the first passage, may be too narrow there. Each benchmark also
+uses one first-stage retriever (Contriever for the question answering datasets, BM25 for BEIR), so
+whether the signals transfer to other retrievers was not tested within one benchmark.
+
 \paragraph{One generator family and one answer check.} RQ3 uses Qwen2.5 at two sizes and counts an
 answer as correct if it contains an accepted answer string. Other generators, other prompts or a
 stricter answer check might change the size of the effects.
@@ -120,6 +127,11 @@ Wikipedia-style page titles and do not apply directly to collections without the
 training data of the paper, about five times the 58,899 queries tested here, would show whether the
 trend of Section~\ref{sec:ar-moredata} continues. That section suggests that the mix of datasets in
 the pool matters as much as its size, so a pool balanced across datasets is worth testing too.
+
+\paragraph{Multi-hop questions and other retrievers.} A multi-hop dataset such as HotpotQA would test
+whether the agreement signal needs to cover more than the first passage, for example the agreement of
+the top two. Running the BEIR comparison with a dense retriever such as E5 would test whether the
+signals depend on how the first-stage scores are distributed.
 
 \paragraph{LLM rerankers and reranking depth.} The same decision applies to large language model
 rerankers, whose cost per query is far higher than a cross-encoder's, and can be combined with
