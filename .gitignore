@@ -35,3 +35,4 @@ thesis/*.bbl
 thesis/*.blg
 thesis/main.pdf
 results/ar_msmarco50k_bm25_k50_train_scores.jsonl
+thesis/thesis_draft.docx

@@ -76,7 +76,7 @@ LAB = {
     "fiqa": {"keep": (6, -3, "left"), "minilm": (8, -11, "left"), "bge": (-7, 5, "right"),
              "cascade": (-7, 5, "right"), "ar": (6, -10, "left"), "rt": (4, -19, "left")},
     "msmarco": {"keep": (6, -3, "left"), "minilm": (6, 6, "left"), "bge": (0, -13, "center"),
-                "cascade": (-5, 7, "right"), "ar": (6, 4, "left"), "rt": (-2, -19, "right")},
+                "cascade": (-2, 7, "center"), "ar": (6, 4, "left"), "rt": (-2, -19, "right")},
 }
 
 
@@ -127,7 +127,7 @@ def f23():
                  label="ReTriage: one point per cost weight λ (high λ at left, λ = 0 at right)"),
           Line2D([], [], ls="", marker=">", color=OTHER, mfc="white", mew=1.3, ms=6,
                  label="Adaptive Re-Ranking router, trained on the same dataset")]
-    fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, -0.05), ncol=1, fontsize=7.5,
+    fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=1, fontsize=7.5,
                frameon=False, handlelength=2.0)
     F.save(fig, "f23_ar_tradeoff")
     with open(os.path.join(F.OUT, "data", "f23_ar_tradeoff.csv"), "w", newline="") as f:

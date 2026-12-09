@@ -1,0 +1,94 @@
+"""Turn the thesis LaTeX into one pandoc-friendly file: inline chapters, numbers from main.aux for
+refs, citations, captions and headings, the bibliography from main.bbl, PNG figures."""
+import re, sys, os
+
+T = sys.argv[1]            # thesis folder
+OUT = sys.argv[2]
+aux = open(os.path.join(T, "main.aux")).read()
+labels = {m.group(1): m.group(2) for m in re.finditer(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", aux)}
+cites = {m.group(1): m.group(2) for m in re.finditer(r"\\bibcite\{([^}]+)\}\{\{(\d+)\}", aux)}
+
+def inline(path):
+    s = open(path).read()
+    return re.sub(r"\\input\{([^}]+)\}", lambda m: inline(os.path.join(T, m.group(1) + ".tex")), s)
+
+s = inline(os.path.join(T, "main.tex"))
+s = re.sub(r"(?m)(?<!\\)%.*$", "", s)                      # comments
+s = s.replace("\\%", "PCTSIGN")
+
+# title page: plain centred lines
+s = re.sub(r"\\pagenumbering\{\w+\}|\\setcounter\{page\}\{\d+\}|\\clearpage|\\listoffigures|\\listoftables|\\tableofcontents", "", s)
+s = re.sub(r"\\vspace\{[^}]*\}|\\vfill", "", s)
+s = re.sub(r"\\todo\{((?:[^{}]|\{[^{}]*\})*)\}", r"\\textbf{[TODO: \1]}", s)
+s = s.replace("\\begin{abstract}", "\\chapter*{Abstract}").replace("\\end{abstract}", "")
+
+# figure and table captions get their numbers
+def number_float(m):
+    body = m.group(0)
+    lab = re.search(r"\\label\{([^}]+)\}", body)
+    kind = "Figure" if m.group(1) == "figure" else "Table"
+    if lab and lab.group(1) in labels:
+        body = body.replace("\\caption{", "\\caption{%s %s: " % (kind, labels[lab.group(1)]), 1)
+    return body
+s = re.sub(r"\\begin\{(figure|table)\}.*?\\end\{\1\}", number_float, s, flags=re.S)
+
+# headings get their numbers (numbered ones only)
+chap, sec = [0], [0, 0, 0]
+appendix = [False]
+def head(m):
+    cmd, star, title = m.group(1), m.group(2), m.group(3)
+    if star:
+        return m.group(0)
+    if cmd == "chapter":
+        chap[0] += 1; sec[:] = [0, 0, 0]
+        n = (chr(64 + chap[0]) if appendix[0] else str(chap[0]))
+        return "\\%s*{%s %s}" % (cmd, ("Appendix " + n + ":") if appendix[0] else n, title)
+    lvl = {"section": 0, "subsection": 1, "subsubsection": 2}[cmd]
+    sec[lvl] += 1
+    for i in range(lvl + 1, 3): sec[i] = 0
+    n = ".".join([chr(64 + chap[0]) if appendix[0] else str(chap[0])] + [str(x) for x in sec[:lvl + 1]])
+    return "\\%s*{%s %s}" % (cmd, n, title)
+parts = s.split("\\appendix")
+out = []
+for i, p in enumerate(parts):
+    if i == 1:
+        appendix[0] = True; chap[0] = 0
+    out.append(re.sub(r"\\(chapter|section|subsection|subsubsection)(\*?)\{((?:[^{}]|\{[^{}]*\})*)\}", head, p))
+s = "".join(out)
+
+# references to labels and equations
+s = re.sub(r"\\eqref\{([^}]+)\}", lambda m: "(%s)" % labels.get(m.group(1), "??"), s)
+s = re.sub(r"\\(?:ref|autoref)\{([^}]+)\}", lambda m: labels.get(m.group(1), "??"), s)
+# citations: numeric, as in the PDF
+def cite(m):
+    keys = [k.strip() for k in m.group(1).split(",")]
+    return "[" + ", ".join(cites.get(k, "??") for k in keys) + "]"
+s = re.sub(r"\\cite[pt]?\*?(?:\[[^\]]*\])?\{([^}]+)\}", cite, s)
+
+# bibliography from the .bbl, as numbered paragraphs
+bbl = open(os.path.join(T, "main.bbl")).read()
+items = re.split(r"\\bibitem\[[^\]]*\]\{[^}]+\}", bbl)[1:]
+lines = []
+for i, it in enumerate(items, 1):
+    it = it.replace("\\end{thebibliography}", "")
+    it = re.sub(r"\\newblock\s*", "", it)
+    it = re.sub(r"\\natexlab\{[^}]*\}", "", it)
+    it = re.sub(r"\\doi\{([^}]*)\}", r"doi: \1", it)
+    it = re.sub(r"\\eprint\{([^}]*)\}", r"\1", it)
+    it = re.sub(r"\\urlprefix|\\url\{([^}]*)\}", lambda m: m.group(1) or "", it)
+    lines.append("[%d] %s\n" % (i, " ".join(it.split())))
+bib = "\\chapter*{Bibliography}\n\n" + "\n\n".join(lines)
+s = re.sub(r"\\bibliographystyle\{[^}]*\}", "", s)
+s = re.sub(r"\\bibliography\{[^}]*\}", lambda m: bib, s)
+
+# figures as PNG
+s = re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^}]+?)(\.pdf)?\}",
+           lambda m: "\\includegraphics[width=6in]{fig/%s.png}" % os.path.basename(m.group(2)), s)
+s = re.sub(r"\\newcolumntype\{L\}\[1\]\{[^\n]*\n", "", s)
+s = re.sub(r"L\{(\d+(?:\.\d+)?cm)\}", r"p{\1}", s)
+s = re.sub(r"\\renewcommand\{\\arraystretch\}\{[^}]*\}|\\setlength\{\\tabcolsep\}\{[^}]*\}", "", s)
+s = re.sub(r"\\cmidrule(\([a-z]*\))?\{[^}]*\}", "", s)
+s = s.replace("PCTSIGN", "\\%")
+open(OUT, "w").write(s)
+missing = set(re.findall(r"\?\?", s))
+print("labels", len(labels), "cites", len(cites), "unresolved", s.count("??"))
