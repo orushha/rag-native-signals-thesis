@@ -447,7 +447,7 @@ queries).
 \centering
 \small
 \caption{Zero-shot comparison: both learned decision steps trained on the pooled training splits of
-SciFact, NFCorpus, FiQA and MS MARCO. Differences in nDCG@10 with paired bootstrap 95\% intervals over
+SciFact, NFCorpus, FiQA and MS MARCO (10,000 sampled MS MARCO queries; 18,899 in total). Differences in nDCG@10 with paired bootstrap 95\% intervals over
 test queries (10,000 draws). * the interval excludes 0. AR: Adaptive Re-Ranking router.}
 \label{tab:ar-transfer}
 \begin{tabular}{@{}lrrrr@{}}
@@ -470,8 +470,8 @@ FEVER (zero-shot) & $+0.131$* & $+0.127$* & $-0.003$* & $-0.105$* \\
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f24_ar_transfer.pdf}
-  \caption{Decision steps trained on the pooled training splits of four datasets and tested on those
-  and on four zero-shot datasets: nDCG@10 minus Always-MiniLM, with 95\% paired bootstrap intervals.
+  \caption{Decision steps trained on the pooled training splits of four datasets (18,899 queries) and
+  tested on those and on four zero-shot datasets: nDCG@10 minus Always-MiniLM, with 95\% paired bootstrap intervals.
   The query-only Adaptive Re-Ranking router falls below Always-MiniLM on NFCorpus, MS MARCO, DBPedia
   and FEVER; the Agreement rule and ReTriage, which decide from the retrieved lists, stay close to
   Always-m3 except on ArguAna, where MiniLM is worse than BM25.}
@@ -503,60 +503,88 @@ dataset's queries need it. Most of its loss comes from choosing too cheap: BM25 
 reranking was best costs 0.153 nDCG@10 on FEVER, 0.144 on MS MARCO and 0.103 on DBPedia, against at
 most 0.062 for choosing too expensive.
 
-\subsection{Does more training data help the router?}
+\FloatBarrier
+\subsection{Effect of training-set size on the router}
 \label{sec:ar-moredata}
+
+The replicated router was trained with 10,000 MS MARCO queries, while the paper's pooled training set
+holds 306,544 queries, most of them from MS MARCO (Section~\ref{sec:ar-repl}). A natural objection to
+the results above is therefore that the router is simply under-trained. To test this, the pooled
+router and pooled ReTriage were trained again with 50,000 sampled MS MARCO training queries. The
+larger sample contains the 10,000 used before, so the two runs differ only in the amount of MS MARCO
+data; the pooled set grows from 18,899 to 58,899 queries, and MS MARCO's share of it from 53 to 85\%.
+The label distribution hardly changes (BM25, MiniLM and m3 best for 59.7, 29.3 and 11.0\% of the
+queries, against 59.8, 28.1 and 12.1\%). Test sets, rerankers and evaluation are the same as in
+Section~\ref{sec:ar-transfer}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f25_ar_trainsize.pdf}
+  \caption{Effect of five times more MS MARCO training queries on the two learned decision steps
+  (pooled training; hollow: 10,000 MS MARCO queries, filled: 50,000). nDCG@10 minus Always-MiniLM,
+  mean of five seeds. The Agreement rule needs no training and is the same in both runs. The
+  Adaptive Re-Ranking router moves towards Always-MiniLM on MS MARCO, DBPedia and FEVER and away from
+  it on ArguAna, but stays left of the Agreement rule on every dataset. Intervals are given in
+  Table~\ref{tab:ar-moredata}.}
+  \label{fig:ar-trainsize}
+\end{figure}
 
 \begin{table}[t]
 \centering
 \small
-\caption{The pooled Adaptive Re-Ranking router (AR) trained with 10,000 and with 50,000 MS MARCO
-training queries (18,899 and 58,899 pooled queries; the larger sample contains the smaller). nDCG@10,
-share of test queries the router reranks at all and sends to m3, and the difference between the
-Agreement rule and the 50k router with paired bootstrap 95\% intervals (10,000 draws). * the interval
-excludes 0.}
+\caption{Pooled training with 10,000 and with 50,000 MS MARCO training queries. AR: Adaptive
+Re-Ranking router; RT: ReTriage. nDCG@10, the share of test queries the router reranks at all and
+sends to m3, and differences with paired bootstrap 95\% intervals (10,000 draws) for the 50k run.
+* the interval excludes 0.}
 \label{tab:ar-moredata}
-\begin{tabular}{@{}lrrrrr@{}}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{AR nDCG@10} & \multicolumn{2}{c}{AR choices, 10k $\to$ 50k} & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Dataset & 10k & 50k & reranked & to m3 & Rule $-$ AR 50k \\
+& \multicolumn{2}{c}{AR nDCG@10} & \multicolumn{2}{c}{AR choices, 10k $\to$ 50k} & \multicolumn{2}{c}{Differences, 50k} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Dataset & 10k & 50k & reranked & to m3 & Rule $-$ AR & RT $-$ Rule \\
 \midrule
-SciFact & 0.696 & 0.690 & 16 $\to$ 15\% & 11 $\to$ 7\% & $+0.030$* \\
-NFCorpus & 0.330 & 0.329 & 22 $\to$ 42\% & 6 $\to$ 16\% & $+0.014$* \\
-FiQA & 0.341 & 0.353 & 70 $\to$ 78\% & 59 $\to$ 68\% & $+0.017$* \\
-MS MARCO & 0.289 & 0.319 & 35 $\to$ 49\% & 8 $\to$ 15\% & $+0.077$* \\
+SciFact & 0.696 & 0.690 & 16 $\to$ 15\% & 11 $\to$ 7\% & $+0.030$* & $-0.004$ \\
+NFCorpus & 0.330 & 0.329 & 22 $\to$ 42\% & 6 $\to$ 16\% & $+0.014$* & $-0.002$ \\
+FiQA & 0.341 & 0.353 & 70 $\to$ 78\% & 59 $\to$ 68\% & $+0.017$* & $-0.009$* \\
+MS MARCO & 0.289 & 0.319 & 35 $\to$ 49\% & 8 $\to$ 15\% & $+0.077$* & $-0.002$ \\
 \midrule
-ArguAna (zero-shot) & 0.609 & 0.542 & 83 $\to$ 54\% & 67 $\to$ 36\% & $+0.079$* \\
-Quora (zero-shot) & 0.832 & 0.837 & 55 $\to$ 64\% & 35 $\to$ 40\% & $+0.041$* \\
-DBPedia (zero-shot) & 0.347 & 0.393 & 38 $\to$ 69\% & 13 $\to$ 17\% & $+0.040$* \\
-FEVER (zero-shot) & 0.641 & 0.675 & 51 $\to$ 69\% & 27 $\to$ 14\% & $+0.097$* \\
+ArguAna & 0.609 & 0.542 & 83 $\to$ 54\% & 67 $\to$ 36\% & $+0.079$* & $-0.118$* \\
+Quora & 0.832 & 0.837 & 55 $\to$ 64\% & 35 $\to$ 40\% & $+0.041$* & $-0.016$* \\
+DBPedia & 0.347 & 0.393 & 38 $\to$ 69\% & 13 $\to$ 17\% & $+0.040$* & $-0.004$ \\
+FEVER & 0.641 & 0.675 & 51 $\to$ 69\% & 27 $\to$ 14\% & $+0.097$* & $-0.009$* \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The replicated router was trained on 10,000 MS MARCO queries, the paper's on far more. To test whether
-this explains its weakness, the pooled router and ReTriage were trained again with 50,000 sampled MS
-MARCO training queries, which include the 10,000 used before (58,899 pooled queries in total, with
-label shares of 59.7, 29.3 and 11.0\%). Table~\ref{tab:ar-moredata} shows the result.
+Figure~\ref{fig:ar-trainsize} and Table~\ref{tab:ar-moredata} show the result. The additional data
+helps the router where it was weakest: nDCG@10 rises by 0.030 on MS MARCO, 0.046 on DBPedia and 0.034
+on FEVER. The gain comes mainly from reranking more often (DBPedia 38 to 69\% of the queries, FEVER 51
+to 69\%), which reduces the loss from choosing too cheap identified in
+Section~\ref{sec:ar-why-router}. The improvement is limited, however. The router remains below
+Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER; on MS MARCO it closes 29\% of its gap (0.319
+against 0.393). On ArguAna it loses 0.067, mainly because it now sends 36\% instead of 67\% of the
+queries to m3, the reranker that helps most there. The Agreement rule remains significantly better
+than the router on all eight datasets, and ReTriage is better than the router on six (intervals
+excluding 0), level on FiQA and worse on ArguAna.
 
-More data helps where the router was weakest: $+0.030$ on MS MARCO, $+0.046$ on DBPedia and $+0.034$ on
-FEVER. It gains mainly by reranking more often (DBPedia 38 to 69\% of the queries, FEVER 51 to 69\%),
-which reduces its loss from choosing too cheap. It still falls below Always-MiniLM on NFCorpus, MS
-MARCO, DBPedia and FEVER, and on MS MARCO it closes less than a third of its gap (0.319 against
-0.393). On ArguAna it loses 0.067, because it now sends 36\% of the queries to m3 instead of 67\%. The
-Agreement rule remains significantly better than the router on all eight datasets.
+The per-query behaviour described in Section~\ref{sec:ar-why-router} does not change. On ArguAna the
+50k router sends 36\% of the queries for which m3 is best to m3, and 36\% of the others; on FEVER 14
+and 14\%; on MS MARCO 17 and 14\%. The extra data moved the router's dataset-level choice frequencies
+towards those of MS MARCO, where m3 rarely helps, but it did not teach the router which queries of a
+dataset need a reranker. Its validation accuracy stays between 0.43 and 0.51 for three balanced
+classes.
 
-The pattern of Section~\ref{sec:ar-why-router} is unchanged. On ArguAna the router sends 36\% of the
-queries for which m3 is best to m3, and 36\% of the others; on FEVER 14 and 14\%; on MS MARCO 17 and
-14\%. The extra data moved how often the router chooses each option per dataset, towards MS MARCO,
-which makes up 85\% of the new pool and where m3 rarely helps. It did not teach the router which
-queries of a dataset need a reranker. ReTriage, trained on the same pool, moves the same way: it calls
-m3 less (reranker time on FEVER 708 to 495\,ms, on ArguAna 992 to 687\,ms) and loses a little where m3
-helps (ArguAna 0.580 to 0.503, Quora 0.869 to 0.862); it stays level with or below the rule on every
-dataset. A larger pool is not automatically a better one: its mix matters as much as its size. The
-paper's pooled set is still about five times larger, so this test reduces the training-size caveat
-but does not remove it.
+ReTriage, trained on the same pool, shifts in the same direction. It calls m3 less often (reranker
+time on FEVER falls from 708 to 495\,ms, on ArguAna from 992 to 687\,ms) and loses some quality where
+m3 helps (ArguAna 0.580 to 0.503, Quora 0.869 to 0.862). It stays level with the rule on four datasets
+and below it on the other four. For both learned decision steps, a larger training pool is therefore
+not automatically a better one: when one dataset dominates the pool, the learned policy follows that
+dataset's cost-quality balance. The paper's pooled set is still about five times larger than the one
+tested here, so this experiment reduces the training-size caveat but does not remove it; it does show
+that the gap to the training-free rule does not close as the router's training data grows fivefold.
 
+\FloatBarrier
 \subsection{Why the Agreement rule works, and where it does not}
 \label{sec:ar-why-rule}
 

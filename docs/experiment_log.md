@@ -2040,9 +2040,12 @@ on FiQA, ArguAna, Quora and FEVER and level on the other four.
 3. The paper's pooled set (306,544 queries) is still about five times larger; this run reduces but
    does not remove the training-size caveat.
 
-**Next step.** Decide whether E31 goes into Section 6.3 as a robustness check next to E25
-(proposed) or replaces it; then update 6.3.1 to 6.3.3, Table 6.4, f24, limitations, Chapter 7
-future work and docs/provenance.md.
+**In the thesis (9 Dec 2026).** Robustness check next to E25, not a replacement: Section 6.3.5
+"Effect of training-set size on the router", Figure 6.11 (f25_ar_trainsize, `python3
+src/make_ar_figures.py f25`, data in figures/data/f25_ar_trainsize.csv), Table 6.5; pointers in 6.3.1
+to 6.3.3, Chapter 4, limitations, future work, abstract, introduction and conclusion. Per-query router
+analysis for the 50k router: results/e31_router_errors.txt (`python src/ar_router_errors.py --pooled
+results/ar_router_pooled50k.jsonl --ds <all 8>`).
 
 ## E32: the 62 BGE breaks read by hand (8 Dec 2026)
 

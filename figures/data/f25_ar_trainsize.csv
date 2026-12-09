@@ -1,0 +1,41 @@
+dataset,method,pool,diff_vs_minilm
+scifact,Agreement rule,none,0.0342
+scifact,ReTriage,10k,0.0378
+scifact,ReTriage,50k,0.0306
+scifact,Adaptive Re-Ranking,10k,0.0105
+scifact,Adaptive Re-Ranking,50k,0.0044
+nfcorpus,Agreement rule,none,-0.0058
+nfcorpus,ReTriage,10k,-0.0107
+nfcorpus,ReTriage,50k,-0.0076
+nfcorpus,Adaptive Re-Ranking,10k,-0.0189
+nfcorpus,Adaptive Re-Ranking,50k,-0.0199
+fiqa,Agreement rule,none,0.0293
+fiqa,ReTriage,10k,0.0247
+fiqa,ReTriage,50k,0.0198
+fiqa,Adaptive Re-Ranking,10k,0.0002
+fiqa,Adaptive Re-Ranking,50k,0.0124
+msmarco,Agreement rule,none,0.002
+msmarco,ReTriage,10k,-0.0005
+msmarco,ReTriage,50k,0.0003
+msmarco,Adaptive Re-Ranking,10k,-0.1048
+msmarco,Adaptive Re-Ranking,50k,-0.0745
+arguana,Agreement rule,none,0.1929
+arguana,ReTriage,10k,0.1517
+arguana,ReTriage,50k,0.075
+arguana,Adaptive Re-Ranking,10k,0.1808
+arguana,Adaptive Re-Ranking,50k,0.1138
+quora,Agreement rule,none,0.0464
+quora,ReTriage,10k,0.0372
+quora,ReTriage,50k,0.0302
+quora,Adaptive Re-Ranking,10k,-0.0
+quora,Adaptive Re-Ranking,50k,0.0053
+dbpedia-entity,Agreement rule,none,0.004
+dbpedia-entity,ReTriage,10k,-0.0023
+dbpedia-entity,ReTriage,50k,-0.0003
+dbpedia-entity,Adaptive Re-Ranking,10k,-0.0818
+dbpedia-entity,Adaptive Re-Ranking,50k,-0.0355
+fever,Agreement rule,none,0.0252
+fever,ReTriage,10k,0.022
+fever,ReTriage,50k,0.0158
+fever,Adaptive Re-Ranking,10k,-0.1054
+fever,Adaptive Re-Ranking,50k,-0.0718

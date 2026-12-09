@@ -9,7 +9,12 @@ f24  Transfer. Both learned decision steps trained once on the pooled train spli
      NFCorpus, FiQA and MS MARCO, tested on those four and on four zero-shot datasets. Per dataset:
      nDCG@10 minus Always-MiniLM, with 95% paired bootstrap intervals (10,000 draws over test
      queries), from results/e25_pooled_perquery.json (written by src/ar_ci_pooled.py --dump).
-Writes figures/f23_ar_tradeoff.pdf/.png, figures/f24_ar_transfer.pdf/.png and their data CSVs.
+f25  Training-set size (E31). Same layout as f24: per dataset, nDCG@10 minus Always-MiniLM for the
+     pooled router and pooled ReTriage trained with 10,000 MS MARCO queries (hollow marker,
+     results/e25_pooled_perquery.json) and with 50,000 (filled marker, results/e31_pooled50k_perquery.json),
+     joined by an arrow; the Agreement rule (needs no training) as reference.
+Writes figures/f23_ar_tradeoff.pdf/.png, figures/f24_ar_transfer.pdf/.png, figures/f25_ar_trainsize.pdf/.png
+and their data CSVs.
 Run from the repo root: python3 src/make_ar_figures.py
 """
 import csv
@@ -185,11 +190,67 @@ def f24(draws=10000):
         csv.writer(f).writerows(rows)
 
 
+def f25():
+    a = json.load(open("results/e25_pooled_perquery.json"))
+    b = json.load(open("results/e31_pooled50k_perquery.json"))
+    order = ["scifact", "nfcorpus", "fiqa", "msmarco", "arguana", "quora", "dbpedia-entity", "fever"]
+    fig, ax = plt.subplots(figsize=(F.TEXTW, 4.0))
+    rows = [["dataset", "method", "pool", "diff_vs_minilm"]]
+    ys, y = {}, 0.0
+    for i, ds in enumerate(order):
+        if i == 4:
+            y += 0.7
+        ys[ds] = y
+        y += 1.0
+    off = {"Agreement rule": -0.25, "ReTriage": 0.0, "Adaptive Re-Ranking": 0.25}
+    for ds in order:
+        base_a, base_b = np.mean(a[ds]["Always-MiniLM"]), np.mean(b[ds]["Always-MiniLM"])
+        assert abs(base_a - base_b) < 1e-9, ds   # same test queries, same MiniLM run
+        r = np.mean(a[ds]["Agreement rule"]) - base_a
+        ax.plot([r], [ys[ds] + off["Agreement rule"]], "^", color=F.COL["cascade"], ms=6.5, mec=F.COL["cascade"], mew=0.8, zorder=4)
+        rows.append([ds, "Agreement rule", "none", round(float(r), 4)])
+        for key, col, mk in (("ReTriage", OURS, "o"), ("Adaptive Re-Ranking", OTHER, ">")):
+            x0, x1 = np.mean(a[ds][key]) - base_a, np.mean(b[ds][key]) - base_b
+            yy = ys[ds] + off[key]
+            ax.plot([x0, x1], [yy, yy], color=col, lw=1.4, alpha=0.55, solid_capstyle="butt", zorder=3)
+            ax.plot([x0], [yy], mk, color=col, ms=6, mfc="white", mec=col, mew=1.3, zorder=4)
+            ax.plot([x1], [yy], mk, color=col, ms=6.5, mec=col, mew=0.8, zorder=5)
+            rows.append([ds, key, "10k", round(float(x0), 4)])
+            rows.append([ds, key, "50k", round(float(x1), 4)])
+    ax.axvline(0, color=F.COL["minilm"], lw=1.2, zorder=2)
+    ax.text(0.002, -0.8, "Always-MiniLM", color=F.COL["minilm"], fontsize=7, ha="left", va="center")
+    ax.set_yticks([ys[d] for d in order])
+    ax.set_yticklabels([TITLES[d].replace(" (dev)", "") for d in order], fontsize=7.5)
+    ax.set_ylim(ys[order[-1]] + 0.6, -1.1)
+    ax.axhline((ys["msmarco"] + ys["arguana"]) / 2, color=F.GRID, lw=0.8)
+    ax.text(1.0, ys["scifact"] - 0.5, "datasets in the pooled training set", transform=ax.get_yaxis_transform(),
+            ha="right", fontsize=7, color=F.INK2, style="italic")
+    ax.text(1.0, ys["arguana"] - 0.5, "zero-shot datasets", transform=ax.get_yaxis_transform(),
+            ha="right", fontsize=7, color=F.INK2, style="italic")
+    ax.set_xlabel("nDCG@10 difference from Always-MiniLM")
+    ax.grid(axis="x", color=F.GRID, lw=0.8)
+    ax.grid(axis="y", visible=False)
+    ax.set_axisbelow(True)
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], ls="", marker="^", color=F.COL["cascade"], ms=6.5, label="Agreement rule (no training)"),
+          Line2D([], [], ls="", marker="o", color=OURS, mfc="white", mew=1.3, ms=6, label="ReTriage, 10k"),
+          Line2D([], [], ls="", marker="o", color=OURS, ms=6.5, label="ReTriage, 50k"),
+          Line2D([], [], ls="", marker=">", color=OTHER, mfc="white", mew=1.3, ms=6, label="Adaptive Re-Ranking, 10k"),
+          Line2D([], [], ls="", marker=">", color=OTHER, ms=6.5, label="Adaptive Re-Ranking, 50k")]
+    fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.55, -0.08), ncol=5, fontsize=7,
+               frameon=False, handlelength=1.2, columnspacing=1.0)
+    F.save(fig, "f25_ar_trainsize")
+    with open(os.path.join(F.OUT, "data", "f25_ar_trainsize.csv"), "w", newline="") as f:
+        csv.writer(f).writerows(rows)
+
+
 if __name__ == "__main__":
     F.style()
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)
-    which = sys.argv[1:] or ["f23", "f24"]
+    which = sys.argv[1:] or ["f23", "f24", "f25"]
     if "f23" in which:
         f23()
     if "f24" in which:
         f24()
+    if "f25" in which:
+        f25()
