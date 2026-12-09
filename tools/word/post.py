@@ -31,12 +31,30 @@ s = s[:body] + "".join(new) + s[ab:]
 
 # contents field before chapter 1
 i = para_start(s, s.index(">%s<" % os.environ.get("TOC_BEFORE", "1 Introduction")))
+# the contents are written out (chapters and sections), inside a TOC field that Word can still update
+heads = []
+for pm in re.finditer(r"<w:p(?: [^>]*)?>(.*?)</w:p>", s[i:], re.S):
+    st = re.search(r'<w:pStyle w:val="Heading([12])"', pm.group(1))
+    if st:
+        txt = "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", pm.group(1))).strip()
+        if txt:
+            heads.append((int(st.group(1)), txt))
+def entry(lvl, txt, pre="", post=""):
+    ind = '<w:ind w:left="%d"/>' % (0 if lvl == 1 else 440)
+    sp = '<w:spacing w:before="%d" w:after="0"/>' % (120 if lvl == 1 else 0)
+    b = "<w:rPr><w:b/></w:rPr>" if lvl == 1 else ""
+    return ('<w:p><w:pPr>%s%s</w:pPr>%s<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>%s</w:p>'
+            % (sp, ind, pre, b, txt, post))
+begin = ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+         '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r>'
+         '<w:r><w:fldChar w:fldCharType="separate"/></w:r>')
+end = '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+paras = [entry(l, t) for l, t in heads]
+if paras:
+    paras[0] = entry(heads[0][0], heads[0][1], pre=begin)
+    paras[-1] = paras[-1].replace("</w:p>", end + "</w:p>")
 toc = ('<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Contents</w:t></w:r></w:p>'
-       '<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r>'
-       '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r>'
-       '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
-       '<w:r><w:t>Right-click here and choose Update Field to build the table of contents.</w:t></w:r>'
-       '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>')
+       + "".join(paras))
 s = s[:i] + toc + s[i:]
 
 # TODO markers in red
