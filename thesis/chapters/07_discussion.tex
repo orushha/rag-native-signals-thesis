@@ -95,8 +95,10 @@ over unique queries.
 \paragraph{The replicated router.} The Adaptive Re-Ranking router was re-implemented from the paper.
 It matches the paper within 0.015 nDCG@10 on SciFact, NFCorpus and FiQA but is clearly weaker on MS
 MARCO, most likely because it was trained on 10,000 instead of several hundred thousand MS MARCO
-queries. A router trained on more data might transfer better than the one compared here; the zero-shot
-result agrees, however, with the paper's own zero-shot table for FEVER and DBPedia. On ArguAna,
+queries. With 50,000 MS MARCO training queries (Section~\ref{sec:ar-moredata}) the router improves on MS
+MARCO, DBPedia and FEVER but stays below the Agreement rule on all eight datasets and below
+Always-MiniLM on four. The paper's pooled set is still about five times larger, so a router trained on
+all of it might do better. The zero-shot result agrees, however, with the paper's own zero-shot table for FEVER and DBPedia. On ArguAna,
 self-matches were removed; the paper's BM25 score on ArguAna (0.368) is close to this thesis's score
 before the removal (0.352), so the two ArguAna numbers may not be directly comparable. In the main setting (PopQA and TriviaQA), the router's training labels use a simpler
 linear time penalty than the paper's utility (Section~\ref{sec:compared}); the benchmark replication
@@ -115,8 +117,9 @@ Wikipedia-style page titles and do not apply directly to collections without the
 \label{sec:disc-future}
 
 \paragraph{A fairer router comparison.} Training the Adaptive Re-Ranking router on the full pooled
-training data of the paper would show how much of its zero-shot weakness is due to training data
-size.
+training data of the paper, about five times the 58,899 queries tested here, would show whether the
+trend of Section~\ref{sec:ar-moredata} continues. That section suggests that the mix of datasets in
+the pool matters as much as its size, so a pool balanced across datasets is worth testing too.
 
 \paragraph{LLM rerankers and reranking depth.} The same decision applies to large language model
 rerankers, whose cost per query is far higher than a cross-encoder's, and can be combined with

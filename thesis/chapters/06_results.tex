@@ -401,9 +401,8 @@ training set, 59.8\% of the queries are best served by BM25, 28.1\% by MiniLM an
 59.6, 28.8 and 11.6\% in the paper. The router trained per dataset is within 0.015 of the paper on
 SciFact, NFCorpus and FiQA. On MS MARCO it is clearly weaker (0.304 against 0.363). The likely
 reason is training data: this thesis samples 10,000 MS MARCO training queries, while the paper's
-router was trained on 306,544 pooled queries, most of them from MS MARCO. This is a limitation for the
-comparisons below that involve the router; a router trained on far more MS MARCO queries might do
-better, which was not tested.
+router was trained on 306,544 pooled queries, most of them from MS MARCO. Section~\ref{sec:ar-moredata}
+repeats the pooled comparison with five times as many MS MARCO training queries.
 
 \subsection{In-domain: quality at equal cost}
 \label{sec:ar-indomain}
@@ -425,7 +424,8 @@ not above, the router's. At equal or lower cost, ReTriage is better than the rou
 213\,ms against 0.291 at 279\,ms; $+0.052$, $[+0.040, +0.065]$), equal on SciFact (0.699 at 113\,ms against
 0.694 at 161\,ms; $+0.004$, $[-0.011, +0.021]$) and slightly worse on NFCorpus (0.338 at 179\,ms against
 0.345 at 240\,ms; $-0.007$, $[-0.013, -0.002]$). On MS MARCO, ReTriage reaches 0.391 at 35\,ms against
-0.304 at 48\,ms for the router, but the router is under-trained there (Section~\ref{sec:ar-repl}).
+0.304 at 48\,ms for the router, but the router may be under-trained there (Sections~\ref{sec:ar-repl}
+and~\ref{sec:ar-moredata}).
 
 On NFCorpus and MS MARCO, no decision step is worth its cost: m3 is no better than MiniLM, and
 Always-MiniLM gives the best quality (0.349 and 0.393) at the lowest reranker cost. A decision step
@@ -437,7 +437,8 @@ can only gain where the expensive reranker helps for some queries and not for ot
 For the zero-shot test, both learned decision steps are trained once on the pooled training splits of
 the four in-domain datasets (18,899 queries) and tested on all eight. The paper's router was trained on far more
 data (306,544 queries), so its own zero-shot results are the reference for whether the pattern below
-comes from the smaller training set: they show the same pattern (below). The four zero-shot datasets are
+comes from the smaller training set: they show the same pattern (below). Section~\ref{sec:ar-moredata}
+also repeats the test with a larger training set. The four zero-shot datasets are
 those of the paper. On ArguAna, BM25 returns the query itself as a candidate, because the queries are
 documents of the corpus; as in the BEIR evaluation, these self-matches are removed (1,298 of 1,406
 queries).
@@ -502,6 +503,60 @@ dataset's queries need it. Most of its loss comes from choosing too cheap: BM25 
 reranking was best costs 0.153 nDCG@10 on FEVER, 0.144 on MS MARCO and 0.103 on DBPedia, against at
 most 0.062 for choosing too expensive.
 
+\subsection{Does more training data help the router?}
+\label{sec:ar-moredata}
+
+\begin{table}[t]
+\centering
+\small
+\caption{The pooled Adaptive Re-Ranking router (AR) trained with 10,000 and with 50,000 MS MARCO
+training queries (18,899 and 58,899 pooled queries; the larger sample contains the smaller). nDCG@10,
+share of test queries the router reranks at all and sends to m3, and the difference between the
+Agreement rule and the 50k router with paired bootstrap 95\% intervals (10,000 draws). * the interval
+excludes 0.}
+\label{tab:ar-moredata}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{AR nDCG@10} & \multicolumn{2}{c}{AR choices, 10k $\to$ 50k} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Dataset & 10k & 50k & reranked & to m3 & Rule $-$ AR 50k \\
+\midrule
+SciFact & 0.696 & 0.690 & 16 $\to$ 15\% & 11 $\to$ 7\% & $+0.030$* \\
+NFCorpus & 0.330 & 0.329 & 22 $\to$ 42\% & 6 $\to$ 16\% & $+0.014$* \\
+FiQA & 0.341 & 0.353 & 70 $\to$ 78\% & 59 $\to$ 68\% & $+0.017$* \\
+MS MARCO & 0.289 & 0.319 & 35 $\to$ 49\% & 8 $\to$ 15\% & $+0.077$* \\
+\midrule
+ArguAna (zero-shot) & 0.609 & 0.542 & 83 $\to$ 54\% & 67 $\to$ 36\% & $+0.079$* \\
+Quora (zero-shot) & 0.832 & 0.837 & 55 $\to$ 64\% & 35 $\to$ 40\% & $+0.041$* \\
+DBPedia (zero-shot) & 0.347 & 0.393 & 38 $\to$ 69\% & 13 $\to$ 17\% & $+0.040$* \\
+FEVER (zero-shot) & 0.641 & 0.675 & 51 $\to$ 69\% & 27 $\to$ 14\% & $+0.097$* \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The replicated router was trained on 10,000 MS MARCO queries, the paper's on far more. To test whether
+this explains its weakness, the pooled router and ReTriage were trained again with 50,000 sampled MS
+MARCO training queries, which include the 10,000 used before (58,899 pooled queries in total, with
+label shares of 59.7, 29.3 and 11.0\%). Table~\ref{tab:ar-moredata} shows the result.
+
+More data helps where the router was weakest: $+0.030$ on MS MARCO, $+0.046$ on DBPedia and $+0.034$ on
+FEVER. It gains mainly by reranking more often (DBPedia 38 to 69\% of the queries, FEVER 51 to 69\%),
+which reduces its loss from choosing too cheap. It still falls below Always-MiniLM on NFCorpus, MS
+MARCO, DBPedia and FEVER, and on MS MARCO it closes less than a third of its gap (0.319 against
+0.393). On ArguAna it loses 0.067, because it now sends 36\% of the queries to m3 instead of 67\%. The
+Agreement rule remains significantly better than the router on all eight datasets.
+
+The pattern of Section~\ref{sec:ar-why-router} is unchanged. On ArguAna the router sends 36\% of the
+queries for which m3 is best to m3, and 36\% of the others; on FEVER 14 and 14\%; on MS MARCO 17 and
+14\%. The extra data moved how often the router chooses each option per dataset, towards MS MARCO,
+which makes up 85\% of the new pool and where m3 rarely helps. It did not teach the router which
+queries of a dataset need a reranker. ReTriage, trained on the same pool, moves the same way: it calls
+m3 less (reranker time on FEVER 708 to 495\,ms, on ArguAna 992 to 687\,ms) and loses a little where m3
+helps (ArguAna 0.580 to 0.503, Quora 0.869 to 0.862); it stays level with or below the rule on every
+dataset. A larger pool is not automatically a better one: its mix matters as much as its size. The
+paper's pooled set is still about five times larger, so this test reduces the training-size caveat
+but does not remove it.
+
 \subsection{Why the Agreement rule works, and where it does not}
 \label{sec:ar-why-rule}
 
@@ -559,7 +614,7 @@ expensive one is much slower.
 better than deciding from the query: in-domain ReTriage matches or beats the router at equal cost on
 three of four datasets, and with pooled training both list-based decision steps beat the router on
 seven or eight of eight datasets. The router fails because it learns a dataset's typical need, not a
-query's. Within the list-based steps, the training-free rule is the most robust.
+query's; five times more MS MARCO training data shifts that typical need but does not change this. Within the list-based steps, the training-free rule is the most robust.
 
 \section{RQ3: Effect on the final answers}
 \label{sec:rq3}

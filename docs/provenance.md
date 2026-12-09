@@ -38,6 +38,7 @@ Differences from the paper (state them in the thesis):
 - Splits: the paper uses a 75/25 train/test ratio on each dataset's official train split; this
   thesis trains on the official train split and evaluates on the official test (dev for MS MARCO)
   split. MS MARCO training uses a random sample of 10,000 training queries (seed 0), not all 502k.
+  E31 repeats the pooled comparison with a sample of 50,000 (seed 0; it contains the 10,000).
 - Hardware: the paper ran rerankers in FP16 on an L40S; the replication scores on a V100. Times
   are not compared across papers, only within this thesis.
 - In the main thesis setting (Contriever, PopQA and TriviaQA), the same recipe is re-trained with
