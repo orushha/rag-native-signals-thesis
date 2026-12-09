@@ -14,12 +14,12 @@ def para_start(s, i):
 
 # title page: everything before the Abstract heading, centred
 body = s.index("<w:body>") + 8
-ab = para_start(s, s.index(">Abstract<"))
+ab = para_start(s, s.index(">%s<" % os.environ.get("TITLE_END", "Abstract")))
 pars = re.findall(r"<w:p(?: [^>]*)?>.*?</w:p>", s[body:ab], re.S)
 new = []
 for par in pars:
     spacing = '<w:spacing w:after="240"/>'
-    if "When Is Reranking Worth It" in par:
+    if os.environ.get("BIG", "When Is Reranking Worth It") in par:
         spacing = '<w:spacing w:before="2400" w:after="600"/>'
         par = par.replace("<w:rPr>", '<w:rPr><w:sz w:val="40"/><w:szCs w:val="40"/>')
     if "<w:pPr>" in par:
@@ -30,7 +30,7 @@ for par in pars:
 s = s[:body] + "".join(new) + s[ab:]
 
 # contents field before chapter 1
-i = para_start(s, s.index(">1 Introduction<"))
+i = para_start(s, s.index(">%s<" % os.environ.get("TOC_BEFORE", "1 Introduction")))
 toc = ('<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Contents</w:t></w:r></w:p>'
        '<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r>'
        '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r>'

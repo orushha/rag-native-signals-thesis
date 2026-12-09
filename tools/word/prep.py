@@ -12,14 +12,15 @@ def inline(path):
     s = open(path).read()
     return re.sub(r"\\input\{([^}]+)\}", lambda m: inline(os.path.join(T, m.group(1) + ".tex")), s)
 
-s = inline(os.path.join(T, "main.tex"))
+s = inline(os.environ.get("MAIN") or os.path.join(T, "main.tex"))
 s = re.sub(r"(?m)(?<!\\)%.*$", "", s)                      # comments
 s = s.replace("\\%", "PCTSIGN")
 
 # title page: plain centred lines
 s = re.sub(r"\\pagenumbering\{\w+\}|\\setcounter\{page\}\{\d+\}|\\clearpage|\\listoffigures|\\listoftables|\\tableofcontents", "", s)
 s = re.sub(r"\\vspace\{[^}]*\}|\\vfill", "", s)
-s = re.sub(r"\\todo\{((?:[^{}]|\{[^{}]*\})*)\}", r"\\textbf{[TODO: \1]}", s)
+TODO_REPL = "" if os.environ.get("NO_TODO") else r"\\textbf{[TODO: \1]}"
+s = re.sub(r"\\todo\{((?:[^{}]|\{[^{}]*\})*)\}", TODO_REPL, s)
 s = s.replace("\\begin{abstract}", "\\chapter*{Abstract}").replace("\\end{abstract}", "")
 
 # figure and table captions get their numbers
@@ -33,7 +34,7 @@ def number_float(m):
 s = re.sub(r"\\begin\{(figure|table)\}.*?\\end\{\1\}", number_float, s, flags=re.S)
 
 # headings get their numbers (numbered ones only)
-chap, sec = [0], [0, 0, 0]
+chap, sec = [int(os.environ.get("CHAP0", "0"))], [0, 0, 0]
 appendix = [False]
 def head(m):
     cmd, star, title = m.group(1), m.group(2), m.group(3)
@@ -63,13 +64,17 @@ s = re.sub(r"\\(?:ref|autoref)\{([^}]+)\}", lambda m: labels.get(m.group(1), "??
 def cite(m):
     keys = [k.strip() for k in m.group(1).split(",")]
     return "[" + ", ".join(cites.get(k, "??") for k in keys) + "]"
+USED = set(int(cites[k.strip()]) for m in re.finditer(r"\\cite\w*\*?(?:\[[^\]]*\])?\{([^}]+)\}", s) for k in m.group(1).split(",") if k.strip() in cites)
 s = re.sub(r"\\cite[pt]?\*?(?:\[[^\]]*\])?\{([^}]+)\}", cite, s)
 
 # bibliography from the .bbl, as numbered paragraphs
 bbl = open(os.path.join(T, "main.bbl")).read()
 items = re.split(r"\\bibitem\[[^\]]*\]\{[^}]+\}", bbl)[1:]
+used = set(USED)
 lines = []
 for i, it in enumerate(items, 1):
+    if os.environ.get("BIB_SUBSET") and i not in used:
+        continue
     it = it.replace("\\end{thebibliography}", "")
     it = re.sub(r"\\newblock\s*", "", it)
     it = re.sub(r"\\natexlab\{[^}]*\}", "", it)
