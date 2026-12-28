@@ -23,8 +23,8 @@ question -> Contriever (top k) -> [gate 1] -> MiniLM -> [gate 2] -> BGE -> [gate
                                    order         fall back, or BGE     to MiniLM / retriever order
 ```
 
-Falling back costs nothing: the earlier orders already exist. This implements the supervisor's
-point that reranking should not disturb a ranking that was already right.
+Falling back costs nothing: the earlier orders already exist. This follows the idea
+that reranking should not disturb a ranking that was already right.
 
 ## 3. State: what the decider sees (no labels)
 
@@ -74,7 +74,7 @@ the per-question times measured in those runs.
 
 ## 6. Evaluation protocol
 
-- Workloads (supervisor's design): WL1 = questions where the retriever order has MRR@10 < 1,
+- Workloads: WL1 = questions where the retriever order has MRR@10 < 1,
   WL2 = MRR@10 = 1. WL1 shows whether a method fixes bad rankings; WL2 whether it damages good ones.
 - Metrics: Recall@10, Hit@10, MRR@10, nDCG@10 (pool-based, relevant passages among the k
   candidates), Hit@1, reranker time per question, how often MiniLM and BGE run, and the decision

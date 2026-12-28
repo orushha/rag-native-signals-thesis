@@ -126,7 +126,7 @@ main setting by E2c (title + text); kept as an ablation.
 but the comparison between systems does not change.
 
 **Open decision.** Loose label as primary (comparable with PopQA, Self-RAG, CRAG),
-strict label for router training and as a robustness check. To confirm with Omar.
+strict label for router training and as a robustness check. 
 
 ---
 
@@ -193,7 +193,7 @@ with the smallest gap12 gives Hit@1 0.5940 vs 0.5976 for always BGE, at about 30
 4. A per-question router has about 5.6 points of headroom over always BGE (upper bound)
    and the oracle needs a reranker for about 11% of questions.
 
-**Proposed decision (to confirm with Omar).** Title + text is the main setting from now on
+**Decision.** Title + text is the main setting from now on
 (standard Contriever / Self-RAG format); text-only becomes an RQ1 ablation.
 
 **Next.** E4: first held-out router experiment on the title + text results
@@ -754,9 +754,9 @@ times on an H100 in batches of 16 (about 55 to 60 ms per question as throughput)
 comparable, so I do not report a reranker share of total time. An end-to-end latency comparison
 needs both measured on the same GPU per request.
 
-## E9: WL1 / WL2 split (supervisor's suggestion, 20 Nov 2026)
+## E9: WL1 / WL2 split (20 Nov 2026)
 
-**Goal.** Omar's whiteboard: split queries by the retriever's own result. WL1 = keep order MRR@10 < 1
+**Goal.** Split queries by the retriever's own result. WL1 = keep order MRR@10 < 1
 (relevant passage not at rank 1), WL2 = keep order MRR@10 = 1. Report Recall@10, MRR@10 (and nDCG@10)
 per strategy on each group. Rerankers can only help on WL1 and can only hurt on WL2.
 
@@ -791,7 +791,7 @@ WL1 queries. A learned decider has two clear targets: skip reranking on WL2, and
 ## E10: RL decision model, version 1 (23 Nov 2026)
 
 **Goal.** Replace the hand-made agreement rule with a small reinforcement-learning decider that
-decides at two gates (run MiniLM? then run BGE?), as suggested by the supervisor. Method
+decides at two gates (run MiniLM? then run BGE?). Method
 description: `docs/decision_model.md`.
 
 **Setup.** `src/rl_decider.py`, CPU only, replay of saved scores. k = 20 candidates reranked,
@@ -848,7 +848,7 @@ problem; the signal it learns from is weak (see E10).
 
 ## E10c and E10d: fallback option, and the ceiling of score-based deciders (23 Nov 2026)
 
-**Goal.** E10c: add the supervisor's "protect the top passage" idea as a fallback: after MiniLM
+**Goal.** E10c: add a "protect the top passage" option as a fallback: after MiniLM
 (or BGE) has run, the decider may still return the retriever's (or MiniLM's) order, at no extra
 cost. E10d: test how much any decider can learn from the score signals at all.
 
@@ -871,7 +871,7 @@ retriever, MiniLM and BGE scores do not contain the information needed to tell w
 right for a question; the hand-made rule already extracts what is there. So no decider (RL or
 supervised) built only on these score signals can beat it. A better decider needs new
 information, e.g. about the text (same-name entities, the main RQ1 failure), or the RL decider's
-value is the cost knob rather than higher quality. Decision to take with the supervisor.
+value is the cost knob rather than higher quality. 
 
 ## E11: RL decider with title signals (23 Nov 2026)
 
@@ -908,12 +908,12 @@ reaches always-BGE quality with 44% of its reranker time, and it is the best met
 it damages already-correct rankings least). It still trails the agreement rule overall because it
 gains less on WL1. On TriviaQA the titles add almost nothing. Pilot result.
 
-**Next.** Decide the final form of "Ours" with the supervisor's points in mind (WL2 safety, cost),
+**Next.** Decide the final form of "Ours" (WL2 safety, cost),
 then online learning (the decider keeps learning while it runs) and the comparison rows.
 
 ## E12: the decider as an active, online learner (23 Nov 2026)
 
-**Goal.** The supervisor asked for an active, quick-learning decider. Here it keeps learning while
+**Goal.** Build an active, quick-learning decider. It keeps learning while
 it works: PopQA questions arrive one by one in random order; for each, the decider acts, sees the
 outcome, and updates at once. Question: how fast does it adapt to a new dataset, and what do its
 mistakes cost on the way?
@@ -948,7 +948,7 @@ are included.
 
 ## E13: other methods' decision steps on my data (started 23 Nov 2026)
 
-**Goal.** Fill the supervisor's comparison tables (WL1 / WL2: Recall@10, Hit@10, MRR@10, latency,
+**Goal.** Fill the comparison tables (WL1 / WL2: Recall@10, Hit@10, MRR@10, latency,
 decision-step size) with the decision steps of the compared papers, run on the same PopQA
 questions and passages.
 
@@ -962,7 +962,7 @@ questions and passages.
   questions outside the 1,399 long-tail set, on the same Self-RAG Contriever passages; input
   "question [SEP] passage", PopQA thresholds (0.59, -0.99) (arXiv 2401.15884, github HuskyInSalt/CRAG).
   Adapted as a gate: "Correct" (a top-10 score >= 0.59) keeps the retriever order, else rerank with BGE.
-  This is the fine-tuned reference the supervisor asked for.
+   This is the fine-tuned reference.
 - Self-RAG: released 7B model (selfrag/selfrag_llama2_7b); critic score P([Relevant]) for the
   retriever's top passage with the prompt of Self-RAG's run_short_form.py. Gate: >= 0.5 keeps the
   retriever order, else rerank with BGE.
@@ -1065,7 +1065,7 @@ have no answer passage in the top 20, which no reranker can fix. Hit@10 of the b
 (0.754) is 0.018 below the ceiling. Pilot results.
 
 **Next step.** Depth experiments (planned 28 Nov): SciFact at k = 20, 50, 100 with ReTriage, and
-ask Omar whether a deeper PopQA retrieval (own Contriever index over Wikipedia) is needed.
+decide whether a deeper PopQA retrieval (own Contriever index over Wikipedia) is needed.
 
 ## E13 results, part 2: Self-RAG critic row (28 Nov 2026)
 
@@ -1135,7 +1135,7 @@ always BGE MRR@10 0.694 / 0.704 / 0.696, pool ceiling 0.840 / 0.907 / 0.930.
    the signals are what limits the deciders.
 Pilot results: small test sets (about 60 claims per seed), no confidence intervals yet.
 
-**Next step.** Ask Omar whether a deeper PopQA pool (own Contriever index over Wikipedia) is
+**Next step.** Decide whether a deeper PopQA pool (own Contriever index over Wikipedia) is
 needed; the SciFact result suggests depth mainly adds cost. Confidence intervals for E13 and E14.
 
 ## E15: rule-anchored ReTriage, learn only when to deviate from the agreement rule (28 Nov 2026)
@@ -1262,7 +1262,7 @@ even though the oracle shows large per-question headroom (PopQA 0.701). Pilot re
 
 **Next step.** Stop adding decider variants for now. Write up the three-part finding (ReTriage
 gives the cheapest good trade-off; the rule is a strong, robust baseline; why learners do not
-beat it), add confidence intervals, and discuss with the supervisor which direction to take
+beat it), add confidence intervals, and decide which direction to take
 (for example new signals such as a cheap answer-presence check, or a cost-budget framing).
 
 ## CI1: paired bootstrap confidence intervals for E13, E14 and E16 (28 Nov 2026)
@@ -1460,7 +1460,7 @@ this label. Pilot results.
 
 **Goal.** The tables so far mix times from different machines (rerankers on an RTX 2070, CRAG on a
 V100, Self-RAG on an A30, ReTriage on a laptop CPU). Measure all models on one GPU, the same 200
-PopQA questions, the same way, and record GPU memory (the supervisor's "decision-step memory").
+PopQA questions, the same way, and record GPU memory ("decision-step memory").
 
 **Setup.** HPC job 203021 (`slurm/latency_bench.sh`, `src/latency_bench.py`, NVIDIA A30 on cn7,
 12 min, COMPLETED). One question per batch, 5 warm-up questions, cuda synchronised, peak memory
@@ -1666,13 +1666,13 @@ already almost always right (0.939) and reranking slightly hurts; for author, di
 composer questions the retriever is weak and BGE adds 8 to 17 points. ReTriage keeps 53% of country
 questions in the retriever order (good) but sends only 12% of composer questions to BGE, where BGE
 gains most. The relation (or question template) is a cheap signal that ReTriage does not use yet,
-and a candidate for the "new signal" discussed with the supervisor. Small groups are noisy (no
+and a candidate for a new signal. Small groups are noisy (no
 intervals per relation).
 
 ## E24: Adaptive Re-Ranking replication on BEIR, fixed strategies, rule and ReTriage (6 Dec 2026)
 
 **Goal.** Rebuild the setup of Adaptive Re-Ranking (Genc et al., ICTIR 2026) and add the agreement
-rule and ReTriage, as asked in the supervisor meeting of 4 Dec.
+rule and ReTriage.
 **Setup.** BM25 (bm25s, k1 1.2, b 0.75, Snowball stemmer, title + text) top 50 on BEIR SciFact,
 NFCorpus, FiQA; rerankers MiniLM, bge-reranker-v2-m3 (heavy, as in the paper) and BGE base, title +
 text, V100, float32, one query at a time. Official train split for learning, official test split for

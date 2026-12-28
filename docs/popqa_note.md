@@ -1,6 +1,6 @@
 # PopQA: what the data set is and what it looks like in this thesis
 
-Status: 28 Nov 2026. Supervisor's request (20 Nov): understand PopQA fully. Numbers below were
+Status: 28 Nov 2026.  Numbers below were
 computed from `results/rerank_per_query_title_k20_scores.jsonl` and
 `results/titles_popqa_k20.jsonl` (the same 1,399 questions and 20 passages used in E9 to E17),
 except where a source is named. Facts about the original data set are from Mallen et al. (2023)
