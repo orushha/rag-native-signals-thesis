@@ -1,12 +1,9 @@
-# Thesis (LaTeX, for Overleaf)
+# Thesis (LaTeX)
 
-- `main.tex`: front page, lists, chapters, bibliography, AI statement appendix.
-- `chapters/`: one file per chapter. Each starts with comments saying what goes there and
-  where the material is in this repo (experiment log entries, docs, figures).
-- `figures/`: PDF copies of the thesis figures (regenerate with `src/make_thesis_figures.py` and
-  `src/make_decider_figures.py`, then copy here). Captions: `../figures/figures.tex`.
-- `references.bib`: entries marked TODO verify must be checked before submission.
-- Red `[TODO: ...]` marks show unfinished parts in the PDF.
+- `main.tex`: title page, lists, chapters, bibliography and appendices.
+- `chapters/`: one file per chapter.
+- `figures/`: the figures used in the thesis. The scripts are in `../src/` (`make_*.py`).
+- `references.bib`: the bibliography.
 
-Overleaf: New Project, Upload Project, choose `thesis.zip` (made from this folder). Compiler:
-pdfLaTeX, bibliography: BibTeX (Overleaf defaults).
+Build the PDF from the root of the repository with `python tools/pdf/make_pdf.py`, or compile `main.tex`
+with pdfLaTeX and BibTeX.

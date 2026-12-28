@@ -1,0 +1,9 @@
+reranker,group,breaks,share
+"BGE, read by hand",label artefact (not a real loss),22,0.355
+"BGE, read by hand","right page, but no answer string",6,0.097
+"BGE, read by hand",similar name (entity confusion),30,0.484
+"BGE, read by hand",unrelated page,4,0.065
+"MiniLM, automatic",label artefact (not a real loss),30,0.423
+"MiniLM, automatic","right page, but no answer string",4,0.056
+"MiniLM, automatic",similar name (entity confusion),31,0.437
+"MiniLM, automatic",unrelated page,6,0.085

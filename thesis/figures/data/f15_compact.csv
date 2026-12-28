@@ -1,0 +1,17 @@
+dataset,strategy,MRR@10,time_ms
+PopQA,No reranking,0.600,0
+PopQA,Always-MiniLM,0.640,40
+PopQA,Always-BGE,0.652,197
+PopQA,Self-RAG gate,0.608,44
+PopQA,CRAG gate,0.628,1222
+PopQA,Adaptive Re-Ranking router,0.626,72
+PopQA,Agreement rule,0.660,133
+PopQA,ReTriage,0.651,87
+TriviaQA,No reranking,0.606,0
+TriviaQA,Always-MiniLM,0.673,33
+TriviaQA,Always-BGE,0.677,166
+TriviaQA,Self-RAG gate,0.613,45
+TriviaQA,CRAG gate,0.649,1203
+TriviaQA,Adaptive Re-Ranking router,0.648,47
+TriviaQA,Agreement rule,0.677,140
+TriviaQA,ReTriage,0.673,84

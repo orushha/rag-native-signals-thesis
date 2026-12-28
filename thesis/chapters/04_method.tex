@@ -1,0 +1,165 @@
+\chapter{Method}
+\label{ch:method}
+% Sources: docs/decision_model.md, docs/terminology.md, src/rl_decider.py (FallbackDecider),
+% src/online_decider.py, src/compare_deciders.py, src/baseline_deciders.py, src/genc_router.py.
+
+This chapter describes the pipeline and its decision points, and then ReTriage, the decision step of
+this thesis.
+
+\section{Pipeline and decision points}
+\label{sec:pipeline}
+
+Figure~\ref{fig:pipeline} shows the pipeline. For each question a retriever returns the top $k$ passages. The main setting
+uses $k = 20$, and the benchmark of Section~\ref{sec:setup-ar} uses $k = 50$. In the main setting the retriever is
+Contriever-MS MARCO \citep{izacard2022contriever}, and the benchmark uses BM25. Then two cross-encoder rerankers (Section~\ref{sec:bg-rerank}) can reorder these $k$ passages.
+MiniLM \citep{wang2020minilm} is the cheap reranker and takes 22\,ms per question on an NVIDIA A30. BGE base \citep{xiao2023cpack} is the expensive reranker. It is usually more
+accurate and takes 124\,ms, 5.6 times as long.
+
+ReTriage places a gate after the retriever and after each reranker. Gate 1 comes after the
+retriever, gate 2 after MiniLM and gate 3 after BGE. Every gate can stop the pipeline and pass the
+current order to the generator. Gates 2 and 3 can also fall back to an earlier order. A fall-back
+costs nothing, because the earlier orders already exist. It lets ReTriage undo a reranker that has
+probably demoted a correct passage, which is the main failure found for RQ1
+(Section~\ref{sec:rq1}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f22_pipeline.pdf}
+  \caption[{The pipeline and the three gates of ReTriage}]{The pipeline and the three gates of ReTriage.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{ReTriage}
+\label{sec:retriage}
+
+ReTriage is a reinforcement learning agent that learns by trial and error when to rerank. For each
+training question it takes a path through the gates, sees the quality of the final order and the time
+the path cost, and adjusts its decisions. Each gate is a contextual bandit, a simple form of
+reinforcement learning that picks one option per situation and is scored only on the option it
+picked (Section~\ref{sec:bg-learning}). The gates are linked, so an earlier gate also learns what the later gates can still
+add.
+
+\subsection{Gates and signals}
+\label{sec:state}
+
+A gate sees only signals that exist at its point in the pipeline and never a relevance label. Each
+gate also receives the signals of the gates before it (Table~\ref{tab:signals}). There are three
+kinds of signals.
+\begin{itemize}[nosep]
+  \item Score signals describe how confident a model is, such as how far the top score
+    is ahead of the scores below it.
+  \item Agreement signals compare two orders of the same $k$ passages, such as whether
+    both put the same passage first.
+  \item Title signals compare the page titles of the top passages with the question, for
+    example whether the first page's title appears in the question. They target the main cause of
+    real demotions in RQ1, a passage about a different entity with a similar name.
+\end{itemize}
+The six title signals of gate 1 are whether the first page's title appears in the question, the share of top 10
+titles that appear in the question, the number of distinct titles in the top 10, the number of other
+top 10 pages with the same name as the first page, the share of the top 10 that comes from the first
+page, and whether the first page's title has a word in brackets. Wikipedia adds such a word to tell apart pages with the same name. For example, two
+novels called \emph{Fire} have the pages \emph{Fire (Cashore novel)} and \emph{Fire (Rodgers novel)}.
+Gates 2 and 3 each add four title signals for the new first passage. These are whether it comes from
+the same page as the retriever's first passage, whether the two pages have the same name, whether its
+title appears in the question and whether its title has a word in brackets.
+Score and agreement signals work for any collection. Title signals need passages with page titles,
+as in Wikipedia, so they are specific to such datasets. With title signals, gate 1 sees 12 signals, gate 2 sees 25 and
+gate 3 sees 36. Without title
+signals, as on the BEIR datasets, the counts are 6, 15 and 22. All signals are standardised with the mean
+and standard deviation of the training split.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption[{Options and signals of each gate}]{Options and signals of each gate.}
+  \label{tab:signals}
+  \begin{tabular}{@{}lL{4.3cm}L{7.6cm}@{}}
+    \toprule
+    Gate & Options & Signals \\
+    \midrule
+    Gate 1 & Stop with the retrieval order, or run MiniLM &
+      Top retrieval score, its gaps to ranks 2, 5 and 10, spread and mean of the top 10 scores.
+      Title signals of the retrieval order. \\ \cmidrule{1-3}
+    Gate 2 & Keep MiniLM's order, fall back to the retrieval order, or run BGE &
+      MiniLM's top score, margin and spread. Whether it keeps the retriever's first passage, the new
+      rank of that passage, the retriever's rank of MiniLM's first passage, overlap of the two top-3
+      lists, Spearman correlation, and the score gap between MiniLM's and the retriever's first
+      passage. Title signals of MiniLM's first passage. \\ \cmidrule{1-3}
+    Gate 3 & Keep BGE's order, or fall back to MiniLM's or the retrieval order &
+      BGE's top score and margin. Whether it keeps the retriever's and MiniLM's first passage, the
+      new rank of the retriever's first passage, Spearman correlation with the retrieval order, and the
+      score gap between BGE's and the retriever's first passage. Title signals of BGE's first passage. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Reward and cost weight}
+\label{sec:reward}
+
+A path $p$ through the gates ends in a final order and has a cost. Its reward is defined in this
+thesis as a quality term minus a cost term, a form similar to the utility of
+\citet{genc2026adaptive} (Equation~\ref{eq:utility}).
+\begin{equation}
+  r(p) = \mathrm{MRR@10}(p) - \lambda \, \frac{t(p)}{\bar{t}_{\mathrm{BGE}}},
+  \label{eq:reward}
+\end{equation}
+where $\mathrm{MRR@10}(p)$ is the reciprocal rank of the first relevant passage in the final order,
+between 0 and 1 (Section~\ref{sec:bg-metrics}). $t(p)$ is the reranking time the path spent on the
+question, and $\bar{t}_{\mathrm{BGE}}$ is the mean BGE time on the training split. Time is thus
+counted in average BGE calls. The cost weight $\lambda \ge 0$ sets the balance. With $\lambda = 0$
+only quality counts, and a larger $\lambda$ makes reranking more expensive.
+
+ReTriage is trained once for each $\lambda$ in $\{0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1\}$. The main
+results use the $\lambda$ with the best MRR@10 on the validation split. The other values give a curve
+of trade-offs between quality and time.
+
+\subsection{Learning}
+\label{sec:learning}
+
+Each gate estimates the \emph{advantage} of each option, which is how much better the option is than
+keeping the latest order on the path. The targets below follow the advantage function and the
+one-step look-ahead of Q-learning in reinforcement learning \citep{sutton2018rl}. They are written
+for the three gates of this pipeline. Let $q_{\mathrm{R}}$, $q_{\mathrm{M}}$ and $q_{\mathrm{B}}$ be
+the MRR@10 of the retrieval, MiniLM and BGE orders of a question, and let $c_{\mathrm{M}}$ and
+$c_{\mathrm{B}}$ be the cost terms $\lambda t / \bar{t}_{\mathrm{BGE}}$ of the two rerankers. The gates
+are trained towards these targets.
+\begin{align}
+  \text{Gate 3}\quad & A_3(\text{retrieval}) = q_{\mathrm{R}} - q_{\mathrm{B}}, \qquad
+                        A_3(\text{MiniLM}) = q_{\mathrm{M}} - q_{\mathrm{B}} \\
+  \text{Gate 2}\quad & A_2(\text{retrieval}) = q_{\mathrm{R}} - q_{\mathrm{M}}, \qquad
+                        A_2(\text{run BGE}) = q_{\mathrm{B}} - q_{\mathrm{M}} - c_{\mathrm{B}}
+                        + \max\bigl(0, \max \hat{A}_3\bigr) \\
+  \text{Gate 1}\quad & A_1(\text{run MiniLM}) = q_{\mathrm{M}} - q_{\mathrm{R}} - c_{\mathrm{M}}
+                        + \max\bigl(0, \max \hat{A}_2\bigr)
+\end{align}
+A gate takes the option with the largest estimated advantage and keeps the latest order when no
+advantage is positive. The terms $\hat{A}_2$ and $\hat{A}_3$ are the current estimates of the next
+gate, and the hat marks an estimate. Gate 1 therefore learns what MiniLM adds and also what gate 2
+will make of the question afterwards. Measuring each option
+against the existing order removes most of the difference between easy and hard questions without
+changing which option is best.
+
+The feedback matches what a live system would see. Once a reranker has run, the quality of every
+order on the path is known, so the fall-backs always get feedback. The value of running BGE is
+learned only from questions where BGE ran. To try every option early on, a gate picks a random
+option with probability $\varepsilon$. This probability falls linearly from 1 to 0.05 over the first
+60\% of training and then stays at 0.05.
+
+Each gate is a small neural network with one hidden layer of 8 units and one output per option
+besides keeping the latest order. The three gates have 653 parameters in total (2.6\,KB) with title signals. Without title
+signals, as on BEIR, they have 413. They are
+trained with Adam \citep{kingma2015adam}, a gradient method that adapts the step size of every
+weight to the history of its gradients. The learning rate is $3 \times 10^{-3}$, the batch size 32
+questions and the training length 40 epochs, with a squared error on the chosen options. One
+decision takes approximately 0.3\,ms on a CPU.
+
+\paragraph{Online learning:}
+\label{sec:online}
+ReTriage can also keep learning after deployment. ReTriage (online) starts from the offline model and
+receives the test questions one at a time in random order. It answers each question first and learns
+from it afterwards, with one training step on up to 32 stored questions. It keeps exploring with
+$\varepsilon = 0.05$, and those random choices count in the results. This assumes that the quality
+of the computed orders becomes known after each question, for example from user feedback.
+
+Whether ReTriage saves time without losing quality can only be shown by comparing it with other
+strategies on the same data. Chapter~\ref{ch:setup} describes that comparison.

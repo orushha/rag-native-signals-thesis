@@ -4,137 +4,135 @@
 \section{Interpretation}
 \label{sec:disc-interp}
 
-\paragraph{A decision step can only gain where the rerankers disagree in value.} Across all datasets,
-the room for a decision step depends on one property: whether the expensive reranker helps for some
-queries and not for others. Where it helps almost everywhere, as bge-reranker-v2-m3 on TriviaQA,
-always using it is best. Where it helps almost nowhere, as m3 on NFCorpus, MS MARCO and DBPedia, the
-cheap reranker alone is best. Only in between, as on PopQA, SciFact, FiQA and Quora, does choosing per
-query pay off. This is why the same decision step looks strong on one dataset and pointless on
-another, and why reporting fixed strategies next to every decision step is necessary.
+\paragraph{A decision step can only gain where the expensive reranker helps some queries and not
+others:} Where it helps across the whole dataset, as m3 does on TriviaQA, FiQA, ArguAna and FEVER, always
+using it is best. Where it adds nothing over the cheap reranker, as on NFCorpus, MS MARCO and DBPedia,
+the cheap reranker alone is best. Choosing per query pays off only in between, as on PopQA, SciFact
+and Quora. Every decision step must be reported next to the fixed strategies.
 
-\paragraph{The retrieved list says more about a query than its wording.} The query-only router of
-Adaptive Re-Ranking learns how often a kind of dataset needs each reranker, but hardly which of its
-queries do (Section~\ref{sec:ar-why-router}). The query text tells it what kind of collection it is
-in; it cannot tell whether the retriever happened to get this particular query right. The rankings
-that have already been computed can: when the cheap reranker keeps the retriever's first passage,
-the first passage is usually right, and when it does not, one of the two is wrong and a third opinion
-is worth buying. This idea is old in query performance prediction~\citep{aslam2007hardness}; this
-thesis shows that it also makes a robust trigger for an expensive reranker, and that it transfers to
-datasets the decision step was not trained on, where the query-only router does not.
+\paragraph{The retrieved list says more about a query than its wording:} The query-only router learns
+how often a dataset needs each reranker, not which of its queries do (Section~\ref{sec:ar-why-router}).
+The query text cannot show whether the retriever got this query right, but the computed rankings
+can. When the cheap reranker keeps the retriever's first passage, that passage is usually right. When
+it does not, at least one of them may be wrong, and a third opinion is worth paying for. The idea comes from query
+performance prediction~\citep{aslam2007hardness}. This thesis shows that it also works as a trigger
+for an expensive reranker and transfers to unseen datasets.
 
-\paragraph{Why the simple rule is hard to beat.} The Agreement rule uses one yes-or-no signal, and
-ReTriage, with 22 signals and learned weights on the BEIR datasets, is never significantly better
-than it with pooled training. The signal ablation suggests why: once MiniLM has run, its agreement with the retriever
-carries most of what the other signals know, and the remaining signals add noise as much as
-information. ReTriage's strengths lie elsewhere: it can stop before any reranker runs, fall back to
-the retriever's order, and be tuned along a cost curve, none of which the rule can do. Its weakness is
-that it learns how often each option pays off on its training data; on ArguAna, where MiniLM hurts
-instead of helping, that learned habit is wrong.
+\paragraph{Why the simple rule is hard to beat:} The Agreement rule uses one yes-or-no signal and
+ReTriage up to 22, yet on the BEIR datasets ReTriage is never significantly better than the rule. The
+signal ablation suggests why. Once MiniLM has run, its agreement with the retriever carries most of
+what the other signals know. ReTriage's strengths lie elsewhere. It can stop before any reranker
+runs, fall back to the retriever's order and follow a cost budget. Its weakness is that it learns
+how often each option pays off on its training data. On ArguAna, where MiniLM hurts instead of
+helping, that learned habit is wrong.
 
-\paragraph{Protecting correct rankings matters as much as fixing wrong ones.} RQ1 found that rerankers
-break rankings the retriever had right, mostly by preferring a passage about a different entity with
-the same or a similar name. Both list-based decision steps gain most of their advantage there: on PopQA they keep
-the questions the retriever already ranked perfectly (WL2) better than Always-BGE, and give up a
-little on the others. A decision step is therefore not only a way to save time; it is also a guard
-against the reranker's own errors.
+\paragraph{Protecting correct rankings matters, not only fixing wrong ones:} Three in four real
+breaks confuse entities with similar names (Section~\ref{sec:rq1-why}). Both list-based decision
+steps gain most of their advantage by leaving the questions the retriever got right alone
+(Section~\ref{sec:rq2}). A decision step therefore saves time and also guards against the reranker's
+own errors.
 
-\paragraph{Ranking gains shrink in the answers.} The generator reads several passages. Moving the
-answer passage from rank 4 to rank 1 changes little when five passages are read, while pushing it out
-of the top five hurts. The decision per query therefore matters for the answers when the context is
-small (one to three passages) and hardly when it is larger. Ranking metrics alone would overstate the
-practical effect of reranking in RAG.
+\paragraph{Ranking gains shrink in the answers:} For example, moving the answer passage from rank 4 to rank 1
+changes little when the generator reads 5 passages, while pushing it out of the top 5 hurts. The
+decision per query matters most for the answers when the generator reads few passages.
+Ranking metrics alone would overstate the effect of reranking in RAG.
 
 \section{Practical implications}
 \label{sec:disc-practice}
 
-For someone building a RAG pipeline, the results suggest a simple procedure. First, compare the fixed
-strategies on a sample of the system's own queries: if the cheap reranker is as good as the
-expensive one, use it for every query; if the expensive one is better for nearly every query and the
-budget allows it, use it for every query. Otherwise, use the Agreement rule as the default decision:
-it needs no training, no labels and no extra model, and it was the most robust decision step across
-the settings tested here. Use a learned decision step such as ReTriage when a cost budget has to be met,
-since its cost weight $\lambda$ moves it along the whole range from no reranking to the expensive
-reranker, or when labelled queries from the same kind of data are available.
+The results suggest a simple procedure for building a RAG pipeline. First, compare the fixed
+strategies on a sample of the system's own queries. If the cheap reranker is as good as the expensive
+one, use it for every query. If the expensive one is better across the queries and the budget
+allows it, use that for every query. Otherwise use the Agreement rule as the default. It needs no
+training, no labels and no extra model, and it was the most robust decision step in these tests. Use a
+learned decision step such as ReTriage when a cost budget has to be met or when labelled queries from
+the same kind of data are available. Its cost weight $\lambda$ moves it from no reranking up to
+approximately half the time of the expensive reranker.
 
-The decision step itself costs almost nothing: ReTriage has 653 parameters and takes 0.3\,ms on a CPU,
-and the rule is a single comparison. The saving it controls is not small in short-answer RAG: on one
-A30, bge-reranker-v2-m3 takes about twice as long per query as Qwen2.5-7B takes to write the answer
-(Table~\ref{tab:e2e-time}). The saving shrinks when the expensive reranker is only a few times slower
-than the cheap one, because the cascades always run the cheap reranker first, and when the generator
-writes long answers: for a 113-token answer, Qwen2.5-7B needs about 2.8\,s, and m3 is only about 13\%
-of the query.
+The decision step itself is cheap. ReTriage takes 0.3\,ms on a CPU, and the rule is a single
+comparison. The time it saves matters most when answers are short and when the expensive reranker is
+many times slower than the cheap one (Section~\ref{sec:rq3}). With long answers the generator
+dominates the time of a query.
 
 \section{Limitations and threats to validity}
 \label{sec:disc-limits}
 
-\paragraph{Relevance labels.} PopQA and TriviaQA have no human relevance judgements; a passage counts
-as relevant if it contains an accepted answer string. RQ1 showed that about a third of the measured
-demotions on PopQA are artefacts of this label. A stricter gold-page label on PopQA leaves the order
-of the fixed strategies unchanged and makes ReTriage and the rule equal (MRR@10 0.571 both), so the
-rule's small lead under the answer-string label partly comes from the label. SciFact and the BEIR
-datasets use human judgements.
+\paragraph{Relevance labels:} PopQA and TriviaQA have no human relevance judgements. A passage counts as
+relevant if it contains an accepted answer string. RQ1 showed that 22 of the 62 BGE breaks
+on PopQA are artefacts of this label. A stricter gold-page label on PopQA keeps the order of
+the fixed strategies and makes ReTriage and the rule equal (MRR@10 0.571 both). The rule's small lead
+under the answer-string label therefore partly comes from the label. SciFact and the BEIR datasets use
+human judgements.
 
-\paragraph{One generator family and one answer check.} RQ3 uses Qwen2.5 at two sizes and counts an
-answer as correct if it contains an accepted answer string. Other generators, other prompts or a
-stricter answer check might change the size of the effects.
+\paragraph{One generator family and one answer check:} RQ3 uses Qwen2.5 at two sizes and counts an
+answer as correct if it contains an accepted answer string. Other generators, prompts or a stricter
+answer check might change the size of the effects.
 
-\paragraph{Timing.} The reranker times in the result tables come from the scoring runs, which ran on
-different GPUs (Section~\ref{sec:setup-compute}). All models were therefore also
-timed on one A30 with the same queries (Table~\ref{tab:models}), and these times support every
-statement about relative cost. The cost ratio between the rerankers depends on the hardware and the
-numeric precision: about 12 to 15 to 1 on most datasets here (7 to 1 on Quora) against about 5 to 1
-in the Adaptive Re-Ranking paper.
-Quality results do not depend on it; the cost advantage of the cascades does
-(Section~\ref{sec:ar-why-rule}). Retrieval and generation were timed separately, not in one live pipeline.
+\paragraph{Timing:} The reranker times in the result tables come from scoring runs on different GPUs
+(Section~\ref{sec:setup-compute}). All models were also timed on one A30 with the same
+queries (Table~\ref{tab:models}). The main savings were measured on the RTX 2070. With the A30 times and the
+paths in Table~\ref{tab:policy}, ReTriage would need approximately 42\% of Always-BGE's reranking time
+on PopQA and 48\% on TriviaQA, close to the 44\% and 50\% measured. The
+cost ratio between the rerankers depends on the hardware and the numeric precision. On the V100 of the BEIR runs the ratio between m3 and MiniLM differs from the paper's.
+Quality results do not depend on this ratio, but the cost advantage of the cascades does
+(Section~\ref{sec:ar-why-rule}). Retrieval and generation were timed separately, not in one live
+pipeline.
 
-\paragraph{Single scoring runs and overlapping splits.} Each reranker scored each candidate once.
-Reranker scores are deterministic, so this affects only the measured times. The learned decision
-steps are averaged over five random splits; because the test splits overlap, intervals are computed
-over unique queries.
+\paragraph{Single scoring runs and overlapping splits:} Each reranker scored each candidate once.
+Reranker scores are deterministic, so this affects only the measured times. The learned decision steps
+are averaged over five random splits. The test splits overlap, so intervals are computed over unique
+queries.
 
-\paragraph{The replicated router.} The Adaptive Re-Ranking router was re-implemented from the paper.
-It matches the paper within 0.015 nDCG@10 on SciFact, NFCorpus and FiQA but is clearly weaker on MS
-MARCO, most likely because it was trained on 10,000 instead of several hundred thousand MS MARCO
-queries. With 50,000 MS MARCO training queries (Section~\ref{sec:ar-moredata}) the router improves on MS
-MARCO, DBPedia and FEVER but stays below the Agreement rule on all eight datasets and below
-Always-MiniLM on four. The paper's pooled set is still about five times larger, so a router trained on
-all of it might do better. The zero-shot result agrees, however, with the paper's own zero-shot table for FEVER and DBPedia. On ArguAna,
-self-matches were removed; the paper's BM25 score on ArguAna (0.368) is close to this thesis's score
-before the removal (0.352), so the two ArguAna numbers may not be directly comparable. In the main setting (PopQA and TriviaQA), the router's training labels use a simpler
-linear time penalty than the paper's utility (Section~\ref{sec:compared}); the benchmark replication
-uses the paper's formula.
+\paragraph{The replicated router:} The Adaptive Re-Ranking router was re-implemented from the paper.
+It matches the paper on three of the four in-domain datasets but is weaker on MS MARCO, probably
+because it was trained on fewer queries (Section~\ref{sec:ar-repl}). Even with 50,000 MS MARCO
+queries, the paper's pooled training set is 5 times larger, so a router trained on all of it might
+do better. On ArguAna each query's own document was removed from its candidates, so the ArguAna
+scores may not be directly comparable with the paper's. In the main setting the router's labels use
+a simpler time penalty than the paper's utility (Section~\ref{sec:setup-ar}).
 
-\paragraph{Adapted baselines.} CRAG and Self-RAG were not designed to decide about reranking. Their
-evaluators were used as gates, with CRAG's threshold for PopQA kept on TriviaQA. Their results show
-how well these judges serve as a reranking trigger, not how well the full systems work.
+\paragraph{Adapted baselines:} CRAG and Self-RAG were not designed to decide about reranking. Their
+evaluators were used as gates, and CRAG's PopQA threshold was kept on TriviaQA. The results show how
+well these judges serve as a reranking trigger, not how well the full systems work.
 
-\paragraph{Data.} The PopQA and TriviaQA passages come from the Self-RAG evaluation files, obtained
-from two Hugging Face mirrors after the official link stopped working; the mirrors are identical to
-each other but could not be compared with the original release. The title signals of ReTriage assume
+\paragraph{Retrievers and text only:} The experiments use two retrievers, Contriever and BM25, and
+only text passages. Other retrievers, such as newer dense models or hybrid search, produce scores with
+other scales and distributions. The agreement signals do not depend on score scales, but the score
+signals may be harder to use. Collections with tables, images or code were not tested.
+
+\paragraph{Data:} The PopQA and TriviaQA passages come from the Self-RAG evaluation files, taken from
+two Hugging Face mirrors after the official link stopped working. The mirrors are identical to each
+other but could not be compared with the original release. The title signals of ReTriage assume
 Wikipedia-style page titles and do not apply directly to collections without them.
 
 \section{Future work}
 \label{sec:disc-future}
 
-\paragraph{A fairer router comparison.} Training the Adaptive Re-Ranking router on the full pooled
-training data of the paper, about five times the 58,899 queries tested here, would show whether the
-trend of Section~\ref{sec:ar-moredata} continues. That section suggests that the mix of datasets in
-the pool matters as much as its size, so a pool balanced across datasets is worth testing too.
+\paragraph{A fairer router comparison:} The router could be trained on the full pooled data of the
+paper, 5 times the 58,899 queries tested here. This would show whether the trend of
+Section~\ref{sec:ar-moredata} continues. That section suggests that the mix of datasets in the pool
+matters as much as its size, so a pool balanced across datasets is worth testing too.
 
-\paragraph{LLM rerankers and reranking depth.} The same decision applies to large language model
-rerankers, whose cost per query is far higher than a cross-encoder's, and can be combined with
-deciding how many candidates to rerank~\citep{huo2026depth}. Gating an LLM reranker from list
+\paragraph{LLM rerankers and reranking depth:} The same decision applies to large language model
+rerankers, which cost far more per query than a cross-encoder. It can also be combined with deciding
+how many candidates to rerank~\citep{huo2026depth}. Gating an LLM reranker from list
 features~\citep{bacellar2026gating} is a first step in that direction.
 
-\paragraph{Budgets over many queries.} ReTriage decides each query on its own, with a fixed cost
-weight. A policy that keeps a budget over a stream of queries, as TREACLE does for LLM
+\paragraph{Budgets over many queries:} ReTriage decides each query on its own with a fixed cost weight.
+A policy that keeps a budget over a stream of queries, as TREACLE does for LLM
 cascades~\citep{treacle2024}, could spend the expensive reranker where it is most useful.
 
-\paragraph{Language models as decision makers.} A language model could judge from the retrieved
-passages whether reranking is needed. This thesis did not test it; the results with the Self-RAG
-critic suggest that such judges tend to accept the retriever's order, and their cost would have to be
-weighed against the saving.
+\paragraph{Searching again instead of reranking:} This thesis only decides whether to rerank the
+retrieved list. For 22.9\% of PopQA questions and 18.2\% of TriviaQA questions, none of the 20 retrieved
+passages contains the answer (Figure~\ref{fig:pool-ceiling}), and no reranker can help. A RAG system
+could decide from signals of the list to search again with a rewritten query or another retriever.
+This was not tested.
 
-\paragraph{End-to-end deployment.} All experiments replay saved scores. Running the decision step in a
+\paragraph{Language models as decision makers:} A language model could judge from the retrieved
+passages whether reranking is needed. This was not tested. The Self-RAG critic results suggest that
+such judges tend to accept the retriever's order, and their cost would have to be weighed against the
+saving.
+
+\paragraph{End-to-end deployment:} All experiments replay saved scores. Running the decision step in a
 live pipeline, with retrieval, reranking and long-form generation timed together, would show the real
 saving per query.

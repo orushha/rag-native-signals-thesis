@@ -1,0 +1,49 @@
+dataset,passages,strategy,accuracy_pct
+PopQA,1,No reranking,51.4
+PopQA,1,Always-MiniLM,53.1
+PopQA,1,Always-BGE,56.0
+PopQA,1,Self-RAG gate,51.7
+PopQA,1,CRAG gate,54.3
+PopQA,1,Adaptive Re-Ranking router,53.1
+PopQA,1,Agreement rule,56.8
+PopQA,1,ReTriage,56.6
+PopQA,3,No reranking,55.6
+PopQA,3,Always-MiniLM,55.3
+PopQA,3,Always-BGE,57.0
+PopQA,3,Self-RAG gate,56.0
+PopQA,3,CRAG gate,56.9
+PopQA,3,Adaptive Re-Ranking router,56.4
+PopQA,3,Agreement rule,57.0
+PopQA,3,ReTriage,56.9
+PopQA,5,No reranking,56.0
+PopQA,5,Always-MiniLM,55.0
+PopQA,5,Always-BGE,55.8
+PopQA,5,Self-RAG gate,56.0
+PopQA,5,CRAG gate,56.1
+PopQA,5,Adaptive Re-Ranking router,55.6
+PopQA,5,Agreement rule,55.9
+PopQA,5,ReTriage,55.6
+TriviaQA,1,No reranking,57.4
+TriviaQA,1,Always-MiniLM,62.4
+TriviaQA,1,Always-BGE,63.3
+TriviaQA,1,Self-RAG gate,58.0
+TriviaQA,1,CRAG gate,61.3
+TriviaQA,1,Adaptive Re-Ranking router,60.9
+TriviaQA,1,Agreement rule,63.5
+TriviaQA,1,ReTriage,63.1
+TriviaQA,3,No reranking,64.0
+TriviaQA,3,Always-MiniLM,67.6
+TriviaQA,3,Always-BGE,67.7
+TriviaQA,3,Self-RAG gate,64.3
+TriviaQA,3,CRAG gate,66.4
+TriviaQA,3,Adaptive Re-Ranking router,66.3
+TriviaQA,3,Agreement rule,68.1
+TriviaQA,3,ReTriage,67.7
+TriviaQA,5,No reranking,66.4
+TriviaQA,5,Always-MiniLM,68.9
+TriviaQA,5,Always-BGE,69.0
+TriviaQA,5,Self-RAG gate,66.7
+TriviaQA,5,CRAG gate,67.9
+TriviaQA,5,Adaptive Re-Ranking router,67.9
+TriviaQA,5,Agreement rule,69.2
+TriviaQA,5,ReTriage,68.9

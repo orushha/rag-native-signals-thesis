@@ -14,6 +14,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{notoccite}  % citations in captions do not change the numbering order
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Is Reranking Worth It? Cost-Aware Per-Query Reranker Selection for RAG},pdfauthor={Orusha Thapa Magar}}
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage[section]{placeins}  % keep figures inside their section
@@ -21,6 +22,21 @@
 \graphicspath{{figures/}}
 \setlength{\parskip}{0.4em}
 \setlength{\parindent}{0pt}
+\frenchspacing  % one normal space after a full stop
+% headings: moderate sizes, as in other ITU theses
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\normalfont\bfseries\Large}{\chaptertitlename\ \thechapter}{0.3em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1.4em}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+% table columns with text: left-aligned, no stretched spaces or hyphenation
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% run-in labels: a small gap before the label and a normal space after its colon
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{0.6em \@plus 0.2em}{-0.5em}{\normalfont\normalsize\bfseries}}
+\makeatother
 
 % Marks text that still needs work; remove before submission.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
@@ -28,21 +44,21 @@
 \begin{document}
 
 % ---------------------------------------------------------------- front page
-% TODO: check the front-page rules and the course code in ITU's thesis requirements.
 \pagenumbering{Alph}
 \begin{titlepage}
   \centering
-  {\large Department of Computer Science\par}
-  {\large \todo{course code, e.g. KISPECI1SE} -- Master Thesis\par}
+  {\Large IT University of Copenhagen\par}
+  \vspace{0.4cm}
+  {\large MSc Software Design - Thesis\par}
+  \vspace{0.2cm}
+  {\large Course code: KISPECI1SE\par}
   \vspace{3cm}
-  {\LARGE\bfseries When Is Reranking Worth It? Cost-Aware Per-Query Reranker Selection for Retrieval-Augmented Generation\par}
-  \vspace{0.5cm}
-  {\small\todo{working title, confirm with supervisor}\par}
+  {\LARGE\bfseries When Is Reranking Worth It? Cost-Aware Per-Query Reranker Selection for RAG\par}
   \vspace{3cm}
-  {\large Prepared by: Orusha Thapa Magar (\todo{ITU email})\par}
-  {\large Supervised by: Omar Shahbaz Khan (\todo{email})\par}
+  {\large Prepared by: Orusha Thapa Magar (orth@itu.dk)\par}
+  {\large Supervised by: Omar Shahbaz Khan (omsh@itu.dk)\par}
   \vfill
-  {\large Submitted: \todo{date}, December 2026\par}
+  {\large Submitted: 4 January 2027\par}
 \end{titlepage}
 
 \pagenumbering{roman}
@@ -57,8 +73,8 @@
 \input{chapters/01_introduction}
 \input{chapters/02_background}
 \input{chapters/03_related_work}
-\input{chapters/04_data_setup}
-\input{chapters/05_method}
+\input{chapters/04_method}
+\input{chapters/05_setup}
 \input{chapters/06_results}
 \input{chapters/07_discussion}
 \input{chapters/08_conclusion}
@@ -68,5 +84,6 @@
 
 \appendix
 \input{chapters/A_ai_statement}
+\input{chapters/B_additional_results}
 
 \end{document}

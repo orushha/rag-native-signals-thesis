@@ -1,158 +1,206 @@
 \chapter{Background}
 \label{ch:background}
 
-This chapter explains the parts of a retrieval-augmented generation pipeline that the thesis works
-with: how passages are found (sparse and dense retrieval), how they are reordered (cross-encoder
-reranking), how the quality of an order is measured, and how a system can learn to make decisions
-from feedback. It covers only what the later chapters need.
+This chapter explains the fundamentals the thesis builds on, for readers from outside information
+retrieval and machine learning.
 
 \section{Retrieval-augmented generation}
 \label{sec:bg-rag}
 
-A large language model answers from what it learned during training. For questions about rare
-facts, such as the birth year of a little-known politician, that knowledge is often missing or
-wrong, and the model may still answer confidently. Retrieval-augmented generation
-(RAG)~\citep{lewis2020rag} addresses this by giving the model evidence: before answering, the
-system searches a collection of text passages, such as Wikipedia, and puts the best passages into
-the prompt. The model then answers from those passages.
+A large language model answers from what it learned during training. For rare facts, such as the
+occupation of a little-known politician, that knowledge is often missing or wrong, and the model may
+still answer confidently. Retrieval-augmented generation (RAG) \citep{lewis2020rag} gives the model
+evidence. Before answering, the system searches a collection of passages such as Wikipedia and puts
+the best ones into the prompt. The model then answers from those passages.
 
-A typical RAG pipeline has three steps (Figure~\ref{fig:pipeline} in Chapter~\ref{ch:method} shows
-the version used in this thesis):
+In this thesis \emph{query} and \emph{question} mean the same thing, the input to the pipeline.
+A RAG pipeline has three steps.
 \begin{enumerate}[nosep]
-  \item \textbf{Retrieve.} A fast retriever selects a few candidate passages, typically 10 to 100,
-    out of millions.
-  \item \textbf{Rerank} (optional). A slower and more accurate model reorders the candidates, so
-    that the most useful passages come first.
-  \item \textbf{Generate.} The language model reads the first few passages and writes the answer.
+  \item Retrieve: A fast retriever selects the top $k$ candidate passages out of millions, typically 10 to 100.
+  \item Rerank: An optional reranker, slower and more accurate, reorders the $k$ candidates so that the most
+    useful passages come first.
+  \item Generate: The language model, also called the generator, reads the first few passages and writes the
+    answer.
 \end{enumerate}
-The order matters because the generator reads only the top of the list. If the passage that holds
-the answer is at rank 1, the generator is likely to use it; at rank 15 it is never seen. Reranking
-exists to fix the order, and it is the step whose cost this thesis tries to control.
+The order matters because the generator reads only the top of the list. A passage at rank 1 is
+likely to be used, and a passage at rank 15 is never seen. Reranking exists to improve the order, and
+it is the step whose cost this thesis tries to control.
 
-\section{Sparse retrieval and BM25}
+\section{Retrieval}
+\label{sec:bg-retrieval}
+
+A retriever must search millions of passages in milliseconds. It never reads the question
+and a passage together. Instead it compares a fixed representation of each. There are two kinds of
+representation.
+
+\subsection{Sparse retrieval and BM25}
 \label{sec:bg-sparse}
 
-Classic search engines represent a text by the words it contains. Each document becomes a long,
-mostly empty (``sparse'') vector with one entry per vocabulary word, and an inverted index lists,
-for every word, the documents that contain it. A query is answered by looking up its words and
-scoring the documents that contain them.
-
-The standard scoring function is BM25~\citep{robertson2009bm25}. For a query $q$ and a document $d$,
+Classic search engines represent a text by the words it contains. Each passage becomes a long vector
+with one entry per word of the vocabulary, and most entries are zero, so the vector is called
+\emph{sparse}. An inverted index lists, for each word, the passages that contain it. A query is
+answered by looking up its words and scoring the passages that contain them, much like an index in a
+database. The standard scoring function is BM25 \citep{robertson2009bm25}. For a query $q$ and a
+passage $d$,
 \begin{equation}
   \mathrm{BM25}(q, d) = \sum_{t \in q} \mathrm{IDF}(t) \,
   \frac{f(t, d)\,(k_1 + 1)}{f(t, d) + k_1 \left(1 - b + b \, \frac{|d|}{\mathrm{avgdl}}\right)},
   \label{eq:bm25}
 \end{equation}
-where $f(t, d)$ is how often term $t$ occurs in $d$, $|d|$ is the length of $d$, avgdl is the average
-document length, and $\mathrm{IDF}(t)$ gives rare terms more weight than common ones. The parameter
-$k_1$ limits how much repeated occurrences of a term count, and $b$ controls how strongly long
-documents are penalised; common values, also used in this thesis, are $k_1 = 1.2$ and $b = 0.75$.
+where $f(t, d)$ is how often the term $t$ occurs in $d$, $|d|$ is the length of $d$ and avgdl is the
+average passage length. $\mathrm{IDF}(t)$ gives rare terms more weight than common ones. The
+parameter $k_1$ limits how much repeated terms count, and $b$ sets how strongly long passages are
+penalised. Common values, also used in this thesis, are $k_1 = 1.2$ and $b = 0.75$.
 
-BM25 is fast, needs no training and works well when the query and the relevant passage use the
-same words. It fails when they do not: a question about a ``car'' does not match a passage that only
-says ``automobile''. This is called vocabulary mismatch.
+BM25 is fast, needs no training and works well when the query and the relevant passage use the same
+words. It fails when they do not. For example, a question about a ``car'' does not match a passage that only says
+``automobile''. This is called vocabulary mismatch.
 
-\section{Embeddings and dense retrieval}
+\subsection{Dense retrieval}
 \label{sec:bg-dense}
 
-Dense retrieval addresses vocabulary mismatch by comparing meanings instead of words. A neural
-network, the encoder, turns a text into an \emph{embedding}: a vector of a few hundred numbers (768
-for the encoders used here) that summarises what the text is about. The encoder is trained so that
-a question and a passage that answers it get similar vectors, and unrelated texts get dissimilar
-ones. Relevance is then measured by the inner product (or cosine similarity) of the two vectors:
+Dense retrieval compares meanings instead of words. A neural network called an encoder turns a text
+into an \emph{embedding}, a vector of a few hundred numbers that summarises what the text is about.
+The encoders in this thesis produce 768 numbers. The encoder is trained so that a question and a
+passage that answers it get similar vectors. Relevance is the inner product of the two vectors
+\citep{karpukhin2020dpr},
 \begin{equation}
-  s(q, d) = E_Q(q)^\top E_D(d).
+  s(q, d) = E_Q(q)^\top E_D(d),
+  \label{eq:dense}
 \end{equation}
-Because the question and the passage are encoded separately, this design is called a bi-encoder.
-Its main advantage is speed: the passage vectors are computed once, in advance, and stored in an
-index; at query time only the question is encoded, and the nearest passage vectors are found with a
-fast vector search.
+where $E_Q$ encodes the question and $E_D$ the passage. The two texts are encoded separately, so this
+design is called a \emph{bi-encoder}. Its advantage is speed. The passage vectors are computed once in
+advance and stored in an index, and at query time only the question is encoded and the nearest
+passage vectors are looked up.
 
-Karpukhin et al.~\citep{karpukhin2020dpr} showed with DPR that a bi-encoder trained on
-question--passage pairs retrieves better than BM25 for open-domain question answering. Contriever
-\citep{izacard2022contriever}, the dense retriever used in this thesis, is first trained without
-labels, by contrastive learning on pairs of text spans taken from the same document, and its
-MS~MARCO version is then fine-tuned on labelled search data. The PopQA, TriviaQA and SciFact
-experiments use Contriever's top passages as the candidates; the comparison with Adaptive
-Re-Ranking uses BM25, as that work does.
+\citet{karpukhin2020dpr} showed that a bi-encoder trained on question and passage pairs retrieves
+better than BM25 for open-domain question answering. Contriever \citep{izacard2022contriever}, the
+dense retriever of this thesis, is first trained without labels on pairs of text spans from the same
+document. Its MS MARCO version is then fine-tuned on MS MARCO \citep{nguyen2016msmarco}, a large dataset
+of web search queries with labelled relevant passages.
 
-Sparse and dense retrieval make different mistakes. BM25 is precise on rare names and exact terms;
-dense retrieval handles paraphrases but can return passages that are on the right topic and about
-the wrong entity. Both are fast because they never look at the question and a passage together.
-That is the job of the reranker.
+Sparse and dense retrieval make different mistakes. BM25 is precise on rare names and exact terms.
+Dense retrieval handles paraphrases but can return a passage on the right topic about the wrong
+entity. Neither looks at the question and a passage together. That is the job of the reranker.
 
-\section{Cross-encoder reranking}
+\section{Transformers and cross-encoder reranking}
 \label{sec:bg-rerank}
 
-A cross-encoder~\citep{nogueira2019passage} reads the question and one passage \emph{together}, as a
-single input, and outputs one relevance score for the pair. Because every word of the question can
-attend to every word of the passage, it can judge details that a single vector loses, for example
-whether a passage about ``Henry Feilden'' is about the politician or the Arctic explorer the
-question asks for. Reranking means scoring each of the $k$ candidates in this way and sorting them by
-score.
+\paragraph{Transformers:}
+The encoders, rerankers, routers and generators in this thesis are all transformers
+\citep{vaswani2017attention}. A transformer splits a text into tokens, which are words or pieces of
+words, and turns each token into a vector. A stack of layers then updates every token's vector by
+looking at all other tokens of the input. This mechanism is called attention. BERT
+\citep{devlin2019bert} is a widely used transformer that is first trained on large amounts of text
+and then fine-tuned for a task, such as judging relevance or classifying a query. The Adaptive
+Re-Ranking router (Chapter~\ref{ch:related}) is a BERT model of this kind.
 
-The price is time. Nothing can be computed in advance, so the model runs $k$ times per question,
-and its cost grows with both $k$ and the size of the model. This creates the trade-off the thesis
-studies, with two rerankers of very different cost:
+\paragraph{Cross-encoders:}
+A cross-encoder \citep{nogueira2019passage} is a transformer that reads the question and one passage
+together and outputs one relevance score for the pair. Every question token can attend to every
+passage token, so the model can judge details that a single vector loses. An example is whether a
+passage about ``Henry Feilden'' is about the politician or the Arctic explorer with a similar name.
+Reranking means scoring each of the $k$ candidates in this way and sorting them by score.
+
+Nothing can be computed in advance, so the model runs $k$ times per question. Its cost grows with
+$k$ and with the size of the model. This thesis uses two rerankers whose costs differ by a factor of 5.6.
 \begin{itemize}[nosep]
-  \item \textbf{MiniLM} (ms-marco-MiniLM-L-6-v2), a small six-layer model distilled from a larger
-    one~\citep{wang2020minilm} and trained on MS~MARCO. It is fast (about 22\,ms for 20 passages on
-    an A30 GPU).
-  \item \textbf{BGE} rerankers from BAAI: bge-reranker-base~\citep{xiao2023cpack} and the larger
-    multilingual bge-reranker-v2-m3, from the BGE M3 family~\citep{chen2024m3}. They are more
-    accurate on average and 6 to 18 times slower than MiniLM (Table~\ref{tab:models}).
+  \item MiniLM (ms-marco-MiniLM-L-6-v2) is a small model with 6 layers, distilled from a
+    larger model \citep{wang2020minilm} and trained on MS MARCO.
+  \item BGE (bge-reranker-base) \citep{xiao2023cpack} is larger and usually more accurate. A
+    still larger model of the same family, bge-reranker-v2-m3 \citep{chen2024m3}, is used on the BEIR benchmark and in two pilot runs.
 \end{itemize}
-A more accurate reranker is not better for every question. When the retriever's order is already
-right, reranking can only keep it or make it worse; and when the relevant passage is not among the
-candidates, no reranker can find it. Chapter~\ref{ch:results} measures how often each case occurs.
+A more accurate reranker is not better for every question. When the retrieval order is already
+right, reranking can only keep it or make it worse. When the relevant passage is not among the
+candidates, no reranker can find it.
 
 \section{Measuring ranking quality}
 \label{sec:bg-metrics}
 
-A ranking is judged by where the relevant passages end up. This thesis uses the standard measures,
-all computed on the top 10 positions; Section~\ref{sec:protocol} gives the exact protocol and how
-relevance is labelled.
+A ranking is judged by where the relevant passages end up. This thesis uses standard measures on the
+top 10 positions. Each is computed per question and averaged over the questions of a test set.
 \begin{itemize}[nosep]
-  \item \textbf{Hit@$k$}: 1 if a relevant passage is among the top $k$, else 0. Hit@1 asks whether the
-    first passage is relevant.
-  \item \textbf{MRR@10}: the reciprocal rank of the first relevant passage, $1/\mathrm{rank}$, or 0 if
-    there is none in the top 10. A relevant passage at rank 1 gives 1, at rank 2 gives 0.5, at rank 3
-    gives 0.33. It rewards putting one good passage first, which is what a generator reading the top
-    passages needs.
-  \item \textbf{nDCG@10}~\citep{jarvelin2002cumulated}: counts every relevant passage, with graded
-    relevance, and discounts it by its rank. With $g_i$ the relevance grade of the passage at rank $i$,
+  \item Hit@$k$ is 1 if a relevant passage is in the top $k$ and 0 otherwise. Hit@1 asks
+    whether the first passage is relevant. Averaged over questions it is a share, given in \%.
+  \item MRR@10 is the reciprocal rank of the first relevant passage, $1/\mathrm{rank}$, or 0
+    if there is none in the top 10. A relevant passage at rank 1 gives 1, at rank 2 gives 0.5 and at
+    rank 3 gives 0.33. MRR@10 lies between 0 and 1. It rewards putting one good passage first, which
+    is what a generator needs.
+  \item nDCG@10 \citep{jarvelin2002cumulated} counts every relevant passage with its
+    relevance grade and discounts it by its rank. With $g_i$ the grade of the passage at rank $i$,
     \begin{equation}
       \mathrm{DCG@10} = \sum_{i=1}^{10} \frac{g_i}{\log_2(i + 1)}, \qquad
       \mathrm{nDCG@10} = \frac{\mathrm{DCG@10}}{\mathrm{IDCG@10}},
+      \label{eq:ndcg}
     \end{equation}
-    where IDCG@10 is the DCG@10 of the best possible order, so that nDCG@10 lies between 0 and 1. It
-    is the standard measure of the BEIR benchmark~\citep{thakur2021beir} and of Adaptive Re-Ranking.
+    where IDCG@10 is the DCG@10 of the best possible order. nDCG@10 lies between 0 and 1. It is the
+    standard measure of the BEIR benchmark \citep{thakur2021beir}.
 \end{itemize}
-All measures are averaged over the questions of a test set. Two strategies are compared per
-question, on the same questions, and the uncertainty of the difference is estimated with a paired
-bootstrap (Section~\ref{sec:protocol}).
 
-\section{Learning to decide from feedback}
+\paragraph{Comparing two strategies:}
+A difference in a measure can come from chance, because a test set is only a sample of possible
+questions. The paired bootstrap \citep{efron1993bootstrap} estimates how large that chance is. It
+draws a new test set of the same size from the questions with replacement, computes the difference
+between the two strategies on those same questions, and repeats this many times. The middle 95\% of the
+differences form the 95\% interval. If the interval does not contain zero, the difference is called
+\emph{significant}, which means it is unlikely to be chance alone.
+
+\section{Fundamentals of learning}
 \label{sec:bg-learning}
 
-The decision this thesis studies, whether to rerank a question and with which model, can be learned
-in two ways. In \emph{supervised} learning, every training question gets a label with the best
-choice, and a classifier learns to predict it; Adaptive Re-Ranking works this way. In
-\emph{reinforcement learning}~\citep{sutton2018rl}, an agent learns by trying: it sees a situation
-(the \emph{state}), takes an \emph{action}, receives a \emph{reward} that says how good the outcome
-was, and adjusts its choices so that the reward is high on average.
+\paragraph{Neural networks and training:}
+A neural network computes an output from a vector of inputs through layers of weighted sums and
+simple non-linear functions. The networks of ReTriage are small multi-layer perceptrons (MLPs) with
+one hidden layer. Training adjusts the weights so that the outputs come closer to target values. A loss
+function, such as the squared error between output and target, measures how far off the network is.
+Gradient descent changes each weight a small step in the direction that lowers the loss, and
+backpropagation computes these directions for all weights at once \citep{rumelhart1986backprop}. The
+size of the step is the learning rate. Adam \citep{kingma2015adam} is a widely used form of gradient
+descent that adapts the step size of each weight to the history of its gradients. Training usually
+runs over small batches of examples and passes over the training data several times, each pass being
+one epoch.
 
-The reranking decision is a \emph{contextual bandit}~\citep{li2010contextual}, a simple case of
-reinforcement learning: the agent sees a context (here, signals from the retrieved list), picks one
-of a few actions (keep the order, run MiniLM, run BGE), and receives a reward for that one action
-only. It never learns what the other actions would have given for the same question, so it has to
-\emph{explore}, sometimes trying an action that does not look best, to find out whether it is
-better than expected. The reward can include a cost: a quality gain is worth less if it takes a long
-time. With a cost weight $\lambda$, a reward of quality minus $\lambda$ times time lets one model
-trace a whole range of trade-offs, from cheapest ($\lambda$ large) to best quality ($\lambda = 0$).
+\paragraph{Supervised classification:}
+In supervised learning every training example has a label, the correct answer, and the model learns
+to predict it. A classifier predicts one of a fixed set of classes. The Adaptive Re-Ranking router is
+a classifier of this kind. Each training query is labelled with its best option, and the router
+learns to predict that option from the query text.
 
-When decisions come in a sequence, as when a second decision follows the first reranker, the value
-of an early action also depends on what the later decisions can still achieve. Q-learning handles
-this by using the current estimate of the next step's value as part of the target for the current
-step~\citep{sutton2018rl}. ReTriage uses this idea to link its three decision points
+\paragraph{Reinforcement learning:}
+In reinforcement learning \citep{sutton2018rl} an \emph{agent} learns by trial and error instead of
+from labels. It sees a situation, the \emph{state}, and takes an \emph{action}. It then receives a
+\emph{reward} that says how good the outcome was, and it adjusts its choices so that the reward is
+high on average. The reward can include a cost, so that a quality gain is worth less if it takes a
+long time. A cost weight $\lambda$ sets how much the cost counts.
+
+\paragraph{Contextual bandits:}
+A contextual bandit \citep{li2010contextual} is a simple case of reinforcement learning. The agent
+sees a context, picks one of a few actions and receives a reward for that action only. It never
+learns what the other actions would have given in the same situation. It therefore has to
+\emph{explore}, which means sometimes trying an action that does not look best, to find out whether
+it is better than expected. A common rule, called $\varepsilon$-greedy, picks a random action with a
+small probability $\varepsilon$ and the best-looking action otherwise.
+
+\paragraph{Advantage and Q-learning:}
+The \emph{advantage} of an action is how much better its reward is than a baseline, such as doing
+nothing. When decisions come in a sequence, the value of an early action also depends on what later
+decisions can still achieve. Q-learning handles this with a one-step look-ahead. The target for the
+current decision includes the current estimate of the best value of the next decision
+\citep{sutton2018rl}. ReTriage uses both ideas to link its three decision points
 (Section~\ref{sec:learning}).
+
+\section{The cost of reranking}
+\label{sec:bg-cost}
+
+Transformers run on graphics processing units (GPUs), which compute many weighted sums in parallel.
+The time a reranker takes per question grows with the number of candidates, the length of each
+question and passage pair and the size of the model. In the measurements of this thesis, on one
+NVIDIA A30, MiniLM needs 22\,ms to score 20 passages, BGE base 124\,ms and bge-reranker-v2-m3 408\,ms.
+A generator that writes a short answer needs 200\,ms. The expensive reranker can be the slowest step of a RAG query.
+
+Times also depend on the hardware. The same model runs at different speeds on different GPUs, so
+times are only comparable when they are measured on the same device. Small models, such as the
+decision networks of ReTriage, need no GPU at all and run in a fraction of a millisecond on a CPU.
+A decision step only saves time if it is much cheaper than the reranker calls it avoids.
+
+Chapter~\ref{ch:related} reviews how earlier work has tried to reduce this cost.

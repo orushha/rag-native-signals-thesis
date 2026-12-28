@@ -1,0 +1,343 @@
+\chapter{Data and experimental setup}
+\label{ch:setup}
+% Sources: docs/experiment_log.md (Compute and models, E0, E2b, E5, E6, E6b, E9, E18, E19, E20,
+% E22, E28 to E31, CI1), docs/popqa_note.md. Writing rule: impersonal, no "I".
+
+This chapter links each experiment to a research question. It then describes the datasets, the
+relevance labels, the retrievers and models, the strategies compared, the Adaptive Re-Ranking
+benchmark and the evaluation.
+
+\section{Experiments and research questions}
+\label{sec:setup-experiments}
+
+The three research questions are answered by four experiments. Chapter~\ref{ch:results} reports them in the
+same order. The experiments use the strategies of Section~\ref{sec:strategies} and the datasets of
+Section~\ref{sec:setup-data}.
+\begin{itemize}[nosep]
+  \item \textbf{Experiment 1, what rerankers do to the answer passage (RQ1):} The fixed strategies
+    run on PopQA and TriviaQA. The measures are the rank of the first answer passage and the share of
+    questions where a reranker gains or loses the answer at rank 1. The PopQA losses are also
+    examined by hand. SciFact tests how many passages are worth reranking.
+  \item \textbf{Experiment 2, deciding per question (RQ2):} All strategies run on PopQA and TriviaQA
+    with the same splits. The measures are MRR@10 and reranking time. A decision step is useful if it
+    keeps the MRR@10 of the best fixed strategy with less reranking time.
+  \item \textbf{Experiment 3, transfer to unseen datasets (RQ2):} The Agreement rule, ReTriage and the
+    Adaptive Re-Ranking router run on the Adaptive Re-Ranking benchmark with eight BEIR datasets. The measure is nDCG@10 on all eight datasets,
+    four of which no decision step was trained on.
+  \item \textbf{Experiment 4, effect on the answers (RQ3):} A generator answers each question from
+    the top 1, 3 or 5 passages of each strategy's order. The measures are answer accuracy and the
+    time of each step of a RAG query.
+\end{itemize}
+
+\section{Datasets}
+\label{sec:setup-data}
+\label{sec:setup-beir}
+
+The datasets form three groups (Table~\ref{tab:datasets}).
+
+\paragraph{Question answering (main setting):}
+PopQA \citep{mallen2023popqa} asks short questions about Wikidata entities, such as ``What is Henry
+Feilden's occupation?''. The long-tail subset of Self-RAG \citep{asai2024selfrag} contains 1,399 questions about entities
+with fewer than 100 monthly page views. A language model often answers questions about popular entities from
+memory, so the long tail is where retrieval matters most. TriviaQA \citep{joshi2017triviaqa}
+contains 11,313 trivia questions written by enthusiasts. Both come from the evaluation files of
+Self-RAG \citep{asai2024selfrag}, which give each question the top 20 Wikipedia passages retrieved by
+Contriever-MS MARCO. Self-RAG is evaluated on both datasets and CRAG on the PopQA subset. From the raw PopQA data each question also gets its relation type (such as
+\emph{composer}) and the title of the page it asks about.
+
+\paragraph{Scientific claims:}
+SciFact \citep{wadden2020scifact} in its BEIR version \citep{thakur2021beir} has 300 test claims and
+5,183 scientific abstracts. Its relevance labels are human judgements instead of answer strings, so
+it gives a check that does not depend on answer strings. The top 100 abstracts per claim were
+retrieved with Contriever-MS MARCO. SciFact is used to test how many passages are worth reranking.
+
+\paragraph{BEIR benchmark:}
+The comparison with Adaptive Re-Ranking uses the same eight BEIR datasets \citep{thakur2021beir} as
+\citet{genc2026adaptive}, downloaded from the official distribution. They cover scientific claims
+(SciFact), medical questions (NFCorpus), finance questions (FiQA), web search (MS MARCO~\citep{nguyen2016msmarco}), arguments
+(ArguAna), duplicate questions (Quora), entities (DBPedia) and fact checking (FEVER). The first four
+are \emph{in-domain}. Their training queries are used for learning and their test queries for
+evaluation. MS MARCO is evaluated on its dev split, because its test split has only 43 queries, and
+10,000 of its training queries were sampled at random. The other four datasets are \emph{zero-shot}.
+No decision step sees any of their queries before the test.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption[Datasets, their role in the experiments, the number of test and training questions, the
+    passages reranked per question with their retriever, and the relevance label]{Datasets, their role in the experiments, the number of test and training questions, the
+    passages reranked per question with their retriever, and the relevance label. Main-setting
+    questions are split into training, validation and test parts (Section~\ref{sec:setup-eval}).
+    ``Human'' means human relevance judgements.}
+  \label{tab:datasets}
+  \label{tab:beir}
+  \begin{tabular}{@{}llrrll@{}}
+    \toprule
+    Dataset & Role & Test & Training & Candidates & Label \\
+    \midrule
+    PopQA long tail & main & \multicolumn{2}{c}{1,399 in total} & 20, Contriever & answer string, gold page \\
+    TriviaQA & main & \multicolumn{2}{c}{11,313 in total} & 20, Contriever & answer string \\
+    SciFact & depth check & 300 & none & 20 to 100, Contriever & human \\
+    \midrule
+    SciFact & in-domain & 300 & 809 & 50, BM25 & human \\
+    NFCorpus & in-domain & 323 & 2,590 & 50, BM25 & human \\
+    FiQA & in-domain & 648 & 5,500 & 50, BM25 & human \\
+    MS MARCO & in-domain & 6,980 & 10,000 & 50, BM25 & human \\
+    ArguAna & zero-shot & 1,406 & none & 50, BM25 & human \\
+    Quora & zero-shot & 10,000 & none & 50, BM25 & human \\
+    DBPedia & zero-shot & 400 & none & 50, BM25 & human \\
+    FEVER & zero-shot & 6,666 & none & 50, BM25 & human \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Relevance labels}
+\label{sec:setup-labels}
+
+A ranking measure needs to know which passages are relevant. The thesis uses three labels.
+Table~\ref{tab:label-example} shows the first two on one PopQA question.
+
+\paragraph{Answer string (main label):} A passage is relevant if one of the accepted answers appears in
+its text. The same check appears in Self-RAG and CRAG, where it is applied to
+the generated answer. It can be wrong in both directions. A
+passage can contain the answer by chance without being about the question, and a relevant passage
+can be missed because it words the answer differently.
+
+\paragraph{Gold page (PopQA only):} A passage is relevant if it comes from the Wikipedia page the
+question asks about. This label is not fooled by an answer on an unrelated page, but it misses
+relevant passages on other pages. It is used to check that the findings do not depend on the
+answer-string label, and to separate real reranker errors from label errors in RQ1. TriviaQA has no
+gold page.
+
+\paragraph{Human judgements (SciFact and BEIR):} A passage is relevant if annotators marked it as
+relevant to the query. Some BEIR datasets grade relevance on a scale, which nDCG@10 uses.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption[{The answer-string and gold-page labels on one PopQA question}]{The answer-string and gold-page labels on one PopQA question.}
+  \label{tab:label-example}
+  \begin{tabular}{@{}lL{10cm}@{}}
+    \toprule
+    Question & What is Henry Feilden's occupation? \\ \cmidrule{1-2}
+    Accepted answer & politician \\ \cmidrule{1-2}
+    Gold page & Henry Feilden (Conservative politician) \\
+    \midrule
+    Passage from the gold page & relevant by the gold-page label, and by the answer-string label if the
+      passage contains ``politician'' \\ \cmidrule{1-2}
+    Passage from \emph{Henry Wemyss Feilden} & not relevant by the gold-page label. This page is about
+      an Arctic explorer with a similar name. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Retrievers and models}
+\label{sec:setup-models}
+
+Table~\ref{tab:models} gives the size of every model and the time of the rerankers and decision steps.
+
+\paragraph{Retrievers:}
+The candidate passages come from two retrievers. Contriever-MS MARCO \citep{izacard2022contriever} is a
+dense retriever (Section~\ref{sec:bg-dense}). It is used in the main
+setting, because the Self-RAG files come with its top 20 passages. BM25 is a sparse retriever (Section~\ref{sec:bg-sparse}). It is used on the BEIR benchmark, as in \citet{genc2026adaptive}.
+
+\paragraph{Rerankers:}
+MiniLM \citep{wang2020minilm} is the cheap reranker and BGE base \citep{xiao2023cpack} the
+expensive one. On the BEIR benchmark and in two pilot runs, BGE base is replaced by bge-reranker-v2-m3 (m3) \citep{chen2024m3}, a larger
+and slower model of the same family. Each reranker receives a passage as its page title followed by
+its text. The title helps to tell apart pages about entities with similar names. The labels use the
+text only, so the title does not change them.
+
+\paragraph{Generators:}
+For RQ3, Qwen2.5-7B-Instruct \citep{qwen2025} reads the top 1, 3 or 5 passages with a short
+instruction to answer in a few words. It decodes greedily with at most 32 new tokens. An answer is
+correct if it contains an accepted answer string, as in Self-RAG and CRAG. Qwen2.5-3B-Instruct is
+used as a check.
+
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption[Models and decision steps with their size, median time per question on one NVIDIA A30
+    and GPU memory]{Models and decision steps with their size, median time per question on one NVIDIA A30
+    and GPU memory. ReTriage runs on the CPU. Generator times are in Table~\ref{tab:e2e-time}.}
+  \label{tab:models}
+  \begin{tabular}{@{}lllrr@{}}
+    \toprule
+    Role & Model & Parameters & Time (ms) & GPU memory \\
+    \midrule
+    Retriever & Contriever-MS MARCO & 110\,M & n/a & n/a \\
+    Cheap reranker & ms-marco-MiniLM-L-6-v2 & 22.7\,M & 22 & 0.2\,GB \\
+    Expensive reranker & bge-reranker-base & 278\,M & 124 & 1.4\,GB \\
+    Expensive reranker (BEIR and pilots) & bge-reranker-v2-m3 & 568\,M & 408 & 2.6\,GB \\
+    Generator (RQ3) & Qwen2.5-7B-Instruct & 7.6\,B & n/a & n/a \\
+    Generator (check) & Qwen2.5-3B-Instruct & 3.1\,B & n/a & n/a \\
+    \midrule
+    Decision step & ReTriage & 653 & 0.3 & n/a \\
+    Decision step & Adaptive Re-Ranking router & 109\,M & 6 & 0.4\,GB \\
+    Decision step & CRAG evaluator & 739\,M & 1,112 & 5.6\,GB \\
+    Decision step & Self-RAG critic & 6.7\,B & 36 & 13.1\,GB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Strategies compared}
+\label{sec:strategies}
+\label{sec:compared}
+
+The experiments use the strategies in Table~\ref{tab:strategies}, and the rest of the thesis uses
+the names given there. A \emph{fixed strategy} makes the same choice for every question. A
+\emph{decision step} chooses per question.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption[{Strategies and their names}]{Strategies and their names.}
+  \label{tab:strategies}
+  \begin{tabular}{@{}lL{10.6cm}@{}}
+    \toprule
+    Name & What it does \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Fixed strategies}} \\ \cmidrule{1-2}
+    No reranking & Keeps the retrieval order. \\ \cmidrule{1-2}
+    Always-MiniLM & Reranks every question's passages with MiniLM. \\ \cmidrule{1-2}
+    Always-BGE & Reranks every question's passages with BGE base. \\ \cmidrule{1-2}
+    Always-m3 & Reranks with bge-reranker-v2-m3, a larger BGE model, on the BEIR benchmark and in two pilot runs. \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Decision steps}} \\ \cmidrule{1-2}
+    Agreement rule & Always runs MiniLM. Runs BGE only when MiniLM's first passage differs from the
+      retriever's, and then uses BGE's order. Needs no training. On BEIR and in the pilot runs, m3 replaces BGE. \\ \cmidrule{1-2}
+    ReTriage & The learned decision step of this thesis (Section~\ref{sec:retriage}). \\ \cmidrule{1-2}
+    CRAG gate & The retrieval evaluator of CRAG \citep{yan2024crag}, used as a gate. \\ \cmidrule{1-2}
+    Self-RAG gate & The critic of Self-RAG \citep{asai2024selfrag}, used as a gate. \\ \cmidrule{1-2}
+    Adaptive Re-Ranking router & The query-only router of \citet{genc2026adaptive}, retrained for this thesis. \\ \cmidrule{1-2}
+    Oracle & The best path per question, chosen with the answers known. An upper bound, not a usable
+      method. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Fixed strategies:}
+The main fixed strategies span the range from the cheapest pipeline to the most expensive one.
+Always-BGE is what a RAG pipeline with a strong reranker usually does \citep{jacob2024drowning}. It is
+the quality reference that a decision step should reach with less reranking time.
+\citet{genc2026adaptive} also compare with no reranking, always a light and always a heavy reranker.
+
+\paragraph{Agreement rule:}
+The Agreement rule is a training-free heuristic. It uses one signal, whether two rankings put the
+same passage first. This signal does not depend on the scale of any model's scores. Based on the
+literature reviewed for this thesis, it has not been used as a baseline in related work.
+
+\paragraph{Decision steps from related work:}
+CRAG, Self-RAG and Adaptive Re-Ranking each contain a component that judges the retrieved passages or
+the question. Each component is run as a gate on the same questions, passages and splits as
+ReTriage. These are adaptations to this task, not the full systems.
+\begin{itemize}[nosep]
+  \item The \textbf{CRAG gate} scores each of the top 10 passages with CRAG's retrieval evaluator, a
+    fine-tuned T5-large model. If the best score reaches CRAG's PopQA threshold of 0.59, the
+    retrieval order is kept. Otherwise BGE reranks. The same threshold is used on both datasets, and
+    CRAG's web search is not used.
+  \item The \textbf{Self-RAG gate} asks Self-RAG's 7B critic whether the first passage is relevant.
+    If the probability is 0.5 or more, the retrieval order is kept. Otherwise BGE reranks.
+  \item The \textbf{Adaptive Re-Ranking router} is a BERT-base classifier that reads only the
+    question. Before any reranker runs, it picks no reranking, the cheap reranker or the expensive
+    one. The released router was trained on other data and does not fit this pipeline. It was
+    therefore retrained with the authors' recipe (Section~\ref{sec:setup-ar}).
+\end{itemize}
+
+\paragraph{Oracle:}
+The Oracle takes the option with the highest utility (Equation~\ref{eq:utility}) for each query, and
+the cheapest option when several tie. It needs the answers, so it only shows how much a perfect decision step could gain. Its scores are
+reported on the Adaptive Re-Ranking benchmark (Table~\ref{tab:ar-repl}).
+
+\section{Adaptive Re-Ranking benchmark}
+\label{sec:setup-ar}
+
+The comparison with Adaptive Re-Ranking follows the setup of \citet{genc2026adaptive}. It was
+rebuilt from the paper, and their code was read only to resolve details. The setup differs from the
+main setting in four ways.
+\begin{itemize}[nosep]
+  \item \textbf{Candidates:} BM25 returns the top 50 documents, searching title and text with
+    standard settings ($k_1 = 1.2$, $b = 0.75$, English stemming). In ArguAna the queries are
+    themselves documents of the corpus, so a candidate identical to the query is removed, as in BEIR.
+  \item \textbf{Rerankers:} MiniLM is the cheap reranker and m3 the expensive one. Both score all 50
+    candidates on an NVIDIA V100.
+  \item \textbf{Measure:} nDCG@10 is the main measure, as in the paper.
+  \item \textbf{Training data:} For the replication (Section~\ref{sec:ar-repl}) the learned decision
+    steps are trained on each in-domain dataset separately. For the transfer test they are trained once on
+    the pooled training queries of the four in-domain datasets, 18,899 queries in total. A repeat uses 50,000 MS MARCO training
+    queries instead of 10,000, which gives 58,899 queries. As in the main setting, ReTriage is trained on MRR@10. Its cost
+    weight is chosen on 20\% of the training queries, and all strategies are evaluated with nDCG@10.
+\end{itemize}
+
+\paragraph{Router training:}
+The router is a BERT-base classifier that reads at most 64 tokens of the query. Each training query
+is labelled with the option of highest utility,
+\begin{equation}
+  u(p) = (1 - \lambda) \, \frac{\mathrm{nDCG@10}(p) + \mathrm{MRR@10}(p)}{2}
+         + \lambda \left(1 - \frac{t(p)}{\max_{p'} t(p')}\right), \qquad \lambda = 0.05,
+  \label{eq:utility}
+\end{equation}
+where $t(p)$ is the reranking time of option $p$ on that query and the maximum runs over the three
+options. The utility rewards quality and adds a small bonus for being fast. Ties go to the cheaper
+option. The three classes are down-sampled to the size of the smallest one. The router is trained
+with AdamW, a variant of Adam (learning rate $3 \times 10^{-5}$), for 20 epochs, and the epoch with
+the best validation accuracy is kept. In the main setting the router uses the same recipe with a
+simpler label, $u(p) = e(p) - \lambda\, t(p) / \bar{t}_{\mathrm{BGE}}$ with $\lambda = 0.05$, where
+$e(p)$ is the mean of nDCG@10 and MRR@10. At this $\lambda$ both time terms are small, so the two
+labels can only differ when two options are close in ranking quality.
+
+\section{Evaluation}
+\label{sec:setup-eval}
+\label{sec:protocol}
+
+\paragraph{Measures:}
+Section~\ref{sec:bg-metrics} defines the ranking measures. MRR@10 and nDCG@10 lie between 0 and 1
+and are given with three decimals. Hit@1 and Hit@10 are given as the share of questions in \%. Answer
+accuracy (RQ3) is the share of correct answers in \%, and differences in accuracy are given in
+percentage points. Cost is the reranking time per question in ms. In the main setting the rerankers
+reorder the top 20 passages and quality is measured on the top 10, so a reranker can move a relevant
+passage from ranks 11 to 20 into the top 10. Questions without any relevant passage among the
+candidates score 0 for every strategy.
+
+\paragraph{Groups of questions:}
+WL1 are the questions where the retrieval order is not perfect (MRR@10 below 1), so reranking has
+something to fix. WL2 are the questions where the retrieval order is already perfect, so reranking
+can only keep it or make it worse.
+
+\paragraph{Splits and seeds:}
+In the main setting the learned decision steps are trained on 60\% of the questions, tuned on 20\%
+and tested on 20\%. The splits keep the share of WL1 and WL2 questions equal and are repeated with five
+random seeds. All strategies are evaluated on the same test questions, and results are means over
+the five seeds.
+
+\paragraph{Statistical tests:}
+Strategies are compared in pairs with a paired bootstrap over questions. Each of 10,000 draws (2,000 for TriviaQA and in Figure~\ref{fig:rule-gap}) resamples
+the questions with replacement and recomputes the mean difference between the two strategies on the
+same questions. The 95\% interval runs from the 2.5th to the 97.5th percentile of the draws. A
+difference is called significant when its interval does not contain zero. The five test splits overlap,
+so the draws are over unique questions. No correction for multiple comparisons is applied, so a
+difference whose interval only just excludes zero should be read as indicative.
+
+\paragraph{Replaying saved scores:}
+\label{sec:replay}
+Each reranker scored every candidate of every question once on a GPU, and the scores and the time
+per question were saved. A cross-encoder scores each question and passage pair on its own, so
+sorting the saved scores gives the same order as running the reranker again on these questions. A
+strategy only decides which of the saved orders to use. Its quality and its reranking time, the sum
+of the saved times of the rerankers it ran, can be computed on a CPU without running the
+rerankers again. New questions would have to be scored first.
+
+\paragraph{Hardware and timing:}
+\label{sec:setup-compute}
+All model runs used the IT University of Copenhagen's computing cluster through the SLURM scheduler.
+The main setting was scored on an NVIDIA RTX 2070 and the BEIR benchmark on an NVIDIA V100. Times
+from different GPUs are not comparable, so all models were also timed on one NVIDIA A30 with the
+same 200 PopQA questions (Table~\ref{tab:models}). Each question ran on its own after five warm-up
+questions, with synchronised timing. ReTriage was timed on the CPU of the same node. On the A30, BGE
+base takes 5.6 times as long as MiniLM. The early scoring runs used Python 3.6 and all later runs
+Python 3.10 with PyTorch 2.5.1 and Transformers 4.49.
+
+\paragraph{Code and data:}
+All code, job scripts, results per question, the experiment log and the data behind every figure are
+in the thesis repository on GitHub, \url{https://github.com/orushha/rag-native-signals-thesis}.

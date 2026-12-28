@@ -1,388 +1,254 @@
 \chapter{Results}
 \label{ch:results}
-% Every number from docs/experiment_log.md or results/.
-% Final figure set (agreed): f13 to f21, plus f22 in the method chapter. Names: docs/terminology.md.
-% Captions are kept in sync with figures/figures.tex in the repo.
-% Each section: what we test, how we measure it, the figure plus a table of exact numbers, what it means.
+% Every number from docs/experiment_log.md or results/. Names: docs/terminology.md.
+% Writing rules: impersonal, digits for all numbers, units on both ends of a range.
 
-\section{RQ1: What rerankers do to the answer passage}
+This chapter follows the experiments of Section~\ref{sec:setup-experiments}. Section~\ref{sec:rq1}
+answers RQ1. Sections~\ref{sec:rq2} and~\ref{sec:ar} answer RQ2, first in the main setting and then
+on unseen datasets. Section~\ref{sec:rq3} answers RQ3.
+
+\section{What rerankers do to the answer passage (RQ1)}
 \label{sec:rq1}
 
-RQ1 asks what rerankers do to the passage that contains the answer: how often they promote or
-demote it, why correct passages are demoted, and how this depends on the question type and on how
-many candidates are reranked. The answers shape the design of ReTriage in Chapter~\ref{ch:method},
-so they come first. This section uses the fixed strategies only, except where a figure also shows
-the decision steps for comparison.
+This section runs the fixed strategies on PopQA and TriviaQA. It asks how often a reranker moves the
+answer passage up or down, and why correct passages are moved down.
 
-\subsection{The retrieved pool sets the ceiling}
+\subsection{The retrieved passages set the ceiling}
 \label{sec:rq1-ceiling}
 
-A reranker can only reorder the candidates it is given. Figure~\ref{fig:pool-ceiling} shows, for
-every question, where the first passage with an answer string sits before and after reranking with
-BGE. For 22.9\% of PopQA questions and 18.2\% of TriviaQA questions, no candidate among the 20
-contains the answer, so no reranker can help them; this share is the same for every strategy and
-lowers all results equally. Over all questions, BGE raises the share with the answer at rank 1
-from 54.2\% to 59.7\% on PopQA and from 51.6\% to 60.9\% on TriviaQA. It also
-pulls answer passages up from ranks 11 to 20: the number of PopQA questions whose first answer
-passage sits there falls from 57 to 24, and on TriviaQA from 399 to 230. This is why the main
-setting reranks 20 candidates but evaluates the top 10 (Section~\ref{sec:protocol}).
+A reranker can only reorder the passages it is given. For 22.9\% of PopQA questions and 18.2\% of
+TriviaQA questions none of the 20 retrieved passages contains the answer
+(Figure~\ref{fig:pool-ceiling}). No reranker can help these questions. On the other questions BGE
+moves answer passages up. The share of questions with an answer passage at rank 1 rises from 54.2\%
+to 59.7\% on PopQA and from 51.6\% to 60.9\% on TriviaQA. BGE also lifts answer passages from ranks
+11 to 20 into the top 10.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f17_pool_ceiling.pdf}
-  \caption{The retrieved pool sets a ceiling that no reranker can pass. For every question, the rank
-  of the first passage that contains an answer string among the 20 retrieved passages, with No reranking
-  (the retriever's order) and with Always-BGE (all questions of each dataset).
-  Reranking moves 6 (PopQA) and 9 (TriviaQA) percentage points of questions to rank 1, but the 23\%
-  and 18\% of questions without any answer passage among the 20 stay out of reach.}
+  \caption[Rank of the first passage that contains the answer, among the 20 retrieved passages, for
+    PopQA and TriviaQA]{Rank of the first passage that contains the answer, among the 20 retrieved passages, for
+    PopQA and TriviaQA. Each bar shows the share of questions with this passage at rank 1, at ranks 2
+    to 10, at ranks 11 to 20, or not retrieved. The upper bar of each pair is the retrieval order and
+    the lower bar the order after reranking with BGE.}
   \label{fig:pool-ceiling}
 \end{figure}
+
 
 \subsection{Rerankers fix and break rankings}
 \label{sec:rq1-fixbreak}
 
-A reranker changes the first passage for many questions, and not always for the better.
-Figure~\ref{fig:fix-break} counts, on the test splits, the questions a strategy \emph{fixes} (the
-retriever's first passage has no answer, the strategy's first passage has one) and \emph{breaks}
-(the other way round). Always-BGE fixes 10.4\% of PopQA questions but breaks 4.8\%, so its net gain
-at rank 1 is 5.6 points. Always-MiniLM breaks about as many (5.0\%) and fixes fewer (8.9\%). On
-TriviaQA the pattern is the same, at a higher level: Always-BGE fixes 15.6\% and breaks 6.0\%.
-
-The WL1 and WL2 groups (Section~\ref{sec:protocol}) show the same effect in MRR@10. On PopQA, on the
-WL1 questions, where the retriever's order is not perfect, Always-BGE raises MRR@10 from 0.131 to
-0.304. On the WL2 questions, where the retriever already put an answer passage first, it lowers
-MRR@10 from 1.000 to 0.949. In other words, reranking every question pays for its gains on hard
-questions with losses on easy ones. A decision step that leaves the easy questions alone can keep
-most of the gains and avoid most of the losses: the Agreement rule and ReTriage break only 2.5\%
-and 2.2\% of PopQA questions (Figure~\ref{fig:fix-break}). Section~\ref{sec:rq2} returns to this.
+A reranker \emph{fixes} a question when it puts an answer passage first where the retriever did not.
+It \emph{breaks} a question when the retriever had an answer passage first and the reranker does not.
+Figure~\ref{fig:fix-break} counts both. Always-BGE fixes 10.4\% of PopQA questions and breaks 4.8\%.
+Always-MiniLM breaks 5.0\% and fixes 8.9\%. TriviaQA shows the same pattern.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{f18_fix_break.pdf}
-  \caption{Every reranking strategy both fixes and breaks rankings. The Agreement rule and ReTriage
-  keep most of Always-BGE's fixes with fewer breaks (about half as many on PopQA); the Agreement rule
-  has the highest net gain on PopQA and ties Always-BGE on TriviaQA. Share of test questions (five test splits of the main comparison, pooled) where the
-  strategy's first passage contains the answer and the retriever's does not (fixed, right), or the
-  other way round (broken, left); ``net'' is fixed minus broken, in percentage points of Hit@1.
-  Always-BGE fixes the most but also breaks 4.8\% (PopQA) and 6.0\% (TriviaQA) of all test
-  questions. The Self-RAG gate almost never reranks, so it breaks nothing but fixes almost nothing.
-  Answer-string label, $k = 20$.}
+  \caption[Share of PopQA and TriviaQA questions where a strategy fixes the first passage (green) or
+    breaks it (red), compared with the retrieval order]{Share of PopQA and TriviaQA questions where a strategy fixes the first passage (green) or
+    breaks it (red), compared with the retrieval order. The net column is fixes minus breaks.}
   \label{fig:fix-break}
 \end{figure}
+
+
+The breaks fall on easy questions. Where the retriever already ranks an answer passage first (WL2),
+Always-BGE lowers MRR@10 on PopQA from 1.000 to 0.949. On the other questions (WL1) it raises MRR@10
+from 0.131 to 0.304. A decision step that leaves easy questions alone can therefore keep most of the
+fixes and avoid most of the breaks. The Agreement rule and ReTriage break only 2.5\% and 2.2\% of
+PopQA questions.
 
 \subsection{Why correct passages are demoted}
 \label{sec:rq1-why}
 
-To see why a reranker breaks a ranking the retriever had right, every break on PopQA (all 1,399
-questions, 20 candidates) was classified with the gold-page label (Section~\ref{sec:setup-labels}):
-does the retriever's first passage come from the page the question asks about, and where does the
-reranker's first passage come from? Figure~\ref{fig:demotion-types} shows the result of an automatic
-classification by page titles, and I then read all 62 BGE breaks by hand. By hand, 22 of the 62 BGE
-breaks (35\%) are not real losses but label artefacts: the retriever's first passage is about a
-different entity and contains the answer string by chance, for example a page about a jazz violinist
-that mentions a politician of the same name in its first line. Of the 40 real breaks, 30 (75\%) are
-entity confusion: the reranker prefers a passage about a different entity with the same or a similar
-name, such as \emph{Henry Wemyss Feilden} instead of \emph{Henry Feilden}, or the village
-\emph{Kluczewko} instead of \emph{Kluczewsko}. Six are passages from the right page that happen not
-to contain the answer string, and four come from unrelated pages. The 62 cases are all BGE breaks on
-PopQA, not a sample, but they are few, so the shares are uncertain: with 95\% Wilson intervals, label
-artefacts make up 25 to 48\% of the breaks and entity confusion 60 to 86\% of the real ones. Both
-conclusions hold across these ranges: at least a quarter of the measured breaks are label artefacts,
-and entity confusion is the most common cause of the real ones.
-
-The automatic rule (a gold-page check plus an approximate test for ``similar name'') gives the same
-picture: 40\% artefacts and 25 of 62 similar-name pages for BGE, and 31 of 71 for MiniLM. It agrees
-with the reading by hand on 56 of the 62 BGE breaks. It errs where page titles mislead: three
-retriever passages it counted as artefacts were about the right entity under another title (for
-example the town \emph{Brzeszcze} for a question about \emph{Gmina Brzeszcze}), and three passages it
-called unrelated were same-name confusions hidden behind a different title (for example a biography of
-an author who wrote a book with the title the question asks about). PopQA also contains two questions
-twice, under different identifiers. An earlier reading of all 51 BGE breaks with 10 candidates gave 39\%
-artefacts. The counts are small, so the shares are indicative. Still, the finding is
-clear enough to guide the design: a reranker's main weakness on these questions is telling apart
-entities with the same or a similar name. This is why ReTriage receives title signals
-(Section~\ref{sec:state}) and can fall back to an earlier order after a reranker has run.
+All 62 breaks of Always-BGE in the full PopQA set were read by hand with the gold-page label
+(Section~\ref{sec:setup-labels}). For each break the question, the gold page and the first
+passages of both orders with their page titles were compared, and the break was put in one of four groups
+(Figure~\ref{fig:demotion-types}).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{f19_demotion_types.pdf}
-  \caption{Why rerankers break rankings the retriever had right (PopQA, all 1,399 questions, 20
-  candidates). A break: the retriever's first passage contains an answer string and the reranker's
-  does not. Each break is classified automatically with the question's own Wikipedia page (gold
-  page); read by hand, 35\% of the 62 BGE breaks are label artefacts (Section~\ref{sec:rq1-why}). Label artefacts: the retriever's first passage is from another page and contains the answer
-  string by chance. Most real breaks are entity confusion: the reranker prefers a page with a
-  similar name, for example \emph{Fire (Cashore novel)} instead of \emph{Fire (Rodgers novel)}, or
-  \emph{Henry Wemyss Feilden} instead of \emph{Henry Feilden}. Similar name: the titles, without a
-  bracketed suffix, share a word of at least four letters or are at least 70\% alike (automatic,
-  approximate rule).}
+  \includegraphics[width=\textwidth]{f19_causes.pdf}
+  \caption[Causes of the breaks on PopQA, as counts of questions]{Causes of the breaks on PopQA, as counts of questions. The BGE breaks were read by hand,
+    and the MiniLM breaks were classified automatically by page title.}
   \label{fig:demotion-types}
 \end{figure}
 
-\subsection{The gain depends on the question type}
-\label{sec:rq1-relations}
 
-PopQA questions have a relation type, such as \emph{country}, \emph{author} or \emph{composer}.
-Figure~\ref{fig:relations} shows MRR@10 per relation, without reranking and with Always-BGE, on the
-test splits. The differences are large. For \emph{country} questions the retriever is already
-almost always right (MRR@10 0.939), and reranking does not help ($-0.008$). For \emph{author},
-\emph{director} and \emph{composer} questions, the retriever is weak (0.30 to 0.39) and BGE adds 8
-to 17 points. ReTriage, however, sends only 12 to 23\% of these questions to BGE, because it does
-not see the question type. The groups are small (for example 42 test rows for \emph{composer}), so
-the exact gains are noisy, but the direction suggests a cheap signal; Section~\ref{sec:rq2} tests it.
+These 62 breaks are 4.4\% of the 1,399 questions. The 4.8\% above is the mean over the five test
+splits, so the two numbers come from different sets of questions. Of the 62 breaks, 22 are not real
+losses. In these, the retriever's first passage is about another entity and contains the answer
+string by chance, so the label counted it as correct. For example, for ``In what city was
+Pierre-Yves Barré born?'' the retriever's first passage is about François Poullain de la Barre, who
+was born in Paris. It contains the answer, Paris, but is about a different person.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{f21_relations.pdf}
-  \caption{How much reranking helps depends on the type of question (PopQA, by relation). Grey: MRR@10
-  with No reranking; green: with Always-BGE; right: the gain, and the share of these
-  questions ReTriage sends to BGE. For \emph{country} questions the retriever is already almost always
-  right and reranking does not help; for \emph{author}, \emph{director} and \emph{composer} questions
-  BGE adds 8 to 17 points, yet ReTriage sends only 12 to 23\% of them to BGE. Adding the question type
-  to ReTriage's signals is tested in Section~\ref{sec:rq2}. Numbers in brackets: test rows over the five splits;
-  small groups are noisy.}
-  \label{fig:relations}
-\end{figure}
+Of the 40 real breaks, 30 are entity confusion. BGE prefers a page about a different entity with the
+same or a similar name. For example, for ``Who is the author of Fire?'' the retriever puts the page
+\emph{Fire (Rodgers novel)} first, which names the author, Alan Rodgers. BGE replaces it with
+\emph{Fire (Cashore novel)}, a different novel with the same title. Of the rest, 6
+are passages from the right page without the answer string, and 4 come from unrelated pages. An
+automatic classification by page title agrees with the hand reading on 56 of the 62 breaks. It was
+used for MiniLM, whose breaks were not read by hand.
 
-\subsection{Reranking more candidates}
-\label{sec:rq1-depth}
+A reranker's main weakness on PopQA is telling apart entities with similar names. This
+finding shaped ReTriage. It receives title signals (Section~\ref{sec:state}) and can fall back to an
+earlier order after a reranker has run.
 
-If the pool sets the ceiling, giving the reranker more candidates should raise it. SciFact, where
-the retrieval is my own, allows reranking 20, 50 or 100 candidates (Figure~\ref{fig:depth}). The
-ceiling does rise: a relevant abstract is among the candidates for 87.3\% of claims at $k = 20$
-and 95.0\% at $k = 100$. But the top 10 hardly changes. With Always-BGE, a relevant abstract is in
-the top 10 for 85.0\%, 86.3\% and 85.3\% of claims at $k = 20$, 50 and 100, and MRR@10 stays at
-0.678, 0.669 and 0.678, while the reranking time grows five times, from 464\,ms to 2,318\,ms per
-claim. The stronger bge-reranker-v2-m3 behaves the same way (MRR@10 0.714, 0.702, 0.712), and
-Always-MiniLM gets worse with depth (Hit@10 from 82.7\% to 77.7\%): the extra candidates give the
-weaker reranker more ways to make mistakes. On this data, the gap between the ceiling and the top
-10 widens with depth, so more candidates buy time costs, not quality. This agrees with the finding
-of \citet{jacob2024drowning} that reranking deeper does not keep helping. The main setting
-therefore stays at 20 candidates.
+\paragraph{Question type and reranking depth:}
+The gain from BGE depends on the question type (Figure~\ref{fig:relations}, Appendix~\ref{app:extra}).
+For \emph{country} questions the retrieval order already reaches an MRR@10 of 0.939, and reranking
+does not help. For \emph{author}, \emph{director} and \emph{composer} questions the retrieval order is
+weak, and BGE raises MRR@10 from 0.386 to 0.468, from 0.366 to 0.464 and from 0.298 to 0.470.
+Reranking more candidates does not help the top 10. On SciFact, reranking 100 candidates instead of
+20 raises the share of claims with a relevant abstract among the candidates from 87.3\% to 95.0\%.
+The MRR@10 of Always-BGE stays at 0.678, while its reranking time grows 5 times, from 464\,ms to
+2,318\,ms per claim (Figure~\ref{fig:depth}, Appendix~\ref{app:extra}). This agrees with
+\citet{jacob2024drowning}, so the main setting reranks 20 candidates.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{f20_depth.pdf}
-  \caption{Reranking more candidates costs much more and gains almost nothing (SciFact, 300 claims,
-  test splits of five seeds). Left: share of claims with a relevant abstract in the top 10 after each
-  strategy, and anywhere among the $k$ candidates (the ceiling). The ceiling grows from 87\% to 95\%,
-  but the top 10 of Always-BGE and Always-m3 stays at about 85\%, and Always-MiniLM gets worse with depth.
-  Right: reranker time per claim, which grows linearly with $k$ (measured at $k = 100$ and scaled).}
-  \label{fig:depth}
-\end{figure}
-
-\subsection{Answer to RQ1}
-
+\paragraph{Answer to RQ1:}
 Rerankers help where the retriever is wrong and hurt where it is right. On PopQA, Always-BGE fixes
-about twice as many first passages as it breaks, but its losses fall on questions the retriever
-had already solved. About a third of the measured breaks are artefacts of the answer-string label
-(35\% of the BGE breaks, read by hand); three quarters of the real ones are confusions between
-entities with the same or a similar name. How much reranking helps
-depends strongly on the question type, and reranking more candidates raises the ceiling without
-improving the top 10. These findings motivate a decision step that reranks only where it is likely
-to help, protects questions the retriever already got right, and pays attention to page titles.
+2.2 times as many first passages as it breaks, 10.4\% against 4.8\% of the questions. Of its 62 breaks in the full set, 22 are label artefacts, and 30 of
+the 40 real breaks confuse entities with similar names. A decision step should therefore rerank where
+it helps and protect the rankings the retriever got right.
 
-\section{RQ2: Deciding when to rerank}
+\section{Deciding when to rerank (RQ2)}
 \label{sec:rq2}
 
-RQ2 asks whether signals of the retrieved list can choose, per question, between no reranking,
-MiniLM and BGE, so that ranking quality matches the best fixed strategy with fewer reranker calls.
-This section answers it in the main setting (Contriever top 20, PopQA and TriviaQA, MRR@10 on the
-test splits, mean of five seeds). Section~\ref{sec:ar} repeats the comparison on the benchmark of
-Adaptive Re-Ranking. The decision steps of CRAG and Self-RAG are used as gates (keep the retriever's
-order if their evaluator judges it good, otherwise rerank with BGE), and the Adaptive Re-Ranking
-router is re-trained on this data; for each dataset the better of the two training sets is shown
-(TriviaQA in both cases).
+This section compares all strategies in the main setting. Each strategy reranks the Contriever top 20
+of PopQA and TriviaQA. The results are MRR@10 on the test splits, as means over five seeds. The router
+trained on TriviaQA was the better router on both datasets and is used for both. Table~\ref{tab:rq2}
+(Appendix~\ref{app:extra}) lists all measures. The reranking times in this section were measured
+on the RTX 2070 of the main runs, where BGE base takes 197\,ms per question on PopQA and 166\,ms
+on TriviaQA. On the A30 of Table~\ref{tab:models} it takes 124\,ms. Times are compared only within one GPU.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{f15_compact.pdf}
+  \caption[MRR@10 against the time each strategy adds per question, on PopQA and TriviaQA]{MRR@10 against the time each strategy adds per question, on PopQA and TriviaQA. The time
+    includes the reranking and the decision step itself. A star marks the highest MRR@10, and the
+    dashed line joins the strategies that no other strategy beats on both MRR@10 and time. The CRAG
+    gate is far slower than the others, so it is drawn at the top of the axis with its time written
+    next to it. Reranking times are from the RTX 2070 and the decision steps' own times from the A30, so
+    the totals of the decision steps from related work are approximate.}
+  \label{fig:overview}
+\end{figure}
+
+\paragraph{ReTriage matches Always-BGE with 44\% to 50\% of its reranking time:}
+On PopQA ReTriage reaches an MRR@10 of 0.651 and Always-BGE 0.652 (Figure~\ref{fig:overview}). The
+95\% interval of the difference runs from $-0.015$ to $+0.011$ and contains zero, so the two cannot be
+told apart. ReTriage needs 87\,ms of reranking per question and Always-BGE 197\,ms. On TriviaQA
+ReTriage reaches 0.673 and Always-BGE 0.677, again not significantly different ($-0.008$ to $+0.001$),
+with 83\,ms against 166\,ms.
+
+Against Always-MiniLM, ReTriage is not significantly better in MRR@10. The difference is 0.011 on
+PopQA, where the interval only just contains zero, and below 0.001 on TriviaQA, and ReTriage needs more
+than twice the reranking time. Its advantage over Always-MiniLM shows in the answers, where it is
+significantly more accurate with 1 passage (Section~\ref{sec:rq3}).
+
+\paragraph{ReTriage beats the decision steps from related work:}
+On PopQA ReTriage is above the CRAG gate by 0.023, the Self-RAG gate by 0.044 and the router by
+0.025. On TriviaQA the margins are 0.024, 0.060 and 0.025. All six differences are significant.
+ReTriage has 653 parameters and decides in approximately 0.3\,ms on a CPU. The router has 109 million
+parameters, the CRAG evaluator 739 million and the Self-RAG critic 6.7 billion (Table~\ref{tab:models}).
+The Self-RAG critic judges the first passage relevant for 96.3\% of PopQA questions, so its gate
+reranks only 3.7\% of them.
+
+\paragraph{The gain comes from protecting correct rankings:}
+On WL2 questions ReTriage keeps an MRR@10 of 0.977 against 0.949 for Always-BGE, a significant
+difference of $+0.028$. On WL1 questions it is lower, 0.269 against 0.304. ReTriage gives up some
+fixes to avoid breaks, and over all questions the two effects balance out. Table~\ref{tab:policy} shows how.
+On PopQA ReTriage stops before any reranker for 25.1\% of the questions and runs BGE for 28.8\%. For
+26.2\% of the questions it falls back to an earlier order. The Agreement rule runs BGE for 47.7\% of
+the questions. On TriviaQA, where MiniLM is already strong, ReTriage stops after MiniLM for 65.5\% of
+the questions.
 
 \begin{table}[t]
 \centering
 \small
-\caption{All strategies in the main setting: $k = 20$ candidates, metrics at 10, test splits, mean of
-five seeds. ms: mean reranker time per question in the reranking runs (the decision step's own time
-is in Figure~\ref{fig:overview}). Size: parameters of the decision step. Best value per column in
-bold, decision steps and fixed strategies together.}
-\label{tab:rq2}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrrrr@{}}
-\toprule
-& \multicolumn{4}{c}{PopQA (1,399 questions)} & \multicolumn{4}{c}{TriviaQA (11,313 questions)} & \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-Strategy & Hit@10 & MRR@10 & nDCG@10 & ms & Hit@10 & MRR@10 & nDCG@10 & ms & Size \\
-\midrule
-No reranking & 0.722 & 0.600 & 0.524 & \textbf{0} & 0.779 & 0.606 & 0.516 & \textbf{0} & -- \\
-Always-MiniLM & 0.744 & 0.640 & 0.576 & 40 & 0.793 & 0.673 & 0.597 & 33 & -- \\
-Always-BGE & \textbf{0.754} & 0.652 & 0.579 & 197 & \textbf{0.795} & \textbf{0.677} & \textbf{0.605} & 166 & -- \\
-\midrule
-Agreement rule & \textbf{0.754} & \textbf{0.660} & \textbf{0.589} & 133 & 0.793 & \textbf{0.677} & 0.603 & 140 & 0 \\
-CRAG gate & 0.745 & 0.628 & 0.553 & 110 & 0.792 & 0.649 & 0.568 & 91 & 0.74\,B \\
-Self-RAG gate & 0.725 & 0.608 & 0.530 & 9 & 0.781 & 0.613 & 0.521 & 9 & 6.7\,B \\
-Adaptive Re-Ranking & 0.739 & 0.626 & 0.553 & 66 & 0.787 & 0.648 & 0.569 & 41 & 109\,M \\
-ReTriage & 0.741 & 0.651 & 0.571 & 87 & 0.791 & 0.673 & 0.587 & 83 & 653 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{ReTriage keeps the quality of Always-BGE at about half its reranker time.}
-Table~\ref{tab:rq2} and Figure~\ref{fig:overview} show the main comparison. On PopQA, ReTriage
-reaches an MRR@10 of 0.651 against 0.652 for Always-BGE (difference $-0.001$, 95\% interval
-$[-0.015, +0.011]$) with 87 instead of 197\,ms of reranking per question. On TriviaQA it reaches 0.673
-against 0.677 ($-0.003$, $[-0.008, +0.001]$) with 83 instead of 166\,ms. Neither difference is
-significant.
-
-\paragraph{ReTriage beats the other methods' decision steps.} On PopQA,
-ReTriage is above the CRAG gate by 0.023 ($[+0.009, +0.037]$), the Self-RAG gate by 0.044
-($[+0.028, +0.060]$) and the Adaptive Re-Ranking router by 0.025 ($[+0.013, +0.037]$); on TriviaQA by
-0.024, 0.060 and 0.025, all with intervals that exclude 0. Its decision step has 653 parameters and
-takes 0.3\,ms on a CPU, against 109 million parameters and 6\,ms on a GPU for the router, 0.74 billion
-and 1.1\,s for the CRAG evaluator, and 6.7 billion for the Self-RAG critic (Table~\ref{tab:models}).
-The Self-RAG critic judges the retriever's first passage relevant for 96.3\% of the PopQA questions,
-so its gate almost never reranks and behaves like No reranking.
-
-\paragraph{The gain comes from protecting correct rankings.} RQ1 showed that rerankers break
-rankings the retriever already had right. On the PopQA questions where the retriever's order is
-already perfect (WL2), ReTriage keeps an MRR@10 of 0.977 against 0.949 for Always-BGE ($+0.028$,
-$[+0.013, +0.043]$). On the questions where it is not (WL1), ReTriage is below Always-BGE (0.269
-against 0.304, $-0.035$, $[-0.058, -0.015]$): it gives up some fixes to avoid breaks, and the two
-balance out over all questions.
-
-\paragraph{What ReTriage learned.} Table~\ref{tab:policy} shows the paths ReTriage takes. It uses
-every option it has: on PopQA it stops before any reranker for a quarter of the questions, runs only
-MiniLM for 46\%, and runs BGE for 29\%; after a reranker has run, it falls back to an earlier order
-for a quarter of all questions. The Agreement rule always runs MiniLM and calls BGE for 48\% of the
-PopQA questions. On TriviaQA, where MiniLM is already strong, ReTriage almost always runs MiniLM and
-stops there for two thirds of the questions.
-
-\begin{table}[t]
-\centering
-\small
-\caption{The paths taken by ReTriage and the Agreement rule, as a share of test questions (five test
-splits, pooled). ``Back to'' means a fallback to an order that already existed.}
+\caption[Paths taken by ReTriage and the Agreement rule, as a share of the test questions]{Paths taken by ReTriage and the Agreement rule, as a share of the test questions. Each row
+  gives the rerankers that ran and the order that was kept.}
 \label{tab:policy}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 & & \multicolumn{2}{c}{PopQA} & \multicolumn{2}{c}{TriviaQA} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Rerankers run & Final order & ReTriage & Rule & ReTriage & Rule \\
+Rerankers run & Order kept & ReTriage & Rule & ReTriage & Rule \\
 \midrule
-none & retriever & 25.1\% & -- & 3.4\% & -- \\
+none & retrieval & 25.1\% & -- & 3.4\% & -- \\
 MiniLM & MiniLM & 32.6\% & 52.3\% & 51.2\% & 35.7\% \\
-MiniLM & back to retriever & 13.5\% & -- & 14.3\% & -- \\
+MiniLM & retrieval & 13.5\% & -- & 14.3\% & -- \\
 MiniLM, BGE & BGE & 16.1\% & 47.7\% & 20.1\% & 64.3\% \\
-MiniLM, BGE & back to MiniLM & 7.4\% & -- & 6.5\% & -- \\
-MiniLM, BGE & back to retriever & 5.3\% & -- & 4.5\% & -- \\
+MiniLM, BGE & MiniLM & 7.4\% & -- & 6.5\% & -- \\
+MiniLM, BGE & retrieval & 5.3\% & -- & 4.5\% & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{At equal cost.} The main table compares each decision step at its own cost. The cost curve
-of ReTriage (Figure~\ref{fig:tradeoff}) allows a comparison at equal reranker time. At the time of the
-Adaptive Re-Ranking router on PopQA (66\,ms), ReTriage with $\lambda = 0.02$ reaches 0.647 against the
-router's 0.626 (68\,ms); on TriviaQA, at 39\,ms ($\lambda = 0.05$), 0.668 against the router's 0.648 at
-41\,ms. These points of the curve were not tested for significance.
+\paragraph{The Agreement rule is a strong baseline:}
+The training-free Agreement rule is the best strategy on PopQA. Its MRR@10 of 0.660 is significantly
+above Always-BGE, by 0.008. On TriviaQA it equals Always-BGE at 0.677. ReTriage is 0.009 below the
+rule on PopQA, which is not significant, and 0.004 below it on TriviaQA, which is significant. The
+rule needs 133\,ms of reranking on PopQA, against 87\,ms for ReTriage. With BGE base as the expensive reranker, no other way of learning the
+decision beats the rule (Figure~\ref{fig:rule-gap}, Appendix~\ref{app:extra}). ReTriage (online),
+which keeps learning during the test, stays 0.020 below the rule on PopQA and 0.013 below it on
+TriviaQA.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{f15_overview.pdf}
-  \caption{ReTriage reaches the quality of Always-BGE at about half the reranker time, and
-  beats the CRAG and Self-RAG evaluators used as gates and the re-trained Adaptive Re-Ranking router. Left: ranking quality (MRR@10, test
-  splits, mean of five seeds); the dashed line marks Always-BGE. Right: time added per question,
-  reranker time from the scoring runs (solid; Section~\ref{sec:setup-compute}) plus the time of the
-  decision step itself (hatched, measured on one NVIDIA A30; ReTriage on a CPU). The same models timed
-  on one A30 are in Tables~\ref{tab:models} and~\ref{tab:e2e-time}; there BGE takes 124\,ms. The CRAG bars are cut at 300 ms; the label gives the full value. The
-  CRAG and Self-RAG rows use their evaluators as gates, not their full systems. $k = 20$ passages.}
-  \label{fig:overview}
-\end{figure}
-
-\paragraph{The Agreement rule is a strong baseline.} The training-free Agreement rule, which always
-runs MiniLM and calls BGE only when MiniLM moves a different passage to rank 1, is the best strategy
-on PopQA (0.660, above Always-BGE by 0.008, $[+0.001, +0.016]$) and equal to Always-BGE on TriviaQA.
-ReTriage is close to it: $-0.009$ on PopQA (not significant) and $-0.004$ on TriviaQA (significant,
-with 7,621 unique test questions). Figure~\ref{fig:rule-gap} compares every variant with the rule.
-None of the other ways of learning the decision (online learning, starting from the rule, scale-free
-signals, a stream in which the question type changes) is above the rule. Only once does a learned
-decision step beat it: ReTriage with bge-reranker-v2-m3 as the expensive reranker on TriviaQA
-($+0.009$).
-
-\paragraph{The cost weight gives a range of trade-offs.} Figure~\ref{fig:tradeoff} shows ReTriage
-trained with eight cost weights $\lambda$. Lowering $\lambda$ buys quality with reranker time, and the
-curve lies above the CRAG, Self-RAG and Adaptive Re-Ranking points on PopQA. The Agreement rule is a
-single point on or near this curve; it cannot be moved along it. Below the rule's cost, ReTriage
-offers options the rule does not have. On PopQA it reaches 0.647 at 68\,ms, half the rule's time, at
-0.013 below the rule, and 0.642 at 31\,ms, above Always-MiniLM (0.640 at 40\,ms) at lower cost. On
-TriviaQA, however, Always-MiniLM (0.673 at 33\,ms) is better than every cheap point of the curve: where
-the cheap reranker is already strong, the simplest fixed strategy is the best low-cost choice.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{f13_tradeoff.pdf}
-  \caption{Quality against reranker time. ReTriage (offline, title signals and fallback) trained
-  with cost weights $\lambda = 0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1$; each dot is one $\lambda$, from
-  $\lambda = 0$ (top right) to $\lambda = 1$ (bottom left). On PopQA, open markers are the CRAG gate, the Self-RAG gate and the Adaptive
-  Re-Ranking router, adapted to this task. The x-axis shows reranker time only; the decision steps' own time is not
-  included (CRAG gate 1,112\,ms, Self-RAG gate 36\,ms, Adaptive Re-Ranking router 6\,ms, ReTriage 0.3\,ms per
-  question; Figure~\ref{fig:overview}).
-  $k = 20$ passages reranked, MRR@10 on test splits, mean of five seeds.}
+  \includegraphics[width=0.90\textwidth]{f13_compact.pdf}
+  \caption[MRR@10 against reranking time on PopQA and TriviaQA]{MRR@10 against reranking time on PopQA and TriviaQA. ReTriage is shown once for each cost
+    weight $\lambda$ from 0 to 1, with the fixed strategies and the Agreement rule for reference.}
   \label{fig:tradeoff}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.85\textwidth]{f14_rule_gap.pdf}
-  \caption{Every decision step compared with the Agreement rule on the same questions: difference in
-  MRR@10 (mean over the five test splits) with a paired bootstrap 95\% interval over unique questions
-  (2,000 draws). Filled marker: the interval excludes 0; open marker: it does not. ReTriage in the
-  main setting is close to the rule (PopQA $-0.009$, not significant; TriviaQA $-0.004$, significant).
-  Only one comparison is above the rule: ReTriage with m3 as the expensive reranker on TriviaQA
-  ($+0.009$). The CRAG gate, the Self-RAG gate and the Adaptive Re-Ranking router are 0.03 to 0.05 below it
-  on PopQA. $k = 20$.}
-  \label{fig:rule-gap}
-\end{figure}
+\paragraph{The cost weight gives a range of trade-offs:}
+Training ReTriage with different cost weights gives a curve from No reranking towards Always-BGE
+(Figure~\ref{fig:tradeoff}). A lower $\lambda$ buys quality with reranking time. The Agreement rule
+is a single point and cannot move along this curve. Below the rule's time ReTriage offers options the
+rule does not have. On PopQA it reaches 0.647 with 68\,ms, 51\% of the rule's time. The decision steps
+from related work all reach a lower MRR@10 than ReTriage does for the same or less time on PopQA
+(Figure~\ref{fig:overview}). On TriviaQA,
+however, Always-MiniLM reaches 0.673 with 33\,ms and beats every cheap point of the curve. Where the
+cheap reranker is strong, it is the best low-cost choice. The $\lambda = 0$ end of the curve is not
+the main ReTriage result, which uses the $\lambda$ chosen on the validation split.
 
-\paragraph{The question type as a signal.} Figure~\ref{fig:relations} suggests a signal ReTriage does
-not use: how much reranking helps depends on the type of question. With the PopQA relation added to
-every gate's state, ReTriage reaches the same quality (MRR@10 0.654 against 0.651, difference $+0.003$,
-$[-0.005, +0.011]$) with less reranker time (70 against 87\,ms; it ends in BGE's order for 22 instead of
-29\% of the questions). The type helps ReTriage save cost rather than gain quality. It is metadata of
-PopQA, which most collections do not have, so this is a check of the idea rather than a general
-signal.
+\paragraph{The question type as a signal:}
+Adding the PopQA relation type to ReTriage's signals keeps its MRR@10 level, 0.654 against 0.651, and
+cuts its reranking time from 87\,ms to 70\,ms. The type saves cost rather than adding quality. Most
+collections have no such metadata, so this only checks the idea.
 
-\paragraph{A stronger expensive reranker.} With bge-reranker-v2-m3 instead of BGE base, the
-Agreement rule matches Always-m3 on PopQA (0.672 both) while calling m3 for 48\% of the questions.
-ReTriage falls behind there (0.653, $-0.019$ against the rule, significant): m3 costs about 18 times
-MiniLM, and its gain is not predictable enough from the signals to pay for that cost, so ReTriage
-calls it for only 19\% of the questions. On TriviaQA, where m3 is much better than MiniLM (0.737
-against 0.673), ReTriage is above the rule ($+0.009$) but below Always-m3 ($-0.006$, both
-significant): when the expensive reranker is better for most questions, always using it is the
-right policy.
+\paragraph{A stronger expensive reranker:}
+In two pilot runs, BGE base is replaced by m3, which takes 18 times as long as MiniLM on the A30. On PopQA
+the Agreement rule matches Always-m3, both at 0.672, and runs m3 for 48\% of the questions. ReTriage
+runs m3 for only 19\% of the questions and falls significantly behind the rule, at 0.653. On TriviaQA
+m3 is better than MiniLM, 0.737 against 0.673. ReTriage is above the rule there, by 0.009, and
+below Always-m3, by 0.006. It is also slower than Always-m3 there, 416\,ms against 337\,ms per question
+on the V100, because it runs both rerankers for most questions. When the expensive reranker helps most questions, always using it is best.
 
-\paragraph{Answer to RQ2 in the main setting.} Signals of the retrieved list are enough to choose per
-question: ReTriage keeps the quality of Always-BGE with about half its reranker time (44\% on PopQA, 50\% on
-TriviaQA) and clearly
-beats the CRAG and Self-RAG evaluators used as gates and the re-trained Adaptive Re-Ranking router, at
-a tiny fraction of their size. These two gates are adaptations: neither evaluator was designed to
-decide about reranking (Section~\ref{sec:compared}).
-It does not beat the training-free Agreement rule, which is the strongest decision step in this
-setting; ReTriage's advantages over the rule are a tunable cost and the option to stop before any
-reranker runs.
-
-\section{Comparison with Adaptive Re-Ranking}
+\section{Transfer to unseen datasets (RQ2)}
 \label{sec:ar}
 
-The comparison so far used this thesis's data, on which the Adaptive Re-Ranking router had to be
-adapted. This section turns it around: it rebuilds the setup of Genc et al.~\citep{genc2026adaptive}
-and compares all decision steps on their benchmark: BM25 top 50 candidates, MiniLM and
-bge-reranker-v2-m3 as light and heavy reranker, nDCG@10, their utility labels with $\lambda = 0.05$,
-SciFact, NFCorpus, FiQA and MS MARCO in-domain, and FEVER, ArguAna, DBPedia and Quora zero-shot.
-Section~\ref{sec:setup-beir} describes the setup.
+This section compares the Agreement rule, ReTriage and the Adaptive Re-Ranking router on the Adaptive
+Re-Ranking benchmark (Section~\ref{sec:setup-ar}). Each strategy reranks the BM25 top 50 with MiniLM as the cheap and m3
+as the expensive reranker, and the measure is nDCG@10. SciFact, NFCorpus, FiQA and MS MARCO are
+in-domain, and ArguAna, Quora, DBPedia and FEVER are zero-shot.
 
 \subsection{The replication}
 \label{sec:ar-repl}
 
+The replication follows the paper (Table~\ref{tab:ar-repl}). The fixed strategies are 0.004 to
+0.025 above the paper and in the same order on every dataset. The router is within 0.015 of the paper
+on SciFact, NFCorpus and FiQA. On MS MARCO it is weaker, 0.304 against 0.363. The likely reason is
+training data. The replication samples 10,000 MS MARCO queries, while the paper's pooled training set
+has 306,544 queries. A repeat with more data follows below.
+
 \begin{table}[t]
 \centering
 \small
-\caption{Replication of the Adaptive Re-Ranking setup, in-domain test splits (MS MARCO: dev), nDCG@10.
-Ours: this thesis's runs; paper: Table 3a of Genc et al.~\citep{genc2026adaptive}. The router is
-trained on each dataset's train split.}
+\caption[nDCG@10 of the replication and of \citet{genc2026adaptive} (their Table 3a) on the four
+  in-domain datasets]{nDCG@10 of the replication and of \citet{genc2026adaptive} (their Table 3a) on the four
+  in-domain datasets. Router is the Adaptive Re-Ranking router, trained on each dataset separately.}
 \label{tab:ar-repl}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
@@ -399,217 +265,87 @@ MS MARCO & 0.225 & 0.220 & 0.393 & 0.388 & 0.395 & 0.390 & 0.304 & 0.363 & 0.444
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ar-repl} compares the replication with the paper. The fixed strategies are 0.004 to
-0.025 above the paper's values and in the same order on every dataset, including NFCorpus, where
-MiniLM beats m3 in both. The training labels have almost the same distribution: on the pooled
-training set, 59.8\% of the queries are best served by BM25, 28.1\% by MiniLM and 12.1\% by m3, against
-59.6, 28.8 and 11.6\% in the paper. The router trained per dataset is within 0.015 of the paper on
-SciFact, NFCorpus and FiQA. On MS MARCO it is clearly weaker (0.304 against 0.363). The likely
-reason is training data: this thesis samples 10,000 MS MARCO training queries, while the paper's
-router was trained on 306,544 pooled queries, most of them from MS MARCO. Section~\ref{sec:ar-moredata}
-repeats the pooled comparison with five times as many MS MARCO training queries.
 
-\subsection{In-domain: quality at equal cost}
-\label{sec:ar-indomain}
+\paragraph{In-domain at equal cost:}
+ReTriage is taken at the cost weight whose reranking time is closest to the router's without
+exceeding it. At equal or lower cost ReTriage beats the router on FiQA, 0.343 against 0.291. It is
+level on SciFact, 0.699 against 0.694, and 0.007 lower on NFCorpus, 0.338 against 0.345. On MS
+MARCO it reaches 0.391 against 0.304, but the router may be under-trained there. On NFCorpus and MS
+MARCO m3 is no better than MiniLM, so no decision step is worth its cost and Always-MiniLM is best.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{f23_ar_tradeoff.pdf}
-  \caption{Quality against reranker time on the four in-domain datasets of Adaptive Re-Ranking (BM25
-  top 50, test splits, MS MARCO dev). ReTriage: one point per cost weight $\lambda$, mean of five seeds.
-  The Adaptive Re-Ranking router is trained on the same dataset's train split. On FiQA and MS MARCO
-  the router lies clearly below ReTriage's curve; on SciFact and NFCorpus they are close. On NFCorpus and
-  MS MARCO Always-MiniLM is as good as or better than every decision step, at the lowest cost.}
-  \label{fig:ar-tradeoff}
-\end{figure}
-
-Figure~\ref{fig:ar-tradeoff} places all strategies by quality and reranker time. To compare ReTriage
-with the router fairly, ReTriage is taken at the cost weight whose reranker time is closest to, and
-not above, the router's. At equal or lower cost, ReTriage is better than the router on FiQA (0.343 at
-213\,ms against 0.291 at 279\,ms; $+0.052$, $[+0.040, +0.065]$), equal on SciFact (0.699 at 113\,ms against
-0.694 at 161\,ms; $+0.004$, $[-0.011, +0.021]$) and slightly worse on NFCorpus (0.338 at 179\,ms against
-0.345 at 240\,ms; $-0.007$, $[-0.013, -0.002]$). On MS MARCO, ReTriage reaches 0.391 at 35\,ms against
-0.304 at 48\,ms for the router, but the router may be under-trained there (Sections~\ref{sec:ar-repl}
-and~\ref{sec:ar-moredata}).
-
-On NFCorpus and MS MARCO, no decision step is worth its cost: m3 is no better than MiniLM, and
-Always-MiniLM gives the best quality (0.349 and 0.393) at the lowest reranker cost. A decision step
-can only gain where the expensive reranker helps for some queries and not for others.
-
-\subsection{Zero-shot: deciding from the query does not transfer}
+\subsection{Deciding from the query does not transfer}
 \label{sec:ar-transfer}
 
-For the zero-shot test, both learned decision steps are trained once on the pooled training splits of
-the four in-domain datasets (18,899 queries) and tested on all eight. The paper's router was trained on far more
-data (306,544 queries), so its own zero-shot results are the reference for whether the pattern below
-comes from the smaller training set: they show the same pattern (below). Section~\ref{sec:ar-moredata}
-also repeats the test with a larger training set. The four zero-shot datasets are
-those of the paper. On ArguAna, BM25 returns the query itself as a candidate, because the queries are
-documents of the corpus; as in the BEIR evaluation, these self-matches are removed (1,298 of 1,406
-queries).
-
-\begin{table}[t]
-\centering
-\small
-\caption{Zero-shot comparison: both learned decision steps trained on the pooled training splits of
-SciFact, NFCorpus, FiQA and MS MARCO (10,000 sampled MS MARCO queries; 18,899 in total). Differences in nDCG@10 with paired bootstrap 95\% intervals over
-test queries (10,000 draws). * the interval excludes 0. AR: Adaptive Re-Ranking router.}
-\label{tab:ar-transfer}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Dataset & Rule $-$ AR & ReTriage $-$ AR & ReTriage $-$ Rule & AR $-$ Always-MiniLM \\
-\midrule
-SciFact & $+0.024$* & $+0.027$* & $+0.004$ & $+0.010$ \\
-NFCorpus & $+0.013$* & $+0.008$* & $-0.005$ & $-0.019$* \\
-FiQA & $+0.029$* & $+0.024$* & $-0.005$ & $0.000$ \\
-MS MARCO & $+0.107$* & $+0.104$* & $-0.003$* & $-0.105$* \\
-\midrule
-ArguAna (zero-shot) & $+0.012$* & $-0.029$* & $-0.041$* & $+0.181$* \\
-Quora (zero-shot) & $+0.046$* & $+0.037$* & $-0.009$* & $0.000$ \\
-DBPedia (zero-shot) & $+0.086$* & $+0.080$* & $-0.006$* & $-0.082$* \\
-FEVER (zero-shot) & $+0.131$* & $+0.127$* & $-0.003$* & $-0.105$* \\
-\bottomrule
-\end{tabular}
-\end{table}
+Deciding from the retrieved list transfers to unseen datasets, and deciding from the query does
+not. Unlike in Table~\ref{tab:ar-repl}, the learned decision steps, the router included, are trained once on the pooled training queries of the four in-domain
+datasets and tested on all eight (Figure~\ref{fig:ar-transfer}, values in Table~\ref{tab:ar-transfer},
+Appendix~\ref{app:extra}). The Agreement rule beats the router on all eight datasets and ReTriage on seven.
+The router falls significantly below Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER. The
+paper reports the same for its own router on FEVER and DBPedia. The rule and ReTriage stay within
+0.03 nDCG@10 of Always-m3 on every dataset except ArguAna. On ArguAna, MiniLM is worse than BM25 and m3
+is far better. The router sends 67\% of the queries to m3 and comes within 0.012 of the rule, 0.609 against 0.621, while ReTriage
+keeps MiniLM's order too often and falls below both. ReTriage is never significantly better than the
+rule.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{f24_ar_transfer.pdf}
-  \caption{Decision steps trained on the pooled training splits of four datasets (18,899 queries) and
-  tested on those and on four zero-shot datasets: nDCG@10 minus Always-MiniLM, with 95\% paired bootstrap intervals.
-  The query-only Adaptive Re-Ranking router falls below Always-MiniLM on NFCorpus, MS MARCO, DBPedia
-  and FEVER; the Agreement rule and ReTriage, which decide from the retrieved lists, stay close to
-  Always-m3 except on ArguAna, where MiniLM is worse than BM25.}
+  \includegraphics[width=0.90\textwidth]{f24_compact.pdf}
+  \caption[Difference in nDCG@10 from Always-MiniLM on the eight BEIR datasets, for Always-m3 and the
+    three decision steps]{Difference in nDCG@10 from Always-MiniLM on the eight BEIR datasets, for Always-m3 and the
+    three decision steps. The learned steps are trained once on the four in-domain datasets. Each
+    line is a 95\% paired bootstrap interval.}
   \label{fig:ar-transfer}
 \end{figure}
 
-Table~\ref{tab:ar-transfer} and Figure~\ref{fig:ar-transfer} show the result. The Agreement rule is
-better than the router on all eight datasets, and ReTriage on seven of eight. The router falls
-significantly below Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER, by up to 0.105. The paper
-reports the same pattern for its own router on FEVER (0.656 against 0.724 for MiniLM) and DBPedia
-(0.357 against 0.403)~\citep{genc2026adaptive}, so this part of the result is a replication. ArguAna is
-the exception: MiniLM is worse than BM25 there (0.428 against 0.474), m3 is far better (0.687), and
-the router, which sends 67\% of the queries to m3, comes close to the rule. ReTriage, trained on
-datasets where MiniLM helps, keeps MiniLM's order too often and is below both. With pooled training,
-ReTriage is never significantly better than the rule; the rule is significantly better on four
-datasets, by 0.003 to 0.009, and on ArguAna, by 0.041.
 
-\subsection{Why the query-only router fails}
+\paragraph{Why the router fails:}
 \label{sec:ar-why-router}
+The router's choices show what it learns. On ArguAna it sends 67\% of the queries that need m3 to m3,
+and also 67\% of the others. On FEVER the two shares are 28\% and 27\%, and on Quora 32\% and 35\%. The
+share sent to m3 varies between datasets, from 6\% to 67\%. Within a dataset the two shares differ by at
+most 8 percentage points, on SciFact.
+The router learns how often a dataset needs each reranker, not which of its queries need it. Most of
+its loss comes from choosing too cheap an option, up to 0.153 nDCG@10 on FEVER.
 
-Comparing the router's choice with the best option per query (the paper's utility label) shows what it
-learns. Its accuracy ranges from 67\% (SciFact) to 32\% (DBPedia). More telling is how its choices
-relate to what a query needs. On ArguAna it sends 67\% of the queries for which m3 is the best option
-to m3, and also 67\% of the others; on FEVER 28 and 27\%; on Quora 32 and 35\%; on MS MARCO 9 and
-8\%. The share of queries it sends to m3 varies greatly between datasets, from 6 to 67\%, but hardly
-between queries of one dataset that need m3 and queries that do not. The router has learned how
-often each kind of dataset needs each reranker, from how its queries are phrased, but not which of a
-dataset's queries need it. Most of its loss comes from choosing too cheap: BM25 for queries where
-reranking was best costs 0.153 nDCG@10 on FEVER, 0.144 on MS MARCO and 0.103 on DBPedia, against at
-most 0.062 for choosing too expensive.
-
-\FloatBarrier
-\subsection{Effect of training-set size on the router}
+\paragraph{More training data:}
 \label{sec:ar-moredata}
+With 50,000 MS MARCO queries instead of 10,000 the router improves where it was weakest, by 0.030 on
+MS MARCO, 0.046 on DBPedia and 0.034 on FEVER, mainly because it reranks more often. It still stays
+below Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER, and on ArguAna it falls by 0.067. The
+Agreement rule still beats the router on all eight datasets and ReTriage beats it significantly on six (Table~\ref{tab:ar-moredata},
+Appendix~\ref{app:extra}). ReTriage also calls m3 less often and drops on ArguAna, from 0.580 to
+0.503. A pool dominated by one dataset is therefore not automatically better. The paper's pool is
+still 5 times larger, so this check reduces the concern about training size but does not remove it.
 
-The replicated router was trained with 10,000 MS MARCO queries, while the paper's pooled training set
-holds 306,544 queries, most of them from MS MARCO (Section~\ref{sec:ar-repl}). A natural objection to
-the results above is therefore that the router is simply under-trained. To test this, the pooled
-router and pooled ReTriage were trained again with 50,000 sampled MS MARCO training queries. The
-larger sample contains the 10,000 used before, so the two runs differ only in the amount of MS MARCO
-data; the pooled set grows from 18,899 to 58,899 queries, and MS MARCO's share of it from 53 to 85\%.
-The label distribution hardly changes (BM25, MiniLM and m3 best for 59.7, 29.3 and 11.0\% of the
-queries, against 59.8, 28.1 and 12.1\%). Test sets, rerankers and evaluation are the same as in
-Section~\ref{sec:ar-transfer}.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{f25_ar_trainsize.pdf}
-  \caption{Effect of five times more MS MARCO training queries on the two learned decision steps
-  (pooled training; hollow: 10,000 MS MARCO queries, filled: 50,000). nDCG@10 minus Always-MiniLM,
-  mean of five seeds. The Agreement rule needs no training and is the same in both runs. The
-  Adaptive Re-Ranking router improves on MS MARCO, DBPedia and FEVER and drops on ArguAna, but stays
-  left of the Agreement rule on every dataset. Paired intervals for the 50k run are in
-  Table~\ref{tab:ar-moredata}.}
-  \label{fig:ar-trainsize}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\small
-\caption{Pooled training with 10,000 and with 50,000 MS MARCO training queries. AR: Adaptive
-Re-Ranking router; RT: ReTriage. nDCG@10, the share of test queries the router reranks at all and
-sends to m3, and differences with paired bootstrap 95\% intervals (10,000 draws) for the 50k run.
-* the interval excludes 0.}
-\label{tab:ar-moredata}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{AR nDCG@10} & \multicolumn{2}{c}{AR choices, 10k $\to$ 50k} & \multicolumn{2}{c}{Differences, 50k} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-Dataset & 10k & 50k & reranked & to m3 & Rule $-$ AR & RT $-$ Rule \\
-\midrule
-SciFact & 0.696 & 0.690 & 16 $\to$ 15\% & 11 $\to$ 7\% & $+0.030$* & $-0.004$ \\
-NFCorpus & 0.330 & 0.329 & 22 $\to$ 42\% & 6 $\to$ 16\% & $+0.014$* & $-0.002$ \\
-FiQA & 0.341 & 0.353 & 70 $\to$ 78\% & 59 $\to$ 68\% & $+0.017$* & $-0.009$* \\
-MS MARCO & 0.289 & 0.319 & 35 $\to$ 49\% & 8 $\to$ 15\% & $+0.077$* & $-0.002$ \\
-\midrule
-ArguAna & 0.609 & 0.542 & 83 $\to$ 54\% & 67 $\to$ 36\% & $+0.079$* & $-0.118$* \\
-Quora & 0.832 & 0.837 & 55 $\to$ 64\% & 35 $\to$ 40\% & $+0.041$* & $-0.016$* \\
-DBPedia & 0.347 & 0.393 & 38 $\to$ 69\% & 13 $\to$ 17\% & $+0.040$* & $-0.004$ \\
-FEVER & 0.641 & 0.675 & 51 $\to$ 69\% & 27 $\to$ 14\% & $+0.097$* & $-0.009$* \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Figure~\ref{fig:ar-trainsize} and Table~\ref{tab:ar-moredata} show the result. The additional data
-helps the router where it was weakest: nDCG@10 rises by 0.030 on MS MARCO, 0.046 on DBPedia and 0.034
-on FEVER. The gain comes mainly from reranking more often (DBPedia 38 to 69\% of the queries, FEVER 51
-to 69\%), which reduces the loss from choosing too cheap identified in
-Section~\ref{sec:ar-why-router}. The improvement is limited, however. The router remains below
-Always-MiniLM on NFCorpus, MS MARCO, DBPedia and FEVER; on MS MARCO it closes 29\% of its gap (0.319
-against 0.393). On ArguAna it loses 0.067, mainly because it now sends 36\% instead of 67\% of the
-queries to m3, the reranker that helps most there. The Agreement rule remains significantly better
-than the router on all eight datasets, and ReTriage is better than the router on six (intervals
-excluding 0), level on FiQA and worse on ArguAna.
-
-The per-query behaviour described in Section~\ref{sec:ar-why-router} does not change. On ArguAna the
-50k router sends 36\% of the queries for which m3 is best to m3, and 36\% of the others; on FEVER 14
-and 14\%; on MS MARCO 17 and 14\%. The extra data moved the router's dataset-level choice frequencies
-towards those of MS MARCO, where m3 rarely helps, but it did not teach the router which queries of a
-dataset need a reranker. Its validation accuracy stays between 0.43 and 0.51 for three balanced
-classes.
-
-ReTriage, trained on the same pool, shifts in the same direction. It calls m3 less often (reranker
-time on FEVER falls from 708 to 495\,ms, on ArguAna from 992 to 687\,ms) and loses some quality where
-m3 helps (ArguAna 0.580 to 0.503, Quora 0.869 to 0.862). It stays level with the rule on four datasets
-and below it on the other four. For both learned decision steps, a larger training pool is therefore
-not automatically a better one: when one dataset dominates the pool, the learned policy follows that
-dataset's cost-quality balance. The paper's pooled set is still about five times larger than the one
-tested here, so this experiment reduces the training-size caveat but does not remove it; it does show
-that the gap to the training-free rule does not close as the router's training data grows fivefold.
-
-\FloatBarrier
-\subsection{Why the Agreement rule works, and where it does not}
+\subsection{Why the Agreement rule works}
 \label{sec:ar-why-rule}
 
+The rule calls m3 only when MiniLM and BM25 disagree on the first passage (Table~\ref{tab:agree}). On
+Quora 91\% of the gain from m3 lies in the disagree group, $+0.140$ against $+0.007$ per query,
+so the rule loses little by skipping the rest. On SciFact 58\% of the gain lies in the disagree
+group, so the rule also skips some useful calls. On NFCorpus, MS MARCO and DBPedia m3 helps in
+neither group, so the rule's calls are wasted. On FiQA m3 helps by similar amounts in both groups, so the rule
+skips useful calls. On ArguAna m3 helps strongly in both groups, so the rule skips many useful
+calls and stays below Always-m3.
+
 \begin{table}[t]
 \centering
 \small
-\caption{Where m3 helps. Test queries split by whether MiniLM's first passage is BM25's first passage
-(agree) or not (disagree); the Agreement rule calls m3 only in the second group. Share of queries and
-mean nDCG@10 gain of m3 over MiniLM in each group.}
+\caption[{Share of test queries where MiniLM and BM25 agree or disagree on the first passage, and
+  the gain in nDCG@10 of m3 over MiniLM in each group}]{Share of test queries where MiniLM and BM25 agree or disagree on the first passage, and
+  the gain in nDCG@10 of m3 over MiniLM in each group.}
 \label{tab:agree}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 & \multicolumn{2}{c}{Agree} & \multicolumn{2}{c}{Disagree} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Dataset & share & m3 gain & share & m3 gain \\
+Dataset & Share & m3 gain & Share & m3 gain \\
 \midrule
 SciFact & 63\% & $+0.039$ & 37\% & $+0.092$ \\
 NFCorpus & 46\% & $-0.005$ & 54\% & $-0.011$ \\
 FiQA & 29\% & $+0.046$ & 71\% & $+0.041$ \\
 MS MARCO & 18\% & $-0.001$ & 82\% & $+0.002$ \\
+ArguAna & 38\% & $+0.173$ & 62\% & $+0.311$ \\
 Quora & 67\% & $+0.007$ & 33\% & $+0.140$ \\
 DBPedia & 22\% & $-0.005$ & 78\% & $+0.005$ \\
 FEVER & 42\% & $+0.026$ & 58\% & $+0.044$ \\
@@ -617,91 +353,57 @@ FEVER & 42\% & $+0.026$ & 58\% & $+0.044$ \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:agree} shows when the rule's single signal is enough. On Quora and SciFact, m3's gain is
-concentrated in the queries where BM25 and MiniLM disagree ($+0.140$ against $+0.007$ on Quora), so
-skipping m3 where they agree loses little. On NFCorpus, MS MARCO and DBPedia, m3 helps in neither
-group, so the rule's m3 calls are wasted and Always-MiniLM is the better choice. On FiQA, m3 helps as
-much where they agree as where they disagree, so the rule skips calls that would have helped.
-ReTriage, trained on FiQA, learns to call m3 more often (for 83\% of the queries against the rule's
-71\%) but does not end up better than the rule (0.368 against 0.370). The table also explains the
-in-domain picture of Figure~\ref{fig:ar-tradeoff}: a decision step can only gain where the expensive
-reranker helps for some queries and not for others.
 
-\paragraph{Which signals ReTriage needs.} ReTriage was re-trained with three versions of its state:
-all signals, score signals only, and agreement signals only. On every dataset, in-domain and pooled,
-the three versions are within about 0.01 to 0.02 nDCG@10 of each other (for example FiQA in-domain
-0.368, 0.371 and 0.374). The signals carry largely the same information: once MiniLM has run, whether
-it agrees with the retriever captures most of what the other signals add. The versions differ more
-in how often they call m3 than in quality.
+ReTriage was also retrained with score signals only and with agreement signals only. All three
+versions are within 0.03 nDCG@10 of each other on the seven datasets tested (ArguAna was not included). Once MiniLM has run, its agreement
+with the retriever carries most of the information.
 
-\paragraph{The cost ratio.} On the GPU used here, m3 costs about 12 to 15 times MiniLM per query on
-most datasets (7 on Quora), against about 5 in the paper. Quality does not depend on this ratio.
-The router's training labels barely do: with m3's time scaled to 5 times MiniLM, the pooled label
-shares change from 59.8, 28.1 and 12.1\% to 60.1, 27.4 and 12.5\%. The cost of the cascades does
-depend on it, because they always run MiniLM first. Measured in m3 calls, the Agreement rule's cost
-on MS MARCO rises from 0.89 to 1.02 at a ratio of 5, as much as Always-m3; ReTriage's from 0.61 to
-0.74, because it can stop after MiniLM. Running the cheap reranker first pays off most when the
-expensive one is much slower.
+The cost ratio between the rerankers also matters. On the V100 of the BEIR runs, m3 takes 7 to 15
+times as long as MiniLM per query, against 5 times in the paper. At a ratio of 5 the Agreement rule
+costs as much as Always-m3 on MS MARCO, because it always runs MiniLM first, while ReTriage can stop
+after MiniLM. Running the cheap reranker first pays off most when the expensive one is much slower.
 
-\paragraph{Summary.} On the benchmark of Adaptive Re-Ranking, deciding from the retrieved lists is
-better than deciding from the query: in-domain ReTriage matches or beats the router at equal cost on
-three of four datasets, and with pooled training both list-based decision steps beat the router on
-seven or eight of eight datasets (six for ReTriage with the larger pool of Section~\ref{sec:ar-moredata}). The router fails because it learns a dataset's typical need, not a
-query's; five times more MS MARCO training data shifts that typical need but does not change this. Within the list-based steps, the training-free rule is the most robust.
+\paragraph{Answer to RQ2:}
+Signals of the retrieved list are enough to decide per question whether to rerank. In the main
+setting ReTriage keeps the MRR@10 of Always-BGE with 44\% of its reranking time on PopQA and 50\% on
+TriviaQA. It beats the CRAG gate, the Self-RAG gate and the retrained router, although these are
+adaptations of their systems. On unseen datasets, decisions from the retrieved list transfer and
+decisions from the query alone do not. The Agreement rule beats the router on all eight BEIR datasets and
+ReTriage on seven. In the main setting and on BEIR, ReTriage does not beat the training-free
+Agreement rule. Its advantages over the rule
+are an adjustable cost and the option to stop before any reranker runs.
 
-\section{RQ3: Effect on the final answers}
+\section{Effect on the final answers (RQ3)}
 \label{sec:rq3}
 
-RQ3 asks whether the decision step keeps the answer accuracy of the best fixed strategy while cutting
-reranking time. Qwen2.5-7B-Instruct answers each question from the top 1, 3 or 5 passages of the order
-each strategy chose; an answer is correct if it contains an accepted answer string. A smaller
-generator, Qwen2.5-3B-Instruct, is used as a check.
+The generator reads the top 1, 3 or 5 passages of each strategy's order (Section~\ref{sec:setup-models}).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{f16_answers_by_passages.pdf}
-  \caption{Passage order matters for the answers when the generator reads few passages.
-  Qwen2.5-7B-Instruct answers from the top 1, 3 or 5 of the 20 candidates as ordered by each strategy;
-  bars show the gain in answer accuracy over No reranking, in percentage points, with the 95\% interval for ReTriage (test splits, mean of
-  five seeds; the accuracy without reranking is given above each panel). With one passage, ReTriage
-  is 3.4 (PopQA) and 0.8 (TriviaQA) points above Always-MiniLM, a significant difference, and not
-  significantly different from Always-BGE or the Agreement rule. On PopQA with five passages no
-  strategy changes the answers by more than one point.}
+  \includegraphics[width=0.90\textwidth]{f16_compact.pdf}
+  \caption[Answer accuracy of Qwen2.5-7B-Instruct for each strategy, when it reads the top 1, 3 or 5
+    passages, on PopQA and TriviaQA]{Answer accuracy of Qwen2.5-7B-Instruct for each strategy, when it reads the top 1, 3 or 5
+    passages, on PopQA and TriviaQA. Within a row the markers are spread vertically only for
+    readability. The two panels use different accuracy scales.}
   \label{fig:answers-by-passages}
 \end{figure}
 
-\paragraph{The fewer passages the generator reads, the more the order matters.}
-Figure~\ref{fig:answers-by-passages} shows the gain of each strategy over No reranking. On PopQA,
-reranking adds about 5 points of answer accuracy when the generator reads one passage (ReTriage 0.566
-against 0.514), 1 to 2 points with three, and nothing with five: there, reranking helps the questions
-the retriever got wrong (WL1, about $+3$ points) and hurts those it got right (WL2, about $-4$
-points), and the two cancel out. On TriviaQA, reranking helps in every setting, by 2.5 to 6 points.
-
-\paragraph{ReTriage keeps the answers of the best fixed strategy.} In no setting is ReTriage
-significantly different from Always-BGE or from the Agreement rule, while it uses 44 to 50\% of
-Always-BGE's reranker time. With one or three passages it is significantly better than
-Always-MiniLM: on PopQA by 3.4 points with one passage ($[+1.9, +5.1]$) and 1.6 with three
-($[+0.1, +3.1]$), on TriviaQA by 0.8 with one ($[+0.2, +1.3]$). The CRAG, Self-RAG and Adaptive
-Re-Ranking decision steps are below ReTriage in every one-passage setting. With five passages, however,
-Always-MiniLM gives the same answers as ReTriage on both datasets, at less than half of its reranker
-time (40 of 87\,ms on PopQA, 33 of 83\,ms on TriviaQA).
-
-\paragraph{The smaller generator.} With Qwen2.5-3B and five passages, no strategy differs
-significantly on PopQA, and on TriviaQA the picture is that of the 7B model (ReTriage 0.645, Always-BGE
-0.644, Always-MiniLM 0.642, No reranking 0.616).
+\paragraph{The fewer passages the generator reads, the more the order matters:}
+On PopQA with 1 passage, ReTriage reaches an accuracy of 56.6\% and No reranking 51.4\%
+(Figure~\ref{fig:answers-by-passages}). This gain is significant. With 3 passages Always-BGE gains 1.4
+percentage points and ReTriage 1.3, neither of them significant, and Always-MiniLM loses 0.3. With 5
+passages reranking no longer helps. Always-BGE then gains 3.7 percentage points on questions the
+retriever got wrong (WL1) and loses 3.6 on questions it got right (WL2), and the two cancel out. On
+TriviaQA Always-BGE gains 5.8, 3.7 and 2.6 percentage points with 1, 3 and 5 passages, all significant.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Time per question of each step, median over the same 200 PopQA questions, one question at a
-time. Rerankers and generators on one NVIDIA A30; these reranker times differ from those of the
-scoring runs in Table~\ref{tab:rq2} and Figure~\ref{fig:overview}, which ran on a different GPU, and
-relative costs use this table. Rerankers score 20 passages. The generator reads 5 passages (about 700
-prompt tokens) and writes a short answer (4.6 tokens on average) or, when asked for a detailed answer
-of about 150 words, a long one (113 tokens for the 7B model, 142 for the 3B model). BM25 retrieval of the
-top 50 on two BEIR corpora of different size, on an Intel Xeon Gold 6342 CPU (the PopQA retrieval
-was precomputed). Last two columns: the reranker plus Qwen2.5-7B, i.e. the time per question of
-Always-MiniLM, Always-BGE or Always-m3.}
+\caption[Median time per question of each pipeline step on one NVIDIA A30, over 200 PopQA questions]{Median time per question of each pipeline step on one NVIDIA A30, over 200 PopQA questions.
+  The rerankers score 20 passages and the generator reads 5 passages. The last two columns add the
+  time of Qwen2.5-7B-Instruct with a short answer and with a long answer. For the long answer the
+  generator was asked for approximately 150 words. The 7B model wrote 113 tokens on average and the
+  3B model 142, so the 3B model needs more time.}
 \label{tab:e2e-time}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -724,21 +426,26 @@ Qwen2.5-3B-Instruct, long answer & 3,430 & & \\
 \end{tabular}
 \end{table}
 
-\paragraph{How much of a query's time is reranking.} The decision steps save reranking time only.
-Whether that matters for a whole RAG query depends on how long the other steps take.
-Table~\ref{tab:e2e-time} puts them side by side. Retrieval is negligible: BM25 needs 0.6 to 3.2\,ms
-per query even on a corpus of half a million documents. With short answers, Qwen2.5-7B needs about
-200\,ms per answer, while bge-reranker-v2-m3 needs about 408\,ms for 20 passages: the expensive
-reranker, not the generator, is the largest step, and Always-m3 takes almost three times as long per
-question as Always-MiniLM. With long answers the picture reverses. The 7B generator needs about
-2.8\,s for a 113-token answer, m3 is about 13\% of the whole query, and Always-m3 takes only about 14\%
-longer than Always-MiniLM. Saving reranker calls therefore matters most in RAG with short answers,
-such as question answering, and much less in RAG that writes long texts. (The 3B model is slower than
-the 7B model for long answers because it writes longer ones.)
+\paragraph{ReTriage keeps the answers of the best fixed strategy:}
+ReTriage never differs significantly from Always-BGE or the Agreement rule in answer accuracy, while
+it uses 44\% to 50\% of Always-BGE's reranking time. It beats Always-MiniLM significantly on PopQA with
+1 passage, by 3.4 percentage points, and with 3 passages, by 1.6, and on TriviaQA with 1 passage, by
+0.8. The decision steps from related work are below ReTriage with 1 passage. With 5 passages
+Always-MiniLM does not differ significantly from ReTriage in accuracy and needs less reranking time, 40\,ms against 87\,ms on
+PopQA and 33\,ms against 83\,ms on TriviaQA. With the smaller Qwen2.5-3B and 5 passages no strategy
+differs significantly on PopQA, and on TriviaQA the picture matches the 7B model.
 
-\paragraph{Answer to RQ3.} ReTriage keeps the answer accuracy of the best fixed strategy on both
-datasets, with about half of Always-BGE's reranker time. In short-answer RAG, reranking is a large
-share of the whole query: BGE base takes about 60\% as long as the generator, and bge-reranker-v2-m3
-about twice as long; with long answers, reranking is a small share. The choice per question pays off in the answers when the
-generator reads few passages; with five passages, reranking every question with the cheap reranker is
-as good.
+
+
+\paragraph{How much of a query's time is reranking:}
+Retrieval takes 0.6\,ms to 3.2\,ms and is negligible (Table~\ref{tab:e2e-time}). With short answers
+the generator needs 200\,ms and m3 408\,ms. The expensive reranker is then the largest step, and a
+query with Always-m3 takes 2.7 times as long as with Always-MiniLM, 608\,ms against 222\,ms. With long answers the
+generator needs 2.8\,s, and a query with Always-m3 takes only 14\% longer. Saving reranker calls
+matters most when answers are short.
+
+\paragraph{Answer to RQ3:}
+ReTriage keeps the answer accuracy of the best fixed strategy with 44\% to 50\% of Always-BGE's
+reranking time. Deciding per question pays off most when the generator reads few passages. With 5
+passages the cheap reranker alone does not differ significantly from ReTriage in accuracy. With short answers reranking is a large share of a
+query, since BGE base takes 62\% as long as the generator and m3 2.0 times as long.

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="560" viewBox="0 0 680 560" font-family="Inter, DejaVu Sans, sans-serif">
+<style>
+.t{font-size:14px;font-weight:500;fill:#2c2c2a}.s{font-size:12px;fill:#5f5e5a}
+.g rect{fill:#f1f0ec;stroke:#8f8e88;stroke-width:0.8}
+.o rect{fill:#fbeadb;stroke:#d97b29;stroke-width:0.8}.o .t{fill:#8a4a12}.o .s{fill:#a85d1c}
+.p rect{fill:#f6e3f1;stroke:#b4459b;stroke-width:0.8}.p .t{fill:#7a2c68}.p .s{fill:#93387f}.p .o2{font-size:11px;fill:#93387f}
+.h{font-size:14px;font-weight:600;fill:#2c2c2a}.hs{font-size:12px;fill:#5f5e5a}
+line,path{stroke:#6b6a65;stroke-width:1.2;fill:none}
+</style>
+<rect x="0" y="0" width="680" height="560" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" stroke="#6b6a65" stroke-width="1.5" fill="none"/></marker></defs>
+<rect x="28" y="12" width="624" height="238" rx="12" fill="none" stroke="#b9b8b1" stroke-width="0.8" stroke-dasharray="4 4"/>
+<text class="h" x="44" y="36">Adaptive Re-Ranking (Genc et al.)</text>
+<text class="hs" x="44" y="55">Decides once, from the question text, before any result is seen</text>
+<g class="g"><rect x="41" y="128" width="100" height="56" rx="8"/><text class="t" x="91" y="152" text-anchor="middle">Query</text><text class="s" x="91" y="171" text-anchor="middle">question text</text></g>
+<g class="o"><rect x="165" y="128" width="130" height="56" rx="8"/><text class="t" x="230" y="152" text-anchor="middle">BERT router</text><text class="s" x="230" y="171" text-anchor="middle">reads the query only</text></g>
+<g class="g"><rect x="335" y="76" width="160" height="44" rx="8"/><text class="t" x="415" y="103" text-anchor="middle">No reranking</text></g>
+<g class="g"><rect x="335" y="134" width="160" height="44" rx="8"/><text class="t" x="415" y="161" text-anchor="middle">Cheap reranker</text></g>
+<g class="g"><rect x="335" y="192" width="160" height="44" rx="8"/><text class="t" x="415" y="219" text-anchor="middle">Expensive reranker</text></g>
+<g class="g"><rect x="530" y="128" width="110" height="56" rx="8"/><text class="t" x="585" y="152" text-anchor="middle">Final order</text><text class="s" x="585" y="171" text-anchor="middle">no way back</text></g>
+<line x1="141" y1="156" x2="161" y2="156" marker-end="url(#a)"/>
+<line x1="295" y1="156" x2="331" y2="100" marker-end="url(#a)"/>
+<line x1="295" y1="156" x2="331" y2="156" marker-end="url(#a)"/>
+<line x1="295" y1="156" x2="331" y2="212" marker-end="url(#a)"/>
+<line x1="495" y1="98" x2="526" y2="150" marker-end="url(#a)"/>
+<line x1="495" y1="156" x2="526" y2="156" marker-end="url(#a)"/>
+<line x1="495" y1="214" x2="526" y2="162" marker-end="url(#a)"/>
+<rect x="28" y="270" width="624" height="276" rx="12" fill="none" stroke="#b9b8b1" stroke-width="0.8" stroke-dasharray="4 4"/>
+<text class="h" x="44" y="294">ReTriage (this thesis)</text>
+<text class="hs" x="44" y="313">Decides after each step, from signals of the retrieved list</text>
+<g class="p"><rect x="147" y="328" width="84" height="44" rx="8"/><text class="s" x="189" y="346" text-anchor="middle">scores</text><text class="s" x="189" y="362" text-anchor="middle">titles</text></g>
+<g class="p"><rect x="351" y="328" width="84" height="44" rx="8"/><text class="s" x="393" y="346" text-anchor="middle">agreement</text><text class="s" x="393" y="362" text-anchor="middle">overlap</text></g>
+<g class="p"><rect x="555" y="328" width="84" height="44" rx="8"/><text class="s" x="597" y="346" text-anchor="middle">agreement</text><text class="s" x="597" y="362" text-anchor="middle">both orders</text></g>
+<line x1="189" y1="372" x2="189" y2="384" marker-end="url(#a)"/>
+<line x1="393" y1="372" x2="393" y2="384" marker-end="url(#a)"/>
+<line x1="597" y1="372" x2="597" y2="384" marker-end="url(#a)"/>
+<g class="g"><rect x="41" y="388" width="92" height="84" rx="8"/><text class="t" x="87" y="425" text-anchor="middle">Retriever</text><text class="s" x="87" y="444" text-anchor="middle">top <tspan font-style="italic">k</tspan></text></g>
+<g class="p"><rect x="147" y="388" width="84" height="84" rx="8"/><text class="t" x="189" y="410" text-anchor="middle">Gate 1</text><text class="o2" x="189" y="433" text-anchor="middle">stop</text><text class="o2" x="189" y="451" text-anchor="middle">run MiniLM</text></g>
+<g class="g"><rect x="245" y="388" width="92" height="84" rx="8"/><text class="t" x="291" y="425" text-anchor="middle">MiniLM</text><text class="s" x="291" y="444" text-anchor="middle">cheap</text></g>
+<g class="p"><rect x="351" y="388" width="84" height="84" rx="8"/><text class="t" x="393" y="410" text-anchor="middle">Gate 2</text><text class="o2" x="393" y="433" text-anchor="middle">keep, go back</text><text class="o2" x="393" y="451" text-anchor="middle">run BGE</text></g>
+<g class="g"><rect x="449" y="388" width="92" height="84" rx="8"/><text class="t" x="495" y="425" text-anchor="middle">BGE</text><text class="s" x="495" y="444" text-anchor="middle">expensive</text></g>
+<g class="p"><rect x="555" y="388" width="84" height="84" rx="8"/><text class="t" x="597" y="410" text-anchor="middle">Gate 3</text><text class="o2" x="597" y="433" text-anchor="middle">keep</text><text class="o2" x="597" y="451" text-anchor="middle">fall back</text></g>
+<line x1="133" y1="430" x2="143" y2="430" marker-end="url(#a)"/>
+<line x1="231" y1="430" x2="241" y2="430" marker-end="url(#a)"/>
+<line x1="337" y1="430" x2="347" y2="430" marker-end="url(#a)"/>
+<line x1="435" y1="430" x2="445" y2="430" marker-end="url(#a)"/>
+<line x1="541" y1="430" x2="551" y2="430" marker-end="url(#a)"/>
+<line x1="189" y1="472" x2="189" y2="494" marker-end="url(#a)"/>
+<line x1="393" y1="472" x2="393" y2="494" marker-end="url(#a)"/>
+<line x1="597" y1="472" x2="597" y2="494" marker-end="url(#a)"/>
+<g class="g"><rect x="41" y="498" width="598" height="36" rx="8"/><text class="t" x="340" y="521" text-anchor="middle">Final order from the retriever, MiniLM or BGE</text></g>
+</svg>

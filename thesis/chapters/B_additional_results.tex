@@ -1,0 +1,120 @@
+\chapter{Additional results}
+\label{app:extra}
+
+This appendix holds figures and tables that support Chapter~\ref{ch:results} but are not needed to
+follow its argument.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f21_relations.pdf}
+  \caption[MRR@10 per PopQA question type with No reranking and with Always-BGE, the gain from BGE and
+    the share of questions that ReTriage sends to BGE]{MRR@10 per PopQA question type with No reranking and with Always-BGE, the gain from BGE and
+    the share of questions that ReTriage sends to BGE. The numbers in brackets are test questions,
+    summed over the five splits.}
+  \label{fig:relations}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{f20_depth.pdf}
+  \caption[Reranking 20, 50 and 100 candidates on SciFact]{Reranking 20, 50 and 100 candidates on SciFact. Left, the share of claims with a relevant
+    abstract in the top 10 and among all candidates. Right, the reranking time per claim. MiniLM and BGE base were timed on an NVIDIA RTX 2070 and m3 on an NVIDIA
+    V100, so the m3 curve is not directly comparable with the other two.}
+  \label{fig:depth}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{f14_rule_gap.pdf}
+  \caption[Difference in MRR@10 between each decision step and the Agreement rule, with a 95\% paired
+    bootstrap interval (2,000 draws)]{Difference in MRR@10 between each decision step and the Agreement rule, with a 95\% paired
+    bootstrap interval (2,000 draws). A filled marker means that the interval excludes zero. Start from
+    the rule is ReTriage trained only to decide when to deviate from the Agreement rule. Scale-free
+    signals leave out raw score values. Shift stream is a stream of questions that changes from one
+    dataset to another, with ReTriage frozen or learning online.}
+  \label{fig:rule-gap}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption[All strategies in the main setting, with the top 20 reranked, on the test splits and as
+  means over five seeds]{All strategies in the main setting, with the top 20 reranked, on the test splits and as
+  means over five seeds. Hit@10 is given in \%, ms is the mean reranking time per question, and Size
+  is the number of parameters of the decision step. The best value per column is in bold.}
+\label{tab:rq2}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{PopQA (1,399 questions)} & \multicolumn{4}{c}{TriviaQA (11,313 questions)} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Strategy & Hit@10 & MRR@10 & nDCG@10 & ms & Hit@10 & MRR@10 & nDCG@10 & ms & Size \\
+\midrule
+No reranking & 72.2 & 0.600 & 0.524 & \textbf{0} & 77.9 & 0.606 & 0.516 & \textbf{0} & -- \\
+Always-MiniLM & 74.4 & 0.640 & 0.576 & 40 & 79.3 & 0.673 & 0.597 & 33 & -- \\
+Always-BGE & \textbf{75.4} & 0.652 & 0.579 & 197 & \textbf{79.5} & \textbf{0.677} & \textbf{0.605} & 166 & -- \\
+\midrule
+Agreement rule & \textbf{75.4} & \textbf{0.660} & \textbf{0.589} & 133 & 79.3 & \textbf{0.677} & 0.603 & 140 & 0 \\
+CRAG gate & 74.5 & 0.628 & 0.553 & 110 & 79.2 & 0.649 & 0.568 & 91 & 739\,M \\
+Self-RAG gate & 72.5 & 0.608 & 0.530 & 9 & 78.1 & 0.613 & 0.521 & 9 & 6.7\,B \\
+Adaptive Re-Ranking router & 73.9 & 0.626 & 0.553 & 66 & 78.7 & 0.648 & 0.569 & 41 & 109\,M \\
+ReTriage & 74.1 & 0.651 & 0.571 & 87 & 79.1 & 0.673 & 0.587 & 83 & 653 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption[Differences in nDCG@10 on the eight BEIR datasets with pooled training on 10,000 MS MARCO
+    queries]{Differences in nDCG@10 on the eight BEIR datasets with pooled training on 10,000 MS MARCO
+    queries. AR is the Adaptive Re-Ranking router. A star marks a 95\% paired bootstrap interval
+    (10,000 draws) that excludes zero.}
+\label{tab:ar-transfer}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Dataset & Rule $-$ AR & ReTriage $-$ AR & ReTriage $-$ Rule & AR $-$ Always-MiniLM \\
+\midrule
+SciFact & $+0.024$* & $+0.027$* & $+0.004$ & $+0.010$ \\
+NFCorpus & $+0.013$* & $+0.008$* & $-0.005$ & $-0.019$* \\
+FiQA & $+0.029$* & $+0.024$* & $-0.005$ & $0.000$ \\
+MS MARCO & $+0.107$* & $+0.104$* & $-0.003$* & $-0.105$* \\
+\midrule
+ArguAna (zero-shot) & $+0.012$* & $-0.029$* & $-0.041$* & $+0.181$* \\
+Quora (zero-shot) & $+0.046$* & $+0.037$* & $-0.009$* & $0.000$ \\
+DBPedia (zero-shot) & $+0.086$* & $+0.080$* & $-0.006$* & $-0.082$* \\
+FEVER (zero-shot) & $+0.131$* & $+0.127$* & $-0.003$* & $-0.105$* \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption[The Adaptive Re-Ranking router (AR) and ReTriage (RT) trained with 10,000 and 50,000 MS
+  MARCO queries]{The Adaptive Re-Ranking router (AR) and ReTriage (RT) trained with 10,000 and 50,000 MS
+  MARCO queries. The columns give the router's nDCG@10, the share of queries it reranks and sends to
+  m3, and the differences at 50,000 queries. A star marks a 95\% paired bootstrap interval that
+  excludes zero.}
+\label{tab:ar-moredata}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{AR nDCG@10} & \multicolumn{2}{c}{AR choices, 10k $\to$ 50k} & \multicolumn{2}{c}{Differences, 50k} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Dataset & 10k & 50k & reranked & to m3 & Rule $-$ AR & RT $-$ Rule \\
+\midrule
+SciFact & 0.696 & 0.690 & 16\% $\to$ 15\% & 11\% $\to$ 7\% & $+0.030$* & $-0.004$ \\
+NFCorpus & 0.330 & 0.329 & 22\% $\to$ 42\% & 6\% $\to$ 16\% & $+0.014$* & $-0.002$ \\
+FiQA & 0.341 & 0.353 & 70\% $\to$ 78\% & 59\% $\to$ 68\% & $+0.017$* & $-0.009$* \\
+MS MARCO & 0.289 & 0.319 & 35\% $\to$ 49\% & 8\% $\to$ 15\% & $+0.077$* & $-0.002$ \\
+\midrule
+ArguAna & 0.609 & 0.542 & 83\% $\to$ 54\% & 67\% $\to$ 36\% & $+0.079$* & $-0.118$* \\
+Quora & 0.832 & 0.837 & 55\% $\to$ 64\% & 35\% $\to$ 40\% & $+0.041$* & $-0.016$* \\
+DBPedia & 0.347 & 0.393 & 38\% $\to$ 69\% & 13\% $\to$ 17\% & $+0.040$* & $-0.004$ \\
+FEVER & 0.641 & 0.675 & 51\% $\to$ 69\% & 27\% $\to$ 14\% & $+0.097$* & $-0.009$* \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
