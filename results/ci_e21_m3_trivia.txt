@@ -1,4 +1,4 @@
-Paired bootstrap, 2000 draws over unique questions | /tmp/claude-0/-home-claude/173d8028-5ef3-53a2-80df-e0acf49b426a/scratchpad/pq_m3_trivia.jsonl 
+Paired bootstrap, 2000 draws over unique questions | results/pq_e21_m3_trivia.jsonl 
 difference = A minus B (mean over seeds); 95% percentile interval; p two-sided; * = interval excludes 0
 
 == MRR@10 | ALL
