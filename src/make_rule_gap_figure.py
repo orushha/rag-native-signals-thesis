@@ -38,7 +38,7 @@ ROWS = [
     ("Other decision steps, PopQA", "Always-BGE", "results/pq_e13_popqa.jsonl", "always BGE (Jacob et al. setting)", RULE),
     ("Other decision steps, PopQA", "Always-MiniLM", "results/pq_e13_popqa.jsonl", "always MiniLM", RULE),
     ("Other decision steps, PopQA", "CRAG gate", "results/pq_e13_popqa.jsonl", "CRAG evaluator gate", RULE),
-    ("Other decision steps, PopQA", "Adaptive Re-Ranking", "results/pq_e13_popqa.jsonl", "Genc et al. router (trained on TriviaQA)", RULE),
+    ("Other decision steps, PopQA", "Adaptive Re-Ranking router", "results/pq_e13_popqa.jsonl", "Genc et al. router (trained on TriviaQA)", RULE),
     ("Other decision steps, PopQA", "Self-RAG gate", "results/pq_e13_popqa.jsonl", "Self-RAG critic gate", RULE),
 ]
 
@@ -60,7 +60,13 @@ def compute(draws):
 def main():
     F.style()
     draws = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
-    data = compute(draws)
+    if all(os.path.exists(r[2]) for r in ROWS):
+        data = compute(draws)
+    else:  # per-question files stay on the cluster: redraw from the saved differences
+        lab = {"Adaptive Re-Ranking": "Adaptive Re-Ranking router"}
+        data = [(r["group"], lab.get(r["comparison"], r["comparison"]), float(r["diff_MRR@10_vs_rule"]),
+                 float(r["ci_low"]), float(r["ci_high"]), int(r["unique_questions"]))
+                for r in csv.DictReader(open(os.path.join(F.OUT, "data", "f14_rule_gap.csv")))]
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)
     with open(os.path.join(F.OUT, "data", "f14_rule_gap.csv"), "w", newline="") as f:
         w = csv.writer(f)
@@ -85,7 +91,7 @@ def main():
         sig = lo > 0 or hi < 0
         ax.plot([lo, hi], [yy, yy], color=c, lw=1.6, solid_capstyle="round", zorder=2)
         ax.plot([pt], [yy], "o", ms=6, color=c, mfc=c if sig else "white", mew=1.5, zorder=3)
-        fmt = lambda v: ("%+.4f" if abs(v) < 0.0005 else "%+.3f") % v   # -0.0002 not shown as -0.000
+        fmt = lambda v: "%+.3f" % v
         ax.text(1.03, yy, "%+.3f  [%s, %s]" % (pt, fmt(lo), fmt(hi)), va="center", ha="left", fontsize=7.5,
                 color=F.INK2, transform=ax.get_yaxis_transform(), family="DejaVu Sans Mono")
     ax.set_yticks(ys)
@@ -97,7 +103,7 @@ def main():
     lo_all = min(d[3] for d in data)
     hi_all = max(d[4] for d in data)
     ax.set_xlim(lo_all - 0.006, hi_all + 0.006)
-    ax.set_xlabel("difference in MRR@10 to the agreement rule (95% interval)")
+    ax.set_xlabel("difference in MRR@10 to the Agreement rule (95% interval)")
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)

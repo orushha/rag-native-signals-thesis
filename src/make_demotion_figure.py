@@ -102,7 +102,7 @@ def main():
     ax.set_ylim(1.5, -0.5)
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(F.matplotlib.ticker.PercentFormatter(1.0))
-    ax.set_xlabel("share of the questions the reranker broke (retriever's first passage had the answer, the reranker's does not)")
+    ax.set_xlabel("share of the breaks (automatic classification)")
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)

@@ -44,9 +44,9 @@ def main():
     F.style()
     base = parse("results/e14_depth_scifact_msmarco.txt")
     m3 = parse("results/e14_depth_m3_scifact_msmarco.txt")
-    lines = [("always m3", m3, "always BGE", "#1f6f5c", "o", "Always-m3"),
-             ("always BGE", base, "always BGE", "#5fae96", "s", "Always-BGE"),
-             ("always MiniLM", base, "always MiniLM", "#c4553a", "^", "Always-MiniLM"),
+    lines = [("always m3", m3, "always BGE", "#3d3c39", "h", "Always-m3"),
+             ("always BGE", base, "always BGE", "#8f8e88", "D", "Always-BGE"),
+             ("always MiniLM", base, "always MiniLM", "#b9b8b1", "s", "Always-MiniLM"),
              ("keep", base, "keep order", "#7c7b76", "", "No reranking")]
     rows = [["k", "series", "Hit@10", "MRR@10", "reranker_ms"]]
     fig, (axl, axr) = plt.subplots(1, 2, figsize=(F.TEXTW, 2.9), gridspec_kw={"wspace": 0.3})
@@ -86,7 +86,8 @@ def main():
     hs = [Line2D([], [], color=F.INK, lw=2.0, ls=(0, (4, 2)), marker="D", ms=5, label="ceiling (anywhere among the k)")]
     hs += [Line2D([], [], color=col, lw=1.8, ls=(0, (1, 2)) if key == "keep" else "-", marker=mk or None, ms=5,
                   label=lab) for key, _, _, col, mk, lab in lines]
-    fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=7.8, frameon=False,
+    fig.subplots_adjust(top=0.74)
+    fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, 0.86), ncol=3, fontsize=6.8, frameon=False,
                handlelength=2.2, columnspacing=1.6)
     F.save(fig, "f20_depth")
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)

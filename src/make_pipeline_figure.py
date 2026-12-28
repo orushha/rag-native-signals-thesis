@@ -18,7 +18,7 @@ plt = F.plt
 from matplotlib.patches import FancyBboxPatch, Polygon  # noqa: E402
 
 OURS = "#b4459b"
-MINI, BGE, FIX = "#eb6834", "#1baf7a", "#f1f0ec"
+MINI, BGE, FIX = "#8f8e88", "#5f5e5a", "#f1f0ec"
 
 
 def box(ax, x, y, w, h, text, fc, ec, size=9):
@@ -55,9 +55,9 @@ def main():
     y, bh = 1.02, 0.52
     # main path, left to right: (centre x, width, text, fill, edge)
     boxes = [(0.34, 0.66, "question", "white", F.AXIS),
-             (1.16, 0.74, "retriever\n(top 20)", FIX, F.AXIS),
-             (2.68, 0.62, "MiniLM\n(cheap)", "#fde3d6", MINI),
-             (4.26, 0.86, "BGE\n(expensive)", "#d3f0e3", BGE),
+             (1.16, 0.74, "retriever\n(top $k$)", FIX, F.AXIS),
+             (2.68, 0.62, "MiniLM\n(cheap)", "#ecebe7", MINI),
+             (4.26, 0.86, "BGE\n(expensive)", "#dcdbd6", BGE),
              (5.90, 0.78, "generator\n(LLM)", "white", F.AXIS)]
     for x, w, t, fc, ec in boxes:
         box(ax, x, y, w, bh, t, fc, ec)
@@ -75,9 +75,9 @@ def main():
             ax.text((x0 + x1) / 2, y + 0.04, lab, ha="center", va="bottom", fontsize=6.8, color=OURS)
     # every gate can stop: the order chosen so far goes down to one line into the generator
     by, gen = 0.2, 6.12
-    exits = ["stop: keep the\nretriever order",
-             "stop: MiniLM order,\nor back to retriever",
-             "BGE order, or\nan earlier one"]
+    exits = ["stops and keeps\nthe retriever order",
+             "keeps MiniLM's order,\nor goes back",
+             "keeps BGE's order,\nor an earlier one"]
     for x, lab in zip(gx, exits):
         ax.plot([x, x], [y - R, by], color=OURS, lw=1.1, ls=(0, (3, 2)), zorder=1)
         ax.text(x + 0.06, (y - R + by) / 2, lab, ha="left", va="center", fontsize=7.2, color=F.INK2,

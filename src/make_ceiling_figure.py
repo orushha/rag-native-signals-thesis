@@ -71,13 +71,13 @@ def main():
         ax.text(-0.01, ys[idx[0]] - 0.62, "%s (%s questions)" % (name, format(n, ",")),
                 transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=9, fontweight="bold")
     gray_left = 1 - bars[0][2][3]
-    ax.annotate("not retrieved: no reranker\ncan fix these questions", xy=(gray_left + bars[0][2][3] / 2, ys[0] - 0.36),
+    ax.annotate("not retrieved, so no reranker\ncan fix these questions", xy=(gray_left + bars[0][2][3] / 2, ys[0] - 0.36),
                 xytext=(gray_left + bars[0][2][3] / 2, ys[0] - 1.05), ha="center", va="bottom", fontsize=7.5,
                 color=F.INK2, arrowprops=dict(arrowstyle="-", color=F.INK2, lw=0.8))
     for name in ("PopQA", "TriviaQA"):
         idx = [i for i, b in enumerate(bars) if b[0] == name]
         gain = 100 * (bars[idx[1]][2][0] - bars[idx[0]][2][0])
-        ax.text(bars[idx[1]][2][0] + 0.005, ys[idx[1]] - 0.675, "+%d points at rank 1" % round(gain), ha="left",
+        ax.text(bars[idx[1]][2][0] + 0.005, ys[idx[1]] - 0.675, "+%d percentage points at rank 1" % round(gain), ha="left",
                 va="center", fontsize=7, color="#1f6f5c")
     ax.set_ylim(ys[-1] + 0.55, -1.3)
     ax.set_xlim(0, 1)
@@ -89,7 +89,8 @@ def main():
     from matplotlib.patches import Patch
     handles = [Patch(facecolor=c, label=l, hatch="////" if i == 3 else None, edgecolor="#a3a29c" if i == 3 else c)
                for i, (l, c) in enumerate(CATS)]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, -0.14), ncol=4, fontsize=8,
+    fig.subplots_adjust(top=0.84)
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, 0.93), ncol=4, fontsize=7,
                frameon=False, handlelength=1.2, columnspacing=1.4)
     F.save(fig, "f17_pool_ceiling")
     os.makedirs(os.path.join(F.OUT, "data"), exist_ok=True)

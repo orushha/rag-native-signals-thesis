@@ -24,8 +24,8 @@ ROWS = [("always MiniLM", "Always-MiniLM", "Always-MiniLM"),
         ("always BGE (Jacob et al. setting)", "Always-BGE", "Always-BGE"),
         ("Self-RAG critic gate", "Self-RAG gate", "Self-RAG gate"),
         ("CRAG evaluator gate", "CRAG gate", "CRAG gate"),
-        ("Genc et al. router (trained on TriviaQA)", "Adaptive Re-Ranking", None),
-        ("Genc et al. router", None, "Adaptive Re-Ranking"),
+        ("Genc et al. router (trained on TriviaQA)", "Adaptive Re-Ranking router", None),
+        ("Genc et al. router", None, "Adaptive Re-Ranking router"),
         ("agreement rule", "Agreement rule", "Agreement rule"),
         ("ReTriage (offline)", "ReTriage", "ReTriage")]
 DATA = [("PopQA", "results/pq_e13_popqa.jsonl"), ("TriviaQA", "results/pq_e13_trivia.jsonl")]
@@ -55,13 +55,19 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(F.TEXTW, 3.0), sharey=False, gridspec_kw={"wspace": 0.22})
     rows_csv = [["dataset", "strategy", "fixed_share", "broken_share", "net_points", "test_rows"]]
     for ax, (ds, path) in zip(axes, DATA):
-        c = counts(path)
         items = []
-        for key, lab_p, lab_t in ROWS:
-            lab = lab_p if ds == "PopQA" else lab_t
-            if lab is None or key not in c:
-                continue
-            items.append((lab, c[key]))
+        if os.path.exists(path):
+            c = counts(path)
+            for key, lab_p, lab_t in ROWS:
+                lab = lab_p if ds == "PopQA" else lab_t
+                if lab is None or key not in c:
+                    continue
+                items.append((lab, c[key]))
+        else:  # per-question files stay on the cluster: redraw from the saved shares
+            for r in csv.DictReader(open(os.path.join(F.OUT, "data", "f18_fix_break.csv"))):
+                if r["dataset"] == ds:
+                    lab = "Adaptive Re-Ranking router" if r["strategy"] == "Adaptive Re-Ranking" else r["strategy"]
+                    items.append((lab, (float(r["fixed_share"]), float(r["broken_share"]), int(r["test_rows"]))))
         ys = list(range(len(items)))
         for (lab, (fx, br, n)), y in zip(items, ys):
             ax.barh(y, 100 * fx, height=0.62, color=FIX, lw=0, zorder=2)
