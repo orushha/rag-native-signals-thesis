@@ -11,7 +11,7 @@ cheap reranker or pay for an expensive one.
 
 **Contents:** [The problem](#the-problem) · [Main results](#main-results) · [How it works](#how-it-works) ·
 [Evaluation](#evaluation) · [Data and models](#data-and-models) · [Quick start](#quick-start) · [Reproduce more](#reproduce-more) ·
-[Where to look](#where-to-look) · [What I learned](#what-i-learned)
+[Where to look](#where-to-look) · [So far](#what-i-have-learned-so-far)
 
 ## The problem
 
@@ -185,12 +185,15 @@ reranker scores or answers need a GPU, and the job scripts are in `slurm/`.
 
 In the code, "keep order" is No reranking and "Genc et al. router" is the Adaptive Re-Ranking router.
 
-## What I learned
+## What I have learned so far
 
-- **Try the simple rule first.** One yes-or-no check was as good as the trained agent or better in most tests.
-- **Read the errors by hand.** 22 of the 62 "errors" were not real. The label was wrong, not the reranker.
-- **Average scores hide things.** A reranker can look better on average and still break rankings that were right.
-- **Measure time on one machine.** Times from different GPUs cannot be compared.
+- **Start with the simple rule.** So far, one yes-or-no check is as good as the trained agent or better in most tests.
+- **Keep reading the errors by hand.** 22 of the 62 "errors" turned out to be wrong labels, not reranker mistakes.
+- **Look behind the average.** A reranker can look better on average and still break rankings that were right.
+- **Time everything on one machine.** Times from different GPUs cannot be compared.
+
+**Still curious about:** running the decision step in a live pipeline, using it with LLM rerankers, and searching
+again when the answer was never retrieved.
 
 ## Tools
 
