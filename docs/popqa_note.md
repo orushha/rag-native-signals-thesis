@@ -1,12 +1,12 @@
 # PopQA: what the data set is and what it looks like in this thesis
 
-Status: 28 Nov 2026.  Numbers below were
+The numbers below were
 computed from `results/rerank_per_query_title_k20_scores.jsonl` and
 `results/titles_popqa_k20.jsonl` (the same 1,399 questions and 20 passages used in E9 to E17),
-except where a source is named. Facts about the original data set are from Mallen et al. (2023)
-and should be checked against the paper before they go into the thesis.
+except where a source is named. Facts about the original
+data set are from Mallen et al. (2023).
 
-## 1. In plain words
+## 1. In short
 
 PopQA asks short factual questions about one named thing: a person, a film, a place, a book.
 "What is Henry Feilden's occupation?", "Who is the author of Afternoon?". Many of these things

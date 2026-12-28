@@ -1,8 +1,6 @@
 # Names used in the thesis
 
-One name per strategy, defined once in the method chapter (a table before any result) and used the
-same way in the text, tables, figures and captions. Write "Always-BGE" with a hyphen, so it reads as
-a name and not as "we always use BGE".
+One name per strategy, used the same way in the text, tables and figures.
 
 ## Why we compare against "Always" strategies
 
@@ -39,7 +37,7 @@ It cannot be used in practice; it shows how much a perfect decision step could g
 | ReTriage | ReTriage | The learned decision model of this thesis (three gates). Offline unless written "ReTriage (online)". |
 | CRAG gate | CRAG | CRAG's evaluator (T5-large) used as a gate: keep the order if it judges the retrieval correct (score >= 0.59), else rerank with BGE. |
 | Self-RAG gate | Self-RAG | Self-RAG's critic (7B) used as a gate: keep the order if it judges the top passage relevant, else rerank with BGE. |
-| Adaptive Re-Ranking router | Adaptive Re-Ranking | The question-only BERT router of Adaptive Re-Ranking (Genc et al., ICTIR 2026), re-trained on our data. Write "Adaptive Re-Ranking (Genc et al., 2026)" at first mention; not the graph-based adaptive re-ranking (GAR) of MacAvaney et al. (2022). |
+| Adaptive Re-Ranking router | Adaptive Re-Ranking | The question-only BERT router of Adaptive Re-Ranking (Genc et al., ICTIR 2026), re-trained on our data. Not the graph-based adaptive re-ranking (GAR) of MacAvaney et al. (2022). |
 | Oracle | Oracle | The best path per question, chosen with the answers known: an upper bound, not a usable method. |
 
 ## Other terms

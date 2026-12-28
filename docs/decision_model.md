@@ -4,7 +4,7 @@ Status: frozen version, 23 Nov 2026. Code: `src/rl_decider.py` (offline training
 evaluation), `src/online_decider.py` (online learning). Results: experiment log E10 to E12.
 Written so it can be moved into the Methods chapter with little change. Numbers are pilot results.
 
-## 1. Idea in plain words
+## 1. The idea in short
 
 A retrieval pipeline has steps that cost time: a cheap reranker (MiniLM) and an expensive one
 (BGE). Most questions do not need both, and some are made worse by reranking: the retriever
