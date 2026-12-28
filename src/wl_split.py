@@ -1,4 +1,4 @@
-"""WL split (supervisor's whiteboard, 20 Nov 2026).
+"""WL split of the questions by the retrieval result.
 
 WL1 = queries where keep order (retriever top 10) has MRR@10 < 1 (relevant passage not at rank 1).
 WL2 = queries where keep order has MRR@10 = 1.

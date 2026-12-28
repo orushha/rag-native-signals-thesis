@@ -3,7 +3,7 @@
 Plain words: so far the times in the tables came from different machines (rerankers on an
 RTX 2070, CRAG on a V100, Self-RAG on an A30, ReTriage on a laptop CPU). A reader cannot compare
 those fairly. This job measures everything on one GPU in one run: how long each model takes per
-question and how much GPU memory it needs (the supervisor asked for the memory of the decision
+question and how much GPU memory it needs (including the memory of the decision
 step). Nothing here changes any quality number.
 
 Per model, on the first N PopQA questions (title + text, as in the main runs):

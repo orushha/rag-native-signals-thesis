@@ -24,7 +24,7 @@ question once (rerank_eval.py), so any path can be looked up without a GPU. A pa
 gives exactly the ranking a live run would give, because a cross-encoder scores each
 (question, passage) pair independently.
 
-Evaluation follows the supervisor's two workloads on the held-out test split:
+Evaluation uses two workloads on the held-out test split:
   WL1 = questions where the retriever order has MRR@10 < 1 (room to improve),
   WL2 = questions where the retriever order has MRR@10 = 1 (can only get worse).
 Also reported: Recall@10 and nDCG@10 (pool-based), Hit@1, Hit@10, reranker ms, how
@@ -408,7 +408,7 @@ def feat_gate3(q):
 
 
 class FallbackDecider(object):
-    """Decider with fallback ("protect the top passage", supervisor's idea).
+    """Decider with fallback ("protect the top passage").
 
     Gate 1: run MiniLM or stop with the retriever order (as before).
     Gate 2, after MiniLM: use MiniLM's order, FALL BACK to the retriever's order, or run BGE.

@@ -1,4 +1,4 @@
-"""E13: the supervisor's comparison tables (WL1 / WL2) for all decision steps (CPU).
+"""E13: comparison tables (WL1 / WL2) for all decision steps (CPU).
 
 Rows (each a rerank-or-not decision step on the same PopQA questions, k = 20, metrics at 10):
   keep order (KO_T10)      no reranking
