@@ -1,6 +1,6 @@
 """E15: rule-anchored ReTriage. Start from the agreement rule and learn only when to deviate.
 
-Plain words: the agreement rule is a good default (E4b, E13). Instead of learning every decision
+In short: the agreement rule is a good default (E4b, E13). Instead of learning every decision
 from nothing, the decider follows the rule and learns, at each point where the rule acts, how
 much better an alternative would be. It deviates only when that predicted gain is larger than a
 margin tau; with tau = infinity it IS the agreement rule, so the rule is one of the candidates and

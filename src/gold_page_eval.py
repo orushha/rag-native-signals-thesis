@@ -1,6 +1,6 @@
 """E19: the stricter gold-page label on PopQA (CPU).
 
-Plain words: so far "relevant" meant "the passage contains an accepted answer string". That label
+In short: so far "relevant" meant "the passage contains an accepted answer string". That label
 is loose (RQ1: about 40% of measured demotions were label artefacts). Here "relevant" means "the
 passage comes from the question's own Wikipedia page" (s_wiki_title in raw PopQA, exported by
 export_gold_page.py, job 203019). We ask:

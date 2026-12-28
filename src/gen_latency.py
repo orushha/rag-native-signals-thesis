@@ -1,6 +1,6 @@
 """E26: how long the generator takes per question, next to the reranker times of E20.
 
-Plain words: the decision steps only save reranking time. Whether that matters for a whole RAG
+In short: the decision steps only save reranking time. Whether that matters for a whole RAG
 query depends on how long the LLM takes to write the answer. This measures that on the same GPU
 type (A30) and the same 200 PopQA questions as E20, with the RQ3 prompt (top-5 passages,
 "title: text", greedy, at most 32 new tokens).

@@ -1,6 +1,6 @@
 """E16: distribution shift. The question type changes during the stream.
 
-Plain words: in a real system the questions change over time (a new user group, a new topic).
+In short: in a real system the questions change over time (a new user group, a new topic).
 A fixed rule cannot react to that; an active learner can. Here one stream of questions passes
 through several datasets in a row, for example TriviaQA, then PopQA, then SciFact, then
 TriviaQA again. We compare, per segment of the stream:

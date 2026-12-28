@@ -1,7 +1,7 @@
 """E12: the decider as an active, online learner.
 
-Plain words
------------
+In short
+--------
 So far the decider learned first and was then frozen. Here it keeps learning while it works:
 questions arrive one by one; for each, it decides (run MiniLM? run BGE? fall back?), sees how
 good the result was, and updates itself straight away. We compare:

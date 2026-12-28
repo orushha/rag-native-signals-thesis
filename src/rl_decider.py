@@ -1,7 +1,7 @@
 """E10: a small reinforcement-learning decision model for rerank-or-proceed.
 
-Plain words
------------
+In short
+--------
 The decider stands at two gates in the pipeline and learns by trial and error:
 
   gate 1 (after the retriever): stop with the retriever's order, or run MiniLM?

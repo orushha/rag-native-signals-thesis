@@ -1,6 +1,6 @@
 """Export the gold Wikipedia page and popularity of every long-tail PopQA question (CPU, HPC).
 
-Plain words: our "relevant" label says a passage contains an answer string. A stricter label is
+In short: our "relevant" label says a passage contains an answer string. A stricter label is
 "the passage comes from the question's own Wikipedia page" (the subject's page, s_wiki_title in
 raw PopQA). This script joins the raw PopQA file with the Self-RAG long-tail file and writes, per
 question: the gold page title, popularity (s_pop), relation (prop), and for each of the first k

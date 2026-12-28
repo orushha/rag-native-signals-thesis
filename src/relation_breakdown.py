@@ -1,6 +1,6 @@
 """E23: PopQA results per relation type (country, author, sport, ...), CPU, no new runs.
 
-Plain words: are the rerankers and decision steps better for some kinds of question than for
+In short: are the rerankers and decision steps better for some kinds of question than for
 others? Joins the per-question results of E13 (results/pq_e13_popqa.jsonl, test splits of 5
 seeds) with the relation of each question (results/popqa_gold_page_k20.jsonl, raw PopQA `prop`).
 A question that is in several seeds' test sets counts once per seed, as in the tables.

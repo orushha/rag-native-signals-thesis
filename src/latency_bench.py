@@ -1,6 +1,6 @@
 """E20: time and memory of every model on ONE GPU, the same questions, the same way.
 
-Plain words: so far the times in the tables came from different machines (rerankers on an
+In short: so far the times in the tables came from different machines (rerankers on an
 RTX 2070, CRAG on a V100, Self-RAG on an A30, ReTriage on a laptop CPU). A reader cannot compare
 those fairly. This job measures everything on one GPU in one run: how long each model takes per
 question and how much GPU memory it needs (including the memory of the decision

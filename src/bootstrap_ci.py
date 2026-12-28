@@ -1,6 +1,6 @@
 """Paired bootstrap confidence intervals for the main comparisons (E13, E14, E16).
 
-Plain words: a difference such as 0.651 vs 0.660 MRR@10 could be luck of which questions ended
+In short: a difference such as 0.651 vs 0.660 MRR@10 could be luck of which questions ended
 up in the test set. The bootstrap redraws the questions many times (with replacement) and looks
 at how much the difference moves. If the 95% interval does not contain 0, the difference is
 unlikely to be luck. "Paired" means both methods are always compared on the same questions.

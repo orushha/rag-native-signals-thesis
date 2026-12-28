@@ -1,6 +1,6 @@
 """E18 (RQ3): answer accuracy of each decision step, with Qwen2.5-7B as the generator (CPU).
 
-Plain words: does a better passage order also give better answers? Qwen2.5-7B-Instruct answered
+In short: does a better passage order also give better answers? Qwen2.5-7B-Instruct answered
 every question three times, from the top-5 passages of the retriever order, the MiniLM order and
 the BGE order, with 20 candidates reranked (job 202094, `generate_rq3.py --k 20`). Every
 decision step in E13 ends in one of these three orders, so its answer is looked up, not generated

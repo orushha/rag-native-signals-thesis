@@ -1,6 +1,6 @@
 """E30: BM25 retrieval time per query, one query at a time (CPU), with the settings of bm25_beir.py.
 
-Plain words: the time table of the thesis has the rerankers and the generator but not the
+In short: the time table of the thesis has the rerankers and the generator but not the
 retriever. This times BM25 (bm25s, Snowball stemming, title + text, k1 = 1.2, b = 0.75, top 50) for
 single queries on BEIR corpora of different sizes: tokenising the query and retrieving its top 50,
 200 test queries after 5 warm-up queries. Building the index is not timed (it is done once).
