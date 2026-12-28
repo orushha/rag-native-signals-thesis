@@ -5,7 +5,7 @@
 set -euo pipefail
 W=$(mktemp -d)
 mkdir -p "$W/fig"
-for f in thesis/figures/*.pdf; do pdftoppm -png -r 200 -singlefile "$f" "$W/fig/$(basename "$f" .pdf)" 2>/dev/null; done
+for f in thesis/figures/*.pdf; do pdftoppm -png -r 300 -singlefile "$f" "$W/fig/$(basename "$f" .pdf)" 2>/dev/null; done
 python3 tools/word/prep.py thesis "$W/thesis_word.tex"
 pandoc "$W/thesis_word.tex" -f latex -t docx -o "$W/raw.docx" --resource-path="$W"
 python3 tools/word/post.py "$W/raw.docx" thesis/thesis_draft.docx

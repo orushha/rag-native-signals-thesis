@@ -15,6 +15,13 @@ def inline(path):
 
 s = inline(os.environ.get("MAIN") or os.path.join(T, "main.tex"))
 s = re.sub(r"(?m)(?<!\\)%.*$", "", s)                      # comments
+s = re.sub(r"\\caption\[[^\]]*\]\{", r"\\caption{", s)   # short list-of-figures titles are LaTeX only
+# plain numbers and arrows stay text in Word, so table cells align like the rest
+s = re.sub(r"\$([+-]?)(\d[\d.,]*)\$", lambda m: ("\u2212" if m.group(1) == "-" else m.group(1)) + m.group(2), s)
+s = re.sub(r"\$([\[\]()\d\s.,+-]*\d[\[\]()\d\s.,+-]*)\$", lambda m: m.group(1).replace("-", "\u2212"), s)
+s = re.sub(r"\$([A-Za-z])\s*=\s*(\d+)\$", r"\\textit{\1} = \2", s)
+s = re.sub(r"\$([A-Za-z])\$", r"\\textit{\1}", s)
+s = s.replace("$\\to$", "\u2192").replace("$-$", "\u2212")
 s = s.replace("\\%", "PCTSIGN")
 
 # title page: plain centred lines
@@ -54,7 +61,7 @@ parts = s.split("\\appendix")
 out = []
 for i, p in enumerate(parts):
     if i == 1:
-        appendix[0] = True; chap[0] = 0
+        appendix[0] = True; chap[0] = int(os.environ.get("APP0", "0"))
     out.append(re.sub(r"\\(chapter|section|subsection|subsubsection)(\*?)\{((?:[^{}]|\{[^{}]*\})*)\}", head, p))
 s = "".join(out)
 
@@ -83,14 +90,17 @@ s = number_equations(s)
 # references to labels and equations
 s = re.sub(r"\\eqref\{([^}]+)\}", lambda m: "(%s)" % labels.get(m.group(1), "??"), s)
 s = re.sub(r"\\(?:ref|autoref)\{([^}]+)\}", lambda m: labels.get(m.group(1), "??"), s)
-# citations: numeric, as in the PDF
+# citations: numeric, as in the PDF, each a link to its entry in the bibliography
+def link(k):
+    n = cites.get(k)
+    return "\\hyperref[bib%s]{%s}" % (n, n) if n else "??"
 def cite(m):
     keys = [k.strip() for k in m.group(1).split(",")]
-    return "[" + ", ".join(cites.get(k, "??") for k in keys) + "]"
+    return "[" + ", ".join(link(k) for k in keys) + "]"
 USED = set(int(cites[k.strip()]) for m in re.finditer(r"\\cite\w*\*?(?:\[[^\]]*\])?\{([^}]+)\}", s) for k in m.group(1).split(",") if k.strip() in cites)
 def citet(m):
     keys = [k.strip() for k in m.group(1).split(",")]
-    return ", ".join("%s [%s]" % (authors.get(k, "??"), cites.get(k, "??")) for k in keys)
+    return ", ".join("%s [%s]" % (authors.get(k, "??"), link(k)) for k in keys)
 s = re.sub(r"\\citet\*?\{([^}]+)\}", citet, s)
 s = re.sub(r"\\cite[p]?\*?(?:\[[^\]]*\])?\{([^}]+)\}", cite, s)
 
@@ -108,20 +118,33 @@ for i, it in enumerate(items, 1):
     it = re.sub(r"\\doi\{([^}]*)\}", r"doi: \1", it)
     it = re.sub(r"\\eprint\{([^}]*)\}", r"\1", it)
     it = re.sub(r"\\urlprefix|\\url\{([^}]*)\}", lambda m: m.group(1) or "", it)
-    lines.append("[%d] %s\n" % (i, " ".join(it.split())))
+    lines.append("\\hypertarget{bib%d}{[%d]} %s\n" % (i, i, " ".join(it.split())))
 bib = "\\chapter*{Bibliography}\n\n" + "\n\n".join(lines)
 s = re.sub(r"\\bibliographystyle\{[^}]*\}", "", s)
 s = re.sub(r"\\bibliography\{[^}]*\}", lambda m: bib, s)
 
 # figures as PNG
 s = re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^}]+?)(\.pdf)?\}",
-           lambda m: "\\includegraphics[width=6in]{fig/%s.png}" % os.path.basename(m.group(2)), s)
+           lambda m: "\\includegraphics[width=%.2fin]{fig/%s.png}" % (
+               5.83 * float((re.search(r"width=([\d.]+)\\textwidth", m.group(1) or "") or [0, "1"])[1]),
+               os.path.basename(m.group(2))), s)
 s = re.sub(r"\\newcolumntype\{L\}\[1\]\{[^\n]*\n", "", s)
 s = re.sub(r"L\{(\d+(?:\.\d+)?cm)\}", r"p{\1}", s)
 s = re.sub(r"\\multicolumn\{(\d+)\}\{@\{\}([lcr])(@\{\})?\}", r"\\multicolumn{\1}{\2}", s)
 s = re.sub(r"p\{(0?\.\d+)\\textwidth\}", lambda m: "p{%.1fcm}" % (float(m.group(1)) * 16), s)
 s = re.sub(r"\\renewcommand\{\\arraystretch\}\{[^}]*\}|\\setlength\{\\tabcolsep\}\{[^}]*\}", "", s)
 s = re.sub(r"\\cmidrule(\([a-z]*\))?\{[^}]*\}", "", s)
+# strategy names never break at their hyphen in Word (non-breaking hyphen U+2011)
+s = re.sub(r"\b(Always)-(MiniLM|BGE|m3)\b", "\\1\u2011\\2", s)
+s = re.sub(r"\b(Self|Re)-(RAG|Ranking)\b", "\\1\u2011\\2", s)
+# description lists (the research questions): each item becomes its own paragraph with a bold label
+def _desc(m):
+    body = re.sub(r"\\item\[([^\]]*)\]", lambda k: "\n\n\\textbf{%s} " % (k.group(1) if k.group(1).endswith(":") else k.group(1) + ":"), m.group(1))
+    return body + "\n\n"
+s = re.sub(r"\\begin\{description\}(?:\[[^\]]*\])?(.*?)\\end\{description\}", _desc, s, flags=re.S)
+# \paragraph titles stay run-in: a bold label on the same line as the text that follows
+s = re.sub(r"\\paragraph\{((?:[^{}]|\{[^{}]*\})*?)\}\s*((?:\\label\{[^}]*\}\s*)*)",
+           lambda m: "%s\\textbf{%s} " % (m.group(2).strip(), m.group(1)), s)
 s = s.replace("PCTSIGN", "\\%")
 open(OUT, "w").write(s)
 missing = set(re.findall(r"\?\?", s))
