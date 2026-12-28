@@ -74,8 +74,8 @@ def main():
                loc="lower center", bbox_to_anchor=(0.55, 0.965), fontsize=7, frameon=False,
                handletextpad=0.4, columnspacing=2.0)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f16_panels.%s" % ext, dpi=220)
-    with open("thesis/figures/data/f16_panels.csv", "w", newline="") as f:
+        fig.savefig("figures/f16_panels.%s" % ext, dpi=220)
+    with open("figures/data/f16_panels.csv", "w", newline="") as f:
         csv.writer(f).writerows(out)
 
 

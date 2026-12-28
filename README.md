@@ -24,7 +24,7 @@ The strong reranker replaced it with a different novel that is also called *Fire
 2. Can a small decision step keep the ranking quality with fewer expensive calls, also on new datasets?
 3. Does it keep the quality of the final answers?
 
-![The pipeline with its three decision gates](thesis/figures/f22_pipeline.png)
+![The pipeline with its three decision gates](figures/f22_pipeline.png)
 
 ## Main results
 
@@ -47,7 +47,7 @@ The strong reranker replaced it with a different novel that is also called *Fire
 
 Time is the mean reranking time per question on an NVIDIA RTX 2070.
 
-![Ranking quality against time per question](thesis/figures/f15_compact.png)
+![Ranking quality against time per question](figures/f15_compact.png)
 
 **Limits.** ReTriage does not beat the Agreement rule in this setting. Its advantages are lower cost and a cost
 weight that can be adjusted. On TriviaQA the cheap reranker alone is already close to the best.
@@ -161,8 +161,8 @@ reranker scores or answers need a GPU, and the job scripts are in `slurm/`.
 | [`src/generate_rq3.py`](src/generate_rq3.py) | Answer generation with Qwen2.5 |
 | `slurm/` | GPU job scripts for the HPC cluster |
 | `results/` | Saved scores, answers, result tables and intervals |
+| `figures/` | Figures and the data behind them |
 | `docs/` | Experiment log and notes on the data and the method |
-| `thesis/` | LaTeX source of the thesis |
 | `pilot/` | Early experiments, not used in the thesis |
 
 In the code, "keep order" is No reranking and "Genc et al. router" is the Adaptive Re-Ranking router.

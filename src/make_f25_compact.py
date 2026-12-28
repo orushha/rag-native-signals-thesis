@@ -3,7 +3,7 @@
 Same layout, markers and colours as f24_compact. Per dataset, nDCG@10 minus Always-MiniLM. For the
 router and ReTriage an arrow runs from the 10k model (hollow marker) to the 50k model (filled marker).
 The Agreement rule needs no training and has one marker. Input: figures/data/f25_ar_trainsize.csv
-(make_ar_figures.py f25). Writes thesis/figures/f25_compact.pdf/.png.
+(make_ar_figures.py f25). Writes figures/f25_compact.pdf/.png.
 
 Run from the repo root: python3 src/make_f25_compact.py
 """
@@ -64,7 +64,7 @@ def main():
                ncol=3, loc="lower center", bbox_to_anchor=(0.5, 0.92), fontsize=6.6, frameon=False,
                handletextpad=0.3, columnspacing=1.2)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f25_compact.%s" % ext, dpi=300, bbox_inches="tight")
+        fig.savefig("figures/f25_compact.%s" % ext, dpi=300, bbox_inches="tight")
 
 
 if __name__ == "__main__":

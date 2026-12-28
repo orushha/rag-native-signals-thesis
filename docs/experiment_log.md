@@ -1323,7 +1323,7 @@ whole stream, but on the PopQA segment of the titles stream online warm is bette
 
 **Also done.** "Ours" renamed to "ReTriage" in the scripts, result files, figures (f11, f12;
 x-axis labels shortened to Keep / MiniLM / BGE / Rule / ReTriage so they do not overlap) and
-`docs/decision_model.md`. Copies in `thesis/figures/` updated (upload them to Overleaf again).
+`docs/decision_model.md`. Copies in the thesis updated.
 
 ## F13: cost-quality figure (28 Nov 2026)
 

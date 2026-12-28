@@ -4,7 +4,7 @@ Per dataset, nDCG@10 of each strategy minus Always-MiniLM (BM25 top 50, test que
 bootstrap interval as a thin line). Learned steps are trained once on the pooled train splits of
 SciFact, NFCorpus, FiQA and 10,000 MS MARCO queries. Same markers and colours as f15_compact, with
 Always-m3 in the grey of the fixed strategies. Input: figures/data/f24_ar_transfer.csv (make_ar_figures.py f24).
-Writes thesis/figures/f24_compact.pdf/.png.
+Writes figures/f24_compact.pdf/.png.
 
 Run from the repo root: python3 src/make_f24_compact.py
 """
@@ -63,7 +63,7 @@ def main():
                bbox_to_anchor=(0.5, 0.93), fontsize=6.6, frameon=False, markerscale=0.8, handletextpad=0.3,
                columnspacing=1.6, labelspacing=0.35)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f24_compact.%s" % ext, dpi=300, bbox_inches="tight")
+        fig.savefig("figures/f24_compact.%s" % ext, dpi=300, bbox_inches="tight")
 
 
 if __name__ == "__main__":

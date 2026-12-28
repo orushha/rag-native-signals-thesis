@@ -4,7 +4,7 @@ Same axes, markers and colours as f15_compact (MRR@10 across, time per question 
 pink point per cost weight lambda (0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1), joined by a line; only the
 two ends carry a lambda label. The fixed strategies and the Agreement rule are shown for reference.
 Input: figures/data/f13_tradeoff.csv (make_tradeoff_figure.py; reranker time from the scoring runs).
-Writes thesis/figures/f13_compact.pdf/.png.
+Writes figures/f13_compact.pdf/.png.
 
 Run from the repo root: python3 src/make_f13_compact.py
 """
@@ -53,7 +53,7 @@ def main():
                fontsize=6.6, frameon=False, markerscale=0.8, handletextpad=0.3, columnspacing=1.6,
                labelspacing=0.35)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f13_compact.%s" % ext, dpi=300)
+        fig.savefig("figures/f13_compact.%s" % ext, dpi=300)
 
 
 if __name__ == "__main__":

@@ -68,8 +68,8 @@ def main():
     fig.legend(hs, ls, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 0.96), fontsize=6.6, frameon=False,
                markerscale=0.8, handletextpad=0.3, columnspacing=1.6, labelspacing=0.35)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f16_compact.%s" % ext, dpi=220)
-    with open("thesis/figures/data/f16_compact.csv", "w", newline="") as f:
+        fig.savefig("figures/f16_compact.%s" % ext, dpi=220)
+    with open("figures/data/f16_compact.csv", "w", newline="") as f:
         csv.writer(f).writerows(out)
 
 

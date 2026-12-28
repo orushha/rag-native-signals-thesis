@@ -94,10 +94,10 @@ def main():
                 hs.append(handles[k] if k else star); ls.append(k if k else "highest MRR@10")
     fig.legend(hs, ls, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 0.96), fontsize=6.6, frameon=False, markerscale=0.8,
                handletextpad=0.3, columnspacing=1.6, labelspacing=0.35)
-    os.makedirs("thesis/figures/data", exist_ok=True)
+    os.makedirs("figures/data", exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f15_compact.%s" % ext, dpi=220)
-    with open("thesis/figures/data/f15_compact.csv", "w", newline="") as f:
+        fig.savefig("figures/f15_compact.%s" % ext, dpi=220)
+    with open("figures/data/f15_compact.csv", "w", newline="") as f:
         csv.writer(f).writerows(out)
     for r in out:
         print(r)

@@ -4,7 +4,7 @@ BGE: the hand reading of all 62 BGE breaks (results/rq1_bge_breaks_k20_hand.csv,
 MiniLM: the automatic classification by page title (figures/data/f19_demotion_types.csv, written by
 make_demotion_figure.py), since its breaks were not read by hand.
 Groups: A label artefact, B right page without the answer string, C entity confusion (similar name),
-D unrelated page. Writes thesis/figures/f19_causes.pdf/.png and thesis/figures/data/f19_causes.csv.
+D unrelated page. Writes figures/f19_causes.pdf/.png and figures/data/f19_causes.csv.
 
 Run from the repo root: python3 src/make_f19_causes.py
 """
@@ -58,10 +58,10 @@ def main():
     hs = [plt.Rectangle((0, 0), 1, 1, color=c[2]) for c in CATS]
     fig.legend(hs, [c[1] for c in CATS], ncol=4, loc="lower center", bbox_to_anchor=(0.55, 0.9),
                fontsize=6.8, frameon=False, handlelength=1.1, handletextpad=0.4, columnspacing=1.3)
-    os.makedirs("thesis/figures/data", exist_ok=True)
+    os.makedirs("figures/data", exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig("thesis/figures/f19_causes.%s" % ext, dpi=300)
-    with open("thesis/figures/data/f19_causes.csv", "w", newline="") as f:
+        fig.savefig("figures/f19_causes.%s" % ext, dpi=300)
+    with open("figures/data/f19_causes.csv", "w", newline="") as f:
         csv.writer(f).writerows(out)
     for r in out:
         print(r)
