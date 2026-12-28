@@ -25,15 +25,8 @@ results/pq_e16_*.jsonl
 results/pq_e13_trivia.jsonl
 CLAUDE.md
 results/pq_e21_m3_trivia.jsonl
-thesis/*.aux
-thesis/*.log
-thesis/*.out
-thesis/*.toc
 thesis/*.fls
 thesis/*.fdb_latexmk
-thesis/*.bbl
-thesis/*.blg
-thesis/main.pdf
 results/ar_msmarco50k_bm25_k50_train_scores.jsonl
 thesis/thesis_draft.docx
 thesis/experiment_report.docx
