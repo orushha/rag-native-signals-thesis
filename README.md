@@ -10,7 +10,7 @@ cheap reranker or pay for an expensive one.
 > Think before you rerank.
 
 **Contents:** [The problem](#the-problem) · [Main results](#main-results) · [How it works](#how-it-works) ·
-[Data and models](#data-and-models) · [Quick start](#quick-start) · [Reproduce more](#reproduce-more) ·
+[Evaluation](#evaluation) · [Data and models](#data-and-models) · [Quick start](#quick-start) · [Reproduce more](#reproduce-more) ·
 [Where to look](#where-to-look) · [What I learned](#what-i-learned)
 
 ## The problem
@@ -108,6 +108,20 @@ A larger `lambda` makes reranking more expensive, so the agent reranks less.
 The Agreement rule needs none of this. It always runs MiniLM, and runs BGE only if MiniLM puts a different
 passage first.
 
+## Evaluation
+
+| What is tested | How |
+|---|---|
+| Ranking quality | MRR@10 and nDCG@10 on PopQA, TriviaQA and eight BEIR datasets |
+| Answer quality | Accuracy of the answers from Qwen2.5 with 1, 3 and 5 passages |
+| Speed | Rerankers, decision models and language models timed on one type of GPU (NVIDIA A30) |
+| Transfer | Four datasets that were never seen in training |
+| Significance | Five random splits and paired bootstrap intervals |
+| Errors | 62 reranker mistakes read by hand |
+
+The experiments are numbered E0 to E32. [`docs/evaluation.md`](docs/evaluation.md) says what each one tests, where
+the result is, and what did not work.
+
 ## Data and models
 
 | Part | What is used |
@@ -130,6 +144,7 @@ git clone https://github.com/orushha/rag-native-signals-thesis.git
 cd rag-native-signals-thesis
 pip install -r requirements.txt
 python tests/test_match.py
+python tests/test_metrics.py
 python src/compare_deciders.py --tag popqa --per-query results/pq_e13_popqa.jsonl
 ```
 
@@ -157,6 +172,7 @@ reranker scores or answers need a GPU, and the job scripts are in `slurm/`.
 
 | Path | What it holds |
 |---|---|
+| [`docs/evaluation.md`](docs/evaluation.md) | All evaluations in one overview |
 | [`src/rl_decider.py`](src/rl_decider.py) | ReTriage: the gates, the reward and the training |
 | [`src/compare_deciders.py`](src/compare_deciders.py) | Comparison of all strategies |
 | [`src/ar_replication.py`](src/ar_replication.py) | Replication on the BEIR datasets |
