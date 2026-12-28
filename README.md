@@ -7,6 +7,8 @@ Many RAG pipelines rerank every question with a slow cross-encoder. This is expe
 makes a correct ranking worse. This project decides per question whether to rerank at all, use a
 cheap reranker or pay for an expensive one.
 
+> Think before you rerank.
+
 **Contents:** [The problem](#the-problem) · [Main results](#main-results) · [How it works](#how-it-works) ·
 [Data and models](#data-and-models) · [Quick start](#quick-start) · [Reproduce more](#reproduce-more) ·
 [Where to look](#where-to-look) · [What I learned](#what-i-learned)
