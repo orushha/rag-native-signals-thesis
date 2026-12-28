@@ -1,0 +1,5 @@
+# CPU only: evaluation of the saved scores, tables, intervals and figures.
+# GPU runs used Python 3.10 with torch 2.5.1 and transformers 4.49 (see slurm/setup_env310.sh).
+numpy
+scikit-learn
+matplotlib
