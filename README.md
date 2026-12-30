@@ -1,7 +1,7 @@
 # When Is Reranking Worth It?
 
 **Cost-aware reranker selection for retrieval-augmented generation (RAG).**
-MSc thesis project by Orusha Thapa Magar, IT University of Copenhagen.
+Master's project by Orusha Thapa Magar, IT University of Copenhagen.
 
 Many RAG pipelines rerank every question with a slow cross-encoder. This is expensive, and sometimes it
 makes a correct ranking worse. This project decides per question whether to rerank at all, use a
@@ -140,8 +140,8 @@ the result is, and what did not work.
 The reranker scores are saved in the repository, so you need no GPU and no model downloads.
 
 ```
-git clone https://github.com/orushha/rag-native-signals-thesis.git
-cd rag-native-signals-thesis
+git clone https://github.com/orushha/retriage-rag.git
+cd retriage-rag
 pip install -r requirements.txt
 python tests/test_match.py
 python tests/test_metrics.py
@@ -181,7 +181,7 @@ reranker scores or answers need a GPU, and the job scripts are in `slurm/`.
 | `results/` | Saved scores, answers, result tables and intervals |
 | `figures/` | Figures and the data behind them |
 | `docs/` | Experiment log and notes on the data and the method |
-| `pilot/` | Early experiments, not used in the thesis |
+| `pilot/` | Early experiments, not part of the final results |
 
 In the code, "keep order" is No reranking and "Genc et al. router" is the Adaptive Re-Ranking router.
 

@@ -15,7 +15,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_thesis_figures as F  # noqa: E402
+import make_figures as F  # noqa: E402
 
 plt = F.plt
 KS = [20, 50, 100]

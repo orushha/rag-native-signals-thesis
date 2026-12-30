@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_thesis_figures as F  # noqa: E402
+import make_figures as F  # noqa: E402
 
 plt = F.plt
 CATS = [("A", "label artefact (not a real loss)", "#c9c8c2", F.INK),

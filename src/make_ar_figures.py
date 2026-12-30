@@ -26,7 +26,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_thesis_figures as F  # noqa: E402
+import make_figures as F  # noqa: E402
 
 plt = F.plt
 OURS = "#b4459b"   # ReTriage colour, as in f11 to f13

@@ -15,7 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_thesis_figures as F  # noqa: E402
+import make_figures as F  # noqa: E402
 from make_answers_figure import FILES, read_acc  # noqa: E402
 from make_f15_compact import ROWS  # noqa: E402
 from make_f16_panels import E18  # noqa: E402

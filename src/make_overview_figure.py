@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_thesis_figures as F  # noqa: E402
+import make_figures as F  # noqa: E402
 
 plt = F.plt
 OURS, RULE, PAPER, FIXED = "#b4459b", "#2a78d6", "#52514e", "#a3a29c"

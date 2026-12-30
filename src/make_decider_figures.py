@@ -1,4 +1,4 @@
-"""Thesis figures for the decision model (E12, E12b), same style as make_thesis_figures.py.
+"""Thesis figures for the decision model (E12, E12b), same style as make_figures.py.
 
 Re-runs the online streams (deterministic seeds, CPU, about 2 minutes) and writes:
   f11_online_learning   PopQA stream: MRR@10 per window relative to always BGE (top) and
@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_thesis_figures as F  # noqa: E402
+import make_figures as F  # noqa: E402
 import online_decider as O  # noqa: E402
 import rl_decider as R  # noqa: E402
 from sklearn.model_selection import train_test_split  # noqa: E402

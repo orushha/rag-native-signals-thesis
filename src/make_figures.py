@@ -2,7 +2,7 @@
 
 Every number is read from results/ (per-query CSVs, *_scores.jsonl, analysis .txt files,
 RQ3 jsonl); nothing is typed in. Run from the repo root:
-    python3 src/make_thesis_figures.py            -> figures/*.pdf, figures/*.png
+    python3 src/make_figures.py            -> figures/*.pdf, figures/*.png
 Figures (file name: what it shows):
   f1_fixed_strategies      Hit@1 of the four strategies per dataset, 95% bootstrap CI
   f2_rank_transitions      PopQA: retriever rank of the first relevant passage vs BGE rank
