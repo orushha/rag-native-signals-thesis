@@ -74,7 +74,7 @@ ol{margin:0;padding-left:22px}li{margin:3px 0}
       <tbody id="rows"></tbody></table></div>
     <h2>The three rankings</h2>
     <div class="cols" id="cols"></div>
-    <p class="mute" style="margin-top:14px">ReTriage decides now, on a question it was not trained on. The reranker scores, times (NVIDIA RTX 2070) and answers were recorded in the experiments.</p>
+    <p class="mute" id="note" style="margin-top:14px">ReTriage decides now, on a question it was not trained on. The reranker scores, times (NVIDIA RTX 2070) and answers were recorded in the experiments.</p>
   </div>
 </section>
 
@@ -97,7 +97,23 @@ const NAMES = {keep: "Retrieval order", minilm: "MiniLM order", bge: "BGE order"
 const EXAMPLES = [["4382392", "What is Henry Feilden's occupation?"], ["5939352", "Who was the director of The Love Nest?"], ["3237866", "Who is the author of Against the Odds?"], ["4109854", "Who is the author of Fire?"], ["5773456", "Who is the author of Skin?"]];
 let lambdas = [], current = null, latest = 0;
 
+// The online page has no server. demo/build_page.py sets window.SAVED and saves every decision in one file.
+let file;
+async function saved(url) {
+  file = file || fetch(window.SAVED).then(r => { if (!r.ok) throw new Error("The demo data could not be loaded."); return r.json(); });
+  const data = await file, u = new URL(url, location.origin);
+  if (u.pathname === "/api/questions") {
+    const words = (u.searchParams.get("q") || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = Object.values(data.questions).filter(q => words.every(w => q.question.toLowerCase().includes(w)));
+    hits.sort((a, b) => a.question.length - b.question.length || (a.question < b.question ? -1 : 1));
+    return {lambdas: data.lambdas, questions: hits.slice(0, 20)};
+  }
+  const q = data.questions[u.pathname.split("/").pop()], lam = u.searchParams.get("lam");
+  const at = lam == null ? q.chosen_lambda : Number(lam);
+  return {...q, lambda: at, retriage: q.retriage[data.lambdas.indexOf(at)]};
+}
 async function get(url, options) {
+  if (window.SAVED) return saved(url);
   const r = await fetch(url, options), body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : "Something went wrong. Try again.");
   return body;
@@ -169,6 +185,12 @@ $("form").onsubmit = async e => {
   $("go").disabled = false;
 };
 
+if (window.SAVED) {
+  $("t-live").hidden = true;
+  $("note").textContent = "ReTriage was not trained on this question. Its decisions, the reranker scores, the times (NVIDIA RTX 2070) and the answers were saved in advance. To run the agent yourself, see the code: ";
+  const a = el("a", "github.com/orushha/retriage-rag"); a.href = "https://github.com/orushha/retriage-rag"; a.style.color = "inherit";
+  $("note").append(a);
+}
 get("/api/questions").then(d => { lambdas = d.lambdas; return show(EXAMPLES[0][0]); });
 </script>
 </body>
