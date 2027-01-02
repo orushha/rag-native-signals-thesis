@@ -1,0 +1,25 @@
+name: tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt -r demo/requirements.txt pytest==9.2.0
+      - run: python -m pytest -q tests
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t retriage .
+      - run: docker run -d -p 8000:8000 retriage
+      - run: curl --fail --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/health
