@@ -8,7 +8,7 @@ Master's project by Orusha Thapa Magar, IT University of Copenhagen.
 - **Problem:** Reranking every question makes RAG slow, and sometimes it makes a correct ranking worse.
 - **Result:** ReTriage, a small agent, cuts reranking time by 56% on PopQA with no detected loss in ranking quality.
   A simple rule without training scores highest, but takes longer.
-- **Try it:** [Run the demo](#demo) on your computer, without a GPU.
+- **Try it:** [Open the demo in your browser](https://orushha.github.io/retriage-rag/). Nothing to install.
 
 > Think before you rerank.
 
@@ -18,12 +18,15 @@ Master's project by Orusha Thapa Magar, IT University of Copenhagen.
 
 ## Demo
 
-![The demo on the question "What is Henry Feilden's occupation?"](figures/demo.png)
+**[Open the demo](https://orushha.github.io/retriage-rag/)**
+
+[![The demo on the question "What is Henry Feilden's occupation?"](figures/demo.png)](https://orushha.github.io/retriage-rag/)
 
 Both rerankers mix up two people called Henry Feilden. ReTriage stops before reranking and keeps the right one.
 It does not always win: for *"Who is the author of Skin?"* it goes back to the wrong order, while the simple rule gets it right.
 
-You need Python 3.12 or newer.
+The online page shows decisions saved in advance. To run the agent itself and to ask your own questions, you need
+Python 3.12 or newer:
 
 ```
 git clone https://github.com/orushha/retriage-rag.git
