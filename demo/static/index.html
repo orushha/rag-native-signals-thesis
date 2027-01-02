@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReTriage demo</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#17211c;--mute:#5a6760;--line:#d8ded9;--go:#0b6b4f;--go-soft:#e2f1eb;--bad:#a63a1e}
+@media (prefers-color-scheme:dark){:root{--bg:#121714;--card:#1b221e;--ink:#e9efeb;--mute:#a3b0a8;--line:#35403a;--go:#6fd0ad;--go-soft:#1d3a30;--bad:#f09a7f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{font-size:21px;margin:28px 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.tabs{display:flex;gap:8px;margin:22px 0 18px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--mute);padding:10px 12px;border-bottom:3px solid transparent;border-radius:0}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--go)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;text-align:left}
+button:hover{border-color:var(--go)}
+button.main{background:var(--go);color:var(--bg);border-color:var(--go);font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+input[type=text]{flex:1 1 260px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+input[type=range]{width:min(320px,100%);accent-color:var(--go)}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.path li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.path li.off{opacity:.55;border-style:dashed}
+.path li.kept{border:2px solid var(--go);background:var(--go-soft)}
+.path b,.path span{display:block}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);min-width:620px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.us td{background:var(--go-soft);font-weight:600}
+.ok{color:var(--go)}.no{color:var(--bad)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card.kept{border:2px solid var(--go)}
+ol{margin:0;padding-left:22px}li{margin:3px 0}
+[hidden]{display:none!important}
+@media(max-width:720px){.path{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>ReTriage</h1>
+<p class="mute">Is this question worth an expensive reranker? Pick one and see what the agent decides.</p>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="t-replay" aria-controls="replay" aria-selected="true">PopQA questions</button>
+  <button role="tab" id="t-live" aria-controls="live" aria-selected="false">Ask your own</button>
+</div>
+
+<section id="replay" role="tabpanel" aria-labelledby="t-replay">
+  <div class="row" id="examples"></div>
+  <div class="row"><input type="text" id="search" aria-label="Search the test questions" placeholder="Search 925 test questions, for example: author"></div>
+  <div class="row" id="hits"></div>
+  <div id="out" aria-live="polite" hidden>
+    <h2 id="q"></h2>
+    <p class="mute" id="accepted"></p>
+    <ol class="path" id="path"></ol>
+    <p id="verdict"></p>
+    <label for="lam">Cost weight: <b id="lamv"></b></label>
+    <div><input type="range" id="lam" min="0" step="1"></div>
+    <p class="mute">A higher weight makes time more expensive, so the agent reranks less.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Strategy</th><th class="n">Reranking time</th><th class="n">First passage with the answer</th><th>Answer from Qwen2.5-7B</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <h2>The three rankings</h2>
+    <div class="cols" id="cols"></div>
+    <p class="mute" style="margin-top:14px">ReTriage decides now, on a question it was not trained on. The reranker scores, times (NVIDIA RTX 2070) and answers were recorded in the experiments.</p>
+  </div>
+</section>
+
+<section id="live" role="tabpanel" aria-labelledby="t-live" hidden>
+  <p>Ask about three made-up contracts. The rerankers run on this computer, and the Agreement rule decides: the expensive one runs only if the cheap one changes the first passage.</p>
+  <form class="row" id="form"><input type="text" id="ask" aria-label="Your question" maxlength="300" minlength="3" required value="How can I end the office lease?"><button class="main" id="go">Ask</button></form>
+  <p class="mute" id="status" role="status"></p>
+  <div id="lout" hidden>
+    <p id="lverdict"></p>
+    <div class="card kept"><h3 id="lhead"></h3><p id="ltext" style="margin:0"></p></div>
+    <h2>What each step put first</h2>
+    <div class="cols" id="lcols"></div>
+  </div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const NAMES = {keep: "Retrieval order", minilm: "MiniLM order", bge: "BGE order"};
+const EXAMPLES = [["4382392", "What is Henry Feilden's occupation?"], ["5939352", "Who was the director of The Love Nest?"], ["3237866", "Who is the author of Against the Odds?"], ["4109854", "Who is the author of Fire?"], ["5773456", "Who is the author of Skin?"]];
+let lambdas = [], current = null, latest = 0;
+
+async function get(url, options) {
+  const r = await fetch(url, options), body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : "Something went wrong. Try again.");
+  return body;
+}
+function tab(name) {
+  for (const t of ["replay", "live"]) { $(t).hidden = t !== name; $("t-" + t).setAttribute("aria-selected", t === name); }
+}
+$("t-replay").onclick = () => tab("replay");
+$("t-live").onclick = () => tab("live");
+
+function choice(id, text) { const b = el("button", text); b.type = "button"; b.onclick = () => show(id); return b; }
+EXAMPLES.forEach(e => $("examples").append(choice(...e)));
+
+let timer;
+$("search").oninput = () => { clearTimeout(timer); timer = setTimeout(async () => {
+  const text = $("search").value.trim();
+  const found = text ? (await get("/api/questions?q=" + encodeURIComponent(text))).questions : [];
+  if (text !== $("search").value.trim()) return;
+  $("hits").replaceChildren(...found.slice(0, 8).map(q => choice(q.id, q.question)));
+  if (text && !found.length) $("hits").append(el("span", "No test question matches. Try fewer words.", "mute"));
+}, 200); };
+
+async function show(id, lam) {
+  const mine = ++latest;
+  const d = await get("/api/replay/" + id + (lam == null ? "" : "?lam=" + lam));
+  if (mine !== latest) return;
+  current = id;
+  const r = d.retriage, ran = r.ran;
+  $("q").textContent = d.question;
+  $("accepted").textContent = "Accepted answers: " + d.accepted.join(", ");
+  const step = (title, text, on) => { const li = el("li", null, on ? "" : "off"); li.append(el("b", title), el("span", text, "mute")); return li; };
+  const kept = el("li", null, "kept"); kept.append(el("b", "Order used"), el("span", NAMES[r.order]));
+  $("path").replaceChildren(
+    step("Gate 1", ran === "none" ? "Stop, no reranking" : "Run MiniLM", true),
+    step("Gate 2", ran === "none" ? "Not reached" : ran === "both" ? "Run BGE" : r.order === "keep" ? "Go back to retrieval" : "Keep MiniLM", ran !== "none"),
+    step("Gate 3", ran !== "both" ? "Not reached" : r.order === "bge" ? "Keep BGE" : "Go back to " + (r.order === "keep" ? "retrieval" : "MiniLM"), ran === "both"), kept);
+  const bge = d.others[2];
+  $("verdict").textContent = "ReTriage used " + r.ms + " ms of reranking on this question. Always-BGE used " + bge.ms + " ms.";
+  $("lam").max = lambdas.length - 1; $("lam").value = lambdas.indexOf(d.lambda);
+  $("lamv").textContent = d.lambda + (d.lambda === d.chosen_lambda ? " (chosen on validation data)" : "");
+  $("rows").replaceChildren(...[r, ...d.others].map((s, i) => {
+    const tr = el("tr", null, i ? "" : "us"), a = el("td");
+    a.append(el("span", s.correct ? "Correct: " : "Wrong: ", s.correct ? "ok" : "no"), s.answer);
+    tr.append(el("td", s.strategy), el("td", s.ms + " ms", "n"), el("td", s.first_relevant ? "Rank " + s.first_relevant : "Not found", "n"), a);
+    return tr; }));
+  $("cols").replaceChildren(...Object.keys(NAMES).map(k => {
+    const c = el("div", null, "card" + (k === r.order ? " kept" : "")), ol = el("ol");
+    d.passages[k].forEach(p => { const li = el("li", p.title); if (p.relevant) li.append(" ", el("span", "has the answer", "ok")); ol.append(li); });
+    c.append(el("h3", NAMES[k] + (k === r.order ? " (used)" : "")), ol); return c; }));
+  $("out").hidden = false;
+}
+$("lam").oninput = () => show(current, lambdas[$("lam").value]);
+
+$("form").onsubmit = async e => {
+  e.preventDefault(); $("go").disabled = true; $("lout").hidden = true;
+  $("status").textContent = "Reranking. The first question takes longer, because the models have to load.";
+  try {
+    const d = await get("/api/live", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: $("ask").value})});
+    $("status").textContent = "";
+    $("lverdict").textContent = (d.changed ? "The cheap reranker changed the first passage, so the expensive one ran too." : "The cheap reranker agreed with the retrieval, so the expensive one was skipped.") + " Reranking took " + d.ms + " ms on this computer.";
+    $("lhead").textContent = d.best.contract + ", clause " + d.best.clause + ": " + d.best.heading;
+    $("ltext").textContent = d.best.text;
+    $("lcols").replaceChildren(...d.steps.map(s => {
+      const c = el("div", null, "card"), ol = el("ol");
+      s.top.forEach(p => ol.append(el("li", p.heading + " (" + p.contract + ", " + p.clause + ")")));
+      c.append(el("h3", s.name + (s.ms == null ? "" : ", " + s.ms + " ms")), ol); return c; }));
+    $("lout").hidden = false;
+  } catch (err) { $("status").textContent = err.message; }
+  $("go").disabled = false;
+};
+
+get("/api/questions").then(d => { lambdas = d.lambdas; return show(EXAMPLES[0][0]); });
+</script>
+</body>
+</html>
