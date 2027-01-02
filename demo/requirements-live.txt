@@ -1,0 +1,3 @@
+# Extra packages for typed questions: the two rerankers run on your own computer.
+# The first live question downloads about 1.2 GB of models from Hugging Face.
+sentence-transformers==6.3.0
