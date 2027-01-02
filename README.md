@@ -3,15 +3,43 @@
 **Cost-aware reranker selection for retrieval-augmented generation (RAG).**
 Master's project by Orusha Thapa Magar, IT University of Copenhagen.
 
-Many RAG pipelines rerank every question with a slow cross-encoder. This is expensive, and sometimes it
-makes a correct ranking worse. This project decides per question whether to rerank at all, use a
-cheap reranker or pay for an expensive one.
+[![tests](https://github.com/orushha/retriage-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/orushha/retriage-rag/actions/workflows/tests.yml)
+
+- **Problem:** Reranking every question makes RAG slow, and sometimes it makes a correct ranking worse.
+- **Result:** ReTriage, a small agent, cuts reranking time by 56% on PopQA with no detected loss in ranking quality.
+  A simple rule without training scores highest, but takes longer.
+- **Try it:** [Run the demo](#demo) on your computer, without a GPU.
 
 > Think before you rerank.
 
-**Contents:** [The problem](#the-problem) · [Main results](#main-results) · [How it works](#how-it-works) ·
+**Contents:** [Demo](#demo) · [The problem](#the-problem) · [Main results](#main-results) · [How it works](#how-it-works) ·
 [Evaluation](#evaluation) · [Data and models](#data-and-models) · [Quick start](#quick-start) · [Reproduce more](#reproduce-more) ·
 [Where to look](#where-to-look) · [So far](#what-i-have-learned-so-far)
+
+## Demo
+
+![The demo on the question "What is Henry Feilden's occupation?"](figures/demo.png)
+
+Both rerankers mix up two people called Henry Feilden. ReTriage stops before reranking and keeps the right one.
+It does not always win: for *"Who is the author of Skin?"* it goes back to the wrong order, while the simple rule gets it right.
+
+You need Python 3.12 or newer.
+
+```
+git clone https://github.com/orushha/retriage-rag.git
+cd retriage-rag
+pip install -r requirements.txt -r demo/requirements.txt
+uvicorn demo.app:app
+```
+
+Then open http://127.0.0.1:8000. With Docker: `docker build -t retriage .` and `docker run --rm -p 8000:8000 retriage`.
+
+- **PopQA questions:** ReTriage decides on 925 test questions it was not trained on. The reranker scores, times and
+  answers are the recorded ones, so this part works offline.
+- **Ask your own:** The Agreement rule runs real rerankers on a few made-up contracts. This part also needs
+  `pip install -r demo/requirements-live.txt`, and the first question downloads the models.
+
+The demo shows how the decisions work. It is not part of the evaluation.
 
 ## The problem
 
@@ -30,8 +58,9 @@ The strong reranker replaced it with a different novel that is also called *Fire
 
 ## Main results
 
-- **Same ranking quality in less than half the time on PopQA.** ReTriage, a reinforcement learning agent with
-  653 parameters, matches always using the expensive reranker with 44% of its reranking time.
+- **Less than half the reranking time on PopQA, with no detected loss in ranking quality.** ReTriage, a
+  reinforcement learning agent with 653 parameters, scores 0.651 against 0.652 for always using the expensive
+  reranker, with 44% of its reranking time. The 95% interval of the difference is -0.015 to +0.011.
 - **A simple rule is hard to beat.** The Agreement rule runs the expensive reranker only when the cheap one
   changes the first passage. It needs no training and has the best MRR@10 on PopQA.
 - **Look at the results, not only the question.** On eight BEIR datasets the Agreement rule beats a BERT router
@@ -53,6 +82,11 @@ Time is the mean reranking time per question on an NVIDIA RTX 2070.
 
 **Limits.** ReTriage does not beat the Agreement rule in this setting. Its advantages are lower cost and a cost
 weight that can be adjusted. On TriviaQA the cheap reranker alone is already close to the best.
+
+The average also hides a trade-off. On PopQA questions where the first passage was wrong, ReTriage is
+significantly worse than always using the expensive reranker (0.269 against 0.304). Where it was right,
+ReTriage is significantly better (0.977 against 0.949). All results replay saved reranker scores, so the savings have
+not been measured in a live pipeline.
 
 ### On datasets it was not trained on
 
@@ -173,6 +207,7 @@ reranker scores or answers need a GPU, and the job scripts are in `slurm/`.
 | Path | What it holds |
 |---|---|
 | [`docs/evaluation.md`](docs/evaluation.md) | All evaluations in one overview |
+| [`demo/`](demo) | The web demo: FastAPI, one page and the saved gates |
 | [`src/rl_decider.py`](src/rl_decider.py) | ReTriage: the gates, the reward and the training |
 | [`src/compare_deciders.py`](src/compare_deciders.py) | Comparison of all strategies |
 | [`src/ar_replication.py`](src/ar_replication.py) | Replication on the BEIR datasets |
@@ -192,7 +227,7 @@ In the code, "keep order" is No reranking and "Genc et al. router" is the Adapti
 - **Look behind the average.** A reranker can look better on average and still break rankings that were right.
 - **Time everything on one machine.** Times from different GPUs cannot be compared.
 
-**Still curious about:** running the decision step in a live pipeline, using it with LLM rerankers, and searching
+**Still curious about:** measuring the decision step in a live pipeline, using it with LLM rerankers, and searching
 again when the answer was never retrieved.
 
 ## Tools
