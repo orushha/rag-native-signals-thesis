@@ -1,0 +1,98 @@
+[
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "4.1",
+  "heading": "Term",
+  "text": "This agreement starts on 1 March 2026 and runs for 36 months. It renews for 12 months at a time unless a party gives notice."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "4.3",
+  "heading": "Expiry and exit",
+  "text": "The customer may end this agreement by giving 90 days written notice before the end of the current period."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "7.2",
+  "heading": "Data location",
+  "text": "Customer data is stored in data centres in Denmark and Sweden and may not be moved outside the European Union without written consent."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "8.1",
+  "heading": "Service levels",
+  "text": "The provider keeps the service available 99.9% of each calendar month. Planned maintenance is not counted as downtime."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "8.4",
+  "heading": "Security incidents",
+  "text": "The provider informs the customer of a security incident within 24 hours after discovering it."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "9.2",
+  "heading": "Limit of liability",
+  "text": "The provider's total liability in a calendar year is limited to the fees paid in the 12 months before the claim."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "10.1",
+  "heading": "Subcontractors",
+  "text": "The provider may use subcontractors only after informing the customer 30 days in advance. The customer may object."
+ },
+ {
+  "contract": "Nordlys Cloud Hosting Agreement",
+  "clause": "11.5",
+  "heading": "Audit",
+  "text": "The customer and its supervisory authority may inspect the provider's premises, systems and records once a year."
+ },
+ {
+  "contract": "Nordlys Support Agreement",
+  "clause": "2.2",
+  "heading": "Response times",
+  "text": "Critical support requests are answered within 1 hour and other requests within 8 working hours."
+ },
+ {
+  "contract": "Nordlys Support Agreement",
+  "clause": "3.1",
+  "heading": "Termination notice",
+  "text": "Either party may terminate this agreement with 30 days written notice."
+ },
+ {
+  "contract": "Nordlys Support Agreement",
+  "clause": "5.3",
+  "heading": "Liability",
+  "text": "The supplier is liable for direct loss up to DKK 500,000 per event. Indirect loss is not covered."
+ },
+ {
+  "contract": "Nordlys Support Agreement",
+  "clause": "6.1",
+  "heading": "Change of control",
+  "text": "If the supplier is sold or merged, the customer may terminate within 60 days after being informed."
+ },
+ {
+  "contract": "Havblik Office Lease",
+  "clause": "2.1",
+  "heading": "Rent",
+  "text": "The yearly rent is DKK 840,000 and is paid every quarter in advance. It rises by 2% each year."
+ },
+ {
+  "contract": "Havblik Office Lease",
+  "clause": "5.4",
+  "heading": "Maintenance",
+  "text": "The landlord maintains the roof, outer walls and heating. The tenant maintains all rooms inside the premises."
+ },
+ {
+  "contract": "Havblik Office Lease",
+  "clause": "12.1",
+  "heading": "Notice of termination",
+  "text": "The tenant may terminate the lease with 6 months written notice. The landlord may terminate with 12 months written notice."
+ },
+ {
+  "contract": "Havblik Office Lease",
+  "clause": "13.2",
+  "heading": "Subletting",
+  "text": "The tenant may sublet up to half of the premises with the landlord's written consent."
+ }
+]
